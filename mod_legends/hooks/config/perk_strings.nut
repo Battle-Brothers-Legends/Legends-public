@@ -689,6 +689,8 @@ Knights would do well to fear your heavy blows.
 
 • [color=%skill%]Knock Back[/color], [color=%skill%]Repel[/color] and [color=%skill%]Hook[/color] skills have [color=%positive%]100%[/color] chance to hit when targeting an allied character and will not apply negative effects or damage when used on an ally.
 
+• Increases the range of [color=%skill%]Withdraw[/color] by [color=%positive%]1[/color].
+
 [color=%passive%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Taunt[/color] skill which forces a targeted opponent take offensive actions instead of defensive ones.
 

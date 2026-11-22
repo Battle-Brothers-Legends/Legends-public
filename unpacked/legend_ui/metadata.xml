@@ -87,6 +87,7 @@
 	<sprite id="legend_cull" ic="FF1B293C" img="skills\legend_cull.png" />
 	<sprite id="legend_hack" ic="FF1B293C" img="skills\legend_hack.png" />
 	<sprite id="legend_hack_orc" ic="FF1B293C" img="skills\legend_hack_orc.png" />
+	<sprite id="legend_withdraw" ic="FF1B293C" img="skills\legend_withdraw.png" />
 	<!-- horses -->
 	<sprite id="legend_horse_charge" ic="FF23165B" img="skills\legend_horse_charge.png" />
 	<sprite id="legend_horse_pirouette" ic="FF23165B" img="skills\legend_horse_pirouette.png" />

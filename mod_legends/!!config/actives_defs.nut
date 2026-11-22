@@ -1578,6 +1578,7 @@ if (!("Actives" in ::Legends)) {
 		IconDisabled = "skills/active_10_sw.png",
 		Overlay = "mini_smackdown_circle"
 	},
+	LegendWithdraw = {},
 	// horses
 	LegendHorseCharge = {},
 	LegendHorseKick = {
