@@ -1,5 +1,4 @@
 ::mods_hookExactClass("ai/tactical/behaviors/ai_wither", function (o) {
-
 	o.findBestTarget = function (_entity, _targets) {
 		local knownAllies = this.getAgent().getKnownAllies();
 		local bestTarget;

@@ -36,7 +36,7 @@ this.legend_martial_march_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onRefresh() {
-		this.checkMorale(1, this.m.Bonus);
+		this.getContainer().getActor().checkMorale(1, this.m.Bonus);
 	}
 
 	function onRemoved() {

@@ -70,14 +70,14 @@
 			}
 			this.removeSelf();
 		} else {
-			this.m.TurnsLeft = ::Math.max(1, 2 + properties.NegativeStatusEffectDuration);
+			this.m.TurnsLeft = ::Math.max(1, 3 + properties.NegativeStatusEffectDuration);
 			this.m.Stacks = this.m.TurnsLeft;
 		}
 	}
 
 	o.onRefresh = function () {
 		local actor = this.getContainer().getActor();
-		this.m.TurnsLeft = ::Math.max(1, 2 + actor.getCurrentProperties().NegativeStatusEffectDuration);
+		this.m.TurnsLeft = ::Math.max(1, 3 + actor.getCurrentProperties().NegativeStatusEffectDuration);
 		this.m.Stacks = this.m.TurnsLeft;
 		this.spawnIcon("status_effect_123", actor.getTile());
 	}

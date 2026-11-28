@@ -85,7 +85,6 @@ this.legend_martial_march_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse(_user, _targetTile) {
 		local myTile = _user.getTile();
-		local actors = ::Tactical.Entities.getAllInstancesAsArray();
 		foreach (ally in ::Tactical.Entities.getAllInstancesAsArray().filter(@(_, _actor)(_actor.isAlliedWith(_user) && _actor.getTile().getDistanceTo(myTile) <= 8))) {
 			::Legends.Effects.grant(ally, ::Legends.Effect.LegendMartialMarch, function (_skill) {
 				_skill.m.Bonus = _user.getCurrentProperties().getBravery();

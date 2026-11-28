@@ -15,8 +15,8 @@ this.legend_war_chant_effect <- this.inherit("scripts/skills/skill", {
 		tooltip.push({
 			id = 11,
 			type = "text",
-			icon = "ui/icons/health.png",
-			text = "Only affected by half of [color=%effect%]War Chant[/color]"
+			icon = "ui/icons/fatigue.png",
+			text = "[color=%negative%]-50%[/color] less Fatigue recovered from subsequent [color=%effect%]War Chants[/color]"
 		});
 		return tooltip;
 	}
@@ -40,6 +40,6 @@ this.legend_war_chant_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "Only affected by half of [color=%effect%]War Chant[/color]";
+		return "[color=%negative%]-50%[/color] [color=%effect%]War Chant[/color] " + ::Legends.Text.inlineIcons("fatigue") + " recovered";
 	}
 });

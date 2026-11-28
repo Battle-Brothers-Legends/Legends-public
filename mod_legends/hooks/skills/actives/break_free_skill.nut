@@ -86,22 +86,22 @@
 			_user.getSprite("status_rooted_back").Visible = false;
 
 			if (this.m.Decal != "") {
-				local ourTile = this.getContainer().getActor().getTile();
+				local myTile = this.getContainer().getActor().getTile();
 				local candidates = [];
 
-				if (ourTile.Properties.has("IsItemSpawned") || ourTile.IsCorpseSpawned) {
+				if (myTile.Properties.has("IsItemSpawned") || myTile.IsCorpseSpawned) {
 					for (local i = 0; i < ::Const.Direction.COUNT; i = ++i) {
-						if (!ourTile.hasNextTile(i)) {
+						if (!myTile.hasNextTile(i)) {
 						} else {
-							local tile = ourTile.getNextTile(i);
+							local tile = myTile.getNextTile(i);
 
-							if (tile.IsEmpty && !tile.Properties.has("IsItemSpawned") && !tile.IsCorpseSpawned && tile.Level <= ourTile.Level + 1) {
+							if (tile.IsEmpty && !tile.Properties.has("IsItemSpawned") && !tile.IsCorpseSpawned && tile.Level <= myTile.Level + 1) {
 								candidates.push(tile);
 							}
 						}
 					}
 				} else {
-					candidates.push(ourTile);
+					candidates.push(myTile);
 				}
 
 				if (candidates.len() != 0) {

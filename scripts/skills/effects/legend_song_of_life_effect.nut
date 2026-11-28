@@ -16,7 +16,7 @@ this.legend_song_of_life_effect <- this.inherit("scripts/skills/skill", {
 			id = 11,
 			type = "text",
 			icon = "ui/icons/health.png",
-			text = "Only affected by half of [color=%effect%]Song of Life[/color]"
+			text = "[color=%negative%]-50%[/color] less Health recovered from subsequent [color=%effect%]Song of Life[/color]"
 		});
 		return tooltip;
 	}
@@ -40,6 +40,6 @@ this.legend_song_of_life_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "Only affected by half of [color=%effect%]Song of Life[/color]";
+		return "[color=%negative%]-50%[/color] " + ::Legends.Text.inlineIcons("health") + " recovered from [color=%effect%]Song of Life[/color]";
 	}
 });
