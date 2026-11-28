@@ -30,7 +30,7 @@
 					} else {
 						combinedValue += this.queryTargetValue(_entity, targetEntity, _skill);
 						score += 1.0;
-						if (::Legends.AI.isTaunter(_entity, targetEntity)) {
+						if (::Legends.AI.isTaunter(this, targetEntity)) {
 							currentHitsForcedOpponent = true;
 						}
 					}

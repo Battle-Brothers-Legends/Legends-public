@@ -6,7 +6,7 @@
 		local bestTarget;
 		local bestScore = 0.0;
 
-		foreach (target in _targets.filter(@(_, _target)(!target.isNonCombatant() && _skill.onVerifyTarget(_entity.getTile(), target.getTile()) && target.getMoraleState() != ::Const.MoraleState.Fleeing && (target.getFatigue() < target.getFatigueMax() - 5)))) {
+		foreach (target in _targets.filter(@(_, _target)(!_target.isNonCombatant() && _skill.onVerifyTarget(_entity.getTile(), _target.getTile()) && _target.getMoraleState() != ::Const.MoraleState.Fleeing && (_target.getFatigue() < _target.getFatigueMax() - 5)))) {
 			local c = target.getCurrentProperties();
 			if (c.IsStunned || !c.IsAbleToUseWeaponSkills || ::Legends.Effects.has(target, ::Legends.Effect.Dazed) || ::Legends.Effects.has(target, ::Legends.Effect.Distracted)) {
 				continue;

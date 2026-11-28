@@ -2,6 +2,6 @@ if (!("AI" in ::Legends)) {
 	::Legends.AI <- {};
 }
 
-::Legends.AI.isTaunter <- function (_entity, _target) {
-	return _entity.getAgent().getForcedOpponent() != null && _entity.getAgent().getForcedOpponent().getID() == _target.getID();
+::Legends.AI.isTaunter <- function (_behavior, _target) {
+	return _behavior.getAgent().getForcedOpponent() != null && _behavior.getAgent().getForcedOpponent().getID() == _target.getID();
 };

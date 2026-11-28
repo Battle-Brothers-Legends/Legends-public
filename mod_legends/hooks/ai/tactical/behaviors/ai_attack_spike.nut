@@ -23,7 +23,7 @@
 					combinedValue += this.queryTargetValue(_entity, targetEntity, _skill);
 					numTargets = ++numTargets;
 					score += 1;
-					if (::Legends.AI.isTaunter(_entity, targetEntity)) {
+					if (::Legends.AI.isTaunter(this, targetEntity)) {
 						currentHitsForcedOpponent = true;
 					}
 				}
@@ -43,7 +43,7 @@
 							combinedValue += this.queryTargetValue(_entity, targetEntity, _skill);
 							numTargets = ++numTargets;
 							score += 1;
-							if (::Legends.AI.isTaunter(_entity, targetEntity)) {
+							if (::Legends.AI.isTaunter(this, targetEntity)) {
 								currentHitsForcedOpponent = true;
 							}
 						}
