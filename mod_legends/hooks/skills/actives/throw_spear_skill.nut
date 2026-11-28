@@ -146,14 +146,14 @@
 		_tag.Shield.applyShieldDamage(_tag.Damage);
 		local overflowDamage = ::Math.floor(_tag.Damage - conditionBefore);
 		if (_tag.Shield != null && _tag.Shield.getCondition() == 0) {
-			local logMessage = ::Const.UI.getColorizedEntityName(_tag.User) + " has destroyed " + ::Const.UI.getColorizedEntityName(target) + "\'s shield";
+			local logMessage = ::Const.UI.getColorizedEntityName(_tag.User) + " uses Throw Spear and destroys " + ::Const.UI.getColorizedEntityName(target) + "\'s shield";
 			if (this.getContainer().hasPerk(::Legends.Perk.LegendSmashingShields)) {
 				_tag.User.setActionPoints(::Math.min(_tag.User.getActionPointsMax(), _tag.User.getActionPoints() + 4));
-				::Tactical.EventLog.log(logMessage + " and recovered 4 Action Points");
+				::Tactical.EventLog.log(logMessage + ", recovering 4 Action Points");
 				if (overflowDamage > 0) {
 					local rand = ::Math.rand(1, 100);
 					if (rand <= this.getHitchance(target)) {
-						::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_tag.User) + " uses Throw Spear and hits " + ::Const.UI.getColorizedEntityName(target) + " (Chance: " + this.getHitchance(target) + ", Rolled: " + rand + ")");
+						::Tactical.EventLog.log("The spear pierces through and hits " + ::Const.UI.getColorizedEntityName(target) + "! (Chance: " + this.getHitchance(target) + ", Rolled: " + rand + ")");
 						local p = this.getContainer().buildPropertiesForUse(this, target);
 						local hitInfo = clone ::Const.Tactical.HitInfo;
 						local damageMult = p.RangedDamageMult * p.DamageTotalMult;
@@ -168,7 +168,7 @@
 						hitInfo.FatalityChanceMult = 1.0;
 						target.onDamageReceived(this.getContainer().getActor(), this, hitInfo);
 					} else {
-						::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_tag.User) + " uses Throw Spear and misses " + ::Const.UI.getColorizedEntityName(target) + " (Chance: " + this.getHitchance(target) + ", Rolled: " + rand + ")");
+						::Tactical.EventLog.logEx("The spear pierces through and misses " + ::Const.UI.getColorizedEntityName(target) + " (Chance: " + this.getHitchance(target) + ", Rolled: " + rand + ")");
 					}
 				}
 			} else {
@@ -176,7 +176,7 @@
 			}
 		} else {
 			if (!_tag.User.isHiddenToPlayer() && _tag.TargetTile.IsVisibleForPlayer) {
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_tag.TargetTile.getEntity()) + "\'s shield is hit for [b]" + (conditionBefore - _tag.Shield.getCondition()) + "[/b] damage");
+				::Tactical.EventLog.log( ::Const.UI.getColorizedEntityName(_tag.User) + " uses Throw Spear and hits " + ::Const.UI.getColorizedEntityName(_tag.TargetTile.getEntity()) + "\'s shield for [b]" + (conditionBefore - _tag.Shield.getCondition()) + "[/b] damage");
 			}
 
 			if (_tag.Skill.m.SoundOnHitShield.len() != 0) {
