@@ -19,7 +19,7 @@
 			}
 
 			local adjacentTiles = [0, 1, 2, 3, 4, 5];
-			adjacentTiles.filter(@(_, _direction) opponentTile.hasNextTile(_direction)).map(@(_direction) opponentTile.getNextTile(_direction)).filter(@(_, _tile)((_myTile.getDistanceTo(opponentTile) <= _skill.getMaxRange() + 1) && usedIDs.find(opponentTile.ID) == null));
+			adjacentTiles = adjacentTiles.filter(@(_, _direction) opponentTile.hasNextTile(_direction)).map(@(_direction) opponentTile.getNextTile(_direction)).filter(@(_, _tile)((_myTile.getDistanceTo(opponentTile) <= _skill.getMaxRange() + 1) && usedIDs.find(opponentTile.ID) == null));
 			foreach (adjacentTile in adjacentTiles) {
 				potentialTiles.push(adjacentTile);
 				usedIDs.push(adjacentTile.ID);
@@ -38,7 +38,7 @@
 			}
 
 			local adjacentTargets = [0, 1, 2, 3, 4, 5];
-			adjacentTargets.filter(@(_, _direction)(tile.hasNextTile(_direction) && tile.Properties.Effect == null && tile.getNextTile(_direction).IsOccupiedByActor)).map(@(_direction) tile.getNextTile(_direction).getEntity());
+			adjacentTargets = adjacentTargets.filter(@(_, _direction)(tile.hasNextTile(_direction) && tile.Properties.Effect == null && tile.getNextTile(_direction).IsOccupiedByActor)).map(@(_direction) tile.getNextTile(_direction).getEntity());
 			targets.extend(adjacentTargets);
 
 			if (targets.len() == 0) {

@@ -123,7 +123,7 @@
 				}
 
 				local highValueAlliesAdjacentToTarget = [0, 1, 2, 3, 4, 5];
-				highValueAlliesAdjacentToTarget.filter(@(_, _direction) targetTile.hasNextTile(_direction)).map(@(_direction) targetTile.getNextTile(_direction)).filter(@(_, _tile)(_tile.IsOccupiedByActor && _tile.getEntity().isAlliedWith(_entity)));
+				highValueAlliesAdjacentToTarget = highValueAlliesAdjacentToTarget.filter(@(_, _direction) targetTile.hasNextTile(_direction)).map(@(_direction) targetTile.getNextTile(_direction)).filter(@(_, _tile)(_tile.IsOccupiedByActor && _tile.getEntity().isAlliedWith(_entity)));
 				foreach (adjacent in highValueAlliesAdjacentToTarget) {
 					if (adjacent.getEntity().getCurrentProperties().TargetAttractionMult > 1.0) {
 						score *= ::Const.AI.Behavior.KnockoutPriorityMult;

@@ -22,7 +22,7 @@
 			local targets = [opponent.Actor];
 
 			local adjacentTargets = [0, 1, 2, 3, 4, 5];
-			adjacentTargets.filter(@(_, _direction)(opponentTile.hasNextTile(_direction))).map(@(_direction) opponentTile.getNextTile(_direction)).filter(@(_, _tile) (_tile.IsOccupiedByActor)).map(@(_tile) _tile.getEntity()).filter(@(_, _target)((!_target.getCurrentProperties().IsRooted && !_target.isAlliedWith(_entity))));
+			adjacentTargets = adjacentTargets.filter(@(_, _direction)(opponentTile.hasNextTile(_direction))).map(@(_direction) opponentTile.getNextTile(_direction)).filter(@(_, _tile) (_tile.IsOccupiedByActor)).map(@(_tile) _tile.getEntity()).filter(@(_, _target)((!_target.getCurrentProperties().IsRooted && !_target.isAlliedWith(_entity))));
 			targets.extend(adjacentTargets);
 
 			local numAffected = 0;
