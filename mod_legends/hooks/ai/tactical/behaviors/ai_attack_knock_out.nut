@@ -192,10 +192,6 @@
 			Score = bestScore
 		};
 
-		while (resume getBestTarget == null) {
-			yield null;
-		}
-
 		return true;
 	};
 });
