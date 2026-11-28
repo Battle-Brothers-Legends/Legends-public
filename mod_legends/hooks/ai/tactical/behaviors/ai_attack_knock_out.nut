@@ -8,7 +8,6 @@
 		::Legends.Actives.getID(::Legends.Active.LegendWhipDebilitate)
 	]);
 
-	local getBestTarget = o.getBestTarget;
 	o.getBestTarget = function (_entity, _skill, _targets) {
 		local attackSkill = _entity.getSkills().getAttackOfOpportunity();
 
@@ -129,7 +128,7 @@
 						score *= ::Const.AI.Behavior.KnockoutPriorityMult;
 					}
 
-					if (::Legends.Actives.has(adjacent, ::Legends.Active.Deathblow)) {
+					if (::Legends.Actives.has(adjacent.getEntity(), ::Legends.Active.Deathblow)) {
 						score *= ::Const.AI.Behavior.KnockoutSetupDeathblowMult;
 					}
 				}
