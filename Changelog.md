@@ -906,6 +906,7 @@
 - No food event won't fire anymore while escorting
 - fixed Inspired by Nearby Leader disappearing and reappearing constantly
 - fixed many Orcs not finding their leaders particularly inspiring
+- fixed the missing greyed out icons of the ghoul claws and some bite skills
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

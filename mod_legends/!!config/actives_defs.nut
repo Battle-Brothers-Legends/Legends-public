@@ -357,7 +357,7 @@ if (!("Actives" in ::Legends)) {
 	GhoulClaws = {
 		Script = "scripts/skills/actives/ghoul_claws",
 		Icon = "skills/active_21.png",
-		IconDisabled = "skills/active_21_sw.png",
+		IconDisabled = "skills/active_21_bw.png",
 		Overlay = "active_21"
 	},
 	GoblinWhip = {
@@ -1080,7 +1080,7 @@ if (!("Actives" in ::Legends)) {
 		Script = "scripts/skills/actives/werewolf_bite",
 		Name = "Direwolf Bite",
 		Icon = "skills/active_71.png",
-		IconDisabled = "skills/active_71_sw.png",
+		IconDisabled = "skills/active_71_bw.png",
 		Overlay = "active_71"
 	},
 	Whip = {
@@ -1102,14 +1102,14 @@ if (!("Actives" in ::Legends)) {
 		Script = "scripts/skills/actives/wolf_bite",
 		Name = "Bite",
 		Icon = "skills/active_71.png",
-		IconDisabled = "skills/active_71_sw.png",
+		IconDisabled = "skills/active_71_bw.png",
 		Overlay = "active_71"
 	},
 	ZombieBite = {
 		Script = "scripts/skills/actives/zombie_bite",
 		Name = "Bite",
 		Icon = "skills/active_24.png",
-		IconDisabled = "skills/active_24_sw.png",
+		IconDisabled = "skills/active_24_bw.png",
 		Overlay = "active_24"
 	},
 	LegendAlpSummonNightmare = {
@@ -1434,7 +1434,7 @@ if (!("Actives" in ::Legends)) {
 	},
 	LegendSkinGhoulClaws = {
 		Icon = "skills/active_21.png",
-		IconDisabled = "skills/active_21_sw.png",
+		IconDisabled = "skills/active_21_bw.png",
 		Overlay = "active_21"
 	},
 	LegendSkinGhoulSwallowWhole = {
