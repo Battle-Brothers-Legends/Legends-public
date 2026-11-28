@@ -226,6 +226,12 @@
 		this.m.IsMoving = false;
 	}
 
+	local hasRangedWeapon = o.hasRangedWeapon;
+	o.hasRangedWeapon = @(_trueRangedOnly = false) this.isAMagician() ? true : hasRangedWeapon(_trueRangedOnly);
+
+	//tbd make this and auras (in effects helper) hookable, perhaps add more spells and could make a special case for behavior's isRangedUnit if using stuff like firefield which requires no ranged skills
+	o.isAMagician <- @() this.isArmedWithMagicStaff() && ::Legends.Perks.hasAny(this, ::Legends.Perk.LegendChainLightning, ::Legends.Perk.LegendFirefield, ::Legends.Perk.LegendMagicMissile);
+
 	o.isArmedWithMagicStaff <- function () {
 		local item = this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
 		return item != null && item.isWeaponType(::Const.Items.WeaponType.MagicStaff);

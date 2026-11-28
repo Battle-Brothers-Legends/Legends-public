@@ -16,9 +16,4 @@ this.perk_legend_darkflight <- this.inherit("scripts/skills/skill", {
 	function onRemoved() {
 		::Legends.Actives.remove(this, ::Legends.Active.Darkflight);
 	}
-
-	function onUpdate(_properties) {
-		_properties.TargetAttractionMult *= 1.33;
-	}
-
 });
