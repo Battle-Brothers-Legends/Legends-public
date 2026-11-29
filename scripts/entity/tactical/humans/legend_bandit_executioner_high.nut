@@ -20,7 +20,7 @@ this.legend_bandit_executioner_high <- this.inherit("scripts/entity/tactical/hum
 		::Legends.Perks.grant(this, ::Legends.Perk.HoldOut);
 		::Legends.Traits.grant(this, ::Legends.Trait.Brute);
 		if(::Legends.isLegendaryDifficulty()) {
-			::Legends.Perks.grant(this, ::Legends.Perk.Fearless);
+			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 	}
 
