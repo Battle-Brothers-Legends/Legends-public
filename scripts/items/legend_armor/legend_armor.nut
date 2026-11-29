@@ -470,6 +470,17 @@ this.legend_armor <- this.inherit("scripts/items/armor/armor", {
 		return name;
 	}
 
+	function getRune() {
+		foreach(u in this.m.Upgrades)
+		{
+			if (u != null && u.isRuned())
+			{
+				return u;
+			}
+		}
+		return null;
+	}
+
 	function setUpgrade( _upgrade )
 	{
 		if (_upgrade == null) return true;
@@ -807,7 +818,7 @@ this.legend_armor <- this.inherit("scripts/items/armor/armor", {
 			});
 		}
 		// Tooltips for standardised effects
-		// ::Legends.Items.Effects.applyEffectTooltips(result, this); // TODO: Implement the helper function's handling of legend_armor
+		// ::Legends.Items.Effects.applyEffectTooltips(result, this); // TODO: Implement the helper function's handling of legend_armor IF a future change allows base layers to have standardised effects
 
 		// Tooltips for non-standardised effects (the child implements its own getTooltip function)
 		local additionalTooltips = ::Legends.Items.Effects.extractAdditionalTooltips(this);
@@ -933,7 +944,8 @@ this.legend_armor <- this.inherit("scripts/items/armor/armor", {
 		if (this.hasUpgrades()) {
 			// Compare standardised and additional effects
 			::Legends.Items.Effects.applySetCompareHints(_tooltipList, this, _compareItem);
-			// TODO: compare runes
+			// Compare rune effects
+			::Legends.Runes.applySetCompareHints(_tooltipList, this, _compareItem);
 		}
 
 		if (!hasStatDiff && _tooltipList.len() == length) {

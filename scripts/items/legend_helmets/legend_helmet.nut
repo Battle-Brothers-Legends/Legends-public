@@ -493,6 +493,17 @@ this.legend_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		return name;
 	}
 
+	function getRune() {
+		foreach(u in this.m.Upgrades)
+		{
+			if (u != null && u.isRuned())
+			{
+				return u;
+			}
+		}
+		return null;
+	}
+
 	function setUpgrade( _upgrade )
 	{
 		if (_upgrade == null) return true;
