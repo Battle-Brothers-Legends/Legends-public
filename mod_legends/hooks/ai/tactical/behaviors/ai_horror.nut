@@ -48,7 +48,7 @@
 			local score = 0.0;
 			local numAffected = 0;
 
-			foreach (target in targets.filter(@(_, _target)(!_entity.isAlliedWith(_target) && target.getMoraleState() != ::Const.MoraleState.Ignore && target.getMoraleState() != ::Const.MoraleState.Fleeing))) {
+			foreach (target in targets.filter(@(_, _target)(!_entity.isAlliedWith(_target) && _target.getMoraleState() != ::Const.MoraleState.Ignore && _target.getMoraleState() != ::Const.MoraleState.Fleeing))) {
 				local targetTile = target.getTile();
 				local target_score = this.m.Skill.getMaxRange() - _myTile.getDistanceTo(target.getTile());
 
