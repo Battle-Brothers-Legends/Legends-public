@@ -22,7 +22,7 @@ this.legend_demon_hound_aura_source_effect <- this.inherit("scripts/skills/skill
 		}
 	}
 
-	function onDeath() {
+	function onDeath(_fatalityType) {
 		this.refreshEffect();		
 	}
 });
