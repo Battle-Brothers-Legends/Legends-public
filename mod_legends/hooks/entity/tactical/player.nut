@@ -1791,9 +1791,9 @@
 			_out.writeI16(limit[1]); // max
 		}
 
-		foreach (attributeID, value in this.m.Hiring.AttributeBias) {
+		foreach (attributeID, _ in this.m.Hiring.AttributeLimits) {
 			_out.writeString(attributeID);
-			_out.writeF32(value);
+			_out.writeF32(attributeID in this.m.Hiring.AttributeBias ? this.m.Hiring.AttributeBias[attributeID] : 0.5);
 		}
 	}
 
