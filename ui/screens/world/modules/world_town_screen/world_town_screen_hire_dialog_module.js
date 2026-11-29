@@ -49,6 +49,9 @@ var WorldTownScreenHireDialogModule = function(_parent)
 
 	// popup dialog to view known perks of a selected recruit
 	this.mKnownPerksPopupModule = null;
+	
+	// the currently selected recruit to show the known perks popup for
+	this.mKnownPerksTarget = null;
 };
 
 
@@ -276,6 +279,7 @@ WorldTownScreenHireDialogModule.prototype.destroyDIV = function ()
 
 	this.mSelectedEntry = null;
 	this.mKnownPerksPopupModule = null;
+	this.mKnownPerksTarget = null;
 
 	this.mDetailsPanel.HireButton.remove();
 	this.mDetailsPanel.HireButton = null;
@@ -505,7 +509,9 @@ WorldTownScreenHireDialogModule.prototype.updateDetailsPanel = function(_element
 			var self = this;
 			iconPerks.on('click', function(event) {
 				// Open perks panel popup
+				self.mKnownPerksTarget = data;
 				self.notifyBackendKnownPerksIconClicked();
+				self.mKnownPerksTarget = null;
 			});
 		}
 		this.mDetailsPanel.CharacterTraitsContainer.append(iconPerks);
@@ -655,7 +661,9 @@ WorldTownScreenHireDialogModule.prototype.updateListEntryValues = function()
 		if (data['IsTryoutDone']) {
 			iconPerks.on('click', function(event) {
 				// Open perks panel popup
+				self.mKnownPerksTarget = data;
 				self.notifyBackendKnownPerksIconClicked();
+				self.mKnownPerksTarget = null;
 			});
 		}
 		traitsContainer.append(iconPerks);
@@ -680,13 +688,12 @@ WorldTownScreenHireDialogModule.prototype.showKnownPerksPopupDialog = function()
 {
 	this.mKnownPerksPopupModule = null;
 	var self = this;
-	var bro = null;
+	var bro = self.mKnownPerksTarget;
 	var perkTree = null;
 	var professionTree = null;
 
-	if (self.mSelectedEntry !== null)
+	if (bro !== null)
 	{
-		bro = self.mSelectedEntry.data('entry');
 		if(CharacterScreenIdentifier.Perk.Tree in bro && bro[CharacterScreenIdentifier.Perk.Tree] !== null)
         {
             perkTree = bro[CharacterScreenIdentifier.Perk.Tree];

@@ -91,9 +91,6 @@
 			return;
 		}
 
-		// ::Tooltip.hide();
-		// local bro = ::Tactical.getEntityByID(_id);
-		// local entity = this.UIDataHelper.convertEntityToUIData(bro, null);
 		this.m.JSHandle.asyncCall("showKnownPerksPopupDialog", null);
 	}
 });
