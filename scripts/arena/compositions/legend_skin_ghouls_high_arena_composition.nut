@@ -1,3 +1,7 @@
+// needs Blazing Deserts+, which has the base class and is the only mod that uses these
+if (::mods_getRegisteredMod("blazing_deserts_plus") == null)
+	return;
+
 this.legend_skin_ghouls_high_arena_composition <- this.inherit("scripts/arena/compositions/legend_skin_ghouls_low_arena_composition", {
 	m = {},
 
