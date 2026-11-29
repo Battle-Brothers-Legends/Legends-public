@@ -87,6 +87,14 @@
 	local equippedBonus1 = _equippedItem == null ? 0 : _equippedItem.getRuneBonus1();
 	local equippedBonus2 = _equippedItem == null ? 0 : _equippedItem.getRuneBonus2();
 
+	local runeIcon = "ui/icons/special.png";
+	local prefix = "ui/items/";
+	if (selectedDef != null) {
+		runeIcon = prefix + selectedDef.Icon;
+	} else if (equippedDef != null) {
+		runeIcon = prefix + equippedDef.Icon;
+	}
+
 	if (isTwoRunes && !isSameRuneType) {
 		// There are 2 runes and they have different bonus types, so we gain the stats of selected and lose the stats of equipped
 		
@@ -95,7 +103,7 @@
 			_tooltipList.push({
 				id = 20,
 				type = "hint",
-				icon = "ui/icons/special.png",
+				icon = runeIcon,
 				text = selectedDef.CompareTooltip[0],
 				param = [
 					["bonus1Diff", ::Legends.Text.addSignAndColorize(selectedBonus1)],
@@ -108,7 +116,7 @@
 			_tooltipList.push({
 				id = 20,
 				type = "hint",
-				icon = "ui/icons/special.png",
+				icon = runeIcon,
 				text = selectedDef.CompareTooltip[1],
 				param = [
 					["bonus2Diff", ::Legends.Text.addSignAndColorize(selectedBonus2)],
@@ -123,7 +131,7 @@
 			_tooltipList.push({
 				id = 20,
 				type = "hint",
-				icon = "ui/icons/special.png",
+				icon = runeIcon,
 				text = equippedDef.CompareTooltip[0],
 				param = [
 					["bonus1Diff", ::Legends.Text.addSignAndColorize(0 - equippedBonus1)],
@@ -136,7 +144,7 @@
 			_tooltipList.push({
 				id = 20,
 				type = "hint",
-				icon = "ui/icons/special.png",
+				icon = runeIcon,
 				text = equippedDef.CompareTooltip[1],
 				param = [
 					["bonus2Diff", ::Legends.Text.addSignAndColorize(0 - equippedBonus2)],
@@ -166,7 +174,7 @@
 			_tooltipList.push({
 				id = 20,
 				type = "hint",
-				icon = "ui/icons/special.png",
+				icon = runeIcon,
 				text = selectedDef != null ? selectedDef.CompareTooltip[0] : equippedDef.CompareTooltip[0],
 				param = [
 					["bonus1Diff", ::Legends.Text.addSignAndColorize(bonusDiff1)],
@@ -180,7 +188,7 @@
 			_tooltipList.push({
 				id = 20,
 				type = "hint",
-				icon = "ui/icons/special.png",
+				icon = runeIcon,
 				text = selectedDef != null ? selectedDef.CompareTooltip[1] : equippedDef.CompareTooltip[1],
 				param = [
 					["bonus2Diff", ::Legends.Text.addSignAndColorize(bonusDiff2)],
