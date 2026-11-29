@@ -5,7 +5,7 @@
 		local bestTarget;
 		local bestScore = 0.0;
 
-		foreach (target in _targets.filter(@(_, _target) (_skill.onVerifyTarget(_entity.getTile(), target.getTile()) && target.getHitpoints() > 10))) {
+		foreach (target in _targets.filter(@(_, _target) (_skill.onVerifyTarget(_entity.getTile(), _target.getTile()) && _target.getHitpoints() > 10))) {
 			local c = target.getCurrentProperties();
 			local score = 0.0 + c.getMeleeDefense() + c.getMeleeSkill() * 0.25 + target.getHitpoints() * 0.25;
 			score += (target.getArmor(::Const.BodyPart.Body) * (c.HitChance[::Const.BodyPart.Body] / 100.0) + target.getArmor(::Const.BodyPart.Head) * (c.HitChance[::Const.BodyPart.Head] / 100.0)) * 0.1;
