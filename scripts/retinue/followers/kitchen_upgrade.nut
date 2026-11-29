@@ -9,7 +9,8 @@ this.kitchen_upgrade <- this.inherit("scripts/retinue/follower", {
 		this.m.Image = "ui/campfire/legend_kitchen";
 		this.m.Cost = 3000;
 		this.m.Effects = [
-			"Increase cooking speed by 15%"
+			"Increase cooking speed by 15%",
+			"Lower the amount of provisions used by the company by 20%"
 		];
 	}
 });

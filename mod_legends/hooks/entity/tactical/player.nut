@@ -99,6 +99,9 @@
 		if (::World.Assets.m.ProfessionEffect.LegendRationing > 0) {
 			food /= ::World.Assets.m.ProfessionEffect.LegendRationing;
 		}
+		if (::World.Retinue.hasFollower(::Legends.Camp.Upgrades[::Legends.Camp.CampBuildings.Kitchen])) {
+			food *= 0.8;
+		}
 		return ::Math.maxf(0.0, food);
 	}
 	//for zombies
@@ -178,7 +181,8 @@
 
 		foreach (s in this.m.Skills.m.Skills) {
 			if (s.getType() == ::Const.SkillType.Trait && !s.isHidden()) {
-				if (!(s.getID() in this.m.Hiring.Traits)) { // trait was granted after setStartValuesEx, e.g. by a scenario in onGenerateBro
+				if (!(s.getID() in this.m.Hiring.Traits)) {
+					// trait was granted after setStartValuesEx, e.g. by a scenario in onGenerateBro
 					this.m.Hiring.Traits[s.getID()] <- ::Math.rand(1, 100);
 				}
 				local def = s.getID() in ::Legends.Traits.LookupMap ? ::Legends.Traits.LookupMap[s.getID()] : null; // null for a trait another mod never registered
@@ -1609,11 +1613,17 @@
 		this.m.LastCampTime = _t;
 	}
 
-	o.getDeadTraits <- @() this.getSkills().query(::Const.SkillType.Trait, false, true).filter(@(_, _skill)(!_skill.isType(::Const.SkillType.Special))).map(@(_skill) {id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()});
+	o.getDeadTraits <- @() this.getSkills().query(::Const.SkillType.Trait, false, true).filter(@(_, _skill)(!_skill.isType(::Const.SkillType.Special))).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	});
 
-	o.getDeadPerks <- @() this.getSkills().query(::Const.SkillType.Perk, true, true).map(@(_skill) {id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()});
-	
-	o.getDeadPermanentInjury <- @() this.getSkills().query(::Const.SkillType.PermanentInjury, true, true).map(@(_skill) {id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()});
+	o.getDeadPerks <- @() this.getSkills().query(::Const.SkillType.Perk, true, true).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	});
+
+	o.getDeadPermanentInjury <- @() this.getSkills().query(::Const.SkillType.PermanentInjury, true, true).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	});
 
 	o.playSound <- function (_type, _volume, _pitch = 1.0) {
 		if (this.m.Sound[_type].len() == 0) {

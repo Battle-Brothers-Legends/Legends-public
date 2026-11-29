@@ -305,7 +305,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.25
     },
     LegendPaymaster = {
-        ScalingArray = [0, 1.1], // lowers wages
+        ScalingArray = [0, 1.2, 1.4, 1.5], // lowers wages
         ScalingFactor = 0.05
     },
     LegendPersonalSeal = {
@@ -321,7 +321,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.5
     },
     LegendRationing = {
-        ScalingArray = [0, 1.1], // lowers food consumption
+        ScalingArray = [0, 1.2, 1.4, 1.5], // lowers food consumption
         ScalingFactor = 0.05
     },
     LegendRepairing = {
@@ -347,11 +347,11 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0
     },
     LegendShadyDeals = {
-        ScalingArray = [0, 1.1], // lowers black market prices
+        ScalingArray = [0, 1, 1.2, 1.4, 1.5], // lowers black market prices
         ScalingFactor = 0.05
     },
     LegendSilverTongued = {
-        ScalingArray = [0, 1.1], // divide recruitment and tryout costs
+        ScalingArray = [0, 1.2, 1.4, 1.5], // divide recruitment and tryout costs
         ScalingFactor = 0.05
     },
     LegendSizeThemUp = {
