@@ -599,7 +599,7 @@ Master the art of swordfighting and using your opponent's mistakes to your advan
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
 
-• A Sword in the main hand gives [color=%positive%]+5[/color] more Block, or [color=%positive%]+10[/color] more if it is two-handed.
+• • A sword in either hand grants [color=%positive%]+5[/color] Block, Dual Wielding will grant [color=%positive%]+10[/color] Block or [color=%positive%]+15[/color] if it is two-handed against melee attacks.
 
 • [color=%status%]Riposting[/color] no longer has a penalty to hitchance.
 

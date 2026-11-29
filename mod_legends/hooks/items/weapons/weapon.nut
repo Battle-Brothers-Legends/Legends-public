@@ -57,21 +57,6 @@
 			});
 		}
 
-		if (this.isWeaponType(::Const.Items.WeaponType.Sword)) {
-			local block = this.isItemType(::Const.Items.ItemType.TwoHanded) ? ::Legends.Weapons.SwordBlock.TwoHanded : ::Legends.Weapons.SwordBlock.OneHanded;
-			local actor = ::Legends.S.isNull(this.getContainer()) ? null : this.getContainer().getActor();
-			local isSpecialized = !::Legends.S.isNull(actor) && ::Legends.Weapons.isCharacterWeaponSpecialized(actor.getCurrentProperties(), this);
-			result.push({
-				id = 22,
-				type = "text",
-				icon = "ui/icons/block.png",
-				text = "Block [color=%positive%]+%_block%[/color]",
-				param = [
-					["_block", block[isSpecialized && this.getCurrentSlotType() == ::Const.ItemSlot.Mainhand ? 1 : 0]]
-				]
-			});
-		}
-
 		foreach (tooltip in result) {
 			if (!tooltip.rawin("id") || !tooltip.rawin("text") || !tooltip.rawin("icon")) {
 				continue;
@@ -238,20 +223,13 @@
 		}
 	}
 
+	local onUpdateProperties = o.onUpdateProperties;
 	o.onUpdateProperties = function (_properties) {
-		_properties.Stamina += this.m.StaminaModifier;
-
 		if (this.getCurrentSlotType() == ::Const.ItemSlot.Mainhand) {
-			_properties.DamageRegularMin += this.m.RegularDamage;
-			_properties.DamageRegularMax += this.m.RegularDamageMax;
-			_properties.DamageArmorMult *= this.m.ArmorDamageMult;
-			_properties.DamageDirectAdd += this.m.DirectDamageAdd;
-			_properties.HitChance[::Const.BodyPart.Head] += this.m.ChanceToHitHead;
+			onUpdateProperties(_properties);
 		}
-
-		if (this.isWeaponType(::Const.Items.WeaponType.Sword)) {
-			local block = this.isItemType(::Const.Items.ItemType.TwoHanded) ? ::Legends.Weapons.SwordBlock.TwoHanded : ::Legends.Weapons.SwordBlock.OneHanded;
-			_properties.Block += block[::Legends.Weapons.isCharacterWeaponSpecialized(this.getContainer().getActor().getCurrentProperties(), this) && this.getCurrentSlotType() == ::Const.ItemSlot.Mainhand ? 1 : 0];
+		else {
+			_properties.Stamina += this.m.StaminaModifier;
 		}
 	}
 

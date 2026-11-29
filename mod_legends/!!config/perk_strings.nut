@@ -309,6 +309,8 @@ For some - a staff is something to lean on, for others - something to trust thei
 [color=%passive%][u]Passive:[/u][/color]
 • Gain [color=%positive%]+16[/color] Melee Skill and [color=%positive%]+16[/color] Defense while wielding a staff or a magic staff.
 
+• A weapon in either hand grants [color=%positive%]+3[/color] Block, Dual Wielding will grant [color=%positive%]+6[/color] Block or [color=%positive%]+10[/color] if it is two-handed against melee attacks.
+
 • When wielding slingstaves, musical instruments and other hybrid staves the bonus is only [color=%positive%]+8[/color].
 ";
 
@@ -476,7 +478,7 @@ Who would have thought that hitting the head would feel better than hitting the 
 ";
 
 ::Const.Strings.PerkDescription.LegendHammerTheGap <- @"
-Onward unto death die like a nail hammered into a coffin.
+Onward unto death! Die like a nail hammered into a coffin.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Grants a stacking [color=%positive%]+5%[/color] to hit as long as you attack the same tile. The bonus is capped at [color=%positive%]10%[/color].
@@ -1536,6 +1538,8 @@ Spin to win.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Any strike with a staff that would normally [color=%status%]Daze[/color], also [color=%status%]Stuns[/color] and [color=%status%]Staggers[/color].
+
+• Attacking with a staff will target a random adjacent target with a follow up attack.
 ";
 
 // currently not in use

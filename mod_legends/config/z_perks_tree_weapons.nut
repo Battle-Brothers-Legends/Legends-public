@@ -34,7 +34,7 @@ if (!("Perks" in ::Const)) {
 		[],
 		[],
 		[::Legends.Perk.SpecFlail],
-		[],
+		[::Legends.Perk.LegendPushTheAdvantage],
 		[::Legends.Perk.HeadHunter],
 		[::Legends.Perk.BattleFlow]
 	]
@@ -144,11 +144,11 @@ if (!("Perks" in ::Const)) {
 	],
 	Attributes = clone ::Legends.Backgrounds.EmptyAttr,
 	Tree = [
-		[::Legends.Perk.LegendStaffSpins],
+		[::Legends.Perk.LegendStaffSpins, ::Legends.Perk.LegendDeflection],
 		[::Legends.Perk.CoupDeGrace],
 		[],
 		[::Legends.Perk.SpecPolearm],
-		[::Legends.Perk.ReachAdvantage, ::Legends.Perk.LegendPushTheAdvantage],
+		[::Legends.Perk.ReachAdvantage],
 		[],
 		[]
 	]

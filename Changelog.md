@@ -173,6 +173,8 @@
 > increases hitchance by 10% each time an enemy misses you
 
 ### Perk Changes
+- `Deflection` is now in the polearm tree and grants 3 Block when armed with a weapon
+- `Staff Spins` - will now also do a follow up attack with a staff against adjacent targets
 - `Magic Staff Mastery` - now also lowers the cost of `Draining Touch`, `Insect Swarm`, `Levitate`, `Miasma`, `Paralyze`, `Rust`, `Scry`, `Slumber`, `Stupefy`, `Summon Storm`, `Terrifying Visage` and `Wither`
 > also increases the maximum range of every spell it covers by 1, not only `Magic Missile`
 - `Summon Storm` - can now also be cast while holding a magic staff, not only with an empty main hand
@@ -205,7 +207,7 @@
 - `Anchor` - moved to Slings from Bow to replace `Lookout`
 - `Poisoner` - renamed from `Poison Mastery`, moved to tier 5, now increases the number of attacks on poison coats, active removed
 - `Chain Lightning` - reworked graphical effects, executes faster, is now inversely affected by height difference, doesn't get blocked by cover anymore
-- `Sword Mastery` - riposte dual wielding bonus now works with all weapons
+- `Sword Mastery` - riposte dual wielding bonus now works with all weapons, instead of granting 5% additional hitchance with swords will now grant 5 block for each sword equipped, 15 for 2h swords
 - `Horrify` - moved to tier 3 (illusionist)
 - `Stun` - moved to tier 6 (illusionist)
 - `Shields Up!` - moved to tier 5 (commander)
