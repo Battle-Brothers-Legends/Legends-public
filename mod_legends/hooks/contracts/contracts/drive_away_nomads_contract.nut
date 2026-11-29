@@ -31,6 +31,8 @@
 		});
 		::Legends.Screens.hook(this, "Treasure1", function (_screen) {
 			_screen.Text = "[img]gfx/ui/events/event_54.png[/img]{The nomads are surprisingly stationary and surprisingly many, but it appears there\'s a reason for that: you find the sand dwellers huddled around a hole in the ground. They\'ve constructed pullies around it and are working feverishly to drag up whatever it is they\'ve found in the desert. Based upon the grin of the man overseeing the operation, it is no doubt a trove of treasure.\n\nYou could attack now, and face more opposition, or you could wait until they\'re done and have left with whatever they\'re digging up.}";
+		});
+		::Legends.Screens.hook(this, "Treasure2", function (_screen) {
 			local start = _screen.start;
 			_screen.start <- function () {
 				this.World.Assets.getStash().makeEmptySlots(2);
