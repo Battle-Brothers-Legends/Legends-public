@@ -29,7 +29,9 @@
 			local isLocked = ::Legends.Professions.Branches.isLocked(player, ::Legends.Professions.Branches.getDef(_professionId));
 
 			if (!player.hasProfession(_professionId)) {
-				ret.extend(::new(profession.Script).getDynamicTooltip(profession, false));
+				local dummy = ::new(profession.Script);
+				dummy.setContainer(player.getSkills()); // this ensures dynamic tooltips that call "this.getContainer().getActor()" will work
+				ret.extend(dummy.getDynamicTooltip(profession, false));
 				ret.extend(branch);
 
 				if (isLocked) {
