@@ -449,6 +449,7 @@
 ### Shields
 - Shields now have an innate new block system which works as follows: After damage calculations on attacker side (ie Killing Frenzy) and before damage calculations on defender side (Battleforged, Nimble, Lithe) subtract the damage done based on the block value of the shield, relevant perks, effects and items.
 - Shields now also have an innate minimum and maximum value which is applied to skills like `Buckler Bash` and `Knock Back`
+- Shield damage has been slightly redone - you will now deal 10% of your armor damage as shield damage when you hit the shield, unless using split shield
 - `Knock Back` - renamed to `Shield Bash`, now always does damage and can knock back on your turn, will deal additional damage against targets that are rooted
 - `Fortify` - removed
 - `Safeguard` - now transfers your block value to an ally until the start of your next turn
