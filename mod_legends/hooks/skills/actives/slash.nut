@@ -1,5 +1,4 @@
-::mods_hookExactClass("skills/actives/slash", function(o)
-{
+::mods_hookExactClass("skills/actives/slash", function (o) {
 	o.m.IsGreatSlash <- false;
 	o.m.IsStaffSlash <- false;
 
@@ -18,20 +17,21 @@
 		return this.getDefaultTooltip();
 	}
 
-	o.onAfterUpdate = function( _properties ) {
+	o.onAfterUpdate = function (_properties) {
 		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 	}
 
-	o.onAnySkillUsed = function ( _skill, _targetEntity, _properties ) {
+	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		if (_skill != this) {
 			return;
 		}
 		if (!this.getItem().isWeaponType(::Const.Items.WeaponType.Sword)) {
 			_properties.MeleeSkill += this.addHitChanceBonus(::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? 15 : 10);
-		}
-		else {
+		} else {
 			_properties.MeleeSkill += this.addHitChanceBonus(10);
 		}
+		if (this.m.IsStaffSlash && ::Legends.S.isCharacterWeaponSpecialized(_properties, this.getItem())) {
+			this.m.ActionPointCost -= 1;
+		}
 	}
-
 });
