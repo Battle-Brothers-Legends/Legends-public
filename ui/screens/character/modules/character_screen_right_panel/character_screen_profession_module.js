@@ -40,10 +40,8 @@ CharacterScreenProfessionModule.prototype.createDIV = function (_parentDiv) {
 	this.mContainer = $('<div class="professions-module opacity-none"/>');
 	_parentDiv.append(this.mContainer);
 
-	if (!this.mIsIndependent) {
-		this.mCampPanelFrame = $('<img class="camp-background opacity-none"/>').attr('src', Path.GFX + "ui/skin/inventory_profession_camp_panel.png");
-		_parentDiv.append(this.mCampPanelFrame);
-	}
+	this.mCampPanelFrame = $('<img class="camp-background opacity-none"/>').attr('src', Path.GFX + "ui/skin/inventory_profession_camp_panel.png");
+	_parentDiv.append(this.mCampPanelFrame);
 
 	this.mListContainer = $('<div class="ui-control list has-frame"/>');
 	var scrollContainer = $('<div class="scroll-container"/>');
@@ -562,12 +560,16 @@ CharacterScreenProfessionModule.prototype.isRegistered = function () {
 
 CharacterScreenProfessionModule.prototype.show = function () {
 	this.mContainer.removeClass('opacity-none').addClass('opacity-full');
-	this.mCampPanelFrame.removeClass('opacity-none').addClass('opacity-full');
+	if (!this.mIsIndependent) {
+		this.mCampPanelFrame.removeClass('opacity-none').addClass('opacity-full');
+	}
 };
 
 CharacterScreenProfessionModule.prototype.hide = function () {
 	this.mContainer.removeClass('opacity-full is-top').addClass('opacity-none');
-	this.mCampPanelFrame.removeClass('opacity-full').addClass('opacity-none');
+	if (!this.mIsIndependent) {
+		this.mCampPanelFrame.removeClass('opacity-full').addClass('opacity-none');
+	}
 };
 
 CharacterScreenProfessionModule.prototype.isVisible = function () {
