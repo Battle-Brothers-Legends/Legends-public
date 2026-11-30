@@ -763,6 +763,8 @@
 > can be turned off with `Show Crafting Uses` in the Legends Tooltips mod settings tab
 - replaced 5 different filter buttons in the character screen with a single one that cycles through the 5
 - redesigned the advanced armor filtering to better fit the game's graphical style
+- added a new option under Logging - Condensed Logging
+> removes all newlines in the combat log
 
 ## Bug Fixes
 - black market in town screens can now be highlighted on mouseover

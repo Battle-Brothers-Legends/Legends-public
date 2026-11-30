@@ -135,6 +135,7 @@ foreach (f in ::Const.LegendMod.Debug.FlagDefs) {
 	});
 }
 logging.addElement(::MSU.Class.BooleanSetting("LogOutfits", false, "Log Outfits", "An option for fashion submissions which will log the entire outfit someone is wearing when you hover it, used to add custom outfits in Legends."));
+logging.addElement(::MSU.Class.BooleanSetting("CondensedLogging", false, "Condensed Logging", "Condense the log lines to not include put newlines between any messages."));
 
 // Jimmys Tooltips Keybind
 ::Legends.Mod.Keybinds.addSQKeybind("updateTooltip", "tab", ::MSU.Key.State.Tactical, function () {
