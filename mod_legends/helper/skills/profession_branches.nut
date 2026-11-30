@@ -216,6 +216,7 @@
 	{
 		local entry = this.getProfession(::Legends.Professions.ProfessionDefObjects[profession].ID);
 		entry.IsLocked <- this.isLocked(_bro, profession);
+		entry.IsLearned <- this.isLearned(_bro, profession);
 		entry.Sort <- "";
 
 		while (tree.len() <= row)

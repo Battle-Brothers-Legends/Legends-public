@@ -156,7 +156,14 @@ CharacterScreenProfessionModule.prototype.createProfessionTreeDIV = function (_p
 			profession.Image.attr('src', Path.GFX + profession.IconDisabled);
 			profession.Container.append(profession.Image);
 
-			if (!this.mIsIndependent) {
+			if (this.mIsIndependent && profession.IsLearned) {
+				profession.Unlocked = true;
+				
+				profession.Image.attr('src', Path.GFX + profession.Icon);
+
+				var selectionLayer = profession.Container.find('.selection-image-layer:first');
+				selectionLayer.removeClass('display-none').addClass('display-block');
+			} else {
 				profession.PlanImage = $('<img class="plan-image-layer display-none"/>');
 	            profession.Container.append(profession.PlanImage);
         	}
