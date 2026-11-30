@@ -205,6 +205,14 @@
 	background-size: 19.6rem 2.0rem;
 }
 
+.ui-control-stats-progressbar.neutral-slim,
+.ui-control-stats-progressbar-preview.neutral-slim
+{
+	background-image: url("coui://gfx/ui/skin/bar_fill_neutral_196.png");
+	background-repeat: no-repeat;
+	background-size: 19.6rem 2.0rem;
+}
+
 /* Relations */
 
 .ui-control-stats-progressbar-container-relations
