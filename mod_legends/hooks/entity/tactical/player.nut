@@ -684,9 +684,12 @@
 			return onDeath(_killer, _skill, _tile, _fatalityType);
 		}
 		local bro = this;
-		if (::Tactical.State.isScenarioMode()) {
-			onDeath(_killer, _skill, _tile, _fatalityType);
-			return; // scenario mode has no obituary and crashes with our changes
+
+		if(this.getItems() != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.player_banner") {
+			foreach(ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(_ally.getID() != this.getID() && _ally.isPlacedOnMap()))) {
+				ally.getSkills().update(); // clear banner buff overlay on banner bearer's death
+				ally.setDirty(true);
+			}
 		}
 
 		local originalAddFallen = ::World.Statistics.addFallen;
