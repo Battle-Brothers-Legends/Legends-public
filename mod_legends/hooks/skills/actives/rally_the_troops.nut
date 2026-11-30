@@ -42,7 +42,7 @@
 				id = 9,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=%negative%]Can not rally others the same turn as being rallied themself[/color]"
+				text = "[color=%negative%]Can not rally others the same turn as being rallied themselves[/color]"
 			});
 		}
 
@@ -54,96 +54,48 @@
 	}
 
 	o.onUse = function (_user, _targetTile) {
+		if (!_user.isHiddenToPlayer()) {
+			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + "!");
+		}
 		local myTile = _user.getTile();
+		local myFaction = _user.getFaction();
 		local bravery = this.getBonus();
-		local actors = ::Tactical.Entities.getAllInstancesAsArray(); //Take all actors instead of ones belonging to the user's faction
 
-		foreach (a in actors) {
-			if (a.getID() == _user.getID()) {
+		foreach (target in ::Tactical.Entities.getAllInstancesAsArray().filter(@(_, _entity)(_entity.getID() != _user.getID() && myTile.getDistanceTo(_entity.getTile()) <= 4))) {
+			local charmed = [::Legends.Effects.get(target, ::Legends.Effect.Charmed), ::Legends.Effects.get(target, ::Legends.Effect.LegendInfatuated)];
+
+			if (charmed.filter(@(_, _charm) target.getFaction() != myFaction && _charm != null && ::MSU.isIn("OriginalFaction", _charm.m) && _charm.m.OriginalFaction != myFaction).len() > 0) {
 				continue;
 			}
 
-			if (myTile.getDistanceTo(a.getTile()) > 4) {
-				continue;
-			}
-
-			local effect = ::Legends.Effects.get(a, ::Legends.Effect.Charmed);
-			local notCharmedBro = effect != null && ::MSU.isIn("OriginalFaction", effect.m) && effect.m.OriginalFaction != _user.getFaction();
-			effect = ::Legends.Effects.get(a, ::Legends.Effect.LegendInfatuated);
-			local notIntenselyCharmedBro = effect != null && ::MSU.isIn("OriginalFaction", effect.m) && effect.m.OriginalFaction != _user.getFaction();
-			if (a.getFaction() != _user.getFaction() && notCharmedBro && notIntenselyCharmedBro) //Charmed bros belong to a different faction, additional conditions make sure they are not excluded
-			{
-				continue;
-			}
-
-			// Next part was probably added for testing purposes
-			/*	this.logInfo("attempting to rally");
-				if (a.getSkills().hasEffect(::Legends.Effect.Charmed) || a.getSkills().hasEffect(::Legends.Effect.LegendInfatuated) || a.getSkills().hasEffect(::Legends.Effect.Sleeping))
-				{
-					local rand = ::Math.rand(1, 100);
-					if( bravery > rand )
-						{
-						this.logInfo("Removing charms");
-						::Legends.Effects.remove(a, ::Legends.Effect.Charmed);
-						::Legends.Effects.remove(a, ::Legends.Effect.Sleeping);
-						::Legends.Effects.remove(a, ::Legends.Effect.LegendInfatuated);
-						}
-				}
-				if ( a.getMoraleState() >= ::Const.MoraleState.Steady )
-				{
-					continue;
-				}
-				this.logInfo("finding rally difficulty");
-				local difficulty = bravery;
-					this.logInfo("getting distance");
-				local distance = a.getTile().getDistanceTo(myTile) * 10;
-					this.logInfo("getting morale state");
-				local morale = a.getMoraleState();
-				if (a.getMoraleState() == ::Const.MoraleState.Fleeing)
-				{
-					this.logInfo("Turning back the fleeing");
-					a.checkMorale(::Const.MoraleState.Wavering - ::Const.MoraleState.Fleeing, difficulty, ::Const.MoraleCheckType.Default, "status_effect_56");
-				}
-				else
-				{
-					this.logInfo("moral check for the rest");
-					a.checkMorale(1, difficulty - distance, ::Const.MoraleCheckType.Default, "status_effect_56");
-				} */
-
-			if (a.getSkills().hasEffect(::Legends.Effect.Charmed) || a.getSkills().hasEffect(::Legends.Effect.LegendInfatuated) || a.getSkills().hasEffect(::Legends.Effect.Sleeping)) {
-				local rand = ::Math.rand(1, 100);
-				if (bravery > rand) {
-					::Legends.Effects.remove(a, ::Legends.Effect.Charmed);
-					::Legends.Effects.remove(a, ::Legends.Effect.Sleeping);
-					::Legends.Effects.remove(a, ::Legends.Effect.LegendInfatuated);
+			if (::Legends.Effects.hasAny(target, ::Legends.Effect.Charmed, ::Legends.Effect.LegendInfatuated) && bravery > ::Math.rand(1, 100)) {
+				::Legends.Effects.remove(target, ::Legends.Effect.Charmed);
+				::Legends.Effects.remove(target, ::Legends.Effect.LegendInfatuated);
+				if (!target.isHiddenToPlayer()) {
+					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " breaks free from the hold of hexe's charm!");
 				}
 			}
 
-			if (a.getFaction() != _user.getFaction()) //If charm removal was not successful, continue
-			{
+			if (::Legends.Effects.has(target, ::Legends.Effect.Sleeping) && bravery > ::Math.rand(1, 100)) {
+				::Legends.Effects.remove(target, ::Legends.Effect.Sleeping);
+				if (!target.isHiddenToPlayer()) {
+					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " wakes up!");
+				}
+			}
+
+			if (target.getFaction() != myFaction || ::Legends.Effects.has(target, ::Legends.Effect.Rallied) || target.getMoraleState() >= ::Const.MoraleState.Steady) {
+				//Recheck if charm removal was not successful or other factors that stop the rest of the effect
 				continue;
 			}
 
-			if (a.getSkills().hasEffect(::Legends.Effect.Rallied)) {
-				continue;
-			}
+			local fleeing = target.getMoraleState() == ::Const.MoraleState.Fleeing;
+			local change = (fleeing ? ::Const.MoraleState.Wavering - ::Const.MoraleState.Fleeing : 1);
+			local difficulty = (fleeing ? bravery : (bravery - target.getTile().getDistanceTo(myTile) * 10));
+			local moraleBeforeCheck = target.getMoraleState();
+			target.checkMorale(change, difficulty, ::Const.MoraleCheckType.Default, "status_effect_56");
 
-			if (a.getMoraleState() >= ::Const.MoraleState.Steady) {
-				continue;
-			}
-
-			local difficulty = bravery;
-			local distance = a.getTile().getDistanceTo(myTile) * 10;
-			local morale = a.getMoraleState();
-
-			if (a.getMoraleState() == ::Const.MoraleState.Fleeing) {
-				a.checkMorale(::Const.MoraleState.Wavering - ::Const.MoraleState.Fleeing, difficulty, ::Const.MoraleCheckType.Default, "status_effect_56");
-			} else {
-				a.checkMorale(1, difficulty - distance, ::Const.MoraleCheckType.Default, "status_effect_56");
-			}
-
-			if (morale != a.getMoraleState()) {
-				::Legends.Effects.grant(a, ::Legends.Effect.Rallied);
+			if (moraleBeforeCheck != target.getMoraleState()) {
+				::Legends.Effects.grant(target, ::Legends.Effect.Rallied);
 			}
 		}
 
