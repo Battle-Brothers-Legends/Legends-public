@@ -1789,14 +1789,14 @@ The bond between the Vala and her Warden has grown strong with the passing of ti
 ";
 
 ::Const.Strings.PerkDescription.LegendValaThreads <- @"
-As the Vala swings and weaves her staff she spins and twines the threads of fate of those she hits with it.
+A-tishoo! A-tishoo! We all fall down.
 
 [color=%passive%][u]Passive:[/u][/color]
-• The Vala needs her staff equipped for this perk to work
-
-• When the Vala hits a target, gain a chance based on Resolve, to apply a stacking debuff that lowers maximum Hitpoints and increases the amount of damage taken.
+• Gain a chance equal to your Resolve to apply a stacking debuff on hitting a target, that lowers maximum Hitpoints and increases the amount of damage taken.
 
 • Each stack reduces maximum Hitpoints by [color=%negative%]10%[/color] and increases damage taken by [color=%positive%]10%[/color], up to a maximum of 5 stacks.
+
+• Applies only to hits made with Vala's chosen staff.
 ";
 
 ::Const.Strings.PerkDescription.LegendValaTranceMalevolent <- @"
