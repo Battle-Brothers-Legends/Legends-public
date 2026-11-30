@@ -87,6 +87,13 @@ if (!("Effects" in ::Legends)) {
 	return ::Legends.Effects.getContainer(_target, "on has").hasSkill(::Legends.Effects.getID(_def));
 }
 
+::Legends.Effects.hasAny <- function(_target, ...) {
+	local arr = vargv;
+	if (typeof vargv[0] == "array")
+		arr = vargv[0];
+	return ::Legends.Array.any(arr, @(_def) ::Legends.Effects.has(_target, _def));
+}
+
 ::Legends.Effects.remove <- function (_target, _def) {
 	local container = ::Legends.Effects.getContainer(_target, "on remove");
 	container.removeByID(::Legends.Effects.getID(_def));
