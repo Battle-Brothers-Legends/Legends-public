@@ -907,6 +907,7 @@
 - fixed Inspired by Nearby Leader disappearing and reappearing constantly
 - fixed many Orcs not finding their leaders particularly inspiring
 - fixed the missing greyed out icons of the ghoul claws and some bite skills
+- fixed the taxidermist not opening when a submod adds blueprints without a category
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

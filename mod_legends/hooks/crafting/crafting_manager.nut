@@ -93,9 +93,9 @@
 			return -1;
 		} else if (!_b1.IsCraftable && _b2.IsCraftable) {
 			return 1;
-		} else if (_b1.Category > _b2.Category) {
+		} else if (("" + _b1.Category) > ("" + _b2.Category)) { // blueprints without a category have "Other", the rest a number
 			return 1;
-		} else if (_b1.Category < _b2.Category) {
+		} else if (("" + _b1.Category) < ("" + _b2.Category)) {
 			return -1;
 		} else if (_b1.Type > _b2.Type) {
 			return 1;
