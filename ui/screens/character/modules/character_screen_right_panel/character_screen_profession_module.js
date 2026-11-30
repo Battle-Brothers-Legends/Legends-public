@@ -39,8 +39,11 @@ var CharacterScreenProfessionModule = function (_parent, _dataSource) {
 CharacterScreenProfessionModule.prototype.createDIV = function (_parentDiv) {
 	this.mContainer = $('<div class="professions-module opacity-none"/>');
 	_parentDiv.append(this.mContainer);
-	this.mCampPanelFrame = $('<img class="camp-background opacity-none"/>').attr('src', Path.GFX + "ui/skin/inventory_profession_camp_panel.png");
-	_parentDiv.append(this.mCampPanelFrame);
+
+	if (!this.mIsIndependent) {
+		this.mCampPanelFrame = $('<img class="camp-background opacity-none"/>').attr('src', Path.GFX + "ui/skin/inventory_profession_camp_panel.png");
+		_parentDiv.append(this.mCampPanelFrame);
+	}
 
 	this.mListContainer = $('<div class="ui-control list has-frame"/>');
 	var scrollContainer = $('<div class="scroll-container"/>');
