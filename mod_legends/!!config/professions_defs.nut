@@ -298,7 +298,7 @@ if (!("Professions" in ::Legends)) {
     },
     LegendOffBookDeal = {
         ScalingArray = [0, 1], // improves off book deal prices
-        ScalingFactor = 0.03
+        ScalingFactor = 0.06
     },
     LegendOnTheGrapevine = {
         ScalingArray = [0, 4], // reveals contracts, prices and situations in nearest settlements
@@ -387,8 +387,8 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.2
     },
     LegendTradesman = {
-        ScalingArray = [0, 0.5], // renown for selling trade goods 0.1 equals to 1 per 1k
-        ScalingFactor = 0.05
+        ScalingArray = [0, 0.3], // renown for selling trade goods 0.1 equals to 1 per 1k
+        ScalingFactor = 0.1
     },
     LegendTrailblazer = {
         ScalingArray = [0, 0.1], // extra speed on difficult terrain
