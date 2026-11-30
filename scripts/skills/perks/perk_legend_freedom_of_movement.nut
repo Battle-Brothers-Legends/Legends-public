@@ -85,8 +85,5 @@ this.perk_legend_freedom_of_movement <- this.inherit("scripts/skills/skill", {
 		if (!this.getContainer().hasPerk(::Legends.Perk.LegendTacticalManeuvers)) {
 			addPerk(::Const.Perks.PerkDefs.LegendTacticalManeuvers, 5);
 		}
-		if (!this.getContainer().hasPerk(::Legends.Perk.Footwork)) {
-			addPerk(::Const.Perks.PerkDefs.Footwork, 2);
-		}
 	}
 });
