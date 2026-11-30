@@ -69,7 +69,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 				id = id++,
 				type = "text",
 				icon = "ui/icons/asset_supplies.png",
-				text = ::Legends.Text.colorizeAndPluralize(broken, "positive", "broken item") + " set to autosalvage will be scrapped for 1 tool each."
+				text = ::Legends.Text.colorizeAndPluralize(broken, "positive", "broken item") + " set to autosalvage will be scrapped."
 			});
 		}
 
@@ -224,15 +224,9 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		local modifiers = this.getModifiers();
 
 		if (modifiers.Craft > 0) {
-			// broken equipment has no condition left to salvage, so it is scrapped whole for a single tool
+			// broken equipment has no condition left to salvage, so it is scrapped if set to autosalvage to make room
 			foreach (item in this.getBrokenItems()) {
-				if (::World.Assets.getArmorPartsF() >= ::World.Assets.getMaxArmorParts()) {
-					break;
-				}
-
 				this.destroyItem(item);
-				this.m.ToolsCreated += 1;
-				::World.Assets.addArmorPartsF(1);
 			}
 		}
 
