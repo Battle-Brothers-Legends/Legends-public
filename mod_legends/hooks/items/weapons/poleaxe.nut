@@ -4,11 +4,18 @@
 	o.create = function () {
 		create();
 		this.m.WeaponType = ::Const.Items.WeaponType.Polearm;
-		this.m.Variants = [1, 2, 3];
+		this.m.Variants = [1, 2, 3, 4, 5];
 		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
 	}
 
 	o.updateVariant <- function () {
+		if (this.m.Variant >= 4) {
+			local name = "pollaxe_01_0" + (this.m.Variant - 2);
+			this.m.Icon = "weapons/melee/" + name + "_70x70.png";
+			this.m.IconLarge = "weapons/melee/" + name + ".png";
+			this.m.ArmamentIcon = "icon_" + name;
+			return;
+		}
 		this.m.Icon = "weapons/melee/poleaxe_0" + this.m.Variant + "_70x70.png";
 		this.m.IconLarge = "weapons/melee/poleaxe_0" + this.m.Variant + ".png";
 		this.m.ArmamentIcon = "icon_pollaxe_0" + this.m.Variant;

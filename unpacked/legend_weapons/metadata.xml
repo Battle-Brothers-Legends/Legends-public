@@ -1046,4 +1046,22 @@
   <sprite id="icon_legend_named_greatsword_06_bloodied" offsetY="35" ic="FF4E4F5A" width="130" height="142" img="icons\icon_named_greatsword_06_bloodied.png" left="-62" right="32" top="-64" bottom="50" />
   <sprite id="icon_legendary_greatsword_01" offsetY="35" ic="FF58595C" width="130" height="142" img="icons\icon_legendary_greatsword_01.png" left="-62" right="32" top="-64" bottom="50" />
   <sprite id="icon_legendary_greatsword_01_bloodied" offsetY="35" ic="FF4E4F5A" width="130" height="142" img="icons\icon_legendary_greatsword_01_bloodied.png" left="-62" right="32" top="-64" bottom="50" />
+  <sprite id="icon_estoc_01_02" offsetY="35" ic="FF67686B" width="130" height="142" img="icons\icon_estoc_01_02.png" left="-57" right="11" top="-65" bottom="55" />
+  <sprite id="icon_estoc_01_02_bloodied" offsetY="35" ic="FF5D5E66" width="130" height="142" img="icons\icon_estoc_01_02_bloodied.png" left="-57" right="11" top="-65" bottom="55" />
+  <sprite id="icon_estoc_01_03" offsetY="35" ic="FF67686B" width="130" height="142" img="icons\icon_estoc_01_03.png" left="-57" right="11" top="-65" bottom="55" />
+  <sprite id="icon_estoc_01_03_bloodied" offsetY="35" ic="FF5D5E66" width="130" height="142" img="icons\icon_estoc_01_03_bloodied.png" left="-57" right="11" top="-65" bottom="55" />
+  <sprite id="icon_pollaxe_01_02" offsetY="35" ic="FF48505B" width="130" height="142" img="icons\icon_pollaxe_01_02.png" left="-63" right="15" top="-60" bottom="56" />
+  <sprite id="icon_pollaxe_01_02_bloodied" offsetY="35" ic="FF3D4457" width="130" height="142" img="icons\icon_pollaxe_01_02_bloodied.png" left="-63" right="15" top="-60" bottom="56" />
+  <sprite id="icon_pollaxe_01_03" offsetY="35" ic="FF48505B" width="130" height="142" img="icons\icon_pollaxe_01_03.png" left="-63" right="15" top="-60" bottom="56" />
+  <sprite id="icon_pollaxe_01_03_bloodied" offsetY="35" ic="FF3D4457" width="130" height="142" img="icons\icon_pollaxe_01_03_bloodied.png" left="-63" right="15" top="-60" bottom="56" />
+  <sprite id="icon_sword_exe_01_02" offsetY="35" ic="FF383B44" width="130" height="142" img="icons\icon_sword_exe_01_02.png" left="-65" right="33" top="-62" bottom="54" />
+  <sprite id="icon_sword_exe_01_02_bloodied" offsetY="35" ic="FF353848" width="130" height="142" img="icons\icon_sword_exe_01_02_bloodied.png" left="-65" right="33" top="-62" bottom="54" />
+  <sprite id="icon_sword_exe_01_03" offsetY="35" ic="FF383B44" width="130" height="142" img="icons\icon_sword_exe_01_03.png" left="-65" right="30" top="-62" bottom="54" />
+  <sprite id="icon_sword_exe_01_03_bloodied" offsetY="35" ic="FF353848" width="130" height="142" img="icons\icon_sword_exe_01_03_bloodied.png" left="-65" right="33" top="-62" bottom="54" />
+  <sprite id="icon_infantry_axe_01_01" offsetY="35" ic="FF4E5860" width="130" height="142" img="icons\icon_infantry_axe_01_01.png" left="-44" right="5" top="-57" bottom="47" />
+  <sprite id="icon_infantry_axe_01_01_bloodied" offsetY="35" ic="FF3D4758" width="130" height="142" img="icons\icon_infantry_axe_01_01_bloodied.png" left="-46" right="7" top="-58" bottom="47" />
+  <sprite id="icon_infantry_axe_01_02" offsetY="35" ic="FF4E5860" width="130" height="142" img="icons\icon_infantry_axe_01_02.png" left="-44" right="5" top="-58" bottom="47" />
+  <sprite id="icon_infantry_axe_01_02_bloodied" offsetY="35" ic="FF3D4758" width="130" height="142" img="icons\icon_infantry_axe_01_02_bloodied.png" left="-46" right="7" top="-58" bottom="47" />
+  <sprite id="icon_infantry_axe_01_03" offsetY="35" ic="FF4E5860" width="130" height="142" img="icons\icon_infantry_axe_01_03.png" left="-44" right="5" top="-58" bottom="47" />
+  <sprite id="icon_infantry_axe_01_03_bloodied" offsetY="35" ic="FF3D4758" width="130" height="142" img="icons\icon_infantry_axe_01_03_bloodied.png" left="-46" right="7" top="-58" bottom="47" />
 </brush>
