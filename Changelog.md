@@ -908,6 +908,8 @@
 - fixed many Orcs not finding their leaders particularly inspiring
 - fixed the missing greyed out icons of the ghoul claws and some bite skills
 - fixed the taxidermist not opening when a submod adds blueprints without a category
+- fixed a script error when a ranged weapon broke on a delayed shot such as Aimed Shot or Sling Stone, the shot now lands before the weapon breaks
+- fixed a script error when removing or looking up a profession through the profession helpers
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
