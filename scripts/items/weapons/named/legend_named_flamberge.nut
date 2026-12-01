@@ -37,7 +37,7 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 		this.m.RegularDamageMax = 105;
 		this.m.ArmorDamageMult = 1.0;
 		this.m.DirectDamageMult = 0.25;
-		this.m.ChanceToHitHead = 5;
+		this.m.ChanceToHitHead = 10;
 		this.randomizeValues();
 	}
 
