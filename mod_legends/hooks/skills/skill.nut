@@ -1559,7 +1559,7 @@
 		}
 		else {
 			if (!user.isHiddenToPlayer()) {
-				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has hit " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield for" + (conditionBefore - shield.getCondition()) + " damage");
+				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has hit " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield for " + (conditionBefore - shield.getCondition()) + " damage");
 			}
 
 			if (!this.Tactical.getNavigator().isTravelling(targetEntity)) {
