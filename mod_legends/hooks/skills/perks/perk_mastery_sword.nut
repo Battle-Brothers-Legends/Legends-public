@@ -14,7 +14,7 @@
 		if (mh != null && mh.isWeaponType(::Const.Items.WeaponType.Sword)) {
 			_properties.Block += mh.isItemType(::Const.Items.ItemType.TwoHanded) ? 15 : 5;
 		}
-		if (oh != null && oh.isWeaponType(::Const.Items.WeaponType.Sword)) {
+		if (oh != null && ::isKindOf(oh, "weapon") && oh.isWeaponType(::Const.Items.WeaponType.Sword)) {
 			_properties.Block += 5;
 		}
 	}
