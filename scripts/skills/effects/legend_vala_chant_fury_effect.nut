@@ -1,55 +1,25 @@
-this.legend_vala_chant_fury_effect <- this.inherit("scripts/skills/effects/legend_vala_chant", {
+this.legend_vala_chant_fury_effect <- this.inherit("scripts/skills/skill", {
 	m = {
-		isPerformingPayback = false
+		Vala = null,
+		isPerformingPayback = false,
+		WardenDamage = 0,
+		Damage = 0,
+		RiposteChance = 0,
+		RiposteDamage = 0
 	},
 
 	function create() {
-		this.legend_vala_chant.create();
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendValaChantFury);
-		this.m.Description = "Invigorated by the Vala\'s Chant of Fury!";
-		this.m.Range = 3;
-	}
-	function getWardenDamage() {
-		return this.m.Vala.getBravery() * 0.05;
+		this.m.Description = "Brimming with unnatural fury.";
+		this.m.Order = ::Const.SkillOrder.Last;
+		this.m.IsRemovedAfterBattle = true;
 	}
 
-	function getDamageBonus() {
-		local bonus = this.m.Vala.getBravery() * 0.05;
-		return ::Math.max(0, ::Math.floor(bonus * this.getMasteryMult() * this.getDistanceMult()));
-	}
-
-	function getPayBackChance() {
-		local chance = this.m.Vala.getBravery() * 0.4;
-		return ::Math.min(100, ::Math.max(0, chance * this.getMasteryMult() * this.getDistanceMult()));
-	}
-
-	function getPayBackDamage() {
-		local damage = this.m.Vala.getBravery() * 0.3;
-		return ::Math.min(100, damage * this.getMasteryMult() * this.getDistanceMult());
-	}
-
-	function getDistanceMult() {
-		local distance = this.getContainer().getActor().getTile().getDistanceTo(this.m.Vala.getTile());
-		if (distance == 3) {
-			return 0.5;
-		} else if (distance == 2) {
-			return 0.75;
-		} else if (distance == 1) {
-			return 1.0;
-		} else {
-			return 0;
-		}
-	}
-
-	function getMasteryMult() {
-		return this.isMastered() ? 1.1 : 1.0;
+	function isHidden() {
+		return this.m.RiposteChance == 0;
 	}
 
 	function getTooltip() {
-		local regulardamage = this.getDamageBonus();
-		local paybackchance = this.getPayBackChance();
-		local paybackdamage = this.getPayBackDamage();
-
 		return [
 			{
 				id = 1,
@@ -64,163 +34,64 @@ this.legend_vala_chant_fury_effect <- this.inherit("scripts/skills/effects/legen
 			{
 				id = 10,
 				type = "text",
-				icon = "ui/icons/special.png",
-				text = "[color=%positive%]+" + regulardamage + "%[/color] damage inflicted"
+				icon = "ui/icons/damage_dealt.png",
+				text = "[color=%positive%]+" + this.m.Damage + "%[/color] Damage dealt"
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "[color=%positive%]" + paybackchance + "%[/color] chance to retaliate against an attacker that hits you in melee range, for [color=%positive%]" + paybackdamage + "%[/color] damage"
+				text = "[color=%positive%]" + this.m.RiposteChance + "%[/color] chance to retaliate on getting hit in melee, for [color=%positive%]" + this.m.RiposteDamage + "%[/color] Damage"
 			}
 		];
 	}
 
+	function calculateBonus() {
+		local actor = this.getContainer().getActor();
+		if (!::Tactical.isActive() || !actor.isPlacedOnMap()) {
+			this.m.Bonus = 0;
+		}
+
+		local masteryMult = ::Legends.Perks.has(this.m.Vala, ::Legends.Perk.LegendValaChantMastery) ? 1.1 : 1.0;
+		local distanceMult = ::Math.maxf(0, ::Math.minf(1.0, 1.0 - (0.25 * (this.m.Vala.getTile().getDistanceTo(actor.getTile()) - 1))));
+
+		this.m.WardenDamage = ::Math.round(this.m.Vala.getBravery() * 0.05);
+		this.m.Damage = ::Math.max(0, ::Math.floor(this.m.Vala.getBravery() * 0.05 * masteryMult * distanceMult));
+		this.m.RiposteChance = ::Math.min(100, ::Math.max(0, this.m.Vala.getBravery() * 0.4 * masteryMult * distanceMult));
+		this.m.RiposteDamage = ::Math.min(100, this.m.Vala.getBravery() * 0.3 * masteryMult * distanceMult);
+	}
+
 	function onDamageReceived(_attacker, _damageHitpoints, _damageArmor) {
 		local actor = this.getContainer().getActor();
-		if (actor == null) {
-			return;
-		}
-		if (_attacker == null || _attacker.isAlliedWith(actor) || ::Tactical.TurnSequenceBar.isActiveEntity(actor) || actor.getTile().getDistanceTo(_attacker.getTile()) != 1) {
+		if (::Legends.S.isEntityNullOrDead(actor, _attacker) || _attacker.isAlliedWith(actor) || ::Tactical.TurnSequenceBar.isActiveEntity(actor)) {
 			return;
 		}
 
-		if (_damageHitpoints >= actor.getHitpoints()) {
-			return;
-		}
-
-		if (::Legends.S.isEntityNullOrDead(actor)) {
-			return;
-		}
-
-		if (::Legends.S.isEntityNullOrDead(_attacker)) {
-			return;
-		}
-
-		if (_attacker.getType() == ::Const.EntityType.FlyingSkull) {
-			return;
-		}
-
-		if (!this.checkEntities() || !this.isInRange()) {
-			return;
-		}
-
-		local chance = this.getPayBackChance();
-
-		if (::Math.rand(1, 100) <= chance) {
-			local payback = this.getContainer().getAttackOfOpportunity();
-			if (payback != null) {
-				this.getContainer().setBusy(true);
-				local attackinfo = {
-					User = actor,
-					Skill = payback,
-					TargetTile = _attacker.getTile(),
-					Container = this.getContainer(),
-					StartingTile = actor.getTile()
-				};
-				::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, this.onPerformPaypack.bindenv(this), attackinfo);
-			}
+		local skillToUse = this.getContainer().getAttackOfOpportunity();
+		if (skillToUse != null && ::Math.rand(1, 100) <= this.m.RiposteChance) {
+			::Legends.S.delayEvaluationForFollowUp(_attacker, skillToUse);
+			::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, function (_skill) {
+				if (!::Legends.S.isEntityNullOrDead(actor, _attacker) && _attacker.isPlacedOnMap() && actor.getTile().getDistanceTo(_attacker.getTile()) <= skillToUse.getMaxRange()) {
+					this.m.isPerformingPayback = true;
+					skillToUse.attackEntity(actor, _attacker);
+					this.m.isPerformingPayback = false;
+				}
+			}.bindenv(this), this);
 		}
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
-		local actor = this.getContainer().getActor();
-
-		if (!actor.isPlacedOnMap() || ("State" in ::Tactical) && ::Tactical.State.isBattleEnded()) {
-			return;
-		}
-
-		if (!this.checkEntities() || !this.isInRange()) {
-			return;
-		}
-
-		if (::Tactical.TurnSequenceBar.getActiveEntity() != null && ::Tactical.TurnSequenceBar.getActiveEntity().getID() == this.getContainer().getActor().getID()) {
-			return;
-		}
-
 		if (this.m.isPerformingPayback == true) {
-			_properties.DamageTotalMult *= this.getPayBackDamage() * 0.01;
+			_properties.DamageTotalMult *= this.m.RiposteDamage * 0.01;
 		}
-	}
-
-	function onPerformPaypack(_attackinfo) {
-		// this runs a moment after the hit, the character can be dead and this effect gone by then
-		if (::Legends.S.isNull(_attackinfo.Container)) {
-			return;
-		}
-
-		_attackinfo.Container.setBusy(false);
-
-		if (this == null || ::Legends.S.isEntityNullOrDead(_attackinfo.User) || !_attackinfo.User.isPlacedOnMap()) {
-			return;
-		}
-
-		if (_attackinfo.User.getTile().ID != _attackinfo.StartingTile.ID) {
-			return;
-		}
-
-		local target = _attackinfo.TargetTile.IsOccupiedByActor ? _attackinfo.TargetTile.getEntity() : null;
-
-		this.m.isPerformingPayback = true;
-		if (!::Legends.S.isEntityNullOrDead(target)) {
-			_attackinfo.Skill.attackEntity(_attackinfo.User, target);
-			_attackinfo.User.setDirty(true);
-		}
-		this.m.isPerformingPayback = false;
-	}
-
-	function updateEffect(_v) {
-		if (_v) {
-			this.m.Name = "Fury";
-			this.m.Icon = "ui/perks/perk_36.png";
-			this.m.IconMini = "perk_36_mini";
-			this.m.Overlay = "perk_36";
-		} else {
-			this.m.Name = "";
-			this.m.Icon = "";
-			this.m.IconMini = "";
-			this.m.Overlay = "";
-		}
-	}
-
-	function onMovementFinished() {
-		if (!this.checkEntities()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		if (!this.isInRange()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		if (this.getContainer().getActor().getID() != this.m.Vala.getID()) {
-			this.spawnIcon("perk_36", this.getContainer().getActor().getTile());
-		}
-
-		this.updateEffect(true);
 	}
 
 	function onUpdate(_properties) {
-		if (!this.checkEntities()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		if (!this.isInRange()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		local distance = this.getContainer().getActor().getTile().getDistanceTo(this.m.Vala.getTile());
-		local damageBonus = this.getDamageBonus();
-
-		_properties.DamageTotalMult *= 1.0 + damageBonus * 0.01;
-
-		this.updateEffect(true);
+		this.calculateBonus();
+		_properties.DamageTotalMult *= 1.0 + this.m.Damage * 0.01;
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "[color=%positive%]+" + this.getDamageBonus() + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", [color=%positive%]" + this.getPayBackChance() + "%[/color] chance to retaliate against adjacent attackers for [color=%positive%]+" + this.getPayBackDamage() + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt");
+		return "[color=%positive%]+" + this.m.Damage + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", [color=%positive%]" + this.m.RiposteChance + "%[/color] chance to retaliate against adjacent attackers for [color=%negative%]" + this.m.RiposteDamage + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt");
 	}
 });

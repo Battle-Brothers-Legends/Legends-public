@@ -1720,11 +1720,9 @@ I'm used to it.
 A very disagreeable and cacophonous chant can make it almost impossible for enemies to focus and concentrate properly.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Disharmony[/color] chant which afflicts enemies within 4 tiles of the Vala will be afflicted by a malus to Initiative.
+• Unlocks the [color=%skill%]Disharmony[/color] chant which afflicts enemies within four tiles of the Vala with a malus to Initiative equal to [color=%negative%]1%[/color] per every 5 points of Vala's Resolve.
 
-• The debuff to Initiative increases by [color=%negative%]1%[/color] for every 5 points of Resolve the Vala has.
-
-• The reduction weakens by [color=%negative%]25%[/color] per one tile the target is away from the Vala.
+• Adjacent enemies get the full effect, then the malus is reduced by [color=%negative%]25%[/color] per tile of distance.
 
 • Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.
 ";
@@ -1733,13 +1731,11 @@ A very disagreeable and cacophonous chant can make it almost impossible for enem
 A chant that gets the blood boiling, making your allies eager to fight.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Fury[/color] chant which grants all allies within three tiles of the Vala, including the Vala herself, a scaling increase in damage based on [color=%positive%]5%[/color] of the Vala's resolve.
+• Unlocks the [color=%skill%]Fury[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, an increase in damage equal to [color=%positive%]5%[/color] of the Vala's Resolve.
 
-• Also grants a chance for allies to retaliate against attackers that hit them in melee range that is equal to [color=%positive%]40%[/color] of the Vala's Resolve.
+• Grants a chance to retaliate against melee attackers equal to [color=%positive%]40%[/color] of the Vala's Resolve for [color=%positive%]30%[/color] of the Vala's Resolve of regular Damage.
 
-• Retaliation damage is scales by [color=%positive%]30%[/color] of the Vala's resolve.
-
-• This chants effectiveness is decreased by [color=%negative%]25%[/color] per one tile away from the Vala.
+• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.
 
 • Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.
 ";
@@ -1757,11 +1753,11 @@ Obtain mastery over chants.
 An intriguing chant that stimulates the senses.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Heightened Senses[/color] chant which grants all allies within three tiles of the Vala, including the Vala herself, a bonus to Melee Defense and Ranged Defense.
+• Unlocks the [color=%skill%]Heightened Senses[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, a bonus to Melee Defense and Ranged Defense.
 
-• The bonus defense is increased by [color=%positive%]1[/color] for every 15 points of Resolve the vala has, as well as every 15 points of avaliable Fatigue the recipient has.
+• Grants [color=%positive%]1[/color] Defense for every 15 points of Resolve the Vala has and every 15 points of available Fatigue the recipient has.
 
-• The bonus is reduced by [color=%negative%]25%[/color] per one tile the target is away from the Vala.
+• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.
 
 • Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.
 ";

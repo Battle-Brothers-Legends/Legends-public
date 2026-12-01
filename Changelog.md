@@ -223,6 +223,7 @@
 - `Net Mastery` - gains the Melee Defense bonus that used to be on Net Repair, loses Break Free / Break Ally Free bonuses
 - `Freedom of Movement` - gains Break Free / Break Free Ally bonuses that used to be on Net Mastery
 - `Clarity` - the 10% armor ignore now always applies and no longer doubles with potions, and the perk grants immunity to being Dazed or Taunted
+- `Fury` and `Heightened Senses` get 25% of the regular effect on four tile distance, similarly to `Disharmony`
 
 ### Removed Perks
 - `Bags and Belts` - effect moved to the Balanced Rucksack consumable, removed from non-donkey player characters

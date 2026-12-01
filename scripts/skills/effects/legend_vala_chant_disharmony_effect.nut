@@ -1,99 +1,58 @@
-this.legend_vala_chant_disharmony_effect <- this.inherit("scripts/skills/effects/legend_vala_chant", {
-	m = {},
+this.legend_vala_chant_disharmony_effect <- this.inherit("scripts/skills/skill", {
+	m = {
+		Vala = null,
+		Bonus = 0
+	},
 
 	function create() {
-		this.legend_vala_chant.create();
-		this.m.Range = 4;
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendValaChantDisharmony);
+		this.m.Description = "In disharmony with oneself.";
+		this.m.Order = ::Const.SkillOrder.Last;
+		this.m.IsRemovedAfterBattle = true;
 	}
 
-	function calculateBonus(_distance) {
-		local bonus = this.m.Vala.getBravery() / 5.0;
-
-		if (this.isMastered()) {
-			bonus *= 1.1;
-		}
-		bonus *= ::Math.maxf(0.0, 1.0 - (0.25 * (_distance - 1)));
-
-		return bonus;
+	function isHidden() {
+		return this.m.Bonus == 0;
 	}
 
 	function getTooltip() {
-		local distance = this.getContainer().getActor().getTile().getDistanceTo(this.m.Vala.getTile());
-		local bonus = calculateBonus(distance);
-
-		local ret = [
+		return [
 			{
 				id = 1,
 				type = "title",
 				text = this.getName()
+			},
+			{
+				id = 1,
+				type = "description",
+				text = this.getDescription()
+			},
+			{
+				id = 10,
+				type = "text",
+				icon = "ui/icons/initiative.png",
+				text = "[color=%negative%]-" + this.m.Bonus + "%[/color] Initiative"
 			}
 		];
+	}
 
-		ret.push({
-			id = 10,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "[color=%negative%]-" + ::Math.round(bonus) + "%[/color] Initiative"
-		});
+	function calculateBonus() {
+		local actor = this.getContainer().getActor();
+		if (!::Tactical.isActive() || !actor.isPlacedOnMap()) {
+			this.m.Bonus = 0;
+		}
+
+		local masteryMult = ::Legends.Perks.has(this.m.Vala, ::Legends.Perk.LegendValaChantMastery) ? 1.1 : 1.0;
+		local distanceMult = ::Math.maxf(0, ::Math.minf(1.0, 1.0 - (0.25 * (this.m.Vala.getTile().getDistanceTo(actor.getTile()) - 1))));
+		this.m.Bonus = ::Math.round(this.m.Vala.getBravery() / 5.0 * masteryMult * distanceMult);
 	}
 
 	function onUpdate(_properties) {
-		local actor = this.getContainer().getActor();
-		if (::Legends.S.isEntityNullOrDead(actor) || !actor.isPlacedOnMap()) {
-			return;
-		}
-
-		if (!this.checkEntities()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		if (!this.isInRange()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		local distance = this.getContainer().getActor().getTile().getDistanceTo(this.m.Vala.getTile());
-		local bonus = calculateBonus(distance);
-		_properties.InitiativeMult *= 1.0 - 0.01 * ::Math.round(bonus);
-
-		this.updateEffect(true);
+		this.calculateBonus();
+		_properties.InitiativeMult *= 1.0 - 0.01 * this.m.Bonus;
 	}
 
-	function updateEffect(_v) {
-		if (_v) {
-			this.m.Name = "Disharmony";
-			this.m.Icon = "skills/status_effect_65.png";
-			this.m.IconMini = "status_effect_65_mini";
-			this.m.Overlay = "status_effect_65";
-		} else {
-			this.getContainer().getActor().m.IsUsingZoneOfControl = true;
-			this.m.Name = "";
-			this.m.Icon = "";
-			this.m.IconMini = "";
-			this.m.Overlay = "";
-		}
-	}
-
-	function onMovementFinished() {
-		local actor = this.getContainer().getActor();
-		if (::Legends.S.isEntityNullOrDead(actor) || !actor.isPlacedOnMap()) {
-			return;
-		}
-
-		//local distance = actor.getTile().getDistanceTo(this.m.Vala.getTile());
-		if (!this.checkEntities()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		if (!this.isInRange()) {
-			this.updateEffect(false);
-			return;
-		}
-
-		this.spawnIcon("status_effect_65", actor.getTile());
-		this.updateEffect(true);
+	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
+		return "[color=%negative%]-" + this.m.Bonus + "%[/color] " + ::Legends.Text.inlineIcons("initiative");
 	}
 });
