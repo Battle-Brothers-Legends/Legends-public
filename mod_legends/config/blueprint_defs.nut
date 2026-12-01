@@ -299,7 +299,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = true
     },
     KrakenShield = {
-        ItemScript = "scripts/items/shields/special/legend_craftable_kraken_shield",
+        ItemScript = "scripts/items/shields/special/craftable_kraken_shield",
         Cost = 1100,
         Ingredients = [
             {
@@ -371,7 +371,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = false
     },
     LindwurmShield = {
-        ItemScript = "scripts/items/shields/named/named_lindwurm_shield",
+        ItemScript = "scripts/items/shields/special/craftable_lindwurm_shield",
         Cost = 800,
         Ingredients = [
             {
@@ -559,7 +559,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = false
     },
     SchratShield = {
-        ItemScript = "scripts/items/shields/special/legend_craftable_schrat_shield",
+        ItemScript = "scripts/items/shields/special/craftable_schrat_shield",
         Cost = 800,
         Ingredients = [
             {
@@ -1328,7 +1328,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = true
     },
     LegendGreenwoodSchratShield = {
-        ItemScript = "scripts/items/shields/special/legend_craftable_greenwood_schrat_shield",
+        ItemScript = "scripts/items/shields/special/legend_greenwood_schrat_shield",
         Cost = 2500,
         Ingredients = [
             {
@@ -1428,7 +1428,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = true
     },
     LegendHornPlate = {
-        ItemScript = "scripts/items/legend_armor/plate/legend_armor_horn_plate_named",
+        ItemScript = "scripts/items/legend_armor/plate/legend_armor_horn_plate",
         Cost = 2500,
         Ingredients = [
             {
@@ -1608,7 +1608,7 @@ if (!("Blueprints" in ::Legends)) {
         Crafts = 2
     },
     LegendLindwurmHelmet = {
-        ItemScript = "scripts/items/legend_helmets/named/legend_named_lindwurm_helmet",
+        ItemScript = "scripts/items/legend_helmets/helm/legend_helmet_lindwurm_helmet",
         Cost = 1500,
         Ingredients = [
             {
@@ -1624,7 +1624,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = false
     },
     LegendLindwurmScaleArmor = {
-        ItemScript = "scripts/items/legend_armor/named/legend_lindwurm_scale_armor",
+        ItemScript = "scripts/items/legend_armor/plate/legend_armor_lindwurm_scale",
         Cost = 1500,
         Ingredients = [
             {
@@ -1676,7 +1676,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = true
     },
     LegendMountainArmor = {
-        ItemScript = "scripts/items/legend_armor/legendary/legend_armor_mountain_named",
+        ItemScript = "scripts/items/legend_armor/plate/legend_armor_mountain",
         Cost = 2500,
         Ingredients = [
             {
@@ -2234,7 +2234,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = true
     },
     LegendSkinArmor = {
-        ItemScript = "scripts/items/legend_armor/legendary/legend_skin_armor",
+        ItemScript = "scripts/items/legend_armor/plate/legend_armor_skin",
         Cost = 2500,
         Ingredients = [
             {

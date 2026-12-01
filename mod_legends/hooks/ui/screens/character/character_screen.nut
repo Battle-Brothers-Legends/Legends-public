@@ -188,6 +188,10 @@
 	}
 
 	o.onSwapInventoryItem = function (_data) {
+		if (this.m.InventoryMode != ::Const.CharacterScreen.InventoryMode.Ground && ::Legends.Essence.onDropInStash(::Stash, _data[0], _data[1])) {
+			return ::UIDataHelper.convertStashAndEntityToUIData(null, null, false, this.m.InventoryFilter);
+		}
+
 		if (_data[2]) {
 			return this.general_onUpgradeInventoryItem(_data);
 		}

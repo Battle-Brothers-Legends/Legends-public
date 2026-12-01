@@ -523,6 +523,7 @@
 				[5, "scripts/items/misc/legend_masterwork_metal"],
 				[5, "scripts/items/misc/legend_masterwork_tools"]
 			]);
+			::Legends.Champions.onMadeChampion(this);
 		}
 		return ret;
 	}
@@ -553,6 +554,13 @@
 	o.getLootForTile = function (_killer, _loot) {
 		if (!(_killer == null || _killer.getFaction() == ::Const.Faction.Player || _killer.getFaction() == ::Const.Faction.PlayerAnimals)) {
 			return getLootForTile(_killer, _loot);
+		}
+
+		if (this.m.IsMiniboss) {
+			local essence = ::Legends.Essence.createFor(this);
+			if (essence != null) {
+				_loot.push(essence);
+			}
 		}
 
 		foreach (entry in this.m.OnDeathLootTable) {

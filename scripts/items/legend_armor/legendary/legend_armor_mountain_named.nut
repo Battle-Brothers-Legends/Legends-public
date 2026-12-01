@@ -1,8 +1,8 @@
 this.legend_armor_mountain_named <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		Potential = {
-			Condition = { min = 250, max = 250 },
-			StaminaModifier = { min = 32, max = 32 },
+			Condition = { min = 265, max = 300 },
+			StaminaModifier = { min = 32, max = 28 },
 		}
 	},
 	function create()

@@ -1,62 +1,48 @@
-this.legend_named_lindwurm_helmet <- this.inherit("scripts/items/legend_helmets/legend_named_helmet_upgrade", {
+this.legend_named_lindwurm_helmet <- this.inherit("scripts/items/legend_helmets/helm/legend_helmet_lindwurm_helmet", {
 	m = {
+		NameList = ["Lindwurm\'s Head", "Lizard Headpiece", "Dragon\'s Dome", "Lindwurm Ward", "Wurmscale Helmet", "Lindwurm Mask"],
 		Potential = {
-			Condition = { min = 110, max = 110 },
-			StaminaModifier = { min = 5, max = 5 },
+			Condition = { min = 120, max = 140 },
+			StaminaModifier = { min = 5, max = 3 },
 			Vision = { min = 0, max = 0 }
 		}
 	},
-	function create()
-	{
-		this.legend_named_helmet_upgrade.create();
+	function create() {
+		this.legend_helmet_lindwurm_helmet.create();
 		this.m.ID = "armor.head.legend_named_lindwurm_helmet";
-		this.m.Type = ::Const.Items.HelmetUpgrades.Helm;
-		this.m.IsImmuneToAcid = true;
-		this.m.Name = "Wild Helmet";
-		this.m.Description = "Covered in the scales of the dreaded Lindwurm, not only does this helmet deflect blows and hits, but they also remain unscathed by the acidic Lindwurm blood.";
-		this.m.ArmorDescription = this.m.Description;
-		this.m.Variants = [1,2,3,4];
-        this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
-		this.updateVariant();
-		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
-		this.m.InventorySound = ::Const.Sound.ArmorChainmailImpact;
+		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Named;
 		this.m.Value = 3000;
-		this.m.Vision = 0;
-		this.m.Lower = false;
-		this.m.HideHair = false;
-		this.m.HideBeard = true;
-        this.m.ItemType = this.m.ItemType;
-        this.randomizeValues();
-		this.m.NameList = ["Lindwurm\'s Head","Lizard Headpiece","Dragon\'s Dome","Lindwurm Ward","Wurmscale Helmet","Lindwurm Mask"];
+		this.randomizeValues();
 	}
 
-	function updateVariant()
-	{
-		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
-		this.m.Sprite = "legendhelms_wild_helmet_" + variant;
-		this.m.SpriteDamaged = "legendhelms_wild_helmet_" + variant + "_damaged";
-		this.m.SpriteCorpse = "legendhelms_wild_helmet_" + variant + "_dead";
-		this.m.Icon = "legend_helmets/inventory_wild_helmet_" + variant + ".png";
-        this.m.IconLarge = this.m.Icon;
-		this.m.OverlayIcon = this.m.Icon;
-		this.m.OverlayIconLarge = this.m.OverlayIcon;
+	function randomizeValues() {
+		this.m.Vision = -::Legends.Items.NamedBeast.rand(this.m.Potential.Vision);
+		this.m.StaminaModifier = -::Legends.Items.NamedBeast.rand(this.m.Potential.StaminaModifier);
+		this.m.Condition = ::Legends.Items.NamedBeast.rand(this.m.Potential.Condition) * 1.0;
+		this.m.ConditionMax = this.m.Condition;
 	}
 
-	function getTooltip()
-	{
-		local result = this.legend_named_helmet_upgrade.getTooltip();
-		this.onArmorTooltip(result);
-		return result;
+	function setName(_prefix = "") {
+		this.m.Name = _prefix + this.m.NameList[::Math.rand(0, this.m.NameList.len() - 1)];
 	}
 
-	function onArmorTooltip( result )
-	{
-		result.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Unaffected by acidic Lindwurm blood"
-		});
-		return result;
+	function getTooltip() {
+		return ::Legends.Items.NamedBeast.getLayerTooltip(this, this.legend_helmet_lindwurm_helmet.getTooltip());
+	}
+
+	function onSerialize(_out) {
+		this.legend_helmet_lindwurm_helmet.onSerialize(_out);
+		_out.writeString(this.m.Name);
+		_out.writeF32(this.m.ConditionMax);
+		_out.writeI8(this.m.StaminaModifier);
+		_out.writeI8(this.m.Vision);
+	}
+
+	function onDeserialize(_in) {
+		this.legend_helmet_lindwurm_helmet.onDeserialize(_in);
+		this.m.Name = _in.readString();
+		this.m.ConditionMax = _in.readF32();
+		this.m.StaminaModifier = _in.readI8();
+		this.m.Vision = _in.readI8();
 	}
 });

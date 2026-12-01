@@ -1,8 +1,8 @@
 this.legend_lindwurm_scale_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		Potential = {
-			Condition = { min = 60, max = 60 },
-			StaminaModifier = { min = 6, max = 6 }
+			Condition = { min = 66, max = 78 },
+			StaminaModifier = { min = 6, max = 4 }
 		}
 	},
 	function create()

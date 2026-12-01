@@ -4,4 +4,13 @@
 		onInit();
 		this.m.BaseProperties.IsAffectedByRain = false;
 	}
+
+	// tentacles grown by a champion kraken are champions too
+	local setParent = o.setParent;
+	o.setParent = function (_p) {
+		setParent(_p);
+		if (_p != null && _p.m.IsMiniboss && !this.m.IsMiniboss) {
+			this.makeMiniboss();
+		}
+	}
 });

@@ -1,8 +1,8 @@
 this.legend_skin_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		Potential = {
-			Condition = { min = 130, max = 130 },
-			StaminaModifier = { min = 14, max = 14 },
+			Condition = { min = 140, max = 160 },
+			StaminaModifier = { min = 14, max = 11 },
 		}
 	},
 	function create()
