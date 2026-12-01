@@ -219,7 +219,7 @@ if (!("Items" in ::Legends)) {
 }
 
 ::Legends.Items.Named.getRangeOfSpecialEffect <- function (_item, _includePercent = true){
-    return ::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue() ? ::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + (_includePercent ? "%" : "") + " to " + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) : (_includePercent ? "%" : "");
+    return ::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue() ? ::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + (_includePercent ? "%" : "") + " to " + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + (_includePercent ? "%" : "") : "";
 }
 
 ::Legends.Items.Named.ShowArmorPotential <- function (_item, _result) {
