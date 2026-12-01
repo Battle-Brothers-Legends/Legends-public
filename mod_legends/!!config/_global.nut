@@ -151,7 +151,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.LegendWhiteWarwolf <-
 	::Const.EntityType.addNew("white_direwolf_orientation", "White Warwolf", "White Warwolves", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendBanshee <-
-	::Const.EntityType.addNew("banshee_orientation_2", "Winselmutter", "Winselmutters", ::Const.FactionType.Undead);
+	::Const.EntityType.addNew("banshee_orientation", "Winselmutter", "Winselmutters", ::Const.FactionType.Undead);
 ::Const.EntityType.LegendDemonHound <-
 	::Const.EntityType.addNew("hollenhound_orientation", "Höllenhund", "Höllenhunds", ::Const.FactionType.Undead);
 ::Const.EntityType.LegendVampireLord <-
@@ -259,7 +259,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.NobleSureshot <-
 	::Const.EntityType.addNew("arbalester_orientation", "Sureshot", "Sureshots", ::Const.FactionType.NobleHouse);
 ::Const.EntityType.LegendBasiliskSentry <-
-	::Const.EntityType.addNew("basilisk_drone_orientation", "Basilisk Sentry", "Basilisk Sentries", ::Const.FactionType.Beasts);
+	::Const.EntityType.addNew("basilisk_sentry_orientation", "Basilisk Sentry", "Basilisk Sentries", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendSighthound <-
 	::Const.EntityType.addNew("dawg_orientation", "Sighthound", "Sighthounds", ::Const.FactionType.OrientalBandits);
 ::Const.EntityType.LegendArmoredSighthound <-

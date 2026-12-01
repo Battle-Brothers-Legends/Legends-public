@@ -228,11 +228,12 @@
 	<sprite id="bandit_executioner_orientation" ic="FF22200A" img="orientation\bandit_executioner_orientation.png" />
 	<sprite id="banditoutrider_orientation" ic="FF22200A" img="orientation\banditoutrider_orientation.png" />
 	<sprite id="banditwarlord_orientation" ic="FF22200A" img="orientation\banditwarlord_orientation.png" />
-	<sprite id="banshee_orientation_2"  ic="FF22200A" img="orientation\banshee_orientation_2.png" />
+	<sprite id="banshee_orientation" ic="FF22200A" img="orientation\banshee_orientation.png" />
 	<sprite id="barbarian_marauder_orientation" ic="FF22200A" img="orientation\barbarian_marauder_orientation.png" />
 	<sprite id="barbarian_pillager_orientation" ic="FF22200A" img="orientation\barbarian_pillager_orientation.png" />
 	<sprite id="barbarian_runechosen_orientation" ic="FF22200A" img="orientation\barbarian_runechosen_orientation.png" />
 	<sprite id="basilisk_drone_orientation" ic="FF22200A" img="orientation\basilisk_drone_orientation.png" />
+	<sprite id="basilisk_sentry_orientation" ic="FF22200A" img="orientation\basilisk_sentry_orientation.png" />
 	<sprite id="bear_orientation"  ic="FF22200A" img="orientation\bear_orientation.png" />
 	<sprite id="blacksmith_orientation"  ic="FF22200A" img="orientation\blacksmith_orientation.png" />
 	<sprite id="butcher_orientation"  ic="FF22200A" img="orientation\butcher_orientation.png" />
