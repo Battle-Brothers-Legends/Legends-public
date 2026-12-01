@@ -1,5 +1,4 @@
-function onCostCompare( _t1, _t2 )
-{
+function onCostCompare(_t1, _t2) {
 	if (_t1.Cost < _t2.Cost)
 		return -1;
 	else if (_t1.Cost > _t2.Cost)
@@ -7,17 +6,15 @@ function onCostCompare( _t1, _t2 )
 	return 0;
 }
 
-foreach(k, v in ::Const.World.Spawn)
-{
+foreach (k, v in ::Const.World.Spawn) {
 	if (k == "Troops" || k == "Unit" || k == "TroopsMap")
 		continue;
 
 	if (typeof(v) != "table" || !v.rawin("Name") || !v.rawin("Troops"))
 		continue;
 
-	//this.logInfo("Calculating costs for " + k)
-	foreach (i, _t in v.Troops)
-	{
+//	::logInfo("Calculating costs for " + k);
+	foreach (i, _t in v.Troops) {
 		local costMap = {};
 		foreach (tt in _t.Types) {
 			if (!(tt.Cost in costMap)) {
@@ -28,46 +25,36 @@ foreach(k, v in ::Const.World.Spawn)
 
 		_t.SortedTypes <- [];
 
-		foreach (k,v in costMap) {
+		foreach (k, v in costMap) {
 			_t.SortedTypes.append({
 				Cost = k,
 				Types = v
 			})
 		}
 
-		if (_t.SortedTypes.len() == 1)
-		{
+		if (_t.SortedTypes.len() == 1) {
 			continue;
 		}
 
-		_t.SortedTypes.sort(this.onCostCompare);
+		_t.SortedTypes.sort(onCostCompare);
 
-		//v.Troops[i].SortedTypes.sort(this.onCostCompare)
+		local count = v.Troops[i].SortedTypes.len() * 1.0;
 
-		local mean = 0;
-		local variance = 0;
-		local deviation = 0;
+		local mean = v.Troops[i].SortedTypes
+			.map(@(o) o.Cost)
+			.reduce(@(p, c) p + c) / count;
 
-		foreach (o in v.Troops[i].SortedTypes)
-		{
-			mean += o.Cost;
-		}
-		mean = (mean * 1.0) / ( v.Troops[i].SortedTypes.len() * 1.0);
+		local variance = v.Troops[i].SortedTypes
+			.map(@(o) ::Math.pow(o.Cost - mean, 2.0))
+			.reduce(@(p, c) p + c) / count;
 
-		foreach (o in v.Troops[i].SortedTypes)
-		{
-			local d = o.Cost - mean;
-			variance += (d * d);
-		}
-		variance = (variance * 1.0) / ( v.Troops[i].SortedTypes.len() * 1.0);
-		deviation = ::Math.pow(variance, 0.5);
-
+		local deviation = ::Math.pow(variance, 0.5);
 
 		v.Troops[i].Mean <- mean;
 		v.Troops[i].Variance <- variance;
 		v.Troops[i].Deviation <- deviation;
 		v.Troops[i].MinMean <- v.Troops[i].SortedTypes[0].Cost - deviation;
-		v.Troops[i].MaxMean <-  v.Troops[i].Types[v.Troops[i].SortedTypes.len() - 1].Cost + deviation;
-		//this.logInfo(" mean  " + mean + " variance " + variance + " deviation " + deviation + " min " + v.Troops[i].MinMean + " max " + v.Troops[i].MaxMean)
+		v.Troops[i].MaxMean <- v.Troops[i].SortedTypes.top().Cost + deviation;
+//		::logInfo(" mean  " + mean + " variance " + variance + " deviation " + deviation + " min " + v.Troops[i].MinMean + " max " + v.Troops[i].MaxMean)
 	}
 }
