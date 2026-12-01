@@ -11,7 +11,7 @@ this.perk_legend_staff_spins <- this.inherit("scripts/skills/skill", {
 
 	function onAnySkillExecuted(_skill, _targetTile, _targetEntity, _forFree) {
 		local actor = this.getContainer().getActor();
-		if (_skill == this || !_skill.m.IsAttack || !_skill.m.IsWeaponSkill) {
+		if (_skill == null || !_skill.m.IsAttack || !_skill.m.IsWeaponSkill) {
 			return;
 		}
 
@@ -23,13 +23,18 @@ this.perk_legend_staff_spins <- this.inherit("scripts/skills/skill", {
 
 		if (!_forFree) {
 			::Legends.S.delayEvaluationForFollowUp(actor, this);
-			local ownTile = this.m.Container.getActor().getTile();
-			local result = this.queryAdjacent(_tile);
+			local ownTile = this.getContainer().getActor().getTile();
+			local result = this.queryAdjacent(ownTile);
 			if (result.len() == 0) {
-				return;
+				if (!::Legends.S.isEntityNullOrDead(actor, _targetEntity) && ownTile.getDistanceTo(_targetEntity.getTile()) == 1) {
+					result.push(_targetEntity);
+				}
+				else {
+					return;
+				}
 			}
 
-			local target = result[::Math.rand(result.len() - 1)];
+			local target = result[::Math.rand(0, result.len() - 1)];
 			::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, function (_skill) {
 				if (!::Legends.S.isEntityNullOrDead(actor, target) && target.isPlacedOnMap()) {
 					if (actor.getTile().getDistanceTo(target.getTile()) > this.getMaxRange()) {
@@ -47,10 +52,10 @@ this.perk_legend_staff_spins <- this.inherit("scripts/skills/skill", {
 	function queryAdjacent(_tile) {
 		local result = [];
 		for( local i = 0; i != 6; i = ++i ) {
-			if (ownTile.hasNextTile(i)) {
-				local tile = ownTile.getNextTile(i);
-				if (tile.IsOccupiedByActor && ::Legends.S.isEntityNullOrDead(tile.getEntity()) && !tile.getEntity().isAlliedWith(this.getContainer().getActor())) {
-					result.push(tile)
+			if (_tile.hasNextTile(i)) {
+				local tile = _tile.getNextTile(i);
+				if (tile.IsOccupiedByActor && !::Legends.S.isEntityNullOrDead(tile.getEntity()) && !tile.getEntity().isAlliedWith(this.getContainer().getActor())) {
+					result.push(tile.getEntity())
 				}
 			}
 		}
