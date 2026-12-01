@@ -1426,7 +1426,7 @@ Cracking rocks and cracking skulls aren't that much different.
 Taverns have taught you that instruments can be used to make spin tunes, bash heads and block a thrown vegetable.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.
+• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]2[/color].
 
 • Gain [color=%positive%]+10[/color] Melee Defense when using Musical Instruments.
 ";

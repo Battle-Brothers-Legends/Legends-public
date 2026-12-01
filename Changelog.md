@@ -300,6 +300,7 @@
 - `Named Lute` can now roll additional `Song of Life` healing or `War Chant` recovery
 - `War chant` and `Song of Life` will now work on subsequent applications but will only apply 50% of the bonus down to a minimum of 1
 - `Martial March` will now attempt to rally on subsequent applications with a bonus of the user's resolve
+- `Song of Life` can now only heal damage received in this fight
 
 ### Quivers
 - quiver recipes have been revamped and the prices adjusted

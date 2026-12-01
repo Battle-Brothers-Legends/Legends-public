@@ -23,7 +23,12 @@ this.legend_song_of_life_effect <- this.inherit("scripts/skills/skill", {
 
 	function onRefresh() {
 		local actor = this.getContainer().getActor();
-		actor.setHitpoints(::Math.min(actor.getHitpointsMax(), actor.getHitpoints() + ::Math.max(1, ::Math.floor(this.m.Bonus * 0.5))));
+		if (::isKindOf(actor, "player") && actor.getHitpoints() < actor.getCombatStartHP()) {
+			actor.setHitpoints(::Math.min(actor.getCombatStartHP(), actor.getHitpoints() + ::Math.max(1, ::Math.floor(this.m.Bonus * 0.5))));
+		}
+		else {
+			actor.setHitpoints(::Math.min(actor.getHitpointsMax(), actor.getHitpoints() + ::Math.max(1, ::Math.floor(this.m.Bonus * 0.5))));
+		}
 	}
 
 	function onAdded() {
