@@ -5,14 +5,12 @@
 		switch (_hitInfo.DamageType)
 		{
 			case ::Const.Damage.DamageType.Piercing:
-				_properties.DamageReceivedRegularMult *= 1.3;
+				_properties.DamageReceivedRegularMult *= 1.2;
 				break;
 			case ::Const.Damage.DamageType.Burning:
 				_properties.DamageReceivedRegularMult *= 0.5;
 				break;
 			case ::Const.Damage.DamageType.Cutting:
-				_properties.DamageReceivedRegularMult *= 0.75;
-				break;
 			case ::Const.Damage.DamageType.Blunt:
 				_properties.DamageReceivedRegularMult *= 0.75;
 				break;

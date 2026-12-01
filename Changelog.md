@@ -584,6 +584,8 @@
 - `Hexe` - now always have a `Gnarly Staff`
 - both `Hexe` and `Hexe Coven Leader` had their Wither ai tweaked, making the spell more likely to cast when approached as well as being a smarter with targeting and reapplying
 - `Spider Cluster` - small spiders no longer exert zones of control, you can move freely around them
+- `Rock Unholds` - now receive only 75% of damage from cutting and piercing attacks and 50% from fire
+- `Lindwurms and Stollwurms` - now receive 120% damage from piercing down from 130%
 
 ### Bandits
 - `Bandit Executioner` - new enemy that will appear in bandit comps, dressed to impress and armed with cleavers - including the new executioner sword
