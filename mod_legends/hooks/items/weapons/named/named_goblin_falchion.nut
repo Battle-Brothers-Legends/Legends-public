@@ -1,4 +1,11 @@
 ::mods_hookExactClass("items/weapons/named/named_goblin_falchion", function(o) {
+	o.m.PossibleEffects <- ["scripts/skills/effects/legend_named_block_effect"];
+	o.m.EffectBounds <- [ [4, 8] ];
+	o.m.EffectTooltip <- {
+		Text = @(_item)"[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false),
+		Icon = "ui/icons/block.png"
+	};
+	
 	o.addSkill <- function( _skill )
 	{
 		if (_skill.getID() == ::Legends.Actives.getID(::Legends.Active.Slash)) {

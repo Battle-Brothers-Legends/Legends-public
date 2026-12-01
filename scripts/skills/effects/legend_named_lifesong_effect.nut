@@ -1,12 +1,12 @@
-//// as of 15.2.2 replaced by vanilla version
-this.legend_named_estoc_effect <- this.inherit("scripts/skills/skill", {
+this.legend_named_lifesong_effect <- this.inherit("scripts/skills/skill", {
 	m = {
 		Bonus = 0
 	},
 
 	function create() {
-		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendNamedEstoc);
+		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendNamedLifesong);
 		this.m.Order = ::Const.SkillOrder.Item;
+		this.m.IsStacking = true;
 		this.m.IsWeaponSkill = true;
 		this.m.IsHidden = true;
 	}
@@ -28,9 +28,5 @@ this.legend_named_estoc_effect <- this.inherit("scripts/skills/skill", {
 
 	function setBonus(_bonus) {
 		this.m.Bonus = _bonus;
-	}
-
-	function onUpdate(_properties) {
-		_properties.MeleeDefense += this.m.Bonus;
 	}
 });

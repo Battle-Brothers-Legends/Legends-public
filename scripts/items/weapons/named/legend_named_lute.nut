@@ -1,6 +1,12 @@
 this.legend_named_lute <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	m = {
-		StunChance = 30
+		StunChance = 30,
+		PossibleEffects = ["scripts/skills/effects/legend_named_lifesong_effect", "scripts/skills/effects/legend_named_warsong_effect"],
+		EffectBounds = [ [1, 2], [1, 3] ],
+		EffectTooltip = {
+			Text = @(_item) ("[color=%skill%]" + (_item.m.PossibleEffectIdx == 0 ? "Song of Life" : "War Chant") + "[/color] recovers [color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] " + (_item.m.PossibleEffectIdx == 0 ? "Hitpoints" : "Fatigue") + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+			Icon = "ui/icons/special.png"
+		}
 	},
 	function create()
 	{

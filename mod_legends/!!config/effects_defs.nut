@@ -827,7 +827,7 @@ if (!("Effects" in ::Legends)) {
 		IconMini = "",
 		Overlay = ""
 	},
-	LegendNamedEstoc = {
+	LegendNamedBlock = {
 		Icon = "",
 		IconMini = "",
 		Overlay = ""
@@ -853,6 +853,16 @@ if (!("Effects" in ::Legends)) {
 		Overlay = ""
 	},
 	LegendNamedShamshir = {
+		Icon = "",
+		IconMini = "",
+		Overlay = ""
+	},
+	LegendNamedLifesong = {
+		Icon = "",
+		IconMini = "",
+		Overlay = ""
+	},
+	LegendNamedWarsong = {
 		Icon = "",
 		IconMini = "",
 		Overlay = ""

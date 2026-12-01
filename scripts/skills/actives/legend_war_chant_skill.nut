@@ -75,7 +75,12 @@ this.legend_war_chant_skill <- this.inherit("scripts/skills/skill", {
 
 	function getBonus() {
 		local actor = this.getContainer().getActor();
-		return 2 + 2 * ([actor.getCurrentProperties().IsSpecializedInMusic, ::Legends.Perks.has(actor, ::Legends.Perk.LegendSpecialistMusician), ::Legends.Perks.has(actor, ::Legends.Perk.LegendMinnesanger)].filter(@(_, _source)(_source == true)).len());
+		local additionalBonus = 0;
+		local additionalBonusEffect = ::Legends.Effects.get(this, ::Legends.Effect.LegendNamedWarsong);
+		if (additionalBonusEffect != null) {
+			additionalBonus += additionalBonusEffect.m.Bonus;
+		}
+		return 2 + 2 * ([actor.getCurrentProperties().IsSpecializedInMusic, ::Legends.Perks.has(actor, ::Legends.Perk.LegendSpecialistMusician), ::Legends.Perks.has(actor, ::Legends.Perk.LegendMinnesanger)].filter(@(_, _source)(_source == true)).len()) + additionalBonus;
 	}
 
 	function isUsable() {
