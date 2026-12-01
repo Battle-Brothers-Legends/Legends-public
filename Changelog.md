@@ -1,9 +1,10 @@
-19.5.0 - Name Pending
+20.0.0 - Professions & Protectors
 
 ## Mod Compatibility Patches
 - added a patch for BD+ by Sato
 - added a patch for OFF+ by Sato
 - added a patch for Stronghold by TaroEld
+- Users no longer need to use Settlement Prices, Settlement Situations, Clever Recruiter, Configurable Pause, EIMO, Find Legendary Maps, or More Save Slots (these features have all been built-in)
 
 ## Origins
 ### Legion

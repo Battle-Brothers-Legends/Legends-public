@@ -91,7 +91,9 @@
 	"mod_MINA", // More Indefinite Numeral Adjectives - a similar feature is implemented in legends
 	"mod_tooltip_extension", // Rygar's perk tooltip
 	"mod_turn_it_in",
-	"mod_find_legendary_maps"
+	"mod_find_legendary_maps",
+	"mod_more_save_slots",
+	"mod_settlement_prices_msu"
 ];
 
 //region HardIncompat
