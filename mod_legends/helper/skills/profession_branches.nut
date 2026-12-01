@@ -32,7 +32,60 @@
 	return _profession in this.Special;
 }
 
+// what leads to and what follows a profession for this bro, with the Hidden and Unlocks of his background
+::Legends.Professions.Branches.getRequires <- function (_bro, _profession) {
+
+	local branches = _bro.getBackground().getProfessionBranches();
+	local ret = _profession in this.Requires ? clone this.Requires[_profession] : [];
+
+	if ("Unlocks" in branches)
+	{
+		foreach (entry in branches.Unlocks)
+		{
+			if (entry[1].find(_profession) != null && ret.find(entry[0]) == null)
+			{
+				ret.push(entry[0]);
+			}
+		}
+	}
+
+	return "Hidden" in branches ? ret.filter(@(_, _p) branches.Hidden.find(_p) == null) : ret;
+}
+
+::Legends.Professions.Branches.getLeadsTo <- function (_bro, _profession) {
+
+	local branches = _bro.getBackground().getProfessionBranches();
+	local ret = _profession in this.LeadsTo ? clone this.LeadsTo[_profession] : [];
+
+	if ("Unlocks" in branches)
+	{
+		foreach (entry in branches.Unlocks)
+		{
+			if (entry[0] != _profession)
+			{
+				continue;
+			}
+
+			foreach (next in entry[1])
+			{
+				if (ret.find(next) == null)
+				{
+					ret.push(next);
+				}
+			}
+		}
+	}
+
+	return "Hidden" in branches ? ret.filter(@(_, _p) branches.Hidden.find(_p) == null) : ret;
+}
+
 ::Legends.Professions.Branches.isAllowed <- function (_bro, _profession) {
+
+	local branches = _bro.getBackground().getProfessionBranches();
+	if ("Hidden" in branches && branches.Hidden.find(_profession) != null)
+	{
+		return false;
+	}
 
 	if (!this.isSpecial(_profession) || _bro.getBackground().getProfessionBranches().Special.find(_profession) != null)
 	{
@@ -57,12 +110,13 @@
 		return true;
 	}
 
-	if (!(_profession in this.Requires))
+	local requires = this.getRequires(_bro, _profession);
+	if (requires.len() == 0)
 	{
 		return false;
 	}
 
-	foreach (required in this.Requires[_profession])
+	foreach (required in requires)
 	{
 		if (this.isLearned(_bro, required))
 		{
@@ -111,7 +165,8 @@
 
 		foreach (profession, _ in visible)
 		{
-			if (!(profession in this.LeadsTo))
+			local leadsTo = this.getLeadsTo(_bro, profession);
+			if (leadsTo.len() == 0)
 			{
 				continue;
 			}
@@ -123,7 +178,7 @@
 				continue;
 			}
 
-			foreach (next in this.LeadsTo[profession])
+			foreach (next in leadsTo)
 			{
 				if (!(next in visible) && this.isAllowed(_bro, next))
 				{
@@ -165,15 +220,12 @@
 	{
 		local isBelow = false;
 
-		if (profession in this.Requires)
+		foreach (required in this.getRequires(_bro, profession))
 		{
-			foreach (required in this.Requires[profession])
+			if (required in visible)
 			{
-				if (required in visible)
-				{
-					isBelow = true;
-					break;
-				}
+				isBelow = true;
+				break;
 			}
 		}
 
@@ -190,12 +242,7 @@
 
 		foreach (profession, _ in visible)
 		{
-			if (!(profession in this.Requires))
-			{
-				continue;
-			}
-
-			foreach (required in this.Requires[profession])
+			foreach (required in this.getRequires(_bro, profession))
 			{
 				if (!(required in rows) || !(required in visible))
 				{
@@ -235,11 +282,12 @@
 			local place = 99;
 			local profession = this.getDef(entry.ID);
 
-			if (i > 0 && profession in this.Requires)
+			if (i > 0)
 			{
+				local requires = this.getRequires(_bro, profession);
 				foreach (j, above in tree[i - 1])
 				{
-					if (this.Requires[profession].find(this.getDef(above.ID)) != null)
+					if (requires.find(this.getDef(above.ID)) != null)
 					{
 						place = j;
 						break;
@@ -376,8 +424,9 @@
 		});
 	}
 
-	if (profession in this.LeadsTo) {
-		local next = this.LeadsTo[profession].filter(@(_, _p) ::Legends.Professions.Branches.isAllowed(_bro, _p));
+	local leadsTo = this.getLeadsTo(_bro, profession);
+	if (leadsTo.len() != 0) {
+		local next = leadsTo.filter(@(_, _p) ::Legends.Professions.Branches.isAllowed(_bro, _p));
 		if (next.len() != 0) {
 			ret.push({
 				id = 21,
@@ -388,12 +437,13 @@
 		}
 	}
 
-	if (!this.isLearned(_bro, profession) && this.isLocked(_bro, profession) && profession in this.Requires) {
+	local requires = this.getRequires(_bro, profession);
+	if (!this.isLearned(_bro, profession) && this.isLocked(_bro, profession) && requires.len() != 0) {
 		ret.push({
 			id = 22,
 			type = "hint",
 			icon = "ui/icons/icon_locked.png",
-			text = "Locked until " + this.getNames(this.Requires[profession], " or ") + " is learned"
+			text = "Locked until " + this.getNames(requires, " or ") + " is learned"
 		});
 	}
 

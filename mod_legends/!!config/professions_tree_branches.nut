@@ -127,6 +127,8 @@ local P = ::Legends.Profession;
 // Known are learned from the start
 // Roots are extra roots it can learn
 // Special are the special professions it can learn
+// Hidden (optional) are professions it never gets
+// Unlocks (optional) are extra [profession, [what it leads to]] links for it only
 // FavouredEnemyChance is the chance in percent to roll one of the FavouredEnemies it does not have
 
 local B = ::Legends.Professions.Branches;
