@@ -769,6 +769,7 @@
 > removes all newlines in the combat log
 
 ## Bug Fixes
+- `Rotting Flesh` and `Fleshless` units no longer eat food
 - black market in town screens can now be highlighted on mouseover
 - various text fixes
 - graphical/ui fixes

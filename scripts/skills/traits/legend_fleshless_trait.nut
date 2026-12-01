@@ -87,6 +87,10 @@ this.legend_fleshless_trait <- this.inherit("scripts/skills/traits/character_tra
 		_properties.MovementFatigueCostMult = 0.1;
 		_properties.DailyWageMult *= 0;
 		_properties.XPGainMult *= 1.0;
+	}
+
+	// after every other skill so nothing adds food back like Glutton
+	function onAfterUpdate(_properties) {
 		_properties.DailyFood = 0;
 	}
 
