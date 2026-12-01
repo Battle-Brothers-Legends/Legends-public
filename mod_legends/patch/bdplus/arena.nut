@@ -18,6 +18,51 @@
 		}
 	}
 
+	o.update = function () {
+		if (this.getCityState().hasSituation("situation.arena_tournament") && !this.m.ActiveTournament) {
+			this.startTournament();
+		}
+
+		if (this.m.ActiveTournament && !this.getCityState().hasSituation("situation.arena_tournament")) {
+			this.endTournament();
+		}
+
+		if (this.m.ActiveTournament) {
+			return;
+		}
+
+		local updatePressure = ::World.getTime().Days - this.m.LastUpdatedDay;
+
+		if (updatePressure <= 0) {
+			return;
+		}
+
+		this.m.LastUpdatedDay = ::World.getTime().Days;
+		this.m.MatchesFought = 0;
+
+		foreach (i, comp in this.m.Compositions) {
+			local daysSinceCompAdded = ::World.getTime().Days - comp.getDayAdded();
+
+			if (daysSinceCompAdded > 3 && ::Math.rand(1, 100) < 50 + daysSinceCompAdded) {
+				this.m.Compositions.remove(i);
+			}
+		}
+
+		while (this.m.Compositions.len() < (::BDP.Arena.MinCompositions + ::Legends.S.randomizeFractionToInt(::World.Assets.m.ProfessionEffect.LegendBreadAndGames, this.m.CityState.getBuilding("building.arena").m.AttemptsRoll))) {
+			this.generateAndAddComposition();
+		}
+
+		while (this.m.Compositions.len() < (::BDP.Arena.MaxCompositions + ::Legends.S.randomizeFractionToInt(::World.Assets.m.ProfessionEffect.LegendBreadAndGames, this.m.CityState.getBuilding("building.arena").m.AttemptsRoll)) && updatePressure > 0) {
+			if (this.Math.rand(1, 100) < 90) {
+				this.generateAndAddComposition();
+			}
+
+			updatePressure--;
+		}
+
+		this.updateAdditionalLoot();
+	}
+
 	o.updateAdditionalLoot = function () {
 		if (!(this.m.MatchesFoughtTotal > this.m.LastMatchLootUpdate && this.m.MatchesFoughtTotal % 5 == 0)) {
 			return;
