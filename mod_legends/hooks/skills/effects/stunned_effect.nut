@@ -71,13 +71,8 @@
 
 			this.removeSelf();
 		} else if (!properties.IsImmuneToStun) {
-			::Legends.Effects.remove(this, ::Legends.Effect.Shieldwall);
-			::Legends.Effects.remove(this, ::Legends.Effect.Spearwall);
-			::Legends.Effects.remove(this, ::Legends.Effect.Riposte);
-			::Legends.Effects.remove(this, ::Legends.Effect.LegendReturnFavor);
+			::Const.Tactical.Common.removeStances(this, true);
 			::Legends.Effects.remove(this, ::Legends.Effect.PossessedUndead);
-			::Legends.Effects.remove(this, ::Legends.Effect.LegendValaCurrentlyChanting);
-			::Legends.Effects.remove(this, ::Legends.Effect.LegendValaInTrance);
 		} else {
 			this.m.IsGarbage = true; //yeah tell me about it.
 		}

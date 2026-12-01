@@ -1,20 +1,12 @@
-::mods_hookExactClass("skills/actives/swallow_whole_skill", function(o)
-{
-	o.onVerifyTarget = function ( _originTile, _targetTile )
-	{
+::mods_hookExactClass("skills/actives/swallow_whole_skill", function (o) {
+	o.onVerifyTarget = function (_originTile, _targetTile) {
 		local brothers = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player);
-		if (brothers.len() == 1)
-		{
+		if (brothers.len() == 1) {
 			return false;
 		}
 
 		local target = _targetTile.getEntity();
-		if (target == null)
-		{
-			return false;
-		}
-		if (target.getFlags().has("IsSummoned"))
-		{
+		if (target == null || target.getFlags().has("IsSummoned")) {
 			return false;
 		}
 
@@ -22,10 +14,8 @@
 	}
 
 	local onUse = o.onUse;
-	o.onUse = function ( _user, _targetTile )
-	{
-		::Const.Tactical.Common.removeStances(_targetTile.getEntity());
-		return onUse( _user, _targetTile );
+	o.onUse = function (_user, _targetTile) {
+		::Const.Tactical.Common.removeStances(_targetTile.getEntity(), true);
+		return onUse(_user, _targetTile);
 	}
-
 });

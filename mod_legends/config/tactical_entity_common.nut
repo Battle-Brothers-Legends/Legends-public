@@ -5,9 +5,6 @@
 	::Legends.Effects.remove(_actor, ::Legends.Effect.LegendReturnFavor);
 
 	if (_removeValaTrance) {
-		::Legends.Effects.remove(_actor, ::Legends.Effect.LegendValaChantDisharmony);
-		::Legends.Effects.remove(_actor, ::Legends.Effect.LegendValaChantFury);
-		::Legends.Effects.remove(_actor, ::Legends.Effect.LegendValaChantSenses);
 		::Legends.Effects.remove(_actor, ::Legends.Effect.LegendValaCurrentlyChanting);
 		::Legends.Effects.remove(_actor, ::Legends.Effect.LegendValaInTrance);
 	}
