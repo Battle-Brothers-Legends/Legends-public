@@ -1517,6 +1517,18 @@ if (!("Actives" in ::Legends)) {
 		Name = "Summon Wolf",
 		Overlay = "active_165"
 	},
+	LegendValaChantDisharmony = {
+		Name = "Disharmony",
+		Overlay = "status_effect_65"
+	},
+	LegendValaChantFury = {
+		Name = "Fury",
+		Overlay = "perk_36"
+	},
+	LegendValaChantHeightenedSenses = {
+		Name = "Heightened Senses",
+		Overlay = "status_effect_73"
+	},
 	LegendValaWardenPaleTouch = {
 		Name = "Pale Touch",
 		Icon = "skills/active_42.png",
