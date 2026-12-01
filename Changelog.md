@@ -428,11 +428,15 @@
 **Bardiche**
 - no longer has `Swing`
 
-**2h Swords**
+**Named 2h Swords and staves**
 - can now roll 8-15 block
+- `Vala Named Staff` now has 15 block by default
 
-**1h Swords**
+**Named 1h Swords**
 - can now roll 4-8 block
+
+**Flamberge**
+- can now roll 8-15 block and chance to apply bleed
 
 **Estoc**
 - `Perforate` - You have a chance to attack up to 1(3 with mastery) additional times based on the initiative difference between you and your target. The chance for each attack to be executed is rolled independently in increments of 100.
@@ -776,7 +780,6 @@
 > removes all newlines in the combat log
 
 ## Bug Fixes
-- `Rotting Flesh` and `Fleshless` units no longer eat food
 - black market in town screens can now be highlighted on mouseover
 - various text fixes
 - graphical/ui fixes
