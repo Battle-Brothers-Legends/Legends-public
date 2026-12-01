@@ -16,12 +16,10 @@ this.perk_legend_vala_trance_malevolent <- this.inherit("scripts/skills/skill", 
 		this.m.IconDisabled = "ui/perks/legend_vala_trance_malevolent_active_bw.png";
 		this.m.Type = ::Const.SkillType.Active | ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.UtilityTargeted + 11;
-		this.m.IsSerialized = true;
 		this.m.IsActive = true;
 		this.m.IsTargeted = true;
 		this.m.IsAttack = true;
 		this.m.IsIgnoredAsAOO = true;
-		this.m.IsShowingProjectile = false;
 		this.m.IsUsingHitchance = false;
 		this.m.IsDoingForwardMove = false;
 		this.m.IsVisibleTileNeeded = true;
@@ -34,28 +32,7 @@ this.perk_legend_vala_trance_malevolent <- this.inherit("scripts/skills/skill", 
 
 	function isUsable() {
 		local actor = this.getContainer().getActor();
-
-		if (actor.isEngagedInMelee()) {
-			return false;
-		}
-
-		if (!this.skill.isUsable()) {
-			return false;
-		}
-
-		if (this.m.TranceIsActive) {
-			return false;
-		}
-
-		if (actor.getSkills().hasEffect(::Legends.Effect.LegendValaCurrentlyChanting) || actor.getSkills().hasEffect(::Legends.Effect.LegendValaInTrance)) {
-			return false;
-		}
-
-		if (!::Legends.Items.hasItemFlag(actor.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand), "vala_staff")) {
-			return false;
-		}
-
-		return true;
+		return this.skill.isUsable() && !actor.isEngagedInMelee() && !this.m.TranceIsActive && !::Legends.Effects.hasAny(actor, ::Legends.Effect.LegendValaCurrentlyChanting, ::Legends.Effect.LegendValaInTrance) && ::Legends.Items.hasItemFlag(actor.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand), "vala_staff");
 	}
 
 	function getCostString() {
