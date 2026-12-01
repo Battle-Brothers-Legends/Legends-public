@@ -1,31 +1,29 @@
 this.legend_werewolf_racial <- this.inherit("scripts/skills/skill", {
 	m = {},
-	function create()
-	{
-		this.m.ID = "racial.legend_werewolf";
-		this.m.Name = "Blind Rage";
-		this.m.Description = "TODO";
-		this.m.Icon = "skills/status_effect_01.png";
-		this.m.Type = ::Const.SkillType.Racial;
+
+	function create() {
+		::Legends.Traits.onCreate(this, ::Legends.Trait.RacialLegendWerewolf);
+		this.m.Description = "Having been cornered, the animal is at it's most dangerous.";
+		this.m.Type = ::Const.SkillType.Racial | ::Const.SkillType.StatusEffect;
 		this.m.Order = ::Const.SkillOrder.Last;
-		this.m.IsActive = false;
-		this.m.IsStacking = false;
-		this.m.IsHidden = true;
 	}
 
-	function onUpdate( _properties )
-	{
-		local healthMissing = _properties.Hitpoints - this.getContainer().getActor().getHitpoints();
-		local additionalDamage = ::Math.floor(healthMissing * 0.25);
-		/*if (::Legends.isLegendaryDifficulty()) { // commented out as it didn't work anyway before, to be revisited when actual werewolves come
-			additionalDamage = ::Math.floor(healthMissing * 0.5);
-		}*/
-
-		if (additionalDamage > 0) {
-			_properties.DamageRegularMin += additionalDamage;
-			_properties.DamageRegularMax += additionalDamage;
-		}
+	function isHidden() {
+		return this.getBonus() == 0;
 	}
 
+	function getBonus() {
+		local actor = this.getContainer().getActor();
+		return ::Math.floor((actor.getHitpointsMax() - actor.getHitpoints()) * 0.25); // there used to be a code trying to multiply this * 2 on legendary difficulty, but never worked; to be revisited once werewolves are a thing
+	}
+
+	function onUpdate(_properties) {
+		local additionalDamage = this.getBonus();
+		_properties.DamageRegularMin += additionalDamage;
+		_properties.DamageRegularMax += additionalDamage;
+	}
+
+	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
+		return "[color=%positive%]+" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + " (based on lost " + ::Legends.Text.inlineIcons("health") + ")";
+	}
 });
-
