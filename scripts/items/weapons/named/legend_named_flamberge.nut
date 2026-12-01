@@ -47,7 +47,7 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Inflicts additional stacking [color=%damage%]2[/color] bleeding damage per turn, for 2 turns"
+			text = "Inflicts additional stacking [color=%damage%]5[/color] bleeding damage per turn, for 2 turns"
 		});
 		return result;
 	}
@@ -63,7 +63,7 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 			return;
 		}
 
-		::Legends.S.applyBleed(_target, actor, _target.getHitpoints(), this.m.SoundsA, this.m.SoundsB, 2, ::Legends.Effect.Bleeding, true);
+		::Legends.S.applyBleed(_target, actor, _target.getHitpoints(), this.m.SoundsA, this.m.SoundsB, 5, ::Legends.Effect.Bleeding, true);
 	}
 
 	function onEquip() {
