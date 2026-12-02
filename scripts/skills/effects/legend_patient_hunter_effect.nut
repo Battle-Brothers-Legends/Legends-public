@@ -26,7 +26,7 @@ this.legend_patient_hunter_effect <- this.inherit("scripts/skills/skill", {
 				type = "text",
 				icon = "ui/icons/action_points.png",
 				text = "[color=%positive%]+%_bonus%[/color] Action Points until the end of your turn",
-				param = [["_bonus"], this.m.ApBonus]
+				param = [["_bonus", this.m.ApBonus]]
 			}
 		];
 		return ret;
