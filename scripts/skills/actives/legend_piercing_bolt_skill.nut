@@ -1,6 +1,7 @@
 this.legend_piercing_bolt_skill <- ::inherit("scripts/skills/actives/shoot_bolt", {
 	m = {
 		IsDoingPiercingShot = false,
+		IsHittingHeads = false,
 		OriginalDirection = null
 	},
 
@@ -55,7 +56,7 @@ this.legend_piercing_bolt_skill <- ::inherit("scripts/skills/actives/shoot_bolt"
 		// proceed as normal
 		_info.Skill.shoot_bolt.onScheduledTargetHit(_info);
 
-		if (_info.Skill.m.IsDoingPiercingShot || ::Legends.S.isNull(_info.User) || !_info.User.isAlive() || _info.User.isDying()) {
+		if (_info.Skill.m.IsDoingPiercingShot || ::Legends.S.isEntityNullOrDead(_info.User)) {
 			return;
 		}
 
@@ -125,14 +126,14 @@ this.legend_piercing_bolt_skill <- ::inherit("scripts/skills/actives/shoot_bolt"
 		if (forwardTile.len() == 0) {
 			return;
 		}
-
+		::Tactical.getHighlighter().addOverlayIcon(::Const.Tactical.Settings.AreaOfEffectIcon, _targetTile, _targetTile.Pos.X, _targetTile.Pos.Y);
 		::Tactical.getHighlighter().addOverlayIcon(::Const.Tactical.Settings.AreaOfEffectIcon, forwardTile[0], forwardTile[0].Pos.X, forwardTile[0].Pos.Y);
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
 		this.shoot_bolt.onAnySkillUsed(_skill, _targetEntity, _properties);
-		if (_skill == this && m.IsDoingPiercingShot) {
-			_properties.HitChanceMult[::Const.BodyPart.Head] = 0.0;
+		if (_skill == this && this.m.IsDoingPiercingShot) {
+			_properties.HitChance[::Const.BodyPart.Head] = this.m.IsHittingHeads ? 100.0 : 0.0;
 			_properties.RangedDamageMult *= 0.5;
 		}
 	}
@@ -160,4 +161,9 @@ this.legend_piercing_bolt_skill <- ::inherit("scripts/skills/actives/shoot_bolt"
 		return [forwardTile];
 	}
 
+	function onTargetHit(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {
+		if (_skill == this && !this.m.IsDoingPiercingShot) {
+			this.m.IsHittingHeads = (_bodyPart == ::Const.BodyPart.Head);
+		}
+	}
 });
