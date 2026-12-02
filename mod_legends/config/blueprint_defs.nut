@@ -572,7 +572,7 @@ if (!("Blueprints" in ::Legends)) {
             }
         ],
         Category = ::Legends.Profession.LegendWoodworking,
-        ProfessionRequired = false
+        ProfessionRequired = true
     },
     SmokeBomb = {
         ItemScript = "scripts/items/tools/smoke_bomb_item",
