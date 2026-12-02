@@ -3562,6 +3562,20 @@
 					}
 				];
 
+			case "character-screen.right-panel-header-module.SellSalvageButton":
+				return [
+					{
+						id = 1,
+						type = "title",
+						text = "Sell Marked For Salvage"
+					},
+					{
+						id = 2,
+						type = "description",
+						text = "Sell all items marked for salvage."
+					}
+				];
+
 			case "character-screen.right-panel-header-module.ToggleShowItemStatesInShopButton":
 				return [
 					{
