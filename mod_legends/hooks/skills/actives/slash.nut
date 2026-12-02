@@ -19,7 +19,7 @@
 
 	o.onAfterUpdate = function (_properties) {
 		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
-		if (this.m.IsStaffSlash && ::Legends.S.isCharacterWeaponSpecialized(_properties, this.getItem())) {
+		if (this.m.IsStaffSlash && ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem())) {
 			this.m.ActionPointCost -= 1;
 		}
 	}

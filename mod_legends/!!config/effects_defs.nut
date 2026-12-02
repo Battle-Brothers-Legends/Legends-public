@@ -1206,7 +1206,6 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendRain = {
 		Name = "Raining",
-		IconMini = "legend_rain_effect_mini",
 		Overlay = "",
 		Type = "special"
 	},
