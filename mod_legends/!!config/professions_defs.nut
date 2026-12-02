@@ -153,7 +153,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.05
     },
     LegendEfficientPacking = {
-        ScalingArray = [0, 2], // % extra slots
+        ScalingArray = [0, 10], // extra slots
         ScalingFactor = 0.5
     },
     LegendEnchantersAssistant = {
@@ -363,7 +363,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.2
     },
     LegendSkillfulStacking = {
-        ScalingArray = [0, 0.05], // extra inventory space percentage
+        ScalingArray = [0, 0.06], // extra inventory space percentage
         ScalingFactor = 0.5
     },
     LegendSpareParts = {
