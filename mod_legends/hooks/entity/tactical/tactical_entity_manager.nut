@@ -1,5 +1,7 @@
 ::mods_hookNewObject("entity/tactical/tactical_entity_manager", function(o)
 {
+	o.m.IsLegendRaining <- false;
+
  	o.spawn = function ( _properties )
 	{
 		if (::World.State.getCombatSeed() != 0)
@@ -767,6 +769,7 @@
 	local setupAmbience = o.setupAmbience;
 	o.setupAmbience = function( _worldTile ) {
 		setupAmbience(_worldTile);
+		this.m.IsLegendRaining = false;
 
 		if (!::Tactical.getWeather().IsRaining) {
 			return;
@@ -777,6 +780,8 @@
 		if (_worldTile.Type == ::Const.World.TerrainType.AutumnForest || type == ::Const.World.TerrainTacticalType.AutumnForest || type == ::Const.World.TerrainTacticalType.Snow || type == ::Const.World.TerrainTacticalType.SnowyForest || type == ::Const.World.TerrainTacticalType.SnowyHills) {
 			return;
 		}
+
+		this.m.IsLegendRaining = true;
 
 		foreach (instances in this.getAllInstances()) {
 			foreach (e in instances) {

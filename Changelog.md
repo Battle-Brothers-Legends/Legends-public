@@ -934,6 +934,8 @@
 - fixed a script error when removing or looking up a profession through the profession helpers
 - Rotting Flesh trait tooltip no longer lists the movement cost twice
 - Cat o' Nine Tails disarm tooltip shows its hit chance instead of a null value
+- the Raining effect has its own icon above units instead of the Nighttime one
+- units that join a battle after it starts, such as raised dead and unleashed dogs, now get the Raining and Nighttime effects
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

@@ -712,4 +712,18 @@
 			this.setRenderCallbackEnabled(true);
 		}
 	}
+
+	local onPlacedOnMap = o.onPlacedOnMap;
+	o.onPlacedOnMap = function () {
+		onPlacedOnMap();
+		local properties = this.getBaseProperties();
+
+		if (properties.IsAffectedByNight && !::World.getTime().IsDaytime && !::Legends.Effects.has(this, ::Legends.Effect.Night)) {
+			::Legends.Effects.grant(this, ::Legends.Effect.Night);
+		}
+
+		if (properties.IsAffectedByRain && ::Tactical.Entities.m.IsLegendRaining && !::Legends.Effects.has(this, ::Legends.Effect.LegendRain)) {
+			::Legends.Effects.grant(this, ::Legends.Effect.LegendRain);
+		}
+	}
 });
