@@ -30,14 +30,14 @@ this.legend_rotting_flesh_trait <- this.inherit("scripts/skills/traits/character
 			{
 				id = 7,
 				type = "text",
-				icon = "ui/icons/days_wounded.png",
+				icon = "ui/icons/action_points.png",
 				text = "Movement costs +1 Action Point per tile"
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/fatigue.png",
-				text = "Movement costs +1 Action Point per tile and is not effected by fatigue buildup"
+				text = "Not affected by fatigue buildup"
 			},
 			{
 				id = 7,

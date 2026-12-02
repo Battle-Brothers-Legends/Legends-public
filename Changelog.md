@@ -932,6 +932,7 @@
 - fixed the taxidermist not opening when a submod adds blueprints without a category
 - fixed a script error when a ranged weapon broke on a delayed shot such as Aimed Shot or Sling Stone, the shot now lands before the weapon breaks
 - fixed a script error when removing or looking up a profession through the profession helpers
+- Rotting Flesh trait tooltip no longer lists the movement cost twice
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
