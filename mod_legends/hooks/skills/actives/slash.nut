@@ -19,6 +19,9 @@
 
 	o.onAfterUpdate = function (_properties) {
 		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
+		if (this.m.IsStaffSlash && ::Legends.S.isCharacterWeaponSpecialized(_properties, this.getItem())) {
+			this.m.ActionPointCost -= 1;
+		}
 	}
 
 	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
@@ -29,9 +32,6 @@
 			_properties.MeleeSkill += this.addHitChanceBonus(::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? 15 : 10);
 		} else {
 			_properties.MeleeSkill += this.addHitChanceBonus(10);
-		}
-		if (this.m.IsStaffSlash && ::Legends.S.isCharacterWeaponSpecialized(_properties, this.getItem())) {
-			this.m.ActionPointCost -= 1;
 		}
 	}
 });
