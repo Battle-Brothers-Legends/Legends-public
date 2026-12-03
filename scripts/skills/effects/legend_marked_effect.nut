@@ -35,7 +35,7 @@ this.legend_marked_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getBonus() {
-		return 1.0 + ::Math.minf(0.2, this.getContainer().getActor().getHitpointsMax() * 0.01);
+		return 1.0 + ::Math.minf(0.2, this.getContainer().getActor().getHitpointsMax() * 0.001);
 	}
 
 	function onUpdate(_properties) {

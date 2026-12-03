@@ -172,6 +172,7 @@
 	}
 
 	o.getRumor = function (_isPaidFor = false) {
+		this.m.Location = null;
 		if (_isPaidFor) {
 			if (::World.Assets.getMoney() < ::Math.round(20 * this.m.Settlement.getBuyPriceMult())) {
 				return null;
