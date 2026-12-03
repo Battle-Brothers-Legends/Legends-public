@@ -763,9 +763,9 @@ class Defs:
  "title" :  "Diviner's Jacket",
  "desc" :  "An embellished jacket previously worn by the Diviner. You\'d expect the stench of rotting flesh to cling to it, but it remains pristine.",
  "adesc" : "Includes an embellished jacket.",
- "named" : { "con": { "min" : 35, "max" : 60 }, "fat": { "min" : 4, "max" : 2 }, "names" : ["Heretic\'s Wrap", "Beholder\'s vestments", "Jacket of the Augur", "Empyrian Coat", "Attestor\'s Skin", "Goreflesh Mantle"]  }
+ "named" : { "con": { "min" : 50, "max" : 60 }, "fat": { "min" : 2, "max" : 2 }, "names" : ["Heretic\'s Wrap", "Beholder\'s vestments", "Jacket of the Augur", "Empyrean Coat", "Attestor\'s Skin", "Goreflesh Mantle"]  }
 },
-{"name": "fleshcultist_jacket",           "itemType" : "::Const.Items.ItemType.Cultist", "layer": "plate", "min": 1, "max": 6, "value" : 350, "con" : 30, "stam" : -3, "impactSound" : "leather", "invSound" : "cloth",
+{"name": "fleshcultist_jacket",           "itemType" : "::Const.Items.ItemType.Cultist", "layer": "plate", "min": 1, "max": 6, "value" : 350, "con" : 35, "stam" : -2, "impactSound" : "leather", "invSound" : "cloth",
  "title" :  "Faultfinder Jacket",
  "desc" :  "A heavy linen jacket worn by fault finders.",
  "adesc" : "Includes a heavy linen jacket worn by fault finders."

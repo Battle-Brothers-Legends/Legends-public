@@ -671,7 +671,7 @@ class Defs:
  "desc" :  "A rusted and dented metal cap that provides protection against bumps to the head.",
  "adesc": "Includes a rusted metal cap."
  },
- {"name" : "diviner_top"                  , "layer" : "helm", "lower": True, "min" : 1, "max" : 6, "value" : 5000, "con" : 65, "stam" : -3, "vis" : -5, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+ {"name" : "diviner_top"                  , "layer" : "helm", "lower": True, "min" : 1, "max" : 6, "value" : 5000, "con" : 65, "stam" : -3, "vis" : 1, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
   "title" :  "Diviner's Crown",
   "desc" :  "The crown of The Diviner. Upon placing it on your head it was as if your mind expanded out from your body.",
   "adesc" : "Includes the crown of The Diviner."
