@@ -55,8 +55,55 @@
 
 ::Const.World.Spawn.Troops.BanditRaiderWolf.Script = "scripts/entity/tactical/enemies/legend_bandit_raider_wolf";
 
-::Const.World.Spawn.Caravan =
-{
+::Const.World.Spawn.CaravanFort <- {
+	Name = "CaravanFort",
+	IsDynamic = true,
+	MovementSpeedMult = 0.4,
+	VisibilityMult = 1.0,
+	VisionMult = 0.25,
+	Body = "cart_02",
+	MaxR = 400,
+	MinR = 150,
+	Fixed = [
+		{
+			MinCount = 3,
+			MaxCount = 5,
+			Weight = 40 //percentage chance after min count is met
+			Type = ::Const.World.Spawn.Troops.CaravanDonkey,
+			Cost = 0
+		}
+	],
+	Troops = [
+		{
+			Weight = 100,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.CaravanGuard,
+					Cost = 22
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.MercenaryLOW,
+					Cost = 25
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.Mercenary,
+					Cost = 35
+				}
+			]
+		},
+		{
+			Weight = 10,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendCaravanPolearm,
+					Cost = 8
+				}
+			]
+		}
+	]
+};
+
+::Const.World.Spawn.Caravan = {
 	Name = "Caravan",
 	IsDynamic = true,
 	MovementSpeedMult = 0.5,

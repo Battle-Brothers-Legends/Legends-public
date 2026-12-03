@@ -1,3 +1,9 @@
+local ignoredKeys = [
+	"Troops",
+	"Unit",
+	"TroopsMap"
+];
+
 function onCostCompare(_t1, _t2) {
 	if (_t1.Cost < _t2.Cost)
 		return -1;
@@ -7,11 +13,11 @@ function onCostCompare(_t1, _t2) {
 }
 
 foreach (k, v in ::Const.World.Spawn) {
-	if (k == "Troops" || k == "Unit" || k == "TroopsMap")
-		continue;
+	if (::Legends.S.oneOf(k, ignoredKeys))
+		continue; // skip non-units definitions in ::Const.World.Spawn namespace
 
 	if (typeof(v) != "table" || !v.rawin("Name") || !v.rawin("Troops"))
-		continue;
+		continue; // ensure it's one of troops definitions here
 
 //	::logInfo("Calculating costs for " + k);
 	foreach (i, _t in v.Troops) {
