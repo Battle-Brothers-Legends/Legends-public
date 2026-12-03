@@ -9,7 +9,7 @@
 		local anyHitsForcedOpponent = false;
 		::Tactical.queryTilesInRange(myTile, this.m.Skill.getMinRange(), this.m.Skill.getMaxRange(), false, [], this.onQueryTile, tiles);
 
-		foreach (targetTile in tiles.filter(@(_, _tile)(_skill.onVerifyTarget(myTile, _tile) && targetTile.IsOccupiedByActor))) {
+		foreach (targetTile in tiles.filter(@(_, _tile)(_skill.onVerifyTarget(myTile, _tile) && _tile.IsOccupiedByActor))) {
 			local dir = myTile.getDirectionTo(targetTile);
 			local score = 0;
 			local combinedValue = 0.0;

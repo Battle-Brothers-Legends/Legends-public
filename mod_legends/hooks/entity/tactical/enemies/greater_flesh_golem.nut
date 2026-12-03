@@ -12,6 +12,7 @@
 		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendLacerate);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendTerrifyingVisage);
+			::Legends.Actives.remove(this, ::Legends.Active.Horror);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendPugilist);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendMuscularity);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendGrappler);
