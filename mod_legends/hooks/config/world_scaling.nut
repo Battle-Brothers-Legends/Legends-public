@@ -30,7 +30,7 @@
 
 ::Const.World.Scaling.Goblins.LegendsAmbusherHeavyBowDay <- 60;
 ::Const.World.Scaling.Goblins.LegendDirewolfRiderHarrierDay <- 80;
-::Const.World.Scaling.Goblins.LegendsFighterMeleeSkillIncreaseDay <- 180;
+::Const.World.Scaling.Goblins.LegendsFighterMeleeSkillIncreaseDay <- 100;
 
 ::Const.World.Scaling.Nomads.LegendsManhunterBetterArmorDay <- 18;
 ::Const.World.Scaling.Nomads.LegendsManhunterVeteranBetterArmorDay <- 50;

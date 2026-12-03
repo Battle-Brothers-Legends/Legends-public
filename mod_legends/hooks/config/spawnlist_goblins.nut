@@ -23,8 +23,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 1200,
-					Cost = 40
+					MinR = 800,
+					Cost = 30
 				}
 			]
 		},
@@ -39,45 +39,57 @@
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusher,
 					MinR = 400,
 					Cost = 25
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh,
+					MinR = 600,
+					Cost = 30
 				}
 			]
 		},
 		{
 			Weight = 20,
+			MinR = 800,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinTribeDefender,
-					MinR = 450,
-					Cost = 40
+					Cost = 40,
+					Roll = true
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 600,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinFiend,
-					MinR = 900,
-					Cost = 50
+					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 49,
+			MinR = 300,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinWolfrider,
-					MinR = 800,
-					Cost = 40
+					MinR = 300,
+					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider,
-					MinR = 1000,
+					MinR = 600,
+					Cost = 35
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh,
+					MinR = 800,
 					Cost = 50
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWhiteDirewolfRider,
-					MinR = 1400,
+					MinR = 1000,
 					Cost = 60
 				}
 			]
@@ -91,7 +103,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1400,
+					MinR = 1200,
 					Cost = 50
 				}
 			]
@@ -124,8 +136,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 1200,
-					Cost = 40
+					MinR = 800,
+					Cost = 30
 				}
 			]
 		},
@@ -145,45 +157,57 @@
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusher,
 					MinR = 400,
 					Cost = 25
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh,
+					MinR = 600,
+					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 50,
+			MinR = 800,
+			Weight = 30,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinTribeDefender,
-					MinR = 500,
-					Cost = 40
+					Cost = 40,
+					Roll = true
 				}
 			]
 		},
 		{
-			Weight = 3,
+			Weight = 5,
+			MinR = 600,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinFiend,
-					MinR = 900,
-					Cost = 50
+					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 30,
+			MinR = 300,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinWolfrider,
-					MinR = 800,
-					Cost = 40
+					MinR = 300,
+					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider,
-					MinR = 1000,
+					MinR = 600,
+					Cost = 35
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh,
+					MinR = 800,
 					Cost = 50
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWhiteDirewolfRider,
-					MinR = 1400,
+					MinR = 1000,
 					Cost = 60
 				}
 			]
@@ -216,8 +240,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 1200,
-					Cost = 40
+					MinR = 800,
+					Cost = 30
 				}
 			]
 		},
@@ -232,52 +256,63 @@
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusher,
 					MinR = 400,
 					Cost = 25
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh,
+					MinR = 600,
+					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 25,
+			Weight = 15,
+			MinR = 800,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinTribeDefender,
-					MinR = 500,
 					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 600,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinFiend,
-					MinR = 900,
-					Cost = 50
+					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 25,
+			MinR = 300,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinWolfrider,
-					MinR = 800,
-					Cost = 40
+					MinR = 300,
+					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider,
-					MinR = 1000,
+					MinR = 600,
+					Cost = 35
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh,
+					MinR = 800,
 					Cost = 50
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWhiteDirewolfRider,
-					MinR = 1400,
+					MinR = 1000,
 					Cost = 60
 				}
 			]
 		},
 		{
 			Weight = 3,
-			MinR = 1000,
+			MinR = 500,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinOverseer,
@@ -287,16 +322,16 @@
 		},
 		{
 			Weight = 3,
+			MinR = 900,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					MinR = 1200,
 					Cost = 35
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1600,
-					Cost = 60
+					MinR = 1200,
+					Cost = 50
 				}
 			]
 		}
@@ -328,8 +363,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 1200,
-					Cost = 40
+					MinR = 800,
+					Cost = 30
 				}
 			]
 		},
@@ -344,26 +379,31 @@
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusher,
 					MinR = 400,
 					Cost = 25
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh,
+					MinR = 600,
+					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 25,
+			Weight = 15,
+			MinR = 800,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinTribeDefender,
-					MinR = 500,
 					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 600,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinFiend,
-					MinR = 900,
-					Cost = 50
+					Cost = 40
 				}
 			]
 		},
@@ -373,23 +413,28 @@
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinWolfrider,
 					MinR = 800,
-					Cost = 40
+					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider,
-					MinR = 1000,
+					MinR = 600,
+					Cost = 35
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh,
+					MinR = 800,
 					Cost = 50
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWhiteDirewolfRider,
-					MinR = 1400,
+					MinR = 1000,
 					Cost = 60
 				}
 			]
 		},
 		{
 			Weight = 3,
-			MinR = 1000,
+			MinR = 500,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinOverseer,
@@ -399,15 +444,15 @@
 		},
 		{
 			Weight = 3,
+			MinR = 900,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					MinR = 1200,
 					Cost = 35
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1600,
+					MinR = 1200,
 					Cost = 60
 				}
 			]
@@ -447,8 +492,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 1200,
-					Cost = 40
+					MinR = 800,
+					Cost = 30
 				}
 			]
 		},
@@ -463,52 +508,63 @@
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusher,
 					MinR = 400,
 					Cost = 25
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh,
+					MinR = 600,
+					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 25,
+			Weight = 15,
+			MinR = 800,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinTribeDefender,
-					MinR = 500,
 					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 25,
+			MinR = 600,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinFiend,
-					MinR = 900,
-					Cost = 50
+					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 25,
+			MinR = 300,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinWolfrider,
-					MinR = 800,
-					Cost = 40
+					MinR = 300,
+					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider,
-					MinR = 1000,
+					MinR = 600,
+					Cost = 35
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh,
+					MinR = 800,
 					Cost = 50
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWhiteDirewolfRider,
-					MinR = 1400,
+					MinR = 1000,
 					Cost = 60
 				}
 			]
 		},
 		{
 			Weight = 3,
-			MinR = 1000,
+			MinR = 500,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinOverseer,
@@ -521,13 +577,13 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					MinR = 1200,
+					MinR = 900,
 					Cost = 35
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1600,
-					Cost = 60
+					MinR = 1200,
+					Cost = 50
 				}
 			]
 		}

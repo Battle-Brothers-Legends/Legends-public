@@ -78,23 +78,44 @@
 	FatigueRecoveryRate = 30,
 	DamageTotalMult = 1.1
 };
+
+::Const.Tactical.Actor.LegendAmbusherHigh <- {
+	XP = 250,
+	ActionPoints = 10,
+	Hitpoints = 50,
+	Bravery = 50,
+	Stamina = 100,
+	MeleeSkill = 65,
+	RangedSkill = 85,
+	MeleeDefense = 10,
+	RangedDefense = 20,
+	Initiative = 150,
+	FatigueEffectMult = 1.0,
+	MoraleEffectMult = 1.0,
+	Armor = [
+		20,
+		10
+	],
+	FatigueRecoveryRate = 15
+};
+
 // fighter high
 ::Const.Tactical.Actor.LegendGoblinHarrier <- {
 	XP = 400,
 	ActionPoints = 10,
-	Hitpoints = 80,
-	Bravery = 65,
-	Stamina = 140,
-	MeleeSkill = 90,
+	Hitpoints = 60,
+	Bravery = 55,
+	Stamina = 110,
+	MeleeSkill = 80,
 	RangedSkill = 65,
-	MeleeDefense = 30,
+	MeleeDefense = 20,
 	RangedDefense = 15,
 	Initiative = 150,
 	FatigueEffectMult = 1.0,
 	MoraleEffectMult = 1.0,
 	Armor = [
-		100,
-		50
+		50,
+		20
 	],
 	FatigueRecoveryRate = 20
 };
@@ -143,10 +164,31 @@
 ::Const.Tactical.Actor.LegendGoblinDirewolfRider <- {
 	XP = 250,
 	ActionPoints = 13,
-	Hitpoints = 160,
+	Hitpoints = 140,
 	Bravery = 80,
 	Stamina = 140,
 	MeleeSkill = 75,
+	RangedSkill = 50,
+	MeleeDefense = 25,
+	RangedDefense = 15,
+	Initiative = 150,
+	FatigueEffectMult = 1.0,
+	MoraleEffectMult = 1.0,
+	FatigueRecoveryRate = 20,
+	Armor = [
+		40,
+		20
+	]
+};
+
+// harrier + direwolf rider
+::Const.Tactical.Actor.LegendGoblinDirewolfRiderHigh <- {
+	XP = 300,
+	ActionPoints = 13,
+	Hitpoints = 160,
+	Bravery = 85,
+	Stamina = 140,
+	MeleeSkill = 85,
 	RangedSkill = 50,
 	MeleeDefense = 25,
 	RangedDefense = 15,
@@ -165,18 +207,18 @@
 	XP = 400, // 400 + 600 / 2
 	ActionPoints = 15,
 	Hitpoints = 200,
-	Bravery = 100,
+	Bravery = 90,
 	Stamina = 150,
 	MeleeSkill = 90,
 	RangedSkill = 50,
-	MeleeDefense = 35,
+	MeleeDefense = 30,
 	RangedDefense = 20,
 	Initiative = 160,
 	FatigueEffectMult = 1.0,
 	MoraleEffectMult = 1.0,
 	Armor = [
-		100,
-		50
+		60,
+		30
 	],
 	FatigueRecoveryRate = 20
 };

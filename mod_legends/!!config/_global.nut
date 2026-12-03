@@ -270,9 +270,13 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 	::Const.EntityType.addNew("goblin_harrier_orientation", "Goblin Harrier", "Goblin Harriers", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinFiend <-
 	::Const.EntityType.addNew("goblin_fiend_orientation", "Goblin Fiend", "Goblin Fiends", ::Const.FactionType.Goblins);
+::Const.EntityType.LegendGoblinAmbusherHigh <-
+	::Const.EntityType.addNew("goblin_04_orientation", "Goblin Ambusher", "Goblin Ambushers", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinTribeDefender <-
 	::Const.EntityType.addNew("goblin_tribe_defender_orientation", "Goblin Tribe Defender", "Goblin Tribe Defenders", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinDirewolfRider <-
+	::Const.EntityType.addNew("goblin_direwolf_rider_orientation", "Direwolf Rider", "Direwolf Riders", ::Const.FactionType.Goblins);
+::Const.EntityType.LegendGoblinDirewolfRiderHigh <-
 	::Const.EntityType.addNew("goblin_direwolf_rider_orientation", "Direwolf Rider", "Direwolf Riders", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinWhiteDirewolfRider <-
 	::Const.EntityType.addNew("goblin_white_direwolf_rider_orientation", "White Direwolf Rider", "White Direwolf Riders", ::Const.FactionType.Goblins);

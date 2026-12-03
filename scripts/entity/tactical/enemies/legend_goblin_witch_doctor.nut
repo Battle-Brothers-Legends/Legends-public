@@ -1,7 +1,6 @@
 this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin", {
 	m = {},
-	function create()
-	{
+	function create() {
 		this.m.Type = ::Const.EntityType.LegendGoblinWitchDoctor;
 		this.m.XP = ::Const.Tactical.Actor.LegendGoblinWitchDoctor.XP;
 		this.goblin.create();
@@ -13,8 +12,7 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 			this.m.OnDeathLootTable.push([5, "scripts/items/misc/legend_ancient_scroll_item"]);
 	}
 
-	function onInit()
-	{
+	function onInit() {
 		this.goblin.onInit();
 		local b = this.m.BaseProperties;
 		b.setValues(::Const.Tactical.Actor.LegendGoblinWitchDoctor);
@@ -33,26 +31,21 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 		::Legends.Actives.grant(this, ::Legends.Active.Insects);
 		::Legends.Actives.grant(this, ::Legends.Active.Root);
 		::Legends.Actives.grant(this, ::Legends.Active.GrantNightVision);
-		if(::Legends.isLegendaryDifficulty())
-		{
+		if(::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 	}
 
-	function onDeath( _killer, _skill, _tile, _fatalityType )
-	{
-		if (!::Tactical.State.isScenarioMode() && _killer != null && _killer.isPlayerControlled())
-		{
+	function onDeath( _killer, _skill, _tile, _fatalityType ) {
+		if (!::Tactical.State.isScenarioMode() && _killer != null && _killer.isPlayerControlled()) {
 			this.updateAchievement("Wildgrowth", 1, 1);
 		}
 
 		this.goblin.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
 
-	function assignRandomEquipment()
-	{
+	function assignRandomEquipment() {
 		local r;
 		this.m.Items.equip(this.new("scripts/items/weapons/greenskins/goblin_staff"));
 		local item = ::Legends.Items.pickArmor([
@@ -65,8 +58,7 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 		this.m.Items.equip(item);
 	}
 
-	function makeMiniboss()
-	{
+	function makeMiniboss() {
 		if (!this.actor.makeMiniboss())
 		{
 			return false;

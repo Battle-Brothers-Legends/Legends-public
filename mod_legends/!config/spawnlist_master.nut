@@ -42,11 +42,22 @@
 	Script = "scripts/entity/tactical/enemies/legend_orc_behemoth"
 };
 
+::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh <- {
+	ID = ::Const.EntityType.LegendGoblinAmbusherHigh,
+	Variant = 1,
+	Strength = 30,
+	Cost = 30,
+	Row = 0,
+	Script = "scripts/entity/tactical/enemies/legend_goblin_ambusher_high",
+	NameList = ::Const.Strings.GoblinNames,
+	TitleList = ::Const.Strings.GoblinTitles
+};
+
 ::Const.World.Spawn.Troops.LegendGoblinHarrier <- {
 	ID = ::Const.EntityType.LegendGoblinHarrier,
 	Variant = 1,
-	Strength = 40,
-	Cost = 40,
+	Strength = 30,
+	Cost = 30,
 	Row = 0,
 	Script = "scripts/entity/tactical/enemies/legend_goblin_harrier",
 	NameList = ::Const.Strings.GoblinNames,
@@ -67,10 +78,21 @@
 ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider <- {
 	ID = ::Const.EntityType.LegendGoblinDirewolfRider,
 	Variant = 1,
+	Strength = 35,
+	Cost = 35,
+	Row = 1,
+	Script = "scripts/entity/tactical/enemies/legend_goblin_direwolf_rider",
+	NameList = ::Const.Strings.GoblinNames,
+	TitleList = ::Const.Strings.GoblinTitles
+};
+
+::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh <- {
+	ID = ::Const.EntityType.LegendGoblinDirewolfRiderHigh,
+	Variant = 1,
 	Strength = 50,
 	Cost = 50,
 	Row = 1,
-	Script = "scripts/entity/tactical/enemies/legend_goblin_direwolf_rider",
+	Script = "scripts/entity/tactical/enemies/legend_goblin_direwolf_rider_high",
 	NameList = ::Const.Strings.GoblinNames,
 	TitleList = ::Const.Strings.GoblinTitles
 };
@@ -934,8 +956,8 @@
 ::Const.World.Spawn.Troops.LegendGoblinFiend <- {
 	ID = ::Const.EntityType.LegendGoblinFiend,
 	Variant = 2,
-	Strength = 50,
-	Cost = 50,
+	Strength = 40,
+	Cost = 40,
 	Row = -1,
 	NameList = ::Const.Strings.GoblinNames,
 	TitleList = ::Const.Strings.GoblinTitles,
