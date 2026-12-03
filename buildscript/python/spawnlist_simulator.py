@@ -233,10 +233,14 @@ class App(tk.Tk):
 
 			for resource in resources:
 				totals = Counter()
-				for _ in range(runs):
+				maxes = Counter()
+				for i in range(runs):
 					party = TroopFactory.buildDynamicTroopList(template, resource)
+					# uncomment below for detailed party composition
+					# chunks.append(f"party (res={resource}, pass={i}): " + json.dumps({item.type: item.num for item in party}, indent=2))
 					for item in party:
 						totals[item.type] += item.num
+						maxes[item.type] = max(maxes[item.type], item.num)
 
 					completed += 1
 					if completed % step == 0 or completed == len(resources) * runs:
@@ -244,6 +248,8 @@ class App(tk.Tk):
 
 				avg_party = {troop_type: round(total / runs, 2) for troop_type, total in totals.items()}
 				chunks.append(f"party (res={resource}): " + json.dumps(avg_party, indent=2))
+				max_party = {troop_type: total for troop_type, total in maxes.items()}
+				chunks.append(f"max (res={resource}): " + json.dumps(max_party, indent=2))
 
 			self._ui_queue.put(("done", "\n\n".join(chunks) + "\n\n"))
 		except Exception as exc:
