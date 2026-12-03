@@ -208,7 +208,7 @@
 - `Anchor` - moved to Slings from Bow to replace `Lookout`
 - `Poisoner` - renamed from `Poison Mastery`, moved to tier 5, now increases the number of attacks on poison coats, active removed
 - `Chain Lightning` - reworked graphical effects, executes faster, is now inversely affected by height difference, doesn't get blocked by cover anymore
-- `Sword Mastery` - riposte dual wielding bonus now works with all weapons, instead of granting 5% additional hitchance with swords will now grant 5 block for each sword equipped, 15 for 2h swords
+- `Sword Mastery` - riposte dual wielding bonus now works with all weapons, instead of granting 5% additional hitchance with swords will now grant 3 block for each sword equipped, 8 for 2h swords
 - `Horrify` - moved to tier 3 (illusionist)
 - `Stun` - moved to tier 6 (illusionist)
 - `Shields Up!` - moved to tier 5 (commander)

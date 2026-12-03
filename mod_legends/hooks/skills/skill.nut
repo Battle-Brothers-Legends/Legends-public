@@ -1626,8 +1626,8 @@
 		hitInfo.InjuryThresholdMult = _info.Properties.ThresholdToInflictInjuryMult;
 		hitInfo.Tile = _info.TargetEntity.getTile();
 		_info.Container.onBeforeTargetHit(_info.Skill, _info.TargetEntity, hitInfo);
-
-		local blockValue = ::Math.floor(_info.TargetEntity.getBlock() * (1.0 - this.m.BlockBypass));
+		local defenderProperties = _info.TargetEntity.getSkills().buildPropertiesForDefense(_info.User, this); // allows to easily affect this in skills using #onBeingAttacked
+		local blockValue = ::Math.floor(defenderProperties.getBlock() * (1.0 - this.m.BlockBypass));
 
 		// an attack whose damage all ignores armor can pierce through Block as well, the more Block the target has the less likely
 		if (blockValue > 0 && hitInfo.DamageDirect >= 1.0 && !("Shield" in _info)) {

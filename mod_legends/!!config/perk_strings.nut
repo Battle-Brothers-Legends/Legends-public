@@ -309,7 +309,7 @@ For some - a staff is something to lean on, for others - something to trust thei
 [color=%passive%][u]Passive:[/u][/color]
 • Gain [color=%positive%]+16[/color] Melee Skill and [color=%positive%]+16[/color] Defense while wielding a staff or a magic staff.
 
-• A weapon in either hand grants [color=%positive%]+3[/color] Block, Dual Wielding will grant [color=%positive%]+6[/color] Block or [color=%positive%]+10[/color] if it is two-handed against melee attacks.
+• A weapon in either hand grants [color=%positive%]+3[/color] Block, Dual Wielding will grant [color=%positive%]+6[/color] Block or [color=%positive%]+8[/color] if it is two-handed against melee attacks.
 
 • When wielding slingstaves, musical instruments and other hybrid staves the bonus is only [color=%positive%]+8[/color].
 ";

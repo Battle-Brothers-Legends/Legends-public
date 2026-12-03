@@ -12,10 +12,10 @@
 		local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
 		local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
 		if (mh != null && mh.isWeaponType(::Const.Items.WeaponType.Sword)) {
-			_properties.Block += mh.isItemType(::Const.Items.ItemType.TwoHanded) ? 15 : 5;
+			_properties.Block += mh.isItemType(::Const.Items.ItemType.TwoHanded) ? 8 : 3;
 		}
 		if (oh != null && ::isKindOf(oh, "weapon") && oh.isWeaponType(::Const.Items.WeaponType.Sword)) {
-			_properties.Block += 5;
+			_properties.Block += 3;
 		}
 	}
 });
