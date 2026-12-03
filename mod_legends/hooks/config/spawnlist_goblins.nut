@@ -96,6 +96,7 @@
 		},
 		{
 			Weight = 3,
+			MinR = 900,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
@@ -574,6 +575,7 @@
 		},
 		{
 			Weight = 3,
+			MinR = 900,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
