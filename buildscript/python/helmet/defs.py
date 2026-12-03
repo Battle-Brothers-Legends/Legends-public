@@ -164,7 +164,7 @@ class Defs:
  "desc" :  "A rigid plate of shaped steel designed to guard the neck and the lower face.",
   "adesc" : "Includes a rigid steel neck guard."
  },
-{"name" : "southern_chain_hood"                     , "layer" : "hood", "min" : 1, "max" : 3, "base" : True, "value" : 260, "con" : 75, "stam" : -4, "vis" : 0, "hair" : "false", "beard" : "true", "impactSound" : "chain", "invSound" : "chain",
+{"name" : "southern_chain_hood"                     , "layer" : "hood", "min" : 1, "max" : 3, "base" : True, "value" : 260, "con" : 75, "stam" : -4, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "chain", "invSound" : "chain",
  "title" :  "Southern Mail Hood",
  "desc" :  "A mail hood of southern design with a reinforced circular face opening.",
   "adesc" : "Includes a southern mail hood."
