@@ -1,6 +1,7 @@
 this.legend_mummy_shield <- this.inherit("scripts/items/shields/shield", {
 	m = {
-		PrimaryOffhandAttack = null
+		PrimaryOffhandAttack = null,
+		Bonus = 5
 	},
 
 	function create() {
@@ -39,23 +40,45 @@ this.legend_mummy_shield <- this.inherit("scripts/items/shields/shield", {
 
 	function getTooltip() {
 		local tooltip = this.shield.getTooltip();
-		tooltip.push({
-			id = 11,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Gain [color=%positive%]5%[/color] of Initiative as Melee Defense, Ranged Defense and Block"
-		});
+		local actor = this.getContainer() != null ? this.getContainer().getActor() : ("State" in ::World && ::World.State != null && ::World.State.isInCharacterScreen() ? ::World.State.m.CharacterScreen.getSelectedActor() : null);
+		local bonus = actor != null ? this.getBonus(actor) : null;
+		tooltip.extend([
+			{
+				id = 11,
+				type = "text",
+				icon = "ui/icons/melee_defense.png",
+				text = "Gain [color=%positive%]5% (" + (bonus != null ? bonus : 0) + ")[/color] of Initiative as Melee Defense"
+			},
+			{
+				id = 12,
+				type = "text",
+				icon = "ui/icons/ranged_defense.png",
+				text = "Gain [color=%positive%]2.5% (" + (bonus != null ? ::Math.round(bonus / 2) : 0) + ")[/color] of Initiative as Ranged Defense"
+			},
+			{
+				id = 13,
+				type = "text",
+				icon = "ui/icons/block.png",
+				text = "Gain [color=%positive%]5% (" + (bonus != null ? bonus : 0) + ")[/color] of Initiative as Block"
+			}
+		]);
 		return tooltip;
+	}
+
+	function getBonus(_actor) {
+		return ::Math.round(this.getContainer().getActor().getInitiative() * 0.01 * this.m.Bonus);
+	}
+
+	function onUpdateProperties(_properties) {
+		this.shield.onUpdateProperties(_properties);
+		local bonus = this.getBonus(this.getContainer().getActor());
+		_properties.MeleeDefense += bonus;
+		_properties.RangedDefense += ::Math.round(bonus / 2);
+		_properties.Block += bonus;
 	}
 
 	function onEquip() {
 		this.shield.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBucklerBash);
-		::Legends.Effects.grant(this.getContainer().getActor(), ::Legends.Effect.LegendBucklerDefense);
-	}
-
-	function onUnequip() {
-		this.shield.onUnequip();
-		::Legends.Effects.remove(this.getContainer().getActor(), ::Legends.Effect.LegendBucklerDefense);
 	}
 });

@@ -82,7 +82,7 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 			local bonus = _properties.IsSpecializedInShields ? 15 : 0;
 			_properties.MeleeSkill += this.addHitChanceBonus(bonus);
 			if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash)) {
-				_properties.DamageArmorMult = 1.0
+				_properties.DamageArmorMult = 1.0;
 				_properties.DamageDirectAdd += 0.1;
 				_properties.DamageTotalMult *= 1.25;
 			}
