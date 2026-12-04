@@ -35,7 +35,7 @@
 */
 ::Legends.Array.shuffleWeighted <- function (_array) {
 	local scored = [];
-	foreach (pair in _array.filter(@(_, _entry) entry[0] > 0)) {
+	foreach (pair in _array.filter(@(_, _entry) _entry[0] > 0)) {
 		local rng = ::Math.rand(1, 32767).tofloat() / 32767.0;
 		local key = ::Math.pow(rng, 1.0 / pair[0].tofloat());
 		scored.push([key, pair[1]]);
