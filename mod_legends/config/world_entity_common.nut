@@ -263,10 +263,9 @@
 		if (typeof(_t.Roll) == "function") {
 			return !_t.Roll(_number);
 		} else {
-			local chance = 1.0 / (1.0 + ::Math.pow(_number, 0.5)) * 100;
+			local chance = 100.0 / (1.0 + ::Math.pow(_number, 0.5));
 			return ::Math.rand(1, 100) > chance;
 		}
-		return false;
 	}
 
 	local candidates = [];
@@ -303,39 +302,34 @@
 		if ("Type" in troop) {
 			local key = troop.Type.Script;
 			if (!(key in _map)) {
-				_map[key] <- {
-					Type = troop.Type,
-					Num = 0
-				}
+				_map[key] <- { Type = troop.Type, Num = 0 }
 			}
 
 			if ("Roll" in troop && fails_roll(troop, _map[key].Num)) {
 				continue;
 			}
 
-			_credits -= troop.Cost;
-			_map[key].Num += 1;
+			local count = 1; // if defined in Fixed, implicit MinCount should be 1
+			if ("MinCount" in troop) {
+				count = troop.MinCount;
+			}
+
+			_credits -= troop.Cost * count;
+			_map[key].Num += count;
 
 			if ("MaxCount" in troop) {
-				for (local i = 1; i < troop.MaxCount; i++) {
-					if (_credits < 0) {
-						break;
+				for (local i = count; i < troop.MaxCount; i++) {
+					if (_credits < 0) break;
+					local weight = 100;
+					if ("Weight" in troop) {
+						weight = get_value(troop.Weight, _scale)
 					}
-
-					if (::Math.rand(0, 100) < get_value(troop.Weight, _scale)) {
+					if (::Math.rand(0, 99) < weight) {
 						_credits -= troop.Cost;
-						local key = troop.Type.Script;
-						if (!(key in _map)) {
-							_map[key] <- {
-								Type = troop.Type,
-								Num = 0
-							}
-						}
 						_map[key].Num += 1;
 					}
 				}
 			}
-
 		}
 
 

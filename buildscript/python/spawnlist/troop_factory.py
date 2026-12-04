@@ -117,15 +117,21 @@ class TroopFactory:
 				if troop.roll and fails_roll(troop, _map[str(key)].num):
 					continue
 
-				credits -= troop.cost
-				_map[str(key)].num += 1
+				count = 1
+				if troop.min_count:
+					count = troop.min_count
+
+				credits -= troop.cost * count
+				_map[str(key)].num += count
 
 				if troop.max_count:
-					for i in range(1, troop.max_count):
+					for i in range(count, troop.max_count):
 						if credits <= 0:
 							break
-
-						if random.randint(0, 100) < troop.weight:
+						weight = 100
+						if troop.weight:
+							weight = troop.weight
+						if random.randint(0, 99) < weight:
 							credits -= troop.cost
 							_map[str(key)].num += 1
 
