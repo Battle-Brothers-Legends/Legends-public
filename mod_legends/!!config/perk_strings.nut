@@ -641,7 +641,7 @@ It's a bird!.. it's a plane!.. it's me!
 Never put all your eggs in one basket.
 
 [color=%passive%][u]Passive:[/u][/color]
-• All incoming damage to your Armor and Hitpoints is reduced by [color=%negative%]30%[/color], when the combined weight of head and body armor is between 25 and 35.
+• All incoming damage to your Armor and Hitpoints is reduced by [color=%negative%]30%[/color], when the combined weight of head and body armor is between 20 and 40.
 
 • Outside this range, the bonus drops exponentially.
 

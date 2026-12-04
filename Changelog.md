@@ -175,7 +175,8 @@
 > increases hitchance by 10% each time an enemy misses you
 
 ### Perk Changes
-- `Deflection` is now in the polearm tree and grants 3 Block when armed with a weapon
+- `Lithe` - now has ranged between 20 and 40
+- `Deflection` - is now in the polearm tree and grants 3 Block when armed with a weapon
 - `Staff Spins` - will now also do a follow up attack with a staff against adjacent targets
 - `Magic Staff Mastery` - now also lowers the cost of `Draining Touch`, `Insect Swarm`, `Levitate`, `Miasma`, `Paralyze`, `Rust`, `Scry`, `Slumber`, `Stupefy`, `Summon Storm`, `Terrifying Visage` and `Wither`
 > also increases the maximum range of every spell it covers by 1, not only `Magic Missile`
