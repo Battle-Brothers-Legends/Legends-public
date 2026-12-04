@@ -22,12 +22,12 @@ foreach (k, v in ::Const.World.Spawn) {
 //	::logInfo("Calculating costs for " + k);
 	foreach (i, _t in v.Troops) {
 		// guard edge cases that could lead to empty rolls
-		if (!("MinR" in _t) && ::Legends.Array.all(_t.Types, @(t) "MinR" in t)) {
-			_t.MinR <- _t.Types.reduce(@(p, c) ::Math.min(p, c))
-		}
-		if (!("MaxR" in _t) && ::Legends.Array.all(_t.Types, @(t) "MaxR" in t)) {
-			_t.MaxR <- _t.Types.reduce(@(p, c) ::Math.max(p, c))
-		}
+//		if (!("MinR" in _t) && ::Legends.Array.all(_t.Types, @(t) "MinR" in t)) {
+//			_t.MinR <- _t.Types.reduce(@(p, c) ::Math.min(p, c))
+//		}
+//		if (!("MaxR" in _t) && ::Legends.Array.all(_t.Types, @(t) "MaxR" in t)) {
+//			_t.MaxR <- _t.Types.reduce(@(p, c) ::Math.max(p, c))
+//		}
 
 		local costMap = {};
 		foreach (tt in _t.Types) {
