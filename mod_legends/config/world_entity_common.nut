@@ -284,18 +284,10 @@
 			continue;
 		}
 		totalWeight += w;
-		candidates.push(t);
+		candidates.push([w, t]);
 	}
 
-	local r = ::Math.rand(1, totalWeight);
-	foreach (t in candidates) {
-		r = r - get_value(t.Weight, _scale);
-		if (r > 0) {
-			continue;
-		}
-		T.push(t);
-		break;
-	}
+	T.extend(::Legends.Array.shuffleWeighted(candidates));
 
 	foreach (troop in T) {
 		// this handles Fixed type of arrays
@@ -383,10 +375,11 @@
 
 			local key = troop_type.Type.Script;
 			if (!(key in _map)) {
-				_map[key] <- {
-					Type = troop_type.Type,
-					Num = 0
-				}
+				_map[key] <- { Type = troop.Type, Num = 0 }
+			}
+
+			if ("MaxCount" in troop_type && _map[key].Num >= get_value(troop.MaxCount)) {
+				continue;
 			}
 
 			if ("Roll" in troop) {
@@ -405,7 +398,7 @@
 			if ("Guards" in troop_type) {
 				_credits = ::Const.World.Common.dynamicSelectTroop(troop_type.Guards, _resources, _scale, _map, _credits);
 			}
-			break;
+			return _credits;
 		}
 	}
 	return _credits;

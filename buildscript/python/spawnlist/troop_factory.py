@@ -52,6 +52,18 @@ class SpawnedTroop:
 
 class TroopFactory:
 	@classmethod
+	def sort_random_weight(cls, pairs) -> list:
+		scored = []
+		for weight, item in pairs:
+			if weight is None or weight <= 0:
+				continue
+			u = random.random()
+			key = u ** (1.0 / weight)
+			scored.append((key, item))
+		scored.sort(key=lambda entry: entry[0], reverse=True)
+		return [item for _, item in scored]
+
+	@classmethod
 	def get_credits(cls, template: SpawnList, resources):
 		credits = resources
 		if template.min_r:
@@ -82,7 +94,7 @@ class TroopFactory:
 			chance = 1.0 / (1.0 + (number * 0.5)) * 100
 			return random.randint(1, 100) > chance
 
-		candidates:list[Troop] = []
+		candidates:list[tuple[int, Troop]] = []
 		T:list[Troop] = []
 		total_weight = 0
 
@@ -98,15 +110,9 @@ class TroopFactory:
 				continue
 
 			total_weight += t.weight
-			candidates.append(t)
+			candidates.append((t.weight, t))
 
-		r = random.randint(1, max(1, total_weight))
-		for t in candidates:
-			r = r - t.weight
-			if r > 0:
-				continue
-			T.append(t)
-			break
+		T.extend(cls.sort_random_weight(candidates))
 
 		for troop in T:
 			if isinstance(troop, FixedTroop):
@@ -161,6 +167,9 @@ class TroopFactory:
 				if key not in _map:
 					_map[str(key)] = SpawnedTroop(troop_type.type, 0)
 
+				if troop_type.max_count and _map[str(key)].num >= troop_type.max_count:
+					continue
+
 				if hasattr(troop, 'roll') and troop.roll:
 					if fails_roll(troop, _map[str(key)].num):
 						continue
@@ -170,7 +179,7 @@ class TroopFactory:
 				# print("picked", troop_type.type, "with cost:", troop_type.cost)
 				credits -= troop_type.cost
 				_map[str(key)].num += 1
-				break
+				return credits
 		return credits
 
 	@classmethod

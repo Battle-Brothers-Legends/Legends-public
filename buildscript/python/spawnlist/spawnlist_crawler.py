@@ -28,6 +28,7 @@ class TroopType:
 	type: Optional[str] = None
 	max_r: Optional[int] = None
 	min_r: Optional[int] = None
+	max_count: Optional[int] = None
 	cost: Optional[int] = None
 	roll: Optional[bool] = False
 
@@ -238,6 +239,12 @@ class SpawnListCrawler(Crawler[list[SpawnList]]):
 					troop = replace(troop, min_r=real_value)
 				else:
 					print("non int MinR detected", const, value)
+
+			if value := AstUtils.find_first(table, BasicTableSlot, cls.filter("MaxCount", table)):
+				if (real_value := cls.parse_int(value.expr)) is not None:
+					troop = replace(troop, max_count=real_value)
+				else:
+					print("non int MaxCount detected", const, value)
 
 			if value := AstUtils.find_first(table, BasicTableSlot, cls.filter("Roll", table)):
 				if (real_value := cls.parse_bool(value.expr)) is not None:
