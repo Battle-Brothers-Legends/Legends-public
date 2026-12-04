@@ -1,6 +1,7 @@
 ::mods_hookExactClass("skills/effects/berserker_rage_effect", function (o) {
 	o.m.IsBerserker <- false;
 	o.m.Stacks <- 0;
+	o.m.ScreamChance <- 25;
 
 	o.getDescription = function () {
 		return "The scent of blood and carnage drives this character into a primal frenzy. The rage demands constant slaughter to maintain. Every blow sustained, strike delivered, and life claimed fuels the growing bloodlust, drastically enhancing combat prowess.";
@@ -42,12 +43,12 @@
 		;
 	}
 
-	o.addRage <- function (_r) {
+	o.addRage <- function (_r, _scream = false) {
 		this.m.Stacks += _r;
 		local actor = this.getContainer().getActor();
 
 		if (!actor.isHiddenToPlayer()) {
-			if (this.m.SoundOnUse.len() != 0 && ::Time.getVirtualTimeF() - this.m.LastRageSoundTime > 5.0) {
+			if ((_scream || ::Math.rand(1, 100) < this.m.ScreamChance) && this.m.SoundOnUse.len() != 0 && ::Time.getVirtualTimeF() - this.m.LastRageSoundTime > 5.0) {
 				this.m.LastRageSoundTime = ::Time.getVirtualTimeF();
 				::Sound.play(this.m.SoundOnUse[::Math.rand(0, this.m.SoundOnUse.len() - 1)], ::Const.Sound.Volume.RacialEffect * (::Math.rand(75, 100) * 0.01), actor.getPos(), ::Math.rand(75, 100) * 0.01);
 			}
