@@ -148,6 +148,7 @@
 
 ### Vala:
 - can no longer roll ranged skill stars
+- Vala's Warden will ignore charmed brothers in target acquisition
 
 ### Ranger
 - renamed to warden

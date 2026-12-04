@@ -7,63 +7,39 @@ this.legend_vala_warden_ai_melee_attack <- this.inherit("scripts/ai/tactical/beh
 		Skill = null,
 		Hitchance = 0
 	},
-	function create()
-	{
+
+	function create() {
 		this.m.ID = ::Const.AI.Behavior.ID.AttackDefault;
 		this.m.Order = ::Const.AI.Behavior.Order.AttackDefault;
 		this.behavior.create();
 	}
 
-	function onEvaluate( _entity )
-	{
+	function onEvaluate(_entity) {
 		this.m.TargetTile = null;
 		this.m.Skill = null;
 		local score = this.getProperties().BehaviorMult[this.m.ID];
 
-		if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP)
-		{
-			return ::Const.AI.Behavior.Score.Zero;
-		}
-
-		if (_entity.getMoraleState() == ::Const.MoraleState.Fleeing)
-		{
-			return ::Const.AI.Behavior.Score.Zero;
-		}
-
-		if (!this.getAgent().hasVisibleOpponent())
-		{
+		if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP || _entity.getMoraleState() == ::Const.MoraleState.Fleeing || !this.getAgent().hasVisibleOpponent()) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
 		this.m.Skill = this.selectSkill(this.m.PossibleSkills);
 
-		if (this.m.Skill == null)
-		{
+		if (this.m.Skill == null) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
-		score = score * this.getFatigueScoreMult(this.m.Skill);
+		score *= this.getFatigueScoreMult(this.m.Skill);
 		local myTile = _entity.getTile();
 		local targets = this.queryTargetsInMeleeRange(this.m.Skill.getMinRange(), this.m.Skill.getMaxRange() + (this.m.Skill.isRanged() ? myTile.Level : 0), this.m.Skill.getMaxLevelDifference());
 
-		if (targets.len() == 0)
-		{
+		if (targets.len() == 0) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
-		local bestTarget;
+		local bestTarget = (this.m.Skill.isRanged() ? this.queryBestRangedTarget(_entity, this.m.Skill, targets) : this.queryBestMeleeTarget(_entity, this.m.Skill, targets));
 
-		if (this.m.Skill.isRanged())
-		{
-			bestTarget = this.queryBestRangedTarget(_entity, this.m.Skill, targets);
-		}
-		else
-		{
-			bestTarget = this.queryBestMeleeTarget(_entity, this.m.Skill, targets);
-		}
-
-		if (bestTarget.Target == null)
-		{
+		if (bestTarget.Target == null) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
@@ -71,35 +47,27 @@ this.legend_vala_warden_ai_melee_attack <- this.inherit("scripts/ai/tactical/beh
 		return ::Const.AI.Behavior.Score.Attack * bestTarget.Score * score;
 	}
 
-	function onExecute( _entity )
-	{
-		if (this.m.IsFirstExecuted)
-		{
+	function onExecute(_entity) {
+		if (this.m.IsFirstExecuted) {
 			this.getAgent().adjustCameraToTarget(this.m.TargetTile);
 			this.m.IsFirstExecuted = false;
 			return false;
 		}
 
-		if (this.m.TargetTile != null && this.m.TargetTile.IsOccupiedByActor)
-		{
-			if (::Const.AI.VerboseMode)
-			{
+		if (this.m.TargetTile != null && this.m.TargetTile.IsOccupiedByActor) {
+			if (::Const.AI.VerboseMode) {
 				this.logInfo("* " + _entity.getName() + ": Using " + this.m.Skill.getName() + " against " + this.m.TargetTile.getEntity().getName() + "!");
 			}
 
 			local dist = _entity.getTile().getDistanceTo(this.m.TargetTile);
 			this.m.Skill.use(this.m.TargetTile);
 
-			if (_entity.isAlive() && (!_entity.isHiddenToPlayer() || this.m.TargetTile.IsVisibleForPlayer))
-			{
+			if (_entity.isAlive() && (!_entity.isHiddenToPlayer() || this.m.TargetTile.IsVisibleForPlayer)) {
 				this.getAgent().declareAction();
 
-				if (dist > 1 && this.m.Skill.isShowingProjectile())
-				{
+				if (dist > 1 && this.m.Skill.isShowingProjectile()) {
 					this.getAgent().declareEvaluationDelay(750);
-				}
-				else if (this.m.Skill.getDelay() != 0)
-				{
+				} else if (this.m.Skill.getDelay() != 0) {
 					this.getAgent().declareEvaluationDelay(this.m.Skill.getDelay());
 				}
 			}
@@ -108,6 +76,24 @@ this.legend_vala_warden_ai_melee_attack <- this.inherit("scripts/ai/tactical/beh
 		}
 
 		return true;
+	}
+
+	function queryBestMeleeTarget(_entity, _skill, _targets) {
+		// do not attack charmed bros
+		_targets = _targets.filter(function (_, _target) {
+			local charmed = [::Legends.Effects.get(_target, ::Legends.Effect.Charmed), ::Legends.Effects.get(_target, ::Legends.Effect.LegendInfatuated)];
+			return (charmed.filter(@(_, _charm)(_charm != null && _charm.m.OriginalFaction == ::Const.Faction.Player)).len() == 0);
+		});
+		this.behavior.queryBestMeleeTarget(_entity, _skill, _targets);
+	}
+
+	function queryBestRangedTarget(_entity, _skill, _targets, _maxRange = 0) {
+		// do not attack charmed bros
+		_targets = _targets.filter(function (_, _target) {
+			local charmed = [::Legends.Effects.get(_target, ::Legends.Effect.Charmed), ::Legends.Effects.get(_target, ::Legends.Effect.LegendInfatuated)];
+			return (charmed.filter(@(_, _charm)(_charm != null && _charm.m.OriginalFaction == ::Const.Faction.Player)).len() == 0);
+		});
+		this.behavior.queryBestRangedTarget(_entity, _skill, _targets, _maxRange);
 	}
 
 });
