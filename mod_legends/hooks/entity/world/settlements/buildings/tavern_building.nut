@@ -245,7 +245,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer())	{
+					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer() || s.m.IsContractOnly)	{
 						continue;
 					}
 
@@ -269,7 +269,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty()) {
+					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly) {
 						continue;
 					}
 

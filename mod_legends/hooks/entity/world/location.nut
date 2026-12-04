@@ -1,4 +1,6 @@
 ::mods_hookExactClass("entity/world/location", function (o) {
+	o.m.IsContractOnly <- false;
+
 	o.isShowingDefenders = function () {
 		return this.m.IsShowingDefenders || ::World.Assets.getOrigin().getID() == "scenario.rangers" || ::World.Assets.getOrigin().getID() == "scenario.legends_rangers";
 	}
