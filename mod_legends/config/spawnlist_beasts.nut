@@ -131,27 +131,31 @@
 			]
 		},
 		{
-			Weight = 5,
+			Weight = 10,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.OrcYoungLOW,
-					Cost = 35
+					Cost = 13
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.OrcYoung,
-					Cost = 40
+					MinR = 160,
+					Cost = 16
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.OrcWarriorLOW,
-					Cost = 50
+					MinR = 200,
+					Cost = 30
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.OrcWarrior,
-					Cost = 60
+					MinR = 400,
+					Cost = 40
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcElite,
-					Cost = 85
+					MinR = 800,
+					Cost = 50
 				}
 			]
 		},
