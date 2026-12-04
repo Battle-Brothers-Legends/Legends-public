@@ -61,7 +61,7 @@
 
 		local settlement = this.pickWeightedRandom(settlements);
 		settlement.setLastSpawnTimeToNow();
-		local difficulty = ::Math.max(settlement.getResources() * 0.75, ::Math.rand(60, 100) * ::Const.World.Scaling.getDistanceScaling(this, settlement.getTile(), true) * this.getReputationToDifficultyLightMult());
+		local difficulty = ::Math.max(settlement.getResources() * 0.75, ::Math.rand(60, 100) * ::Const.World.Scaling.getDistanceScaling(settlement.getTile(), true) * this.getReputationToDifficultyLightMult());
 		local party = this.getFaction().spawnEntity(settlement.getTile(), "Undead", false, settlement.getRoamerSpawnList(), difficulty);
 		party.getSprite("banner").setBrush(settlement.getBanner());
 		party.setDescription("Something seems wrong.");

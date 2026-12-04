@@ -72,7 +72,7 @@
 
 		local settlement = this.pickWeightedRandom(settlements);
 		settlement.setLastSpawnTimeToNow();
-		local difficulty = ::Math.rand(75, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(this, settlement.getTile(), true) * (::World.FactionManager.isCivilWar() ? (::Legends.isLegendaryDifficulty() ? 1.2 : 1.1) : 1.0);
+		local difficulty = ::Math.rand(75, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(settlement.getTile(), true) * (::World.FactionManager.isCivilWar() ? (::Legends.isLegendaryDifficulty() ? 1.2 : 1.1) : 1.0);
 		local party = this.getFaction().spawnEntity(settlement.getTile(), "Brigands", false, ::Const.World.Spawn.BanditRaiders, difficulty);
 		party.getSprite("banner").setBrush(settlement.getBanner());
 		party.setDescription("A rough and tough band of brigands preying on the weak.");

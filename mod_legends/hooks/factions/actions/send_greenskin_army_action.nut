@@ -80,7 +80,7 @@
 		}
 
 		local nearestOrcs = this.getNearestLocationTo(origin, ::World.FactionManager.getFactionOfType(::Const.FactionType.Orcs).getSettlements());
-		local difficulty = ::Math.rand(80, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(this, best_settlement.getTile(), true);
+		local difficulty = ::Math.rand(80, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(best_settlement.getTile(), true);
 		local party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Orcs).spawnEntity(myTile, "Greenskin Horde", false, ::Const.World.Spawn.GreenskinHorde, difficulty);
 		party.getSprite("banner").setBrush(nearestOrcs.getBanner());
 		party.setDescription("A horde of greenskins marching to war.");
