@@ -11,11 +11,15 @@
 			text = "[color=%negative%]-30%[/color] Block"
 		});
 		return this.injury.addTooltipHint(_tooltip);
-	}	
+	}
 
 	local onUpdate = o.onUpdate;
-	o.onUpdate = function(_properties) {
+	o.onUpdate = function (_properties) {
 		onUpdate(_properties);
+
+		if (!_properties.IsAffectedByInjuries || this.m.IsFresh && !_properties.IsAffectedByFreshInjuries) {
+			return;
+		}
 		_properties.BlockMult *= 0.7;
 	}
 });
