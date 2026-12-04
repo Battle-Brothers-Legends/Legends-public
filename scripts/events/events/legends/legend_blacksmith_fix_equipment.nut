@@ -11,6 +11,7 @@ this.legend_blacksmith_fix_equipment <- this.inherit("scripts/events/event", {
 			Text = "[img]gfx/ui/events/event_82.png[/img]While setting up for a camp %blacksmith% takes you aside, the staunch musclebound man looking unusually concerned.%SPEECH_ON%Sir, this equipment of ours is in really bad shape! It\'s a disgrace to be seen fighting in this. It is high time we bring it back to working condition!%SPEECH_OFF% The brute of a man rolls up his sleeves and swings around his hammer, seemingly eager to spend a whole night working his anvil.",
 			Image = "",
 			List = [],
+			Characters = [],
 			Options = [{
 				Text = "Do what you think is best...",
 				getResult = @(_event) ::Math.rand(1, 100) <= 70 ? "Good" : "Bad"
