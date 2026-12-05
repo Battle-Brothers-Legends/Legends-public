@@ -1,11 +1,10 @@
 this.legend_sanctified_effect <- this.inherit("scripts/skills/skill", {
-	m = {
-		TurnsLeft = 0,
-	},
+	m = {},
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendSanctified);
 		this.m.Description = "This character is being cleansed by holy light.";
+		this.m.Order = ::Const.SkillOrder.Perk; // ensures this is higher in priority than injuries
 		this.m.IsRemovedAfterBattle = true;
 	}
 

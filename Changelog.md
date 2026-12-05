@@ -939,7 +939,8 @@
 - Cat o' Nine Tails disarm tooltip shows its hit chance instead of a null value
 - the Raining effect has its own icon above units instead of the Nighttime one
 - units that join a battle after it starts, such as raised dead and unleashed dogs, now get the Raining and Nighttime effects
-- dynamic spawnlists will respect MinCount in Fixed units 
+- dynamic spawnlists will respect MinCount in Fixed units
+- fix Sanctified effect being loaded after injuries for the effect immunity sake
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
