@@ -74,7 +74,7 @@ this.legend_knockback_prepared_effect <- this.inherit("scripts/skills/skill", {
 
 	function findTileToKnockBackTo(_userTile, _targetTile) {
 		local direction = _userTile.getDirectionTo(_targetTile);
-		foreach (dir in [direction, (direction - 1) % 6, (direction + 1) % 6]) {
+		foreach (dir in [direction, (direction - 1 + 6) % 6, (direction + 1) % 6]) {
 			if (_targetTile.hasNextTile(dir)) {
 				local knockToTile = _targetTile.getNextTile(dir);
 				if (knockToTile.IsEmpty && knockToTile.Level - _targetTile.Level <= 1) {

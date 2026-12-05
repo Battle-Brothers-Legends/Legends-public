@@ -947,6 +947,7 @@
 - dynamic spawnlists will respect MinCount in Fixed units
 - fix Sanctified effect being loaded after injuries for the effect immunity sake
 - Legendary maps now correctly identify visited locations
+- Skin Ghouls once again hit targets at range of 2 after taking a half a year break
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
