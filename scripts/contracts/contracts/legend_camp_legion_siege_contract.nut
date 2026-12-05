@@ -1731,6 +1731,8 @@ this.legend_camp_legion_siege_contract <- ::inherit("scripts/contracts/legend_ca
 	}
 
 	function onIsValid() {
+		return false; // temporarily disabled until it can be fixed
+
 		if (this.m.Origin == null || this.m.Origin.isNull() || this.m.Origin.getFaction() == this.getFaction()) {
 			return false;
 		}
