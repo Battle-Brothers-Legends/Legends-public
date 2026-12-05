@@ -378,7 +378,7 @@
 				_map[key] <- { Type = troop_type.Type, Num = 0 }
 			}
 
-			if ("MaxCount" in troop_type && _map[key].Num >= get_value(troop.MaxCount)) {
+			if ("MaxCount" in troop_type && _map[key].Num >= get_value(troop_type.MaxCount)) {
 				continue;
 			}
 
