@@ -121,9 +121,9 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.LegendCat <-
 	::Const.EntityType.addNew("cat_orientation", "Cat", "Cats");
 ::Const.EntityType.LegendOrcElite <-
-	::Const.EntityType.addNew("orc_elite_orientation", "Orc Dreadnought", "Orc Dreadnought", ::Const.FactionType.Orcs);
+	::Const.EntityType.addNew("orc_elite_orientation", "Orc Dreadnought", "Orc Dreadnoughts", ::Const.FactionType.Orcs);
 ::Const.EntityType.LegendOrcTyrant <-
-	::Const.EntityType.addNew("orc_elite_orientation", "Orc Tyrant", "Orc Tyrant", ::Const.FactionType.Orcs);
+	::Const.EntityType.addNew("orc_elite_orientation", "Orc Tyrant", "Orc Tyrants", ::Const.FactionType.Orcs);
 ::Const.EntityType.LegendOrcBehemoth <-
 	::Const.EntityType.addNew("orc_behemoth_orientation", "Orc Behemoth", "Orc Behemoths", ::Const.FactionType.Orcs);
 ::Const.EntityType.LegendOrcMadBerserker <-
