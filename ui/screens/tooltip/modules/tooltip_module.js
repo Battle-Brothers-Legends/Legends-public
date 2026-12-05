@@ -21,6 +21,7 @@ var TooltipModule = function()
 	this.mParent    = null;
 	this.mContainer = null;
 	this.mScrollWrapper = null;
+	this.mLastMousePosition = null;
 
 	// current element data
 	this.mCurrentData    = null;
@@ -129,6 +130,26 @@ TooltipModule.prototype.createDIV = function () {
 			event.preventDefault();
 		}
 	}, true);
+
+	window.addEventListener('mousemove', function (_event) {
+		self.mLastMousePosition = { x: _event.clientX, y: _event.clientY };
+	}, true);
+};
+
+TooltipModule.prototype.getTooltipTargetUnderMouse = function () {
+	if (this.mLastMousePosition === null) {
+		return;
+	}
+
+	var element = document.elementFromPoint(this.mLastMousePosition.x, this.mLastMousePosition.y);
+	while (element && element.nodeType === 1) {
+		if (element.IsTooltipTarget) {
+			return $(element);
+		}
+		element = element.parentElement;
+	}
+
+	return;
 };
 
 
@@ -259,6 +280,7 @@ TooltipModule.prototype.bindToElement = function(_targetDIV, _data)
 
 	// remove all previous callbacks
 	this.unbindFromElement(_targetDIV);
+	_targetDIV[0].IsTooltipTarget = true;
 	//_targetDIV.off(TooltipModuleIdentifier.KeyEvent.Namespace);
 
 	// bind callbacks

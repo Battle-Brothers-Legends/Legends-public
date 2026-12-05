@@ -599,6 +599,8 @@ CharacterScreenDatasource.prototype.switchToPreviousBrother = function(_withoutN
 	{
 		this.notifyEventListener(CharacterScreenDatasourceIdentifier.Brother.Selected, this.getSelectedBrother());
 	}
+
+	this.retriggerHoveredSlotTooltip();
 };
 
 CharacterScreenDatasource.prototype.switchToNextBrother = function(_withoutNotify)
@@ -634,8 +636,21 @@ CharacterScreenDatasource.prototype.switchToNextBrother = function(_withoutNotif
 	{
 		this.notifyEventListener(CharacterScreenDatasourceIdentifier.Brother.Selected, this.getSelectedBrother());
 	}
+	
+	this.retriggerHoveredSlotTooltip();
 };
 
+CharacterScreenDatasource.prototype.retriggerHoveredSlotTooltip = function () {
+	if (Screens.Tooltip === null || !Screens.Tooltip.isConnected())
+		return;
+
+	var hoveredElement = Screens.Tooltip.getModule('TooltipModule').getTooltipTargetUnderMouse();
+    if (hoveredElement === null) {
+        return;
+    }
+
+    hoveredElement.trigger('mouseenter.tooltip-module');
+}
 
 CharacterScreenDatasource.prototype.toggleBrotherReserves = function(_withoutNotify)
 {
