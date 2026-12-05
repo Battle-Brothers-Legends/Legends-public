@@ -64,7 +64,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Wardog,
-					Cost = 5
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},
@@ -86,6 +87,12 @@
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
 					MinR = 400,
 					Cost = 18
+				},
+				{
+					MinR = 400,
+					Type = ::Const.World.Spawn.Troops.MasterArcher,
+					Cost = 40,
+					Roll = true
 				}
 			]
 		},
@@ -96,11 +103,13 @@
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
-					Cost = 20
+					Cost = 20,
+					MaxCount = 2
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
-					Cost = 20
+					Cost = 20,
+					MaxCount = 2
 				}
 				// {
 				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantBlacksmith,
@@ -206,7 +215,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Wardog,
-					Cost = 5
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},
@@ -243,11 +253,13 @@
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
-					Cost = 20
+					Cost = 20,
+					MaxCount = 2
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
-					Cost = 20
+					Cost = 20,
+					MaxCount = 2
 				}
 				// {
 				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantBlacksmith,
@@ -295,7 +307,24 @@
 	VisibilityMult = 1.0,
 	VisionMult = 1.0,
 	Body = "figure_bandit_01",
-	Fixed = [],
+	Fixed = [
+		{
+			Weight = 2 //percentage chance after min count is met
+			Type = ::Const.World.Spawn.Troops.BanditLeader,
+			MinR = 500,
+			Cost = 40,
+			MinCount = 1,
+			MaxCount = 3
+		},
+		{
+			Type = ::Const.World.Spawn.Troops.LegendRobberBaron,
+			MinR = 800,
+			Cost = 125,
+			MinCount = 1,
+			MaxCount = 1,
+			Weight = 2 //percentage chance after min count is met
+		}
+	],
 	MinR = 63, // TEST
 	MaxR = 600
 	Troops =
@@ -380,25 +409,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Wardog,
-					Cost = 5
-				}
-			]
-		},
-		{
-			Weight = 5,
-			MinR = 250,
-			Types =
-			[
-				{
-					Type = ::Const.World.Spawn.Troops.BanditLeader,
-					Cost = 40,
-					Roll = true
-				},
-				{
-					MinR = 600,
-					Type = ::Const.World.Spawn.Troops.LegendRobberBaron,
-					Cost = 125,
-					Roll = true
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},
@@ -433,47 +445,16 @@
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
+					MaxCount = 2,
 					Cost = 20
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					MaxCount = 2,
 					Cost = 20
 				}
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantBlacksmith,
-				// 	Cost = 20
-				// },
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantButcher,
-				// 	Cost = 20
-				// },
-
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantWoodsman,
-				// 	Cost = 20
-				// },
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantMiner,
-				// 	Cost = 20
-				// },
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantFarmhand,
-				// 	Cost = 20
-				// },
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantPoacher,
-				// 	Cost = 20
-				// },
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantSquire,
-				// 	Cost = 20
-				// },
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
-				// 	Cost = 20
-				// }
 			]
-		},
+		}
 	]
 }
 
@@ -485,7 +466,24 @@
 	VisibilityMult = 1.0,
 	VisionMult = 1.0,
 	Body = "figure_bandit_01",
-	Fixed = [],
+	Fixed = [
+		{
+			Weight = 2 //percentage chance after min count is met
+			Type = ::Const.World.Spawn.Troops.BanditLeader,
+			MinR = 500,
+			Cost = 40,
+			MinCount = 1,
+			MaxCount = 3
+		},
+		{
+			Type = ::Const.World.Spawn.Troops.LegendRobberBaron,
+			MinR = 800,
+			Cost = 125,
+			MinCount = 1,
+			MaxCount = 1,
+			Weight = 2 //percentage chance after min count is met
+		}
+	],
 	MinR = 45, // TEST
 	MaxR = 600
 	Troops =
@@ -525,7 +523,7 @@
 			[
 				{
 					MinR = 120,
-					MaxR = 499,
+					MaxR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutioner,
 					Cost = 30,
 					Roll = true
@@ -574,35 +572,18 @@
 			]
 		},
 		{
-			Weight = 4,
-			MinR = 500,
-			Types =
-			[
-				{
-
-					Type = ::Const.World.Spawn.Troops.BanditLeader,
-					Cost = 25,
-					Roll = true
-				},
-				{
-					MinR = 600,
-					Type = ::Const.World.Spawn.Troops.LegendRobberBaron,
-					Cost = 100,
-					Roll = true
-				}
-			]
-		},
-		{
 			Weight = 8,
 			MinR = 200,
 			Types =
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
+					MaxCount = 2,
 					Cost = 20
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					MaxCount = 2,
 					Cost = 20
 				}
 				// {
@@ -642,7 +623,7 @@
 		},
 
 		{
-			Weight = 1,
+			Weight = 2,
 			MinR = 600,
 			Types =
 			[
@@ -654,7 +635,7 @@
 			]
 		},
 		{
-			Weight = 1,
+			Weight = 2,
 			MinR = 600,
 			Types =
 			[
@@ -681,14 +662,18 @@
 			Type = ::Const.World.Spawn.Troops.BanditLeader,
 			Weight = 1,
 			Cost = 25,
-			Roll = true
+			Roll = true,
+			MinCount = 1,
+			MaxCount = 3
 		},
 		{
 			MinR = 600,
 			Weight = 1,
 			Type = ::Const.World.Spawn.Troops.LegendRobberBaron,
 			Cost = 50,
-			Roll = true
+			Roll = true,
+			MinCount = 1,
+			MaxCount = 1
 		}
 	],
 	MinR = 145,
@@ -763,24 +748,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Wardog,
-					Cost = 5
-				}
-			]
-		},
-		{
-			Weight = 5,
-			Types =
-			[
-				{
-					Type = ::Const.World.Spawn.Troops.BanditLeader,
-					Cost = 25,
-					Roll = true
-				},
-				{
-					MinR = 600,
-					Type = ::Const.World.Spawn.Troops.LegendRobberBaron,
-					Cost = 50,
-					Roll = true
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},

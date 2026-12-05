@@ -17,32 +17,25 @@
 		},
 		{
 			Type = ::Const.World.Spawn.Troops.BanditLeader, //no. 1
-			Weight = 100,
+			Weight = 20,
 			Cost = 1,
-			Roll = true
-		},
-		{
-			Type = ::Const.World.Spawn.Troops.BanditLeader, //no. 2
-			Weight = 100,
-			Cost = 1,
+			MinCount = 2,
+			MaxCount = 4,
 			Roll = true
 		},
 		{
 			Type = ::Const.World.Spawn.Troops.LegendPeasantMonk, //stops morale shenanigans
 			Weight = 75,
 			Cost = 2,
-			//Roll = true
-		},
-		{
-			Type = ::Const.World.Spawn.Troops.BanditMarauder,
-			Weight = 100,
-			Cost = 1,
-			Roll = true
+			MinCount = 1,
+			MaxCount = 1
 		},
 		{
 			Type = ::Const.World.Spawn.Troops.BanditMarksman,
 			Weight = 45,
 			Cost = 2,
+			MinCount = 1,
+			MaxCount = 2
 			//Roll = true
 		}
 	],
@@ -98,7 +91,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Wardog,
-					Cost = 5
+					Cost = 5,
+					MaxCount = 3
 				}
 			]
 		},
@@ -106,11 +100,6 @@
 			Weight = 5,
 			Types =
 			[
-				{
-					Type = ::Const.World.Spawn.Troops.BanditLeader,
-					Cost = 25,
-					Roll = true
-				},
 				{
 					MinR = 600,
 					Type = ::Const.World.Spawn.Troops.HedgeKnight,
@@ -138,7 +127,7 @@
 			]
 		},
 		{
-			Weight = 2,
+			Weight = 5,
 			Types =
 			[
 				{
@@ -146,6 +135,23 @@
 					Type = ::Const.World.Spawn.Troops.Swordmaster,
 					Cost = 40,
 					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 8,
+			MinR = 200,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
+					MaxCount = 2,
+					Cost = 20
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					MaxCount = 2,
+					Cost = 20
 				}
 			]
 		}
