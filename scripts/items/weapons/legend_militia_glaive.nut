@@ -24,8 +24,8 @@ this.legend_militia_glaive <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.RangeMin = 1;
 		this.m.RangeMax = 2;
 		this.m.RangeIdeal = 2;
-		this.m.RegularDamage = 45;
-		this.m.RegularDamageMax = 55;
+		this.m.RegularDamage = 40;
+		this.m.RegularDamageMax = 50;
 		this.m.ArmorDamageMult = 0.9;
 		this.m.DirectDamageMult = 0.25;
 	}

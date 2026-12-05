@@ -406,6 +406,9 @@
 - `Gut`
 > attacks repeatedly the body of the enemy depending on how many injuries they have
 
+**Militia Glaive**
+- damage reduced by 5 down to 40-50
+
 **2h Cleavers**
 - `Hew` - 70% base for each attack, 80% when specialized
 - `Harvest` - now is a single target damage ability which costs 6 action points and does 20% damage
