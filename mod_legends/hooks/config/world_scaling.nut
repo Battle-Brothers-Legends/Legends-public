@@ -24,7 +24,7 @@
 ::Const.World.Scaling.Beasts.getDistanceScaling <- @(_tile, _multiplier = 1.0) ::Math.maxf(0.7, ::Math.minf(1.5, _multiplier * ::Const.World.Scaling.getDistanceToHumanSettlements(_tile) / 14.0)); // legends beasts set multiplier to 2.0
 
 ::Const.World.Scaling.Brigands.LegendsRabbleDefIncreaseDay <- 40; // do they even spawn then?
-::Const.World.Scaling.Brigands.LegendsBanditExecutionerSwordDay <- 40;
+::Const.World.Scaling.Brigands.LegendsBanditExecutionerSwordDay <- 60;
 
 ::Const.World.Scaling.Barbarians.LegendsMarauderPillagerNewPerksDay <- 60;
 
