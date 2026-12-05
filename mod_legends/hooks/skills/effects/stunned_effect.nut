@@ -55,7 +55,7 @@
 		if (steelBrow != null || (immovableObject != null && immovableObject.m.isGrantingStunImmunity)) {
 			if (actor.getTile().IsVisibleForPlayer) {
 				local sourceOfImmunity = steelBrow != null ? steelBrow.getName() : immovableObject.getName();
-				::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(actor) + " is immune to Stun due to " + sourceOfImmunity + " and is Dazed instead.");
+				::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(actor) + " is immune to Stun due to " + sourceOfImmunity + (properties.IsImmuneToDaze ? "." : " and is Dazed instead."));
 			}
 			this.removeSelf();
 			::Legends.Effects.grant(this, ::Legends.Effect.Dazed);

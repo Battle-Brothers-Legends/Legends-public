@@ -561,6 +561,7 @@
 - Quality Wood cost increased from 180 to 220.
 - Raw Wood cost increased from 40 to 60.
 - added more trade items to support the expanded gathering system
+- Legendary Maps no longer drop when all Legendary Locations have been cleared
 
 ## Enemies
 - champions now have the `Clarity` perk, as do the `Ijirok`, the `Kraken`, the `Lich`, the `Conqueror`, the `Grand Diviner` and the `Mummy Queen`. They can no longer be Dazed or Taunted
@@ -945,6 +946,7 @@
 - units that join a battle after it starts, such as raised dead and unleashed dogs, now get the Raining and Nighttime effects
 - dynamic spawnlists will respect MinCount in Fixed units
 - fix Sanctified effect being loaded after injuries for the effect immunity sake
+- Legendary maps now correctly identify visited locations
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

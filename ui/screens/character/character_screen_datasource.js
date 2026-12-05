@@ -645,7 +645,7 @@ CharacterScreenDatasource.prototype.retriggerHoveredSlotTooltip = function () {
 		return;
 
 	var hoveredElement = Screens.Tooltip.getModule('TooltipModule').getTooltipTargetUnderMouse();
-    if (hoveredElement === null) {
+    if (!hoveredElement) {
         return;
     }
 
