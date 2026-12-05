@@ -101,11 +101,11 @@
 	local visitedLocations = ::Legends.Maps.getVisitedLegendaryLocations();
 	foreach(visited in visitedLocations) {
 		foreach(location in filteredLocations) {
-			if (location.Target == visited) {
+			local vis = (typeof visited) == "table" ? visited.Target : visited;
+			if (location.Target == vis) {
 				local idx = filteredLocations.find(location);
 				if (idx != null)
 					filteredLocations.remove(idx);
-				break;
 			}
 		}
 	}
