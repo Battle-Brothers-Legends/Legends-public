@@ -36,6 +36,7 @@
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
 					Cost = 60,
+					MaxCount = 4,
 					Roll = true
 				}
 			]
@@ -47,7 +48,8 @@
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcBehemoth,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 2
 				}
 			]
 		}
@@ -162,7 +164,8 @@
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 4
 				}
 			]
 		},
@@ -173,30 +176,27 @@
 				{
 					Type = ::Const.World.Spawn.Troops.OrcWarlord,
 					Cost = 50,
-					Roll = true
-				}
-			]
-		},
-		{
-			Weight = 3,
-			MinR = 900
-			Types = [
+					Roll = true,
+					MaxCount = 3
+				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
 					MinR = 900,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcBehemoth,
-					MinR = 0.50 * 1115,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 2
 				}
 			]
 		}
@@ -213,6 +213,23 @@
 	Body = "figure_orc_01",
 	MaxR = 720,
 	MinR = 52,
+	Fixed = [
+		{
+			Weight = 100 //percentage chance after min count is met
+			Type = ::Const.World.Spawn.Troops.OrcWarlord,
+			Cost = 50,
+			MinCount = 1,
+			MaxCount = 1,
+		},
+		{
+			Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
+			MinR = 900,
+			Cost = 70,
+			MinCount = 1,
+			MaxCount = 1,
+			Weight = 100 //percentage chance after min count is met
+		}
+	],
 	Troops = [
 		{
 			Weight = 50,
@@ -266,7 +283,8 @@
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 4
 				}
 			]
 		},
@@ -277,30 +295,28 @@
 				{
 					Type = ::Const.World.Spawn.Troops.OrcWarlord,
 					Cost = 50,
-					Roll = true
-				}
-			]
-		},
-		{
-			Weight = 3,
-			MinR = 900
-			Types = [
+					Roll = true,
+					MaxCount = 3
+				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
 					MinR = 900,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 2
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcBehemoth,
-					MinR = 0.50 * 1115,
+					MinR = 200,
 					Cost = 80,
-					Roll = true
+					Roll = true,
+					MaxCount = 2
 				}
 			]
 		}
@@ -327,7 +343,7 @@
 		},
 		{
 			Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
-			MinR = 1300,
+			MinR = 900,
 			Cost = 70,
 			MinCount = 1,
 			MaxCount = 3,
@@ -375,7 +391,8 @@
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 4
 				}
 			]
 		},
@@ -386,7 +403,8 @@
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcBehemoth,
 					Cost = 80,
-					Roll = true
+					Roll = true,
+					MaxCount = 2
 				}
 			]
 		}
@@ -460,7 +478,8 @@
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 4
 				}
 			]
 		},
@@ -472,7 +491,8 @@
 					Type = ::Const.World.Spawn.Troops.LegendOrcBehemoth,
 					MinR = 250,
 					Cost = 80,
-					Roll = true
+					Roll = true,
+					MaxCount = 2
 				}
 			]
 		}
@@ -517,7 +537,8 @@
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 4
 				}
 			]
 		},
@@ -528,7 +549,8 @@
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcBehemoth,
 					Cost = 80,
-					Roll = true
+					Roll = true,
+					MaxCount = 2
 				}
 			]
 		}

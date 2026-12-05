@@ -29,7 +29,7 @@
 			]
 		},
 		{
-			Weight = 30,
+			Weight = 40,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusherLOW,
@@ -96,16 +96,18 @@
 		},
 		{
 			Weight = 3,
-			MinR = 900,
+			MinR = 650,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					Cost = 35
+					Cost = 35,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1200,
-					Cost = 50
+					MinR = 900,
+					Cost = 50,
+					MaxCount = 3
 				}
 			]
 		}
@@ -247,7 +249,7 @@
 			]
 		},
 		{
-			Weight = 25,
+			Weight = 40,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusherLOW,
@@ -317,22 +319,25 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinOverseer,
-					Cost = 35
+					Cost = 35,
+					MaxCount = 3
 				}
 			]
 		},
 		{
 			Weight = 3,
-			MinR = 900,
+			MinR = 650,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					Cost = 35
+					Cost = 35,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1200,
-					Cost = 50
+					MinR = 900,
+					Cost = 50,
+					MaxCount = 3
 				}
 			]
 		}
@@ -349,6 +354,14 @@
 	Body = "figure_goblin_04",
 	MinR = 40,
 	MaxR = 585,
+	Fixed = [
+		{
+			Type = ::Const.World.Spawn.Troops.GoblinOverseer,
+			MinR = 500,
+			Weight = 0,
+			Cost = 35
+		}
+	],
 	Troops = [
 		{
 			Weight = 45,
@@ -370,7 +383,7 @@
 			]
 		},
 		{
-			Weight = 25,
+			Weight = 40,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusherLOW,
@@ -439,22 +452,25 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinOverseer,
-					Cost = 35
+					Cost = 35,
+					MaxCount = 3
 				}
 			]
 		},
 		{
 			Weight = 3,
-			MinR = 900,
+			MinR = 650,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					Cost = 35
+					Cost = 35,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1200,
-					Cost = 60
+					MinR = 900,
+					Cost = 60,
+					MaxCount = 3
 				}
 			]
 		}
@@ -569,7 +585,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinOverseer,
-					Cost = 35
+					Cost = 35,
+					MaxCount = 3
 				}
 			]
 		},
@@ -579,13 +596,15 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					MinR = 900,
-					Cost = 35
+					MinR = 650,
+					Cost = 35,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1200,
+					MinR = 900,
 					Cost = 50
+					MaxCount = 3
 				}
 			]
 		}
