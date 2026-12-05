@@ -86,7 +86,8 @@ this.blackmarket_building <- this.inherit("scripts/entity/world/settlements/buil
 		}
 	}
 
-	function getDefaultShopList() { //R = rarity (higher = more rare out of 1-99%) || P = price modifier (1.0 = normal price) || S = script of the item that will appear
+	function getDefaultShopList() {
+		//R = rarity (higher = more rare out of 1-99%) || P = price modifier (1.0 = normal price) || S = script of the item that will appear
 		local item = @(r, p, s) {
 			R = r,
 			P = ::World.Assets.m.ProfessionEffect.LegendShadyDeals > 0 ? p / ::World.Assets.m.ProfessionEffect.LegendShadyDeals : p,
@@ -131,9 +132,11 @@ this.blackmarket_building <- this.inherit("scripts/entity/world/settlements/buil
 		list.extend([
 			item(99, 20.0, "special/spiritual_reward_item"),
 			item(99, 20.0, "special/bodily_reward_item"),
-			item(5, 40.0, "misc/legend_map_legendary_item"),
 			item(5, 4.0, "misc/legend_map_named_item"),
 		]);
+		if (::Legends.Maps.getNotVisitedLegendaryLocations().len() > 0) {
+			list.push(item(5, 40.0, "misc/legend_map_legendary_item"));
+		}
 		list.extend([
 			item(90, 20.0, "legend_armor/runes/legend_rune_safety"),
 			item(90, 20.0, "legend_armor/runes/legend_rune_endurance"),

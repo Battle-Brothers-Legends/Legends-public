@@ -56,7 +56,7 @@ this.legend_map_legendary_item <- this.inherit("scripts/items/item", {
         }
 
         if (!location.getVisibilityMult()) {
-            ::logInfo("Icy Cave frist, then Hunting Grounds.");
+            ::logInfo("Icy Cave first, then Hunting Grounds.");
             return false;
         }
 
@@ -84,7 +84,7 @@ this.legend_map_legendary_item <- this.inherit("scripts/items/item", {
         } else {
             this.m.Name = "Legendary location map";
             this.m.IsUsable = true;
-            this.m.Description = "This map seems to have marked location and a lot of annotations. After studing it for a moment, you conclude that it might be [color=" + ::Const.UI.Color.PositiveEventValue + "]" + _name + "[/color]";
+            this.m.Description = "This map seems to have marked location and a lot of annotations. After studying it for a moment, you conclude that it might be [color=" + ::Const.UI.Color.PositiveEventValue + "]" + _name + "[/color]";
         }
     }
 

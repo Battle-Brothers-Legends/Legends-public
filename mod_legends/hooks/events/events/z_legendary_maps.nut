@@ -42,7 +42,7 @@ foreach (location in [
 	::mods_hookExactClass(location, function (o) {
 		local onDropLootForPlayer = o.onDropLootForPlayer;
 		o.onDropLootForPlayer = function (_lootTable) {
-			_lootTable.push(this.new("scripts/items/misc/legend_map_legendary_item"));
+			_lootTable.push(::new("scripts/items/misc/legend_map_" + (::Legends.Maps.getNotVisitedLegendaryLocations().len() > 0 ? "legendary" : "named") + "_item"));
 			onDropLootForPlayer(_lootTable);
 		}
 	});
@@ -61,7 +61,7 @@ foreach (location in [
 		local onDropLootForPlayer = o.onDropLootForPlayer;
 		o.onDropLootForPlayer = function (_lootTable) {
 			if (::Math.rand(1, 100) <= 20 + ::World.Assets.m.ProfessionEffect.LegendLayOfTheLand) {
-				_lootTable.push(this.new("scripts/items/misc/legend_map_named_item"));
+				_lootTable.push(::new("scripts/items/misc/legend_map_named_item"));
 			}
 			onDropLootForPlayer(_lootTable);
 		}
