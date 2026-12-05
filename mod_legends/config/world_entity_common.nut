@@ -254,7 +254,7 @@
 	}
 }
 
-::Const.World.Common.dynamicSelectTroop <- function(_list, _resources, _scale, _map, _credits) {
+::Const.World.Common.dynamicSelectTroop <- function(_list, _resources, _scale, _map, _credits, _pickOne = false) {
 	// grabs raw value or calls function to get value
 	local get_value = @(_f, _arg = null) typeof(_f) != "function" ? _f : (_arg == null ? _f() : _f(_arg));
 	local fails_max_r = @(_t) "MaxR" in _t && _resources > get_value(_t.MaxR);
@@ -287,7 +287,8 @@
 		candidates.push([w, t]);
 	}
 
-	T.extend(::Legends.Array.shuffleWeighted(candidates));
+	local shuffled = ::Legends.Array.shuffleWeighted(candidates);
+	T.extend(_pickOne ? shuffled.slice(0, ::Math.min(1, shuffled.len())) : shuffled);
 
 	foreach (troop in T) {
 		// this handles Fixed type of arrays
@@ -338,7 +339,7 @@
 					continue;
 				}
 
-				_credits = ::Const.World.Common.dynamicSelectTroop(troop.Guards, _resources, _scale, _map, _credits);
+				_credits = ::Const.World.Common.dynamicSelectTroop(troop.Guards, _resources, _scale, _map, _credits, true);
 
 				if (_credits < 0) {
 					break;
@@ -396,7 +397,7 @@
 			_map[key].Num += 1;
 
 			if ("Guards" in troop_type) {
-				_credits = ::Const.World.Common.dynamicSelectTroop(troop_type.Guards, _resources, _scale, _map, _credits);
+				_credits = ::Const.World.Common.dynamicSelectTroop(troop_type.Guards, _resources, _scale, _map, _credits, true);
 			}
 			return _credits;
 		}
