@@ -49,7 +49,8 @@
 		spawnpoints.push(this.m.Settlement.getTile());
 
 		for (local i = 0; i < spawnpoints.len(); i++) {
-			local party = this.getFaction().spawnEntity(spawnpoints[i], "Goblins", false, ::Const.World.Spawn.GoblinDefenders, this.m.Settlement.getResources() * 0.66 * ::Const.World.Scaling.getDistanceScaling(this.m.Settlement.getTile()));
+			local difficulty = this.m.Settlement.getResources() * 0.66 * ::Const.World.Scaling.getDistanceScaling(this.m.Settlement.getTile());
+			local party = this.getFaction().spawnEntity(spawnpoints[i], "Goblins", false, ::Const.World.Spawn.GoblinDefenders, difficulty);
 			party.setDescription("A band of mischievous goblins, small but cunning and not to be underestimated.");
 			party.getSprite("banner").setBrush(this.m.Settlement.getBanner());
 			party.setFootprintType(::Const.World.FootprintsType.Goblins);
