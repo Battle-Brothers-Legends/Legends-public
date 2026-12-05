@@ -318,7 +318,7 @@
 
 ### Helmets
 - added 5 more variations of Face Mask, art by Ivan
-- `Mountain Helm` and `Demon Alp Helm` are now full helmets of four layers (hood, helm, top and vanity) with new art, the craft makes the whole helmet and the effect sits on the helm layer, art by Misha
+- `Mountain Helm` and `Demon Alp Helm` are now full helmets of four layers (hood, helm, top and vanity) with new art, the craft makes the whole helmet and the effect sits on the vanity layer, art by Misha
 - `Jester's Hat` - no longer grants Taunt or lowers Melee Defense when surrounded, it now only makes enemies 80% more likely to attack the wearer (was 20%)
 
 ### Weapons

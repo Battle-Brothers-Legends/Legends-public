@@ -33,39 +33,4 @@ this.legend_helmet_demon_alp_helmet <- this.inherit("scripts/items/legend_helmet
 		this.m.OverlayIcon = this.m.Icon;
 		this.m.OverlayIconLarge = this.m.OverlayIcon;
 	}
-
-	function getTooltip() {
-		local result = this.legend_helmet_upgrade.getTooltip();
-		return this.onArmorTooltip(result);
-	}
-
-	function onArmorTooltip(result) {
-		result.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Grants the Horrific Scream active skill"
-		});
-
-		return result;
-	}
-
-	function onEquip() {
-		this.legend_helmet_upgrade.onEquip();
-		if (!::Legends.Perks.has(this, ::Legends.Perk.LegendTerrifyingVisage)) {
-			::Legends.Actives.grant(this, ::Legends.Active.HorrificScream, function (_skill) {
-				_skill.m.ActionPointCost = 6;
-				_skill.m.FatigueCost = 30;
-				_skill.m.MaxRange = 4;
-			}.bindenv(this));
-		}
-	}
-
-	function onUnequip() {
-		local actor = this.getContainer().getActor();
-		this.legend_helmet_upgrade.onUnequip();
-		if (::Legends.Perks.has(actor, ::Legends.Perk.LegendTerrifyingVisage) && !::Legends.Actives.has(actor, ::Legends.Active.HorrificScream)) {
-			::Legends.Actives.grant(actor, ::Legends.Active.HorrificScream);
-		}
-	}
 });

@@ -108,9 +108,8 @@
 		this.m.IsArenaFlagsSet = false;
 	}
 
-	// Just testing a catch cause I saw my fights go up by 2 wins instead of one
-	// If it works then great, if it doesn't then fuck me ig
-	local setArenaFlags = o.setArenaFlags;
+	// BD+ counts the fight and the win as soon as the fight screen opens, so reloading the autosave from the start of the fight kept the win
+	// only the entrant numbers are set here, the bros are credited once the fight is over
 	o.setArenaFlags = function () {
 		local bros = [];
 		foreach (bro in this.m.Bros) {
@@ -120,13 +119,50 @@
 		}
 		this.m.Bros = bros;
 
-		if (this.m.IsArenaFlagsSet) {
-			::logWarning("Uh oh Stinky!");
+		local composition = ::World.Arena.getCurrentComposition();
+		::World.Statistics.getFlags().set(::BDP.Arena.Flags.EntrantsUnderMax, composition.getAllowedEntrants() - this.m.Bros.len());
+		::World.Statistics.getFlags().set(::BDP.Arena.Flags.Deaths, 0);
+		this.m.IsArenaFlagsSet = true;
+	}
+
+	o.creditArenaFight <- function (_victorious) {
+		if (!this.m.IsArenaFlagsSet) {
 			return;
 		}
+		this.m.IsArenaFlagsSet = false;
 
-		this.m.IsArenaFlagsSet = true;
-		setArenaFlags();
+		local difficulty = ::World.Arena.getCurrentComposition().getDifficulty();
+		foreach (bro in this.m.Bros) {
+			if (!bro.isAlive()) {
+				continue;
+			}
+
+			local flags = bro.getFlags();
+			flags.increment("ArenaFights");
+
+			if (!_victorious) {
+				continue;
+			}
+
+			flags.increment("ArenaFightsWon");
+			flags.increment(::BDP.Arena.Flags.MatchesFought);
+			if (difficulty > flags.getAsInt(::BDP.Arena.Flags.HighestDifficulty)) {
+				flags.increment(::BDP.Arena.Flags.HighestDifficulty);
+			}
+		}
+	}
+
+	// the victory screens hand out the promotions, so the win has to be counted before them
+	local giveRewards = o.giveRewards;
+	o.giveRewards = function (_list, _reputationOverride = null) {
+		this.creditArenaFight(true);
+		giveRewards(_list, _reputationOverride);
+	}
+
+	local postFightCleanup = o.postFightCleanup;
+	o.postFightCleanup = function (_victorious) {
+		this.creditArenaFight(_victorious);
+		postFightCleanup(_victorious);
 	}
 
 	local buildArenaCombatProperties = o.buildArenaCombatProperties;

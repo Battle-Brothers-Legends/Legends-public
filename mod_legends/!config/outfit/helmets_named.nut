@@ -156,13 +156,13 @@
 			[1, "hood/legend_helmet_mountain_hood"]
 		],
 		Helms = [
-			[1, "helm/legend_helmet_mountain_helmet"] // the piece that mends the helmet
+			[1, "helm/legend_helmet_mountain_helmet"]
 		],
 		Tops = [
 			[1, "top/legend_helmet_mountain_mask"]
 		],
 		Vanity = [
-			[1, "vanity/legend_helmet_mountain_horns"]
+			[1, "vanity/legend_helmet_mountain_horns"] // the piece that mends the helmet
 		]
 	}]
 };

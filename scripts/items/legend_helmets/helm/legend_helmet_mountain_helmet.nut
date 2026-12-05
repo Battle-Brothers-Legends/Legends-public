@@ -33,44 +33,4 @@ this.legend_helmet_mountain_helmet <- this.inherit("scripts/items/legend_helmets
 		this.m.OverlayIcon = this.m.Icon;
 		this.m.OverlayIconLarge = this.m.OverlayIcon;
 	}
-
-	function getTooltip() {
-		local result = this.legend_helmet_upgrade.getTooltip();
-		this.onArmorTooltip(result);
-		return result;
-	}
-
-	function onArmorTooltip(result) {
-		result.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Restores 10% helmet armor each turn"
-		});
-		return result;
-	}
-
-	function onCombatFinished() {
-		this.setCondition(this.m.ConditionMax);
-	}
-
-	function onTurnStart() {
-		local actor = this.getContainer().getActor();
-		local helm = actor.getItems().getItemAtSlot(::Const.ItemSlot.Head);
-		local helmMissing = helm.getArmorMax() - helm.getArmor();
-		local helmAdded = ::Math.min(helmMissing, ::Math.floor(helm.getArmorMax() * 0.1));
-
-		if (helmAdded <= 0) {
-			return;
-		}
-
-		helm.setArmor(helm.getArmor() + helmAdded);
-		actor.setDirty(true);
-
-		if (!actor.isHiddenToPlayer()) {
-			::Tactical.spawnIconEffect("status_effect_79", actor.getTile(), ::Const.Tactical.Settings.SkillIconOffsetX, ::Const.Tactical.Settings.SkillIconOffsetY, ::Const.Tactical.Settings.SkillIconScale, ::Const.Tactical.Settings.SkillIconFadeInDuration, ::Const.Tactical.Settings.SkillIconStayDuration, ::Const.Tactical.Settings.SkillIconFadeOutDuration, ::Const.Tactical.Settings.SkillIconMovement);
-			::Sound.play("sounds/enemies/unhold_regenerate_02.wav", ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
-			::Tactical.EventLog.log(::Const.UI.getColorized(this.m.Name, "#1e468f") + " heals for " + helmAdded + " points");
-		}
-	}
 });

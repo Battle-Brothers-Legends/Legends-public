@@ -12,8 +12,10 @@ class Defs:
         ### Top
         {"name": "warlock_skull", "min" : 1, "max" : 3, "layer": "top", "impactSound" : "bone", "invSound" : "bone"},
         ### Vanity
+        {"name": "demon_alp_crest", "min" : 1, "max" : 1, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
         {"name": "hunter_cap", "min" : 1, "max" : 17, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
         {"name": "jester_hat", "min" : 1, "max" : 66, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
+        {"name": "mountain_horns", "min" : 1, "max" : 2, "layer": "vanity", "impactSound" : "bone", "invSound" : "bone"},
         {"name": "lindwurm_helm", "min" : 1, "max" : 1, "layer": "vanity", "impactSound" : "leather", "invSound" : "leather"},
         {"name": "nach_helm", "min" : 1, "max" : 1, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
         {"name": "pimp_hat", "min" : 1, "max" : 2, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
@@ -1389,16 +1391,6 @@ class Defs:
   "desc" :  "A spattering of supple leather straps that once belonged to a twisted flesh cultist.",
   "adesc" : "Includes some leather straps."
 },
-{"name" : "mountain_horns"                     , "layer" : "vanity", "min" : 1, "max" : 2, "value" : 200, "con" : 20, "stam" : 0, "vis" : 0, "hair" : "false", "beard" : "false", "impactSound" : "bone", "invSound" : "bone",
- "title" :  "Mountain Horns",
- "desc" :  "The horns and tusks of a rock unhold, mounted as a crest.",
- "adesc" : "Includes a crest of rock unhold horns."
- },
-{"name" : "demon_alp_crest"                     , "layer" : "vanity", "min" : 1, "max" : 1, "value" : 200, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "false", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
- "title" :  "Demon Alp Crest",
- "desc" :  "A crest of flesh taken from a demon that hunts in the night.",
- "adesc" : "Includes a crest of demon flesh."
- },
 
 ### Vanity - lower
 
