@@ -215,7 +215,7 @@
 	MinR = 52,
 	Fixed = [
 		{
-			Weight = 100 //percentage chance after min count is met
+			Weight = 2 //percentage chance after min count is met
 			Type = ::Const.World.Spawn.Troops.OrcWarlord,
 			Cost = 50,
 			MinCount = 1,
@@ -227,7 +227,7 @@
 			Cost = 70,
 			MinCount = 1,
 			MaxCount = 1,
-			Weight = 100 //percentage chance after min count is met
+			Weight = 2 //percentage chance after min count is met
 		}
 	],
 	Troops = [
@@ -296,14 +296,14 @@
 					Type = ::Const.World.Spawn.Troops.OrcWarlord,
 					Cost = 50,
 					Roll = true,
-					MaxCount = 3
+					MaxCount = 4
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
 					MinR = 900,
 					Cost = 60,
 					Roll = true,
-					MaxCount = 2
+					MaxCount = 3
 				}
 			]
 		},
@@ -335,7 +335,7 @@
 	MinR = 164,
 	Fixed = [
 		{
-			Weight = 50 //percentage chance after min count is met
+			Weight = 25 //percentage chance after min count is met
 			Type = ::Const.World.Spawn.Troops.OrcWarlord,
 			Cost = 50,
 			MinCount = 1,
@@ -347,7 +347,7 @@
 			Cost = 70,
 			MinCount = 1,
 			MaxCount = 3,
-			Weight = 50 //percentage chance after min count is met
+			Weight = 25 //percentage chance after min count is met
 		}
 	],
 	Troops = [

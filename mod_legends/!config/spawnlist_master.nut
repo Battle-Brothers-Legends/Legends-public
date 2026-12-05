@@ -985,3 +985,15 @@
 	NameList = ::Const.Strings.SouthernNames,
 	TitleList = ::Const.Strings.GladiatorTitles
 };
+
+::Const.World.Spawn.Troops.LegendExecutionerHigh <- {
+	ID = ::Const.EntityType.LegendEscapedGladiator,
+	Variant = 2,
+	Strength = 40,
+	Cost = 40,
+	Row = 0,
+	Script = "scripts/entity/tactical/humans/legend_executioner_high",
+	NameList = this.Const.Strings.ExecutionerChampionTitles,
+	TitleList = null
+};
+

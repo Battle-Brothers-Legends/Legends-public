@@ -35,12 +35,7 @@ this.legend_escaped_gladiator <- this.inherit("scripts/entity/tactical/humans/gl
 					"weapons/oriental/polemace",
 					"weapons/two_handed_hammer",
 					"weapons/greataxe",
-					"weapons/legend_ranged_flail"
-				]);
-			}
-
-			if (::Const.DLC.Wildmen && this.m.Items.hasEmptySlot(::Const.ItemSlot.Offhand)) {
-				weapons.extend([
+					"weapons/legend_ranged_flail",
 					"weapons/two_handed_flail",
 					"weapons/two_handed_flanged_mace",
 					"weapons/bardiche"

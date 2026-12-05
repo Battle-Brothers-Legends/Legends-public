@@ -294,5 +294,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 	::Const.EntityType.addNew("bandit_executioner_orientation", "Bandit Executioner", "Bandit Executioners", ::Const.FactionType.Bandits);
 ::Const.EntityType.LegendBanditExecutionerHigh <-
 	::Const.EntityType.addNew("bandit_executioner_orientation", "Bandit Executioner", "Bandit Executioners", ::Const.FactionType.Bandits);
+::Const.EntityType.LegendExecutionerHigh <-
+	::Const.EntityType.addNew("nomad_05_orientation", "Executioner", "Executioners", ::Const.FactionType.OrientalBandits);
 ::Const.EntityType.LegendEscapedGladiator <-
 	::Const.EntityType.addNew("gladiator_orientation", "Escaped Gladiator", "Escaped Gladiators", ::Const.FactionType.OrientalBandits);
