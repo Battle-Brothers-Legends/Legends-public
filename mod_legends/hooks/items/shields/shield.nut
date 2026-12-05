@@ -121,11 +121,14 @@
 		}
 
 		if (this.m.Condition == 0) {
-			local isPlayer = this.m.LastEquippedByFaction == ::Const.Faction.Player || actor != null && !actor.isNull() && this.isKindOf(actor.get(), "player");
+			local isPlayer = actor != null && !actor.isNull() && ::isKindOf(actor.get(), "player");
+			if (isPlayer) {
+				this.m.LastEquippedByFaction = ::Const.Faction.Player;
+			}
 			local isBlacksmithed = isPlayer && !::Tactical.State.isScenarioMode() && ::World.Assets.m.ProfessionEffect.LegendMaterialist > 0;
 
-			if (!isBlacksmithed && this.isNamed()) // already dropped from vanilla blacksmithed
-			{
+			if (isBlacksmithed || this.isNamed()) {
+				//no longer dropped from vanilla blacksmithed as its based on materialist now
 				this.drop(actor.getTile());
 			}
 		}
