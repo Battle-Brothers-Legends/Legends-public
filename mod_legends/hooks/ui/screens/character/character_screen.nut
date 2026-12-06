@@ -181,8 +181,10 @@
 			this.logDebug("Generating stash list info :" + result.stashSpaceUsed + " : " + result.stashSpaceMax);
 		}
 
-		result.AutomationRepairThreshold <- ::World.Assets.m.RepairPotentialValue;
-		result.AutomationSalvageThreshold <- ::World.Assets.m.SalvagePotentialValue;
+		if ("Assets" in ::World && ::World.Assets != null) {
+			result.AutomationRepairThreshold <- ::World.Assets.m.RepairPotentialValue;
+			result.AutomationSalvageThreshold <- ::World.Assets.m.SalvagePotentialValue;
+		}
 
 		return result;
 	}

@@ -39,7 +39,7 @@
 		}
 
 		local ranges = ::Legends.Items.Named.randomizeRanges;
-		local rng = ::World.ItemSeedManager.getRandomGenerator(this);
+		local rng = ("ItemSeedManager" in ::World) ? ::World.ItemSeedManager.getRandomGenerator(this) : ::Math;
 
 		if (this.m.StaminaModifier < -1) {
 			this.m.StaminaModifier = ::Math.round(this.m.StaminaModifier * rng.rand(ranges.StaminaModifierShield[0], ranges.StaminaModifierShield[1]) * 0.01);

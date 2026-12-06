@@ -214,7 +214,7 @@
 		local tooltip = [];
 
 		// Compare selected layer with equipped layer if applicable
-		if (::World.State.isInCharacterScreen() && (::MSU.isKindOf(_item, "legend_armor_upgrade") || ::MSU.isKindOf(_item, "legend_armor")) && _entity != null && _itemOwner == "character-screen-inventory-list-module.stash") {
+		if ("State" in ::World && ::World.State != null && ::World.State.isInCharacterScreen() && (::MSU.isKindOf(_item, "legend_armor_upgrade") || ::MSU.isKindOf(_item, "legend_armor")) && _entity != null && _itemOwner == "character-screen-inventory-list-module.stash") {
 			local equippedLayer;
 			local equippedArmor = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Body);
 
