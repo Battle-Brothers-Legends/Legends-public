@@ -28,6 +28,7 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsStacking = false;
 		this.m.IsAttack = true;
 		this.m.IsRanged = true;
+		this.m.IsShowingBlockedTiles = false;
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsShowingProjectile = true;
 		this.m.Delay = 300;

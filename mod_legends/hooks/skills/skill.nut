@@ -6,6 +6,7 @@
 	o.m.MinRangeForPerTile <- 2; // to fix HitChanceAdditionalWithEachTile in cases where the min range is higher than 2
 	o.m.IsExecutingOffhand <- false;
 	o.m.BlockBypass <- 0.0; // you add it forward - ie 25% is means block on target is 75%
+	o.m.IsShowingBlockedTiles <- true;
 
 	// For onAnySkillUsed of an attack skill: adds _bonus to the HitChanceBonus of this skill and returns its own hit chance bonus,
 	// which is the one it was created with plus _bonus, to add to MeleeSkill or RangedSkill of the properties.
@@ -1748,6 +1749,17 @@
 
 	o.getEffectOwner <- function () {
 		return ((!::Legends.S.isEntityNullOrDead(this.m.Actor) && this.m.Actor.isPlacedOnMap()) ? this.m.Actor : this.getContainer().getActor());
+	}
+
+	o.onTargetSelected = function (_targetTile) {
+		local userTile = this.m.Container.getActor().getTile();
+		if (this.m.IsRanged && this.m.IsShowingBlockedTiles && userTile.getDistanceTo(_targetTile) > 1) {
+			local blockedTiles = ::Const.Tactical.Common.getBlockedTiles(userTile, _targetTile, this.m.Container.getActor().getFaction(), true);
+
+			foreach (tile in blockedTiles) {
+				::Tactical.getHighlighter().addOverlayIcon(::Const.Tactical.Settings.RangedSkillBlockedIcon, tile, tile.Pos.X, tile.Pos.Y);
+			}
+		}
 	}
 
 	o.noDescriptionDefaultTooltip <- function (startID) {
