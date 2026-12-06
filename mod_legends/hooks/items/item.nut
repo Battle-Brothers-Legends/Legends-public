@@ -15,6 +15,7 @@
 	o.m.IsQueryingSellPrice <- 0;
 	o.m.IsQueryingBuyPrice <- 0;
 	o.m.IsOffBookDeal <- false;
+	o.m.WasSoldAlready <- false;
 
 	local setSold = o.setSold;
 	o.setSold = function (_f) {
@@ -467,6 +468,7 @@
 		_out.writeU16(this.m.IsToBeRepairedQueue);
 		_out.writeU16(this.m.IsToBeSalvagedQueue);
 		_out.writeI32(this.m.OriginSettlementID);
+		_out.writeBool(this.m.WasSoldAlready);
 		::MSU.Serialization.serialize(this.m.TradeHistorySettlementIDs, _out);
 	}
 
@@ -479,6 +481,7 @@
 		this.m.IsToBeRepairedQueue = _in.readU16();
 		this.m.IsToBeSalvagedQueue = _in.readU16();
 		this.m.OriginSettlementID = _in.readI32();
+		this.m.WasSoldAlready = _in.readBool();
 		this.m.TradeHistorySettlementIDs = ::MSU.Serialization.deserialize(_in);
 		this.updateVariant();
 	}

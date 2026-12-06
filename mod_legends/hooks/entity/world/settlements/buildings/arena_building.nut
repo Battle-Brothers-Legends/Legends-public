@@ -45,6 +45,8 @@
 		foreach (a in this.m.Attempts) {
 			_out.writeU32(a);
 		}
+		_out.writeI8(this.m.AttemptsRoll);
+		_out.writeI8(this.m.AttemptsRollDay);
 	}
 
 	local onDeserialize = o.onDeserialize;
@@ -55,6 +57,8 @@
 		for (local i = 0; i < attempts; i++) {
 			this.m.Attempts.push(_in.readU32());
 		}
+		this.m.AttemptsRoll = _in.readI8();
+		this.m.AttemptsRollDay = _in.readI8();
 	}
 
 
