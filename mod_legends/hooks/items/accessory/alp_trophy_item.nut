@@ -1,6 +1,7 @@
-::mods_hookExactClass("items/accessory/alp_trophy_item", function(o) {
-	o.getTooltip = function ()
-	{
+::mods_hookExactClass("items/accessory/alp_trophy_item", function (o) {
+	o.m.NightMult <- 0.75;
+
+	o.getTooltip = function () {
 		return [
 			{
 				id = 1,
@@ -20,7 +21,7 @@
 			{
 				id = 3,
 				type = "image",
-				image = this.getIconLarge() != null ? this.getIconLarge() : this.getIcon(),
+				image = this.getIconLarge() != null ? this.getIconLarge(): this.getIcon(),
 				isLarge = this.getIconLarge() != null
 			},
 			{
@@ -38,22 +39,8 @@
 		];
 	}
 
-	o.onUpdateProperties = function ( _properties )
-	{
+	o.onUpdateProperties = function (_properties) {
 		this.accessory.onUpdateProperties(_properties);
 		_properties.XPGainMult *= 1.05;
-	}
-
-	o.onAfterUpdateProperties <- function ( _properties )
-	{
-		this.accessory.onAfterUpdateProperties(_properties);
-
-		if (this.getContainer() == null || this.getContainer().getActor() == null)
-			return;
-
-		if (_properties.IsAffectedByNight && ::Legends.Effects.has(this.getContainer().getActor(), ::Legends.Effect.Night)) {
-			_properties.RangedSkillMult *= 1.107;
-			_properties.RangedDefense *= 1.107;
-		}
 	}
 });
