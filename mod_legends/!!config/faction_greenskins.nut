@@ -79,7 +79,7 @@
 	DamageTotalMult = 1.1
 };
 
-::Const.Tactical.Actor.LegendAmbusherHigh <- {
+::Const.Tactical.Actor.LegendGoblinAmbusherHigh <- {
 	XP = 250,
 	ActionPoints = 10,
 	Hitpoints = 50,
