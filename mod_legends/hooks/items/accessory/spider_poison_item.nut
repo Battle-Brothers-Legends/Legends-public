@@ -9,7 +9,7 @@
 	local create = o.create;
 	o.create = function () {
 		create();
-		this.m.Description = "A flask of oil laced with concentrated webknecht poison. Can be used to coat your weapons and arrowtips.";
+		this.m.Description = "A flask of oil laced with concentrated webknecht poison.";
 		this.m.OriginalDescription = this.m.Description;
 		this.m.OriginalValue = this.m.Value;
 		this.m.ItemType = ::Const.Items.ItemType.Ammo | ::Const.Items.ItemType.Tool;
@@ -51,6 +51,12 @@
 				id = 66,
 				type = "text",
 				text = this.getValueString()
+			},
+			{
+				id = 5,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Can be used to coat your weapons and arrowtips in Webknecht Poison"
 			}
 		]);
 		if (::World.Assets.m.ProfessionEffect.LegendAlchemy <= 0) {

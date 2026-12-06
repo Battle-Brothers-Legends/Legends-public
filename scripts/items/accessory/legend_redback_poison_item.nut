@@ -12,7 +12,7 @@ this.legend_redback_poison_item <- this.inherit("scripts/items/accessory/accesso
 		this.accessory.create();
 		this.m.ID = "accessory.legend_redback_poison";
 		this.m.Name = "Redback Poison";
-		this.m.Description = "A flask of redback spider poison used. Can be used to coat your weapons and arrowtips.";
+		this.m.Description = "A flask of redback spider poison.";
 		this.m.SlotType = ::Const.ItemSlot.Bag;
 		this.m.IsAllowedInBag = true;
 		this.m.IsDroppedAsLoot = true;
@@ -63,6 +63,12 @@ this.legend_redback_poison_item <- this.inherit("scripts/items/accessory/accesso
 				id = 66,
 				type = "text",
 				text = this.getValueString()
+			},
+			{
+				id = 5,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Can be used to coat your weapons and arrowtips in Redback Poison"
 			}
 		]);
 		if (::World.Assets.m.ProfessionEffect.LegendAlchemy <= 0) {
