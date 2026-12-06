@@ -936,8 +936,6 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 	}
 };
 
-::Legends.BackgroundProfessionTrees.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundProfessionTrees.LegendCommanderBeggar;
-
 ::Legends.BackgroundProfessionTrees.LegendCommanderBerserker <- {
 	CustomProfessionTree = null,
 	Profession = {

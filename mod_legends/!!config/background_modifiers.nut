@@ -804,8 +804,6 @@ if (!("BackgroundModifiers" in ::Legends)) {
 	Haggle = 0.02,
 };
 
-::Legends.BackgroundModifiers.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundModifiers.LegendCommanderBeggar;
-
 ::Legends.BackgroundModifiers.LegendCommanderBerserker <- {
 	Stash = 8,
 	Scout = 0.2,

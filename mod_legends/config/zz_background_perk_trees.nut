@@ -1942,8 +1942,6 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Magic = []
 };
 
-::Legends.BackgroundPerkTrees.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundPerkTrees.LegendCommanderBeggar;
-
 ::Legends.BackgroundPerkTrees.LegendCommanderBerserker <- {
 	Weapon = [
 		::Const.Perks.MaceTree,

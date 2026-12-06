@@ -692,15 +692,6 @@ if (!("Backgrounds" in ::Legends)) {
         HiringCost = 30,
         Icon = "ui/backgrounds/background_18.png"
     },
-    LegendCommanderBeggarScaling = {
-        // @wiki_name "Framed Beggar Pending Deletion",
-        ID = "background.legend_beggar_commander_op",
-        Script = "scripts/skills/backgrounds/legend_beggar_commander_op_background",
-        Const = "LegendCommanderBeggarScaling",
-        Name = "Framed Beggar",
-        HiringCost = 30,
-        Icon = "ui/backgrounds/background_18.png"
-    },
     LegendCommanderBerserker = {
         Name = "Chosen Berserker",
         HiringCost = 10000,

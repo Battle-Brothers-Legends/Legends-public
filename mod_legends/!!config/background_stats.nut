@@ -996,8 +996,6 @@ if (!("BackgroundsStats" in ::Legends)) {
 	Initiative = [20, 20]
 }
 
-::Legends.BackgroundsStats.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundsStats.LegendCommanderBeggar;
-
 ::Legends.BackgroundsStats.LegendCommanderBerserker <- {
 	Hitpoints = [20, 25],
 	Bravery = [5, 10],

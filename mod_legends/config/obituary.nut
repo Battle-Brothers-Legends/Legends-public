@@ -218,7 +218,6 @@
     [::Legends.Backgrounds.getID(::Legends.Background.LegendBountyHunter)]           = { pos = "Tracked down a high-value target", 			neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderAssassin)]      = { pos = "Founded a deadly martial arts school", 	   	neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBeggar)]        = { pos = "", 										   	neg = "" },
-    [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBeggarScaling)]     = { pos = "", 										   	neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBerserker)]     = { pos = "Left to lead a pack of crazed warriors", 		neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderCrusader)]                = { pos = "Marched toward a new holy site", 				neg = "Headed deep into the desert, alone" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderNecro)]         = { pos = "", 											neg = "" },
