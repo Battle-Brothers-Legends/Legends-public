@@ -2,7 +2,7 @@
 	ID = "mod_legends",
 	Version = "20.0.0",
 	Name = "Legends Mod",
-	BuildName = "Bandits & Greenskins",
+	BuildName = "Professions & Protectors",
 	IsStartingNewCampaign = false
 };
 
