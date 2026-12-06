@@ -33,7 +33,7 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendMummyHeavy,
-					MinR = 500,
+					MinR = 420,
 					Cost = 40
 				}
 			]
@@ -51,7 +51,7 @@ if (!("Spawn" in ::Const.World))
 				// 	Cost = 40
 				// },
 				{
-					MinR = 650,
+					MinR = 550,
 					Type = ::Const.World.Spawn.Troops.LegendMummyQueen,
 					Cost = 70,
 					Roll = true
@@ -91,7 +91,7 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendMummyHeavy,
-					MinR = 500,
+					MinR = 420,
 					Cost = 40
 				}
 			]
