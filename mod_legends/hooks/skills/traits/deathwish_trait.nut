@@ -31,7 +31,7 @@
 				id = 17,
 				type = "text",
 				icon = "ui/icons/regular_damage.png",
-				text = "[color=%negative%]%_bonus%[/color] increased Damage Dealt from missing Hitpoints",
+				text = "[color=%negative%]%_bonus%%[/color] increased Damage Dealt scaling with missing Hitpoints",
 				param = [
 					["_bonus", this.getBonus() * 100]
 				]
