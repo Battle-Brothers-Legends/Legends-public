@@ -445,7 +445,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	],
 	Class = [],
 	Magic = [
-		::Const.Perks.FaithClassTree
+		::Const.Perks.FaithMagicTree
 	]
 };
 
@@ -661,11 +661,11 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.SturdyTree
 	],
 	Class = [
-		::Const.Perks.NinetailsClassTree,
-		::Const.Perks.FaithClassTree,
-		//::Const.Perks.HealerClassTree
+		::Const.Perks.NinetailsClassTree
 	],
-	Magic = []
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.Gambler <- {
@@ -1127,10 +1127,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.InspirationalTree
 	],
 	Class = [
-		::Const.Perks.FaithClassTree,
-		//::Const.Perks.HealerClassTree
 	],
-	Magic = []
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.MonkTurnedFlagellant <- {
@@ -1150,10 +1150,11 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.InspirationalTree
 	],
 	Class = [
-		::Const.Perks.NinetailsClassTree,
-		::Const.Perks.FaithClassTree
+		::Const.Perks.NinetailsClassTree
 	],
-	Magic = []
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.Nomad <- {
@@ -1233,10 +1234,11 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.SturdyTree
 	],
 	Class = [
-		::Const.Perks.NinetailsClassTree,
-		::Const.Perks.FaithClassTree
+		::Const.Perks.NinetailsClassTree
 	],
-	Magic = []
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.Paladin <- {
@@ -1280,10 +1282,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.InspirationalTree,
 		::Const.Perks.IntelligentTree
 	],
-	Class = [
-		::Const.Perks.FaithClassTree
-	],
-	Magic = []
+	Class = [],
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.Peddler <- {
@@ -1782,10 +1784,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.FitTree,
 		::Const.Perks.SturdyTree
 	],
-	Class = [
-		::Const.Perks.FaithClassTree
-	],
-	Magic = []
+	Class = [],
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.LegendBellyDancer <- {
@@ -1996,10 +1998,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.TrainedTree,
 		::Const.Perks.InspirationalTree
 	],
-	Class = [
-		::Const.Perks.FaithClassTree
-	],
-	Magic = []
+	Class = [],
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.LegendCommanderNecro <- {
@@ -2209,11 +2211,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.InspirationalTree,
 		::Const.Perks.IntelligentTree
 	],
-	Class = [
-		::Const.Perks.FaithClassTree,
-		//::Const.Perks.HealerClassTree
-	],
-	Magic = []
+	Class = [],
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.LegendDisownedNobleRanged <- {
@@ -2911,10 +2912,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.LargeTree,
 		::Const.Perks.IndestructibleTree
 	],
-	Class = [
-		::Const.Perks.FaithClassTree
-	],
-	Magic = []
+	Class = [],
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.LegendPreserver <- {
@@ -3147,10 +3148,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.CalmTree,
 		::Const.Perks.ViciousTree
 	],
-	Class = [
-		::Const.Perks.FaithClassTree
-	],
-	Magic = []
+	Class = [],
+	Magic = [
+		::Const.Perks.FaithMagicTree
+	]
 };
 
 // Horses

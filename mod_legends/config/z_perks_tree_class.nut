@@ -75,24 +75,6 @@ if (!("Perks" in ::Const))
 	]
 };
 
-::Const.Perks.FaithClassTree <- {
-	ID = "FaithClassTree",
-	Name = "Faith",
-	Icon = "ui/perks/legend_prayer_of_faith.png",
-	Descriptions = [
-		"faith"
-	],
-	Tree = [
-		[],
-		[],
-		[],
-		[],
-		[::Legends.Perk.LegendPrayerOfFaith],
-		[::Legends.Perk.LegendPrayerOfHope],
-		[::Legends.Perk.LegendHolyFlame]
-	]
-};
-
 ::Const.Perks.KnifeClassTree <- {
 	ID = "KnifeClassTree",
 	Name = "Knives",
@@ -531,7 +513,6 @@ if (!("Perks" in ::Const))
 	GroupsCategory = "Class",
 	Tree = [
 		::Const.Perks.BeastClassTree,
-		::Const.Perks.FaithClassTree,
 		::Const.Perks.NinetailsClassTree,
 		::Const.Perks.JugglerClassTree,
 		::Const.Perks.HoundmasterClassTree,

@@ -2,6 +2,7 @@
 
 ## Perks
 - `Bard Tree` moved from magic to class
+- `Faith Tree` moved from class to magic
 
 ## Items
 

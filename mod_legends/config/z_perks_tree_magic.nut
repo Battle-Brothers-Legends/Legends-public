@@ -2,6 +2,24 @@ if (!("Perks" in ::Const)) {
 	::Const.Perks <- {};
 }
 
+::Const.Perks.FaithMagicTree <- {
+	ID = "FaithMagicTree",
+	Name = "Faith",
+	Icon = "ui/perks/legend_prayer_of_faith.png",
+	Descriptions = [
+		"faith"
+	],
+	Tree = [
+		[],
+		[],
+		[],
+		[],
+		[::Legends.Perk.LegendPrayerOfFaith],
+		[::Legends.Perk.LegendPrayerOfHope],
+		[::Legends.Perk.LegendHolyFlame]
+	]
+};
+
 ::Const.Perks.StavesMagicTree <- {
 	ID = "StavesMagicTree",
 	Name = "Staves",
@@ -396,7 +414,8 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.ConjurationMagicTree,
 		::Const.Perks.EvocationMagicTree,
 		::Const.Perks.AssassinMagicTree,
-		::Const.Perks.StavesMagicTree
+		::Const.Perks.StavesMagicTree,
+		::Const.Perks.FaithMagicTree
 
 	],
 	function getRandom(_exclude) {
