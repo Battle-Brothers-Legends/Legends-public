@@ -919,7 +919,7 @@ class Defs:
  "desc" :  "A gracefully curved iron visor, featuring two eye-slits and a few breaths in the center.",
   "adesc" : "Includes a curved iron visor."
  },
-{"name" : "wallace_sallet_visor_named"                     , "layer" : "top", "min" : 1, "max" : 1, "value" : 700, "con" : 35, "stam" : -1, "vis" : -1, "hair" : "false", "beard" : "true", "impactSound" : "plate", "invSound" : "plate", "named" : { "con": { "min" : 35, "max" : 50 }, "fat": { "min" : 2, "max" : 1 }, "vis": { "min" : 1, "max" : 1 }, "names" : Names  },
+{"name" : "wallace_sallet_visor_named"                     , "layer" : "top", "min" : 1, "max" : 1, "value" : 700, "con" : 35, "stam" : -1, "vis" : -1, "hair" : "false", "beard" : "true", "impactSound" : "plate", "invSound" : "plate", "named" : { "con": { "min" : 35, "max" : 50 }, "fat": { "min" : 1, "max" : 1 }, "vis": { "min" : 1, "max" : 1 }, "names" : Names  },
  "title" :  "Sallet Visor",
  "desc" :  "A beautifully painted visor bearing an exquisite caricature of a beast's visage upon the front, striking terror - and perhaps a touch of bewilderment - into any who gaze upon it.",
  "adesc" : "Includes a beautifully painted curved iron visor."
