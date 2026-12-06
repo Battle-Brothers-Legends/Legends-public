@@ -89,9 +89,9 @@ this.perk_legend_in_the_zone <- this.inherit("scripts/skills/skill", {
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
 		if (this.getContainer().getActor().getOpponentsInRange(1) > 0) {
-			return "[color=%positive%]+" + this.m.Stacks + "[/color] " + ::Legends.Text.inlineIcons("melee_skill") + "[color=%positive%]+" + this.m.Stacks * 2 + "[/color] Melee " + ::Legends.Text.inlineIcons("damage_dealt");
+			return "[color=%positive%]+" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("melee_skill") + "[color=%positive%]+" + this.getBonus() * 2 + "[/color] Melee " + ::Legends.Text.inlineIcons("damage_dealt");
 		} else {
-			return "[color=%positive%]+" + this.m.Stacks + "[/color] Melee " + ::Legends.Text.inlineIcons(["damage_dealt", "melee_skill"]);
+			return "[color=%positive%]+" + this.getBonus() + "[/color] Melee " + ::Legends.Text.inlineIcons(["damage_dealt", "melee_skill"]);
 		}
 	}
 });
