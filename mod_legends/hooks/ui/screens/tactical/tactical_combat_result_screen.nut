@@ -308,12 +308,13 @@
 			::Stash.add(item.item);
 		}
 		::Legends.Inventory.organizeLayeredItems(false, true);
+		::Stash.sort();
 
 		// sort by value again now that stuff was combined to see what's what fr
 		local finalPool = [];
 		for (local i = 0; i < stash.len(); i++) {
 			local item = stash[i];
-			if (item == null || item.isItemType(::Const.Items.ItemType.Food) || item.isNamed() || item.isItemType(::Const.Items.ItemType.Quest)) {
+			if (item == null || item.isItemType(::Const.Items.ItemType.Food) || item.isNamed() || item.isItemType(::Const.Items.ItemType.Quest) || item.getID() == ::Legends.Maps.Type.Named || item.getID() == ::Legends.Maps.Type.Legendary) {
 				continue;
 			}
 
