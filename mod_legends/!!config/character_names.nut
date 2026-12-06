@@ -23,25 +23,17 @@
 	"Apollo"
 ];
 
-::Const.Strings.DesertStalkerChampionTitles <- [
-	"the Scorpion",
-	"the Sand Stalker",
-	"the Desert Stalker",
-	"the Eagle",
-	"the Raven",
-	"the Hawk",
-	"the Deathstalker",
-	"the Master Archer",
-	"the Hunter",
-	"the Headhunter",
-	"the Sandviper",
-	"the Ray of Light",
-	"the Gilders\' Hand",
-	"Eye of the Hawk",
-	"the Vulture",
-	"the Serpent",
-	"the Stinger",
-	"the Heartseeker"
+::Const.Strings.HexeChampionNames <- [
+	"The Third Crone",
+	"Baba Yaga",
+	"Walpurgis",
+	"Scourge of Sanderson",
+	"Maria",
+	"Morrigan",
+	"Flemmeth",
+	"Morgan Le Fay",
+	"Tituba",
+	"Crowley"
 ];
 
 ::Const.Strings.NobleGreatswordTitles <- [

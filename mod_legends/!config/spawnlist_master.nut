@@ -366,7 +366,9 @@
 	Strength = 200,
 	Cost = 200,
 	Row = 2,
-	Script = "scripts/entity/tactical/enemies/legend_hexe_leader"
+	Script = "scripts/entity/tactical/enemies/legend_hexe_leader",
+	NameList = ::Const.Strings.HexeChampionNames,
+	TitleList = null
 };
 
 ::Const.World.Spawn.Troops.LegendBanshee <- {
