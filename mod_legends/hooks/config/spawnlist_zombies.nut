@@ -39,21 +39,21 @@ if (!("Spawn" in ::Const.World))
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 350,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
-					MinR = 400,
 					Cost = 40
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 850,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
-					MinR = 1200,
 					Cost = 65
 				}
 			]
@@ -106,30 +106,30 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 60,
+			MinR = 200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieYeoman,
-					MinR = 200,
 					Cost = 20
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 350,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
-					MinR = 400,
 					Cost = 40
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 850,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
-					MinR = 1200,
 					Cost = 65
 				}
 			]
@@ -198,30 +198,30 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 60,
+			MinR = 200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieYeoman,
-					MinR = 200,
 					Cost = 20
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 350,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
-					MinR = 400,
 					Cost = 40
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 850,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
-					MinR = 1200,
 					Cost = 65
 				}
 			]
@@ -290,41 +290,42 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 60,
+			MinR = 200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieYeoman,
-					MinR = 200,
 					Cost = 20
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 350,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
-					MinR = 400,
 					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 850,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
-					MinR = 1200,
 					Cost = 65
 				}
 			]
 		},
 		{
 			Weight = 10,
+			MinR = 450,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendWicht,
-					MinR = 450,
-					Cost = 40
+					Cost = 40,
+					MaxCount = 5
 				}
 			]
 		},
@@ -353,7 +354,8 @@ if (!("Spawn" in ::Const.World))
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBanshee,
-					Cost = 70
+					Cost = 70,
+					MaxCount = 3
 				}
 			]
 		}
@@ -382,30 +384,30 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 60,
+			MinR = 200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieYeoman,
-					MinR = 200,
 					Cost = 20
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 350,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
-					MinR = 400,
 					Cost = 40
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 850,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
-					MinR = 1200,
 					Cost = 65
 				}
 			]
@@ -421,20 +423,21 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 10,
+			MinR = 450,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendWicht,
-					MinR = 450,
-					Cost = 40
+					Cost = 40,
+					MaxCount = 5
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 400,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendDemonHound,
-					MinR = 400,
 					Cost = 25
 				}
 			]
@@ -445,7 +448,8 @@ if (!("Spawn" in ::Const.World))
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBanshee,
-					Cost = 70
+					Cost = 70,
+					MaxCount = 3
 				}
 			]
 		}
@@ -474,20 +478,21 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 40,
+			MinR = 450,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendWicht,
 					Cost = 40,
-					MinR = 450,
+					MaxCount = 5
 				}
 			]
 		},
 		{
 			Weight = 10,
+			MinR = 400,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendDemonHound,
-					MinR = 400,
 					Cost = 25
 				}
 			]
@@ -498,7 +503,8 @@ if (!("Spawn" in ::Const.World))
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBanshee,
-					Cost = 70
+					Cost = 70,
+					MaxCount = 3
 				}
 			]
 		}
@@ -566,30 +572,30 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 65,
+			MinR = 200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieYeoman,
-					MinR = 200,
 					Cost = 20
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 350,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
-					MinR = 400,
 					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 30,
+			MinR = 850,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
-					MinR = 1200,
 					Cost = 65
 				}
 			]
@@ -636,16 +642,18 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 4,
+			MinR = 450,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendWicht,
-					MinR = 450,
-					Cost = 40
+					Cost = 40,
+					MaxCount = 5
 				}
 			]
 		},
 		{
 			Weight = 4,
+			MinR = 400,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendDemonHound,
@@ -660,7 +668,8 @@ if (!("Spawn" in ::Const.World))
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBanshee,
-					Cost = 70
+					Cost = 70,
+					MaxCount = 3
 				}
 			]
 		}
@@ -738,21 +747,21 @@ if (!("Spawn" in ::Const.World))
 			]
 		},
 		{
-			Weight = 5,
+			Weight = 30,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
-					MinR = 400,
+					MinR = 350,
 					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 5,
+			Weight = 30,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
-					MinR = 1200,
+					MinR = 850,
 					Cost = 65
 				}
 			]

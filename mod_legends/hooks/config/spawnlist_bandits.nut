@@ -34,7 +34,7 @@
 					Cost = 20
 				},
 				{
-					MinR = 500,
+					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
 				}
@@ -42,11 +42,11 @@
 		},
 		{
 			Weight = 5,
+			MinR = 120,
 			Types =
 			[
 				{
-					MinR = 120,
-					MaxR = 499,
+					MaxR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutioner,
 					Cost = 30,
 					Roll = true
@@ -85,11 +85,11 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					MinR = 400,
+					MinR = 320,
 					Cost = 18
 				},
 				{
-					MinR = 400,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.MasterArcher,
 					Cost = 40,
 					Roll = true
@@ -185,7 +185,7 @@
 					Cost = 20
 				},
 				{
-					MinR = 500,
+					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
 				}
@@ -193,11 +193,11 @@
 		},
 		{
 			Weight = 5,
+			MinR = 120,
 			Types =
 			[
 				{
-					MinR = 120,
-					MaxR = 499,
+					MaxR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutioner,
 					Cost = 30,
 					Roll = true
@@ -231,15 +231,15 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksmanLOW,
-					Cost = 8
+					Cost = 12
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					MinR = 340,
-					Cost = 15
+					MinR = 320,
+					Cost = 18
 				},
 				{
-					MinR = 400,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.MasterArcher,
 					Cost = 40,
 					Roll = true
@@ -353,7 +353,7 @@
 					Cost = 20
 				},
 				{
-					MinR = 500,
+					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
 				}
@@ -361,11 +361,11 @@
 		},
 		{
 			Weight = 5,
+			MinR = 120,
 			Types =
 			[
 				{
-					MinR = 120,
-					MaxR = 499,
+					MaxR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutioner,
 					Cost = 30,
 					Roll = true
@@ -389,15 +389,15 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksmanLOW,
-					Cost = 11
+					Cost = 12
 				},
 				{
-					MinR = 400,
+					MinR = 320,
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
 					Cost = 18
 				},
 				{
-					MinR = 600,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.MasterArcher,
 					Cost = 40,
 					Roll = true
@@ -415,8 +415,8 @@
 			]
 		},
 		{
-			Weight = 1,
-			MinR = 600,
+			Weight = 2,
+			MinR = 500,
 			Types =
 			[
 				{
@@ -427,13 +427,13 @@
 			]
 		},
 		{
-			Weight = 1,
-			MinR = 600,
+			Weight = 2,
+			MinR = 450,
 			Types =
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.Swordmaster,
-					Cost = 60,
+					Cost = 40,
 					Roll = true
 				}
 			]
@@ -511,7 +511,7 @@
 					Cost = 20
 				},
 				{
-					MinR = 500,
+					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
 				}
@@ -519,10 +519,10 @@
 		},
 		{
 			Weight = 5,
+			MinR = 120,
 			Types =
 			[
 				{
-					MinR = 120,
 					MaxR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutioner,
 					Cost = 30,
@@ -551,11 +551,11 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					MinR = 400,
+					MinR = 320,
 					Cost = 18
 				},
 				{
-					MinR = 600,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.MasterArcher,
 					Cost = 40,
 					Roll = true
@@ -624,19 +624,19 @@
 
 		{
 			Weight = 2,
-			MinR = 600,
+			MinR = 500,
 			Types =
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.HedgeKnight,
-					Cost = 80,
+					Cost = 60,
 					Roll = true
 				}
 			]
 		},
 		{
 			Weight = 2,
-			MinR = 600,
+			MinR = 450,
 			Types =
 			[
 				{
@@ -676,8 +676,6 @@
 			MaxCount = 1
 		}
 	],
-	MinR = 145,
-	MaxR = 600,
 	Troops =
 	[
 		{
@@ -692,13 +690,12 @@
 					Cost = 16
 				},
 				{
-					//MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditRaider,
-					MinR = 320,
+					MinR = 225,
 					Cost = 20
 				},
 				{
-					MinR = 600,
+					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
 				}
@@ -709,13 +706,13 @@
 			Types =
 			[
 				{
-					MaxR = 599,
+					MaxR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutioner,
 					Cost = 30,
 					Roll = true
 				},
 				{
-					MinR = 600,
+					MinR = 500,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutionerHigh,
 					Cost = 60,
 					Roll = true
@@ -728,15 +725,15 @@
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksmanLOW,
-					Cost = 8
+					Cost = 12
 				},
 				{
-					MinR = 400,
+					MinR = 320,
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					Cost = 15
+					Cost = 18
 				},
 				{
-					MinR = 600,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.MasterArcher,
 					Cost = 40,
 					Roll = true
@@ -755,22 +752,22 @@
 		},
 		{
 			Weight = 2,
+			MinR = 500,
 			Types =
 			[
 				{
-					MinR = 600,
 					Type = ::Const.World.Spawn.Troops.HedgeKnight,
-					Cost = 40,
+					Cost = 60,
 					Roll = true
 				}
 			]
 		},
 		{
 			Weight = 2,
+			MinR = 450,
 			Types =
 			[
 				{
-					MinR = 600,
 					Type = ::Const.World.Spawn.Troops.Swordmaster,
 					Cost = 40,
 					Roll = true

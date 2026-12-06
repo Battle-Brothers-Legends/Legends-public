@@ -28,12 +28,14 @@
 	MaxR = 535,
 	Troops = [
 		{
-			Weight = 20
+			Weight = 20,
+			MinR = 550,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendWhiteDirewolf,
 					Cost = 400,
-					MinR = 1200
+					MaxCount = 3,
+					Roll = true
 				}
 			]
 		},
@@ -42,11 +44,12 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Direwolf,
-					Cost = 20
+					Cost = 21
 				},
 				{
+					MinR = 220,
 					Type = ::Const.World.Spawn.Troops.DirewolfHIGH,
-					Cost = 25
+					Cost = 28
 				}
 			]
 		}
@@ -79,37 +82,43 @@
 		},
 		{
 			Weight = 10,
-			MinR = 0.60 * 535,
+			MinR = 320,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.GhoulHIGH, // (!!!) test to limit high tier ghoul spawns until much later, change done 19/1/22 - Luft.
-					Cost = 50, // Was 35
-					//Roll = true // Was true
+					Type = ::Const.World.Spawn.Troops.GhoulHIGH,
+					Cost = 35,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 20,
+			MinR = 550,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulLOW,
+					Cost = 80,
+					MinR = 550
 				}
 			]
 		},
 		{
 			Weight = 10,
+			MinR = 650,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulLOW,
-					Cost = 50,
-					MinR = 1000
-				},
-				{
 					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulMED,
-					Cost = 100,
-					MinR = 1000
+					Cost = 120,
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 750
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulHIGH,
-					Cost = 200,
-					MinR = 1200,
+					Cost = 250,
 					Roll = true
 				}
 			]
@@ -137,12 +146,14 @@
 			]
 		},
 		{
-			Weight = 20
+			Weight = 20,
+			MinR = 1200,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendStollwurm,
 					Cost = 400,
-					MinR = 1200
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		}
@@ -170,15 +181,13 @@
 		},
 		{
 			Weight = 5,
-			MinR = 250,
-			// no more than two to a party
-			function Roll(_num) {
-				return _num < 2;
-			},
+			MinR = 650,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendRockUnhold,
-					Cost = 240
+					Cost = 400,
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		}
@@ -206,15 +215,13 @@
 		},
 		{
 			Weight = 5,
-			MinR = 250,
-			// no more than two to a party
-			function Roll(_num) {
-				return _num < 2;
-			},
+			MinR = 650,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendRockUnholdFrost,
-					Cost = 240
+					Type = ::Const.World.Spawn.Troops.LegendRockUnhold,
+					Cost = 400,
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		}
@@ -242,15 +249,13 @@
 		},
 		{
 			Weight = 5,
-			MinR = 250,
-			// no more than two to a party
-			function Roll(_num) {
-				return _num < 2;
-			},
+			MinR = 650,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendRockUnholdBog,
-					Cost = 240
+					Type = ::Const.World.Spawn.Troops.LegendRockUnhold,
+					Cost = 400,
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		}
@@ -268,12 +273,14 @@
 	MaxR = 384,
 	Troops = [
 		{
-			Weight = 20
+			Weight = 20,
+			MinR = 500,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendRedbackSpider,
 					Cost = 250,
-					MinR = 600
+					Roll = true,
+					MaxCount = 5
 				}
 			]
 		},
@@ -351,12 +358,14 @@
 			]
 		},
 		{
-			Weight = 10
+			Weight = 10,
+			MinR = 750,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGreenwoodSchrat,
-					Cost = 280,
-					MinR = 1000
+					Cost = 320,
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		}
@@ -409,17 +418,18 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.DirewolfHIGH,
-					MinR = 0.3 * 500,
-					Cost = 25
+					MinR = 220,
+					Cost = 28
 				}
 			]
 		},
 		{
 			Weight = 3,
+			MinR = 420,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBear,
-					Cost = 90
+					Cost = 60
 				}
 			]
 		},
@@ -428,7 +438,7 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Spider,
-					Cost = 12
+					Cost = 15
 				}
 			]
 		},
@@ -436,12 +446,43 @@
 			Weight = 10,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					Cost = 15
+					Type = ::Const.World.Spawn.Troops.BanditThug,
+					Cost = 8
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.BanditRaiderLOW,
+					Cost = 16
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditRaider,
+					MinR = 225,
 					Cost = 20
+				},
+				{
+					MinR = 400,
+					Type = ::Const.World.Spawn.Troops.BanditMarauder,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 10,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.BanditMarksmanLOW,
+					Cost = 12
+				},
+				{
+					MinR = 320,
+					Type = ::Const.World.Spawn.Troops.BanditMarksman,
+					Cost = 18
+				},
+				{
+					MinR = 450,
+					Type = ::Const.World.Spawn.Troops.MasterArcher,
+					Cost = 40,
+					Roll = true
 				}
 			]
 		},
@@ -458,7 +499,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.GhoulHIGH,
-					MinR = 0.6 * 500,
+					MinR = 350,
 					Cost = 35,
 					Roll = true
 				}
@@ -466,7 +507,7 @@
 		},
 		{
 			Weight = 5,
-			MinR = 0.75 * 500,
+			MinR = 420,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Unhold,
@@ -480,7 +521,7 @@
 		},
 		{
 			Weight = 5,
-			MinR = 0.75 * 500,
+			MinR = 420,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Schrat,
@@ -518,6 +559,7 @@
 					Type = ::Const.World.Spawn.Troops.LegendHexeLeader,
 					MinR = 600,
 					Cost = 400,
+					MaxCount = 3,
 					MinGuards = 2,
 					MaxGuards = 3,
 					MaxGuardsWeight = 50,
@@ -582,8 +624,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.DirewolfHIGH,
-					MinR = 0.3 * 500,
-					Cost = 25
+					MinR = 220,
+					Cost = 28
 				}
 			]
 		},
@@ -601,12 +643,43 @@
 			Weight = 15,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					Cost = 15
+					Type = ::Const.World.Spawn.Troops.BanditThug,
+					Cost = 8
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.BanditRaiderLOW,
+					Cost = 16
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditRaider,
+					MinR = 225,
 					Cost = 20
+				},
+				{
+					MinR = 400,
+					Type = ::Const.World.Spawn.Troops.BanditMarauder,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 10,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.BanditMarksmanLOW,
+					Cost = 12
+				},
+				{
+					MinR = 320,
+					Type = ::Const.World.Spawn.Troops.BanditMarksman,
+					Cost = 18
+				},
+				{
+					MinR = 450,
+					Type = ::Const.World.Spawn.Troops.MasterArcher,
+					Cost = 40,
+					Roll = true
 				}
 			]
 		},
@@ -716,8 +789,10 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendEnragedHyena,
-					MinR = 800,
-					Cost = 200
+					MinR = 600,
+					Cost = 400,
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		},
@@ -729,7 +804,7 @@
 					Cost = 15
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.HyenaHIGH,
+					Type = this.Const.World.Spawn.Troops.HyenaHIGH,
 					MinR = 400,
 					Cost = 20
 				}
@@ -788,96 +863,127 @@
 }
 
 ::Const.World.Spawn.RandomHexenBeastsNoSpiders <-
-	{
-		Name = "RandomHexenBeastsNoSpiders",
-		IsDynamic = true,
-		MovementSpeedMult = 1.0,
-		VisibilityMult = 1.0,
-		VisionMult = 1.0,
-		Body = "figure_hexe_01",
-		MinR = 100,
-		MaxR = 500,
-		Fixed = [],
-		Troops = [
-			{
-				Weight = 35,
-				Types = [
-					{
-						Type = ::Const.World.Spawn.Troops.Direwolf,
-						Cost = 21
-					},
-					{
-						Type = ::Const.World.Spawn.Troops.DirewolfHIGH,
-						MinR = 0.3 * 500,
-						Cost = 25
-					}
-				]
-			},
-			{
-				Weight = 5,
-				Types = [
-					{
-						Type = ::Const.World.Spawn.Troops.LegendBear,
-						MinR = 0.3 * 100,
-						Cost = 30
-					}
-				]
-			},
-			{
-				Weight = 15,
-				Types = [
-					{
-						Type = ::Const.World.Spawn.Troops.BanditMarksman,
-						Cost = 15
-					},
-					{
-						Type = ::Const.World.Spawn.Troops.BanditRaider,
-						Cost = 20
-					}
-				]
-			},
-			{
-				Weight = 15,
-				Types = [
-					{
-						Type = ::Const.World.Spawn.Troops.GhoulLOW,
-						Cost = 9
-					},
-					{
-						Type = ::Const.World.Spawn.Troops.Ghoul,
-						Cost = 19
-					},
-					{
-						Type = ::Const.World.Spawn.Troops.GhoulHIGH,
-						MinR = 0.6 * 500,
-						Cost = 35,
-						Roll = true
-					}
-				]
-			},
-			{
-				Weight = 10,
-				MinR = 0.75 * 500,
-				Types = [
-					{
-						Type = ::Const.World.Spawn.Troops.Unhold,
-						Cost = 50
-					},
-					{
-						Type = ::Const.World.Spawn.Troops.UnholdBog,
-						Cost = 50
-					}
-				]
-			},
-			{
-				Weight = 5,
-				MinR = 0.75 * 500,
-				Types = [
-					{
-						Type = ::Const.World.Spawn.Troops.Schrat,
-						Cost = 70
-					}
-				]
-			}
-		]
-	}
+{
+	Name = "RandomHexenBeastsNoSpiders",
+	IsDynamic = true,
+	MovementSpeedMult = 1.0,
+	VisibilityMult = 1.0,
+	VisionMult = 1.0,
+	Body = "figure_hexe_01",
+	MinR = 100,
+	MaxR = 500,
+	Fixed = [],
+	Troops = [
+		{
+			Weight = 35,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.Direwolf,
+					Cost = 21
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.DirewolfHIGH,
+					MinR = 220,
+					Cost = 28
+				}
+			]
+		},
+		{
+			Weight = 5,
+			MinR = 420,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendBear,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 15,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.BanditThug,
+					Cost = 8
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.BanditRaiderLOW,
+					Cost = 16
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.BanditRaider,
+					MinR = 225,
+					Cost = 20
+				},
+				{
+					MinR = 400,
+					Type = ::Const.World.Spawn.Troops.BanditMarauder,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 10,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.BanditMarksmanLOW,
+					Cost = 12
+				},
+				{
+					MinR = 320,
+					Type = ::Const.World.Spawn.Troops.BanditMarksman,
+					Cost = 18
+				},
+				{
+					MinR = 450,
+					Type = ::Const.World.Spawn.Troops.MasterArcher,
+					Cost = 40,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 15,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.GhoulLOW,
+					Cost = 9
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.Ghoul,
+					Cost = 19
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.GhoulHIGH,
+					MinR = 320,
+					Cost = 35,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 10,
+			MinR = 420,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.Unhold,
+					Cost = 50
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.UnholdBog,
+					Cost = 50
+				}
+			]
+		},
+		{
+			Weight = 5,
+			MinR = 420,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.Schrat,
+					Cost = 70
+				}
+			]
+		}
+	]
+}

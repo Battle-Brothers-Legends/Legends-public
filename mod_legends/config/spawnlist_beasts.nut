@@ -19,7 +19,7 @@
 			Guards = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendRedbackSpiderBodyguard,
-					Cost = 200,
+					Cost = 250,
 					function Weight(scale) {
 						return 50;
 					}
@@ -29,7 +29,26 @@
 	],
 	Troops = [
 		{
-			Weight = 25,
+			Weight = 10,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.Hyena,
+					Cost = 15
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.HyenaHIGH,
+					MinR = 200,
+					Cost = 20
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendEnragedHyena,
+					MinR = 600,
+					Cost = 25
+				}
+			]
+		},
+		{
+			Weight = 10,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Direwolf,
@@ -41,21 +60,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendWhiteDirewolf,
+					MinR = 550,
 					Cost = 400
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.Hyena,
-					Cost = 15
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.HyenaHIGH,
-					MinR = 400,
-					Cost = 20
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendEnragedHyena,
-					MinR = 500,
-					Cost = 25
 				}
 			]
 		},
@@ -68,6 +74,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendRedbackSpider,
+					MinR = 500,
 					Cost = 250
 				},
 				{
@@ -77,37 +84,93 @@
 			]
 		},
 		{
-			Weight = 10,
+			Weight = 15,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					Cost = 15
+					Type = ::Const.World.Spawn.Troops.BanditThug,
+					Cost = 8
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.BanditRaiderLOW,
+					Cost = 16
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BanditRaider,
+					MinR = 225,
 					Cost = 20
-				},
-				{
-					MinR = 600,
-					Type = ::Const.World.Spawn.Troops.Swordmaster,
-					Cost = 40,
-					Roll = true
-				},
-				{
-					MinR = 600,
-					Type = ::Const.World.Spawn.Troops.HedgeKnight,
-					Cost = 40,
-					Roll = true
 				},
 				{
 					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 10,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.BanditMarksmanLOW,
+					Cost = 12
 				},
 				{
-					MinR = 600,
+					MinR = 320,
+					Type = ::Const.World.Spawn.Troops.BanditMarksman,
+					Cost = 18
+				},
+				{
+					MinR = 450,
+					Type = ::Const.World.Spawn.Troops.MasterArcher,
+					Cost = 40,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 2,
+			MinR = 500,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.HedgeKnight,
+					Cost = 60,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 2,
+			MinR = 450,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.Swordmaster,
+					Cost = 40,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 2,
+			MinR = 500,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.BanditLeader,
+					Cost = 40,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 2,
+			MinR = 125,
+			Types =
+			[
+				{
 					Type = ::Const.World.Spawn.Troops.LegendRobberBaron,
-					Cost = 125,
+					Cost = 60,
 					Roll = true
 				}
 			]
@@ -320,7 +383,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulMED,
-					Cost = 100
+					Cost = 120
 				}
 			]
 		},
@@ -329,7 +392,7 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulHIGH,
-					Cost = 200,
+					Cost = 250,
 					Roll = true
 				}
 			]
@@ -351,21 +414,22 @@
 		{
 			Type = ::Const.World.Spawn.Troops.LegendWhiteDirewolf,
 			Cost = 150,
-			Weight = 0
+			Weight = 100
 		}
 	],
 	Troops = [
 		{
-			Weight = 90
+			Weight = 20
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendWhiteDirewolf,
-					Cost = 400
+					Cost = 400,
+					MaxCount = 5
 				}
 			]
 		},
 		{
-			Weight = 10
+			Weight = 80
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Direwolf,
@@ -393,7 +457,7 @@
 	Fixed = [
 		{
 			Type = ::Const.World.Spawn.Troops.LegendRedbackSpider,
-			Cost = 250,
+			Cost = 0,
 			Weight = 0
 		}
 	],
@@ -403,7 +467,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendRedbackSpider,
-					Cost = 250
+					Cost = 250,
+					Roll = true
 				}
 			]
 		},
@@ -434,7 +499,7 @@
 	Fixed = [
 		{
 			Type = ::Const.World.Spawn.Troops.LegendDemonAlp,
-			Cost = 105,
+			Cost = 0,
 			Weight = 0
 		}
 	],
@@ -453,7 +518,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendDemonAlp,
-					Cost = 105
+					Cost = 105,
+					Roll = true
 				}
 			]
 		}
@@ -473,7 +539,7 @@
 	Fixed = [
 		{
 			Type = ::Const.World.Spawn.Troops.LegendStollwurm,
-			Cost = 500,
+			Cost = 250,
 			Weight = 0
 		}
 	],
@@ -492,7 +558,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendStollwurm,
-					Cost = 500
+					Cost = 500,
+					Roll = true
 				}
 			]
 		}
@@ -512,13 +579,13 @@
 	Fixed = [
 		{
 			Type = ::Const.World.Spawn.Troops.LegendGreenwoodSchrat,
-			Cost = 350,
+			Cost = 100,
 			Weight = 0
 		}
 	],
 	Troops = [
 		{
-			Weight = 60
+			Weight = 80
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Schrat,
@@ -527,11 +594,12 @@
 			]
 		},
 		{
-			Weight = 40
+			Weight = 20
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGreenwoodSchrat,
-					Cost = 350
+					Cost = 350,
+					Roll = true
 				}
 			]
 		}
@@ -549,7 +617,7 @@
 	MaxR = 560,
 	Troops = [
 		{
-			Weight = 100,
+			Weight = 80,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBasiliskDroneLow,
@@ -557,8 +625,20 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBasiliskDrone,
+					MinR = 200,
 					Cost = 40
 				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendBasiliskSentry,
+					MinR = 300,
+					Cost = 50
+				}
+			]
+		},
+		{
+			Weight = 20,
+			MinR = 200,
+			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBasiliskSentry,
 					MinR = 200,
@@ -580,16 +660,22 @@
 	MaxR = 560,
 	Troops = [
 		{
-			Weight = 100,
+			Weight = 80,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBasiliskDrone,
 					Cost = 20
-				},
+				}
+			]
+		},
+		{
+			Weight = 20,
+			MinR = 200,
+			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBasiliskSentry,
 					MinR = 200,
-					Cost = 40
+					Cost = 50
 				}
 			]
 		}
@@ -607,7 +693,7 @@
 	Fixed = [
 		{
 			Type = ::Const.World.Spawn.Troops.LegendEnragedHyena,
-			Cost = 200,
+			Cost = 150,
 			Weight = 0
 		}
 	],
@@ -617,7 +703,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendEnragedHyena,
-					Cost = 200
+					Cost = 400,
+					Roll = true
 				}
 			]
 		},
