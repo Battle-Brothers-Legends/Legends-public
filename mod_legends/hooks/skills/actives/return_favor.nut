@@ -2,6 +2,7 @@
 	local create = o.create;
 	o.create = function () {
 		create();
+		this.m.Name = "Retaliation";
 		this.m.Icon = "skills/return_favor_square.png";
 		this.m.IconDisabled = "skills/return_favor_square_bw.png";
 		this.m.FatigueCost = 25;

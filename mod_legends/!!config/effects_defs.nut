@@ -935,6 +935,7 @@ if (!("Effects" in ::Legends)) {
 		Overlay = ""
 	},
 	LegendReturnFavor = {
+		Name = "Retaliation",
 		Icon = "ui/perks/perk_31.png",
 		IconMini = "perk_31_mini",
 		Overlay = "perk_31"
