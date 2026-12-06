@@ -2,24 +2,6 @@ if (!("Perks" in ::Const)) {
 	::Const.Perks <- {};
 }
 
-::Const.Perks.BardMagicTree <- {
-	ID = "BardMagicTree",
-	Name = "Bard",
-	Icon = "ui/perks/legend_specialist_musician.png",
-	Descriptions = [
-		"entertaining"
-	],
-	Tree = [
-		[::Legends.Perk.LegendCheerOn, ::Legends.Perk.LegendSpecialistMusician],
-		[::Legends.Perk.LegendCacophony],
-		[::Legends.Perk.LegendManipulative],
-		[::Legends.Perk.LegendMasteryMusic],
-		[],
-		[::Legends.Perk.LegendMinnesanger],
-		[::Legends.Perk.LegendMeistersanger]
-	]
-};
-
 ::Const.Perks.StavesMagicTree <- {
 	ID = "StavesMagicTree",
 	Name = "Staves",
@@ -414,7 +396,6 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.ConjurationMagicTree,
 		::Const.Perks.EvocationMagicTree,
 		::Const.Perks.AssassinMagicTree,
-		::Const.Perks.BardMagicTree,
 		::Const.Perks.StavesMagicTree
 
 	],

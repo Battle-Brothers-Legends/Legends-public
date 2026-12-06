@@ -821,7 +821,7 @@
         Spear = ::Const.Perks.SpearTree,
         Sword = ::Const.Perks.SwordTree,
         Throwing = ::Const.Perks.ThrowingTree,
-        Musical = ::Const.Perks.BardMagicTree
+        Musical = ::Const.Perks.BardClassTree
     }
     foreach (weapon, tree in weaponToPerkMap)
     {

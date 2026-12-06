@@ -3,6 +3,24 @@ if (!("Perks" in ::Const))
 	::Const.Perks <- {};
 }
 
+::Const.Perks.BardClassTree <- {
+	ID = "BardClassTree",
+	Name = "Bard",
+	Icon = "ui/perks/legend_specialist_musician.png",
+	Descriptions = [
+		"entertaining"
+	],
+	Tree = [
+		[::Legends.Perk.LegendCheerOn, ::Legends.Perk.LegendSpecialistMusician],
+		[::Legends.Perk.LegendCacophony],
+		[::Legends.Perk.LegendManipulative],
+		[::Legends.Perk.LegendMasteryMusic],
+		[],
+		[::Legends.Perk.LegendMinnesanger],
+		[::Legends.Perk.LegendMeistersanger]
+	]
+};
+
 ::Const.Perks.PoisonClassTree <- {
 	ID = "PoisonClassTree",
 	Name = "Poison",
@@ -519,7 +537,8 @@ if (!("Perks" in ::Const))
 		::Const.Perks.HoundmasterClassTree,
 		::Const.Perks.PoisonClassTree,
 		::Const.Perks.TailorClassTree,
-		::Const.Perks.ConArtistTree
+		::Const.Perks.ConArtistTree,
+		::Const.Perks.BardClassTree
 		// ::Const.Perks.KnifeClassTree,
 		// ::Const.Perks.ButcherClassTree,
 		// ::Const.Perks.HammerClassTree,

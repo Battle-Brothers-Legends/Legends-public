@@ -1104,11 +1104,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.InspirationalTree
 	],
 	Class = [
+		::Const.Perks.BardClassTree,
 		::Const.Perks.JugglerClassTree
 	],
-	Magic = [
-		::Const.Perks.BardMagicTree,
-	]
+	Magic = []
 };
 
 ::Legends.BackgroundPerkTrees.Monk <- {
@@ -1805,10 +1804,10 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.FastTree,
 		::Const.Perks.IntelligentTree
 	],
-	Class = [],
-	Magic = [
-		::Const.Perks.BardMagicTree
-	]
+	Class = [
+		::Const.Perks.BardClassTree
+	],
+	Magic = []
 };
 
 ::Legends.BackgroundPerkTrees.LegendBerserker <- {
