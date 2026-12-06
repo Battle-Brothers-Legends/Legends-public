@@ -50,7 +50,7 @@ runs:
         display_name: mod_legends-${{ inputs.tag_name }}
         version: ${{ inputs.tag_name }}
         mod_id: "7249904795708"
-        changelog: ${{ steps.versions.outputs.changelog }}
+#        changelog: ${{ steps.versions.outputs.changelog }}
         allow_mod_manager_download: false
         update_mod_version: true
         description: |
