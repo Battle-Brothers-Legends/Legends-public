@@ -196,6 +196,7 @@
 	o.calculateModifiers <- function () {
 		if (::World.State.m.AppropriateTimeToRecalc == 1) //Leonion's fix
 		{
+			::Legends.Professions.recalculateAllProfessions();
 			this.calculateHaggleMult();
 			this.calculateAmmoModifier();
 			this.calculateArmorPartsModifier();
