@@ -84,7 +84,7 @@ this.legend_vala_warden_ai_melee_attack <- this.inherit("scripts/ai/tactical/beh
 			local charmed = [::Legends.Effects.get(_target, ::Legends.Effect.Charmed), ::Legends.Effects.get(_target, ::Legends.Effect.LegendInfatuated)];
 			return (charmed.filter(@(_, _charm)(_charm != null && _charm.m.OriginalFaction == ::Const.Faction.Player)).len() == 0);
 		});
-		this.behavior.queryBestMeleeTarget(_entity, _skill, _targets);
+		return this.behavior.queryBestMeleeTarget(_entity, _skill, _targets);
 	}
 
 	function queryBestRangedTarget(_entity, _skill, _targets, _maxRange = 0) {
@@ -93,7 +93,7 @@ this.legend_vala_warden_ai_melee_attack <- this.inherit("scripts/ai/tactical/beh
 			local charmed = [::Legends.Effects.get(_target, ::Legends.Effect.Charmed), ::Legends.Effects.get(_target, ::Legends.Effect.LegendInfatuated)];
 			return (charmed.filter(@(_, _charm)(_charm != null && _charm.m.OriginalFaction == ::Const.Faction.Player)).len() == 0);
 		});
-		this.behavior.queryBestRangedTarget(_entity, _skill, _targets, _maxRange);
+		return this.behavior.queryBestRangedTarget(_entity, _skill, _targets, _maxRange);
 	}
 
 });
