@@ -44,7 +44,7 @@ this.legend_vala_chant_senses_effect <- this.inherit("scripts/skills/skill", {
 
 	function calculateBonus() {
 		local actor = this.getContainer().getActor();
-		if (!::Tactical.isActive() || !actor.isPlacedOnMap()) {
+		if (!::Tactical.isActive() || !actor.isPlacedOnMap() || ::Legends.S.isEntityNullOrDead(this.m.Vala) || !this.m.Vala.isPlacedOnMap()) {
 			this.m.Bonus = 0;
 		}
 
