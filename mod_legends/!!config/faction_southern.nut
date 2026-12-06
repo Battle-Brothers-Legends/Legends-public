@@ -1,4 +1,4 @@
-gt.Const.Tactical.Actor.Executioner <- {
+::Const.Tactical.Actor.Executioner <- {
 	XP = 500,
 	ActionPoints = 9,
 	Hitpoints = 180,
