@@ -1,7 +1,9 @@
 this.legend_demonalp_trophy_item <- this.inherit("scripts/items/accessory/accessory", {
-	m = {},
-	function create()
-	{
+	m = {
+		NightMult = 0.5
+	},
+
+	function create() {
 		this.accessory.create();
 		this.m.ID = "accessory.legend_demonalp_trophy";
 		this.m.Name = "Demon Alp Trophy Necklace";
@@ -15,8 +17,7 @@ this.legend_demonalp_trophy_item <- this.inherit("scripts/items/accessory/access
 		this.m.Value = 2500;
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		return [
 			{
 				id = 1,
@@ -36,7 +37,7 @@ this.legend_demonalp_trophy_item <- this.inherit("scripts/items/accessory/access
 			{
 				id = 3,
 				type = "image",
-				image = this.getIconLarge() != null ? this.getIconLarge() : this.getIcon(),
+				image = this.getIconLarge() != null ? this.getIconLarge(): this.getIcon(),
 				isLarge = this.getIconLarge() != null
 			},
 			{
@@ -65,19 +66,4 @@ this.legend_demonalp_trophy_item <- this.inherit("scripts/items/accessory/access
 		_properties.XPGainMult *= 1.1;
 		_properties.Vision += 1;
 	}
-
-	function onAfterUpdateProperties(_properties) {
-		this.accessory.onAfterUpdateProperties(_properties);
-
-		if (this.getContainer() == null || this.getContainer().getActor() == null)
-			return;
-
-		if (_properties.IsAffectedByNight && ::Legends.Effects.has(this.getContainer().getActor(), ::Legends.Effect.Night)) {
-			_properties.Vision += 1;
-			_properties.RangedSkillMult *= 1.214;
-			_properties.RangedDefense *= 1.214;
-		}
-	}
-
 });
-

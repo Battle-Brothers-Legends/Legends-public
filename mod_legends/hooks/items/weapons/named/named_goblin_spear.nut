@@ -1,4 +1,11 @@
 ::mods_hookExactClass("items/weapons/named/named_goblin_spear", function (o) {
+	o.m.PossibleEffects <- ["scripts/skills/effects/legend_named_block_effect"];
+	o.m.EffectBounds <- [ [8, 15] ];
+	o.m.EffectTooltip <- {
+		Text = @(_item)"[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false),
+		Icon = "ui/icons/block.png"
+	};
+
 	local create = o.create;
 	o.create = function () {
 		create();
@@ -30,6 +37,9 @@
 		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBreach, function (_skill) {
 			_skill.m.IsGreatBreachSlash = true;
+			_skill.m.Icon = "skills/legend_spear_breach.png";
+			_skill.m.IconDisabled = "skills/legend_spear_breach_bw.png";
+			_skill.m.Overlay = "legend_spear_breach";
 		}.bindenv(this));
 		::Legends.Actives.grant(this, ::Legends.Active.Rupture, function (_skill) {
 			_skill.m.IsMeleeRupture = true;

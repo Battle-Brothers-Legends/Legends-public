@@ -70,12 +70,12 @@ this.legend_rock_unhold_racial <- this.inherit("scripts/skills/skill", {
 		switch (_hitInfo.DamageType)
 		{
 			case ::Const.Damage.DamageType.Piercing:
-			case ::Const.Damage.DamageType.Burning:
-				_properties.DamageReceivedRegularMult *= 0.1;
+			case ::Const.Damage.DamageType.Cutting:
+				_properties.DamageReceivedRegularMult *= 0.75;
 				break;
 
-			case ::Const.Damage.DamageType.Cutting:
-				_properties.DamageReceivedRegularMult *= 0.4;
+			case ::Const.Damage.DamageType.Burning:
+				_properties.DamageReceivedRegularMult *= 0.5;
 				break;
 
 			case ::Const.Damage.DamageType.Blunt:

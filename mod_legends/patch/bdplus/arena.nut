@@ -18,6 +18,51 @@
 		}
 	}
 
+	o.update = function () {
+		if (this.getCityState().hasSituation("situation.arena_tournament") && !this.m.ActiveTournament) {
+			this.startTournament();
+		}
+
+		if (this.m.ActiveTournament && !this.getCityState().hasSituation("situation.arena_tournament")) {
+			this.endTournament();
+		}
+
+		if (this.m.ActiveTournament) {
+			return;
+		}
+
+		local updatePressure = ::World.getTime().Days - this.m.LastUpdatedDay;
+
+		if (updatePressure <= 0) {
+			return;
+		}
+
+		this.m.LastUpdatedDay = ::World.getTime().Days;
+		this.m.MatchesFought = 0;
+
+		foreach (i, comp in this.m.Compositions) {
+			local daysSinceCompAdded = ::World.getTime().Days - comp.getDayAdded();
+
+			if (daysSinceCompAdded > 3 && ::Math.rand(1, 100) < 50 + daysSinceCompAdded) {
+				this.m.Compositions.remove(i);
+			}
+		}
+
+		while (this.m.Compositions.len() < (::BDP.Arena.MinCompositions + ::Legends.S.randomizeFractionToInt(::World.Assets.m.ProfessionEffect.LegendBreadAndGames, this.m.CityState.getBuilding("building.arena").m.AttemptsRoll))) {
+			this.generateAndAddComposition();
+		}
+
+		while (this.m.Compositions.len() < (::BDP.Arena.MaxCompositions + ::Legends.S.randomizeFractionToInt(::World.Assets.m.ProfessionEffect.LegendBreadAndGames, this.m.CityState.getBuilding("building.arena").m.AttemptsRoll)) && updatePressure > 0) {
+			if (this.Math.rand(1, 100) < 90) {
+				this.generateAndAddComposition();
+			}
+
+			updatePressure--;
+		}
+
+		this.updateAdditionalLoot();
+	}
+
 	o.updateAdditionalLoot = function () {
 		if (!(this.m.MatchesFoughtTotal > this.m.LastMatchLootUpdate && this.m.MatchesFoughtTotal % 5 == 0)) {
 			return;
@@ -63,9 +108,8 @@
 		this.m.IsArenaFlagsSet = false;
 	}
 
-	// Just testing a catch cause I saw my fights go up by 2 wins instead of one
-	// If it works then great, if it doesn't then fuck me ig
-	local setArenaFlags = o.setArenaFlags;
+	// BD+ counts the fight and the win as soon as the fight screen opens, so reloading the autosave from the start of the fight kept the win
+	// only the entrant numbers are set here, the bros are credited once the fight is over
 	o.setArenaFlags = function () {
 		local bros = [];
 		foreach (bro in this.m.Bros) {
@@ -75,13 +119,50 @@
 		}
 		this.m.Bros = bros;
 
-		if (this.m.IsArenaFlagsSet) {
-			::logWarning("Uh oh Stinky!");
+		local composition = ::World.Arena.getCurrentComposition();
+		::World.Statistics.getFlags().set(::BDP.Arena.Flags.EntrantsUnderMax, composition.getAllowedEntrants() - this.m.Bros.len());
+		::World.Statistics.getFlags().set(::BDP.Arena.Flags.Deaths, 0);
+		this.m.IsArenaFlagsSet = true;
+	}
+
+	o.creditArenaFight <- function (_victorious) {
+		if (!this.m.IsArenaFlagsSet) {
 			return;
 		}
+		this.m.IsArenaFlagsSet = false;
 
-		this.m.IsArenaFlagsSet = true;
-		setArenaFlags();
+		local difficulty = ::World.Arena.getCurrentComposition().getDifficulty();
+		foreach (bro in this.m.Bros) {
+			if (!bro.isAlive()) {
+				continue;
+			}
+
+			local flags = bro.getFlags();
+			flags.increment("ArenaFights");
+
+			if (!_victorious) {
+				continue;
+			}
+
+			flags.increment("ArenaFightsWon");
+			flags.increment(::BDP.Arena.Flags.MatchesFought);
+			if (difficulty > flags.getAsInt(::BDP.Arena.Flags.HighestDifficulty)) {
+				flags.increment(::BDP.Arena.Flags.HighestDifficulty);
+			}
+		}
+	}
+
+	// the victory screens hand out the promotions, so the win has to be counted before them
+	local giveRewards = o.giveRewards;
+	o.giveRewards = function (_list, _reputationOverride = null) {
+		this.creditArenaFight(true);
+		giveRewards(_list, _reputationOverride);
+	}
+
+	local postFightCleanup = o.postFightCleanup;
+	o.postFightCleanup = function (_victorious) {
+		this.creditArenaFight(_victorious);
+		postFightCleanup(_victorious);
 	}
 
 	local buildArenaCombatProperties = o.buildArenaCombatProperties;

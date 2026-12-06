@@ -6,74 +6,41 @@ this.legend_vala_warden_ai_ranged_attack <- this.inherit("scripts/ai/tactical/be
 		],
 		SelectedSkill = null
 	},
-	function create()
-	{
+
+	function create() {
 		this.m.ID = ::Const.AI.Behavior.ID.AttackBow;
 		this.m.Order = ::Const.AI.Behavior.Order.AttackBow;
 		this.behavior.create();
 	}
 
-	function onEvaluate( _entity )
-	{
+	function onEvaluate(_entity) {
 		this.m.TargetTile = null;
 		this.m.SelectedSkill = null;
 		local score = this.getProperties().BehaviorMult[this.m.ID];
 
-		if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP)
-		{
+		if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP || _entity.getMoraleState() == ::Const.MoraleState.Fleeing || !this.getAgent().hasVisibleOpponent()) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
-		if (_entity.getMoraleState() == ::Const.MoraleState.Fleeing)
-		{
+		local skills = this.m.PossibleSkills.map(@(_skillID)(_entity.getSkills().getSkillByID(_skillID))).filter(@(_, _skill)(_skill != null && _skill.isUsable() && _skill.isAffordable()));
+		if (skills.len() == 0) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
-		if (!this.getAgent().hasVisibleOpponent())
-		{
+		score *= this.selectBestTargetAndSkill(_entity, this.getAgent().getKnownOpponents(), skills);
+
+		if (this.m.TargetTile == null || this.m.SelectedSkill == null) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
-		local skills = [];
-
-		foreach( skillID in this.m.PossibleSkills )
-		{
-			local skill = _entity.getSkills().getSkillByID(skillID);
-
-			if (skill != null && skill.isUsable() && skill.isAffordable())
-			{
-				skills.push(skill);
-			}
-		}
-
-		if (skills.len() == 0)
-		{
-			return ::Const.AI.Behavior.Score.Zero;
-		}
-
-		local targets = this.getAgent().getKnownOpponents();
-		score = score * this.selectBestTargetAndSkill(_entity, targets, skills);
-
-		if (this.m.TargetTile == null || this.m.SelectedSkill == null)
-		{
-			return ::Const.AI.Behavior.Score.Zero;
-		}
-
-		score = score * this.getFatigueScoreMult(this.m.SelectedSkill);
+		score *= this.getFatigueScoreMult(this.m.SelectedSkill);
 
 		return ::Const.AI.Behavior.Score.Attack * score;
 	}
 
-	function onBeforeExecute( _entity )
-	{
-	}
-
-	function onExecute( _entity )
-	{
-		if (this.m.IsFirstExecuted)
-		{
-			if (this.m.TargetTile.getEntity().isPlayerControlled() && _entity.isHiddenToPlayer())
-			{
+	function onExecute(_entity) {
+		if (this.m.IsFirstExecuted) {
+			if (this.m.TargetTile.getEntity().isPlayerControlled() && _entity.isHiddenToPlayer()) {
 				_entity.setDiscovered(true);
 				_entity.getTile().addVisibilityForFaction(::Const.Faction.Player);
 			}
@@ -83,17 +50,14 @@ this.legend_vala_warden_ai_ranged_attack <- this.inherit("scripts/ai/tactical/be
 			return false;
 		}
 
-		if (this.m.TargetTile != null && this.m.TargetTile.IsOccupiedByActor)
-		{
-			if (::Const.AI.VerboseMode)
-			{
+		if (this.m.TargetTile != null && this.m.TargetTile.IsOccupiedByActor) {
+			if (::Const.AI.VerboseMode) {
 				this.logInfo("* " + _entity.getName() + ": Using " + this.m.SelectedSkill.getName() + " against " + this.m.TargetTile.getEntity().getName() + "!");
 			}
 
 			this.m.SelectedSkill.use(this.m.TargetTile);
 
-			if (_entity.isAlive() && (!_entity.isHiddenToPlayer() || this.m.TargetTile.IsVisibleForPlayer))
-			{
+			if (_entity.isAlive() && (!_entity.isHiddenToPlayer() || this.m.TargetTile.IsVisibleForPlayer)) {
 				this.getAgent().declareAction();
 				this.getAgent().declareEvaluationDelay(this.m.SelectedSkill.getDelay() + 750);
 			}
@@ -105,43 +69,35 @@ this.legend_vala_warden_ai_ranged_attack <- this.inherit("scripts/ai/tactical/be
 		return true;
 	}
 
-	function selectBestTargetAndSkill( _entity, _targets, _skills )
-	{
+	function selectBestTargetAndSkill(_entity, _targets, _skills) {
 		local bestSkills;
 		local bestTarget;
 		local bestScore = -9000.0;
 		local bestOpponentsAdjacent = 0;
 		local myTile = _entity.getTile();
 
-		foreach( target in _targets )
-		{
-			if (target.Actor.isNull())
-			{
+		foreach (targetWrapper in _targets) {
+			local target = targetWrapper.Actor;
+			if (target.isNull()) {
 				continue;
 			}
 
-			local targetTile = target.Actor.getTile();
+			local targetTile = target.getTile();
 
-			if (!targetTile.IsVisibleForEntity)
-			{
+			if (!targetTile.IsVisibleForEntity) {
 				continue;
 			}
 
-			local skills = [];
-
-			foreach( s in _skills )
-			{
-				if (s.isInRange(targetTile) && s.onVerifyTarget(_entity.getTile(), targetTile))
-				{
-					skills.push({
-						Skill = s,
-						Score = 0.0
-					});
-				}
+			// do not attack charmed bros
+			if ([::Legends.Effects.get(target, ::Legends.Effect.Charmed), ::Legends.Effects.get(target, ::Legends.Effect.LegendInfatuated)].filter(@(_, _charm) _charm != null && _charm.m.OriginalFaction == ::Const.Faction.Player).len() > 0) {
+				continue;
 			}
 
-			if (skills.len() == 0)
-			{
+			local skills = _skills.filter(@(_, _skill)(_skill.isInRange(targetTile) && _skill.onVerifyTarget(_entity.getTile(), targetTile))).map(@(_skill) {
+				Skill = _skill, Score = 0.0
+			});
+
+			if (skills.len() == 0) {
 				continue;
 			}
 
@@ -149,104 +105,68 @@ this.legend_vala_warden_ai_ranged_attack <- this.inherit("scripts/ai/tactical/be
 			local opponentsAdjacent = 0;
 			local score = 0.0;
 
-			foreach( s in skills )
-			{
-				s.Score = this.queryTargetValue(_entity, target.Actor, s.Skill);
-				score = score + s.Score;
+			foreach (s in skills) {
+				s.Score = this.queryTargetValue(_entity, target, s.Skill);
+				score += s.Score;
 			}
 
-			if (myTile.getDistanceTo(targetTile) > 1)
-			{
-				for( local i = 0; i < ::Const.Direction.COUNT; i = ++i )
-				{
-					if (!targetTile.hasNextTile(i))
-					{
-					}
-					else
-					{
-						local tile = targetTile.getNextTile(i);
-
-						if (tile.IsEmpty)
-						{
-						}
-						else if (tile.IsOccupiedByActor)
-						{
-							if (tile.getEntity().isAlliedWith(_entity))
-							{
-								score = score + 1.0 / 2.0 * this.queryTargetValue(_entity, tile.getEntity(), null);
-								alliesAdjacent = ++alliesAdjacent;
-							}
-							else
-							{
-								score = score + 1.0 / 1.0 * this.queryTargetValue(_entity, tile.getEntity(), null);
-								opponentsAdjacent = ++opponentsAdjacent;
-							}
-						}
+			if (myTile.getDistanceTo(targetTile) > 1) {
+				foreach (adjacentTile in [0, 1, 2, 3, 4, 5].filter(@(_, _direction) targetTile.hasNextTile(_direction)).map(@(_direction) targetTile.getNextTile(_direction)).filter(@(_, _tile)((_tile.IsOccupiedByActor)))) {
+					if (adjacentTile.getEntity().isAlliedWith(_entity)) {
+						score += 0.5 * this.queryTargetValue(_entity, adjacentTile.getEntity(), null);
+						alliesAdjacent = ++alliesAdjacent;
+					} else {
+						score += 1.0 * this.queryTargetValue(_entity, adjacentTile.getEntity(), null);
+						opponentsAdjacent = ++opponentsAdjacent;
 					}
 				}
 			}
 
-			if (targetTile.getZoneOfControlCount(_entity.getFaction()) < ::Const.AI.Behavior.RangedEngageIgnoreDangerMinZones)
-			{
-				score = score * (1.0 + (1.0 - ::Math.minf(1.0, this.queryActorTurnsNearTarget(target.Actor, myTile, _entity).Turns)) * ::Const.AI.Behavior.AttackDangerMult);
+			if (targetTile.getZoneOfControlCount(_entity.getFaction()) < ::Const.AI.Behavior.RangedEngageIgnoreDangerMinZones) {
+				score *= (1.0 + (1.0 - ::Math.minf(1.0, this.queryActorTurnsNearTarget(target, myTile, _entity).Turns)) * ::Const.AI.Behavior.AttackDangerMult);
 			}
 
-			if (score > bestScore && (this.getProperties().TargetPriorityHittingAlliesMult >= 1.0 || alliesAdjacent <= ::Const.AI.Behavior.AttackRangedMaxAlliesAdjacent))
-			{
-				bestTarget = target;
+			if (score > bestScore && (this.getProperties().TargetPriorityHittingAlliesMult >= 1.0 || alliesAdjacent <= ::Const.AI.Behavior.AttackRangedMaxAlliesAdjacent)) {
+				bestTarget = targetWrapper;
 				bestScore = score;
 				bestSkills = skills;
 				bestOpponentsAdjacent = opponentsAdjacent;
 			}
 		}
 
-		if (bestTarget != null)
-		{
+		if (bestTarget != null) {
 			this.m.TargetTile = bestTarget.Actor.getTile();
 			local chance = 0;
 			local highestScore = 0;
 
-			for( local i = 0; i < bestSkills.len(); i = ++i )
-			{
-				if (bestSkills[i].Score > highestScore)
-				{
+			for (local i = 0; i < bestSkills.len(); i++) {
+				if (bestSkills[i].Score > highestScore) {
 					highestScore = ::Math.floor(::Math.pow(bestSkills[i].Score * 100, ::Const.AI.Behavior.AttackRangedChancePOW));
 				}
 			}
 
-			for( local i = 0; i < bestSkills.len(); i = ++i )
-			{
+			for (local i = 0; i < bestSkills.len(); i++) {
 				local score = ::Math.floor(::Math.pow(bestSkills[i].Score * 100, ::Const.AI.Behavior.AttackRangedChancePOW));
 
-				if (score < highestScore * ::Const.AI.Behavior.AttackRangedScoreCutoff)
-				{
-				}
-				else
-				{
-					chance = chance + score;
+				if (score >= highestScore * ::Const.AI.Behavior.AttackRangedScoreCutoff) {
+					chance += score;
 				}
 			}
 
-			if (chance != 0)
-			{
+			if (chance != 0) {
 				local pick = ::Math.rand(1, chance);
 
-				for( local i = 0; i < bestSkills.len(); i = ++i )
-				{
+				for (local i = 0; i < bestSkills.len(); i++) {
 					local score = ::Math.floor(::Math.pow(bestSkills[i].Score * 100, ::Const.AI.Behavior.AttackRangedChancePOW));
 
-					if (score < highestScore * ::Const.AI.Behavior.AttackRangedScoreCutoff)
-					{
-					}
-					else
-					{
-						if (pick <= score)
-						{
+					if (score >= highestScore * ::Const.AI.Behavior.AttackRangedScoreCutoff) {
+
+						if (pick <= score) {
 							this.m.SelectedSkill = bestSkills[i].Skill;
 							return ::Math.maxf(0.1, bestSkills[i].Score + ::Math.maxf(0.0, bestScore));
 						}
 
-						pick = pick - score;
+						pick -= score;
 					}
 				}
 			}

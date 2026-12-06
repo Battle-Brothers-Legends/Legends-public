@@ -8,6 +8,10 @@ this.legend_peaceful_reassured_effect <- this.inherit("scripts/skills/skill", {
 		this.m.IsRemovedAfterBattle = true;
 	}
 
+	function isHidden() {
+		return this.countPeaceful() == 0;
+	}
+
 	function getTooltip() {
 		local peaceful = this.countPeaceful();
 		local ret = [

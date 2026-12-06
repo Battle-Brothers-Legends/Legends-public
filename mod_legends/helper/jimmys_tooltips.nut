@@ -243,8 +243,12 @@ local function removeDuplicates(_shownPerks, _items) {
 	return (!_items ? _items : _items.filter(@(_, item) ! (item.getName() in _shownPerks)));
 };
 
+local function isOwnBro(_entity) {
+	return _entity.isPlayerControlled() && ::MSU.isKindOf(_entity, "player") && !_entity.isGuest();
+};
+
 local function addProgressBars(_tooltip, _entity) {
-	if (::Legends.Mod.ModSettings.getSetting("ProgressBarValues").getValue() && !_entity.isPlayerControlled()) {
+	if (::Legends.Mod.ModSettings.getSetting("ProgressBarValues").getValue() && !isOwnBro(_entity)) {
 		foreach (_, row in _tooltip) {
 			if (("type" in row) && row.type == "progressbar" && ("id" in row) && "icon" in row) {
 				if (row.id == 5 && row.icon == "ui/icons/armor_head.png") {
@@ -363,7 +367,7 @@ local function addItems(_tooltip, _entity, _shownPerks, _targetedWithSkill) {
 		if (_item.isItemType(::Const.Items.ItemType.Ammo) || ("getAmmoMax" in _item && _item.getAmmoMax() > 0)) {
 			text += _item.getAmmo() + " / " + _item.getAmmoMax() + " " + ::Legends.Text.inlineIcons("ammo") + " ";
 		}
-		if (_entity.isPlayerControlled()) {
+		if (isOwnBro(_entity)) {
 			if (_item.getConditionMax() > 1) {
 				text += _item.getCondition() + " / " + _item.getConditionMax() + " ";
 			}
@@ -371,7 +375,7 @@ local function addItems(_tooltip, _entity, _shownPerks, _targetedWithSkill) {
 			if (_item.isItemType(::Const.Items.ItemType.Shield)) {
 				text += _item.getCondition() + " / " + _item.getConditionMax() + " ";
 			}
-			if (_item.m.IsDroppedAsLoot) {
+			if (_item.m.IsDroppedAsLoot && !_entity.isAlliedWithPlayer()) {
 				text += getItemLootChance(_entity, _item, _targetedWithSkill);
 			}
 		}
@@ -399,7 +403,7 @@ local function addItems(_tooltip, _entity, _shownPerks, _targetedWithSkill) {
 		}
 	}
 
-	if (!_entity.isPlayerControlled()) {
+	if (!isOwnBro(_entity)) {
 		local bodyArmor = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Body);
 		if (bodyArmor != null) {
 			_tooltip.push(getItemTooltip(441, bodyArmor));

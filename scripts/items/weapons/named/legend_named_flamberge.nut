@@ -2,7 +2,13 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 	m = {
 		StunChance = 0,
 		SoundsA = ::Legends.S.setSounds("sounds/combat/cleave_hit_hitpoints", 3),
-		SoundsB = ::Legends.S.setSounds("sounds/combat/chop_hit", 3)
+		SoundsB = ::Legends.S.setSounds("sounds/combat/chop_hit", 3),
+		PossibleEffects = ["scripts/skills/effects/legend_named_block_effect", "scripts/skills/effects/legend_named_whip_bleed_effect"],
+		EffectBounds = [ [8, 15], [30, 50]  ],
+		EffectTooltip = {
+			Text = @(_item) (_item.m.PossibleEffectIdx == 0 ? ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)) : ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply Bleeding to the Target on Hit " + ::Legends.Items.Named.getRangeOfSpecialEffect(_item))),
+			Icon = @(_item) (_item.m.PossibleEffectIdx == 0 ? "ui/icons/block.png" : "ui/icons/chance_to_hit_head.png")
+		}
 	},
 
 	function create() {
@@ -31,7 +37,7 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 		this.m.RegularDamageMax = 105;
 		this.m.ArmorDamageMult = 1.0;
 		this.m.DirectDamageMult = 0.25;
-		this.m.ChanceToHitHead = 5;
+		this.m.ChanceToHitHead = 10;
 		this.randomizeValues();
 	}
 
@@ -41,7 +47,7 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Inflicts additional stacking [color=%damage%]2[/color] bleeding damage per turn, for 2 turns"
+			text = "Inflicts additional stacking [color=%damage%]5[/color] bleeding damage per turn, for 2 turns"
 		});
 		return result;
 	}
@@ -57,7 +63,7 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 			return;
 		}
 
-		::Legends.S.applyBleed(_target, actor, _target.getHitpoints(), this.m.SoundsA, this.m.SoundsB, 2, ::Legends.Effect.Bleeding, true);
+		::Legends.S.applyBleed(_target, actor, _target.getHitpoints(), this.m.SoundsA, this.m.SoundsB, 5, ::Legends.Effect.Bleeding, true);
 	}
 
 	function onEquip() {

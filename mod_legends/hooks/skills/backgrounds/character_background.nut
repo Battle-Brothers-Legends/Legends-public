@@ -929,12 +929,19 @@
 		return ::Legends.Professions.Branches.getProfession(id);
 	}
 
-	o.addProfession <- function (_profession, _preferredRow = 0) {
-		local professionDefObject = clone ::Legends.Professions.ProfessionDefObjects[_profession];
-
+	o.detachProfessionTree <- function () {
 		if (this.m.ProfessionTreeMap == null) {
 			this.buildProfessionTree();
 		}
+
+		if (this.m.ProfessionTree == ::Legends.Professions.ProfessionsTreeTemplate.Tree) {
+			this.rebuildProfessionTree(this.m.CustomProfessionTree);
+		}
+	}
+
+	o.addProfession <- function (_profession, _preferredRow = 0) {
+		local professionDefObject = clone ::Legends.Professions.ProfessionDefObjects[_profession];
+		this.detachProfessionTree();
 
 		// Don't add duplicates
 		if (professionDefObject.ID in this.m.ProfessionTreeMap) {
@@ -997,6 +1004,7 @@
 
 	o.removeProfession <- function (_profession) {
 		local professionDefObject = ::Legends.Professions.ProfessionDefObjects[_profession];
+		this.detachProfessionTree();
 		if (!(professionDefObject.ID in this.m.ProfessionTreeMap)) {
 			return false;
 		}

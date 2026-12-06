@@ -8,8 +8,8 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		Salvage = null,
 		Capacity = 0
 	},
-	function create()
-	{
+
+	function create() {
 		this.camp_building.create();
 		this.m.BaseCraft = 10;
 		this.m.Conversion = 20.0;
@@ -36,8 +36,8 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		this.init();
 		local nonNullEntries = 0;
 		foreach (_, value in this.m.Salvage) {
-		    if (value != null) {
-        		nonNullEntries++;
+			if (value != null) {
+				nonNullEntries++;
 			}
 		}
 		local mod = this.getModifiers();
@@ -69,12 +69,11 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 				id = id++,
 				type = "text",
 				icon = "ui/icons/asset_supplies.png",
-				text = ::Legends.Text.colorizeAndPluralize(broken, "positive", "broken item") + " set to autosalvage will be scrapped for 1 tool each."
+				text = ::Legends.Text.colorizeAndPluralize(broken, "positive", "broken item") + " set to auto salvage or sell will be scrapped."
 			});
 		}
 
-		foreach( bro in mod.Modifiers )
-		{
+		foreach (bro in mod.Modifiers) {
 			ret.push({
 				id = id,
 				type = "hint",
@@ -88,23 +87,22 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		return ret;
 	}
 
-	function getLevel()	{
+	function getLevel() {
 		return (this.getUpgraded() ? "tent" : "dude") + "_" + (this.getAssignedBros() > 0 ? "full" : "empty");
 	}
 
-	function init()	{
+	function init() {
 		this.onInit();
 		this.m.ToolsCreated = 0;
 		this.m.PointsSalvaged = 0;
 		this.m.ItemsDestroyed = 0;
 		this.m.PointsNeeded = 0;
-		foreach (item in this.m.Salvage.filter(@(_, _item) (_item != null))) {
+		foreach (item in this.m.Salvage.filter(@(_, _item)(_item != null))) {
 			this.m.PointsNeeded += item.Item.getRepair();
 		}
 	}
 
-	function onInit()
-	{
+	function onInit() {
 		local items = this.getListOfEquipment();
 		this.m.Stash = items.Stash;
 		this.m.Salvage = items.Items;
@@ -115,7 +113,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 			this.m.Stash.push(null);
 		}
 
-		while (this.m.Salvage.len() < capacity)	{
+		while (this.m.Salvage.len() < capacity) {
 			this.m.Salvage.push(null);
 		}
 	}
@@ -124,7 +122,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		return this.m.Conversion;
 	}
 
-	function getStash()	{
+	function getStash() {
 		return this.m.Stash;
 	}
 
@@ -150,19 +148,23 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		];
 	}
 
-	function getModifiers()	{
+	function getModifiers() {
 		local ret = this.camp_building.getModifiers();
 
-		if (this.getUpgraded())	{
+		if (this.getUpgraded()) {
 			ret.Consumption = 1.0 / 16.0;
+		}
+
+		if (::World.Assets.m.ProfessionEffect.LegendScrapEfficiency > 0) {
+			ret.Consumption /= 1.0 - ::Math.minf(0.4, ::World.Assets.m.ProfessionEffect.LegendScrapEfficiency);
 		}
 
 		return ret;
 	}
 
-	function getSalvagePoints(){
+	function getSalvagePoints() {
 		local points = 0;
-		local salvage = this.m.Salvage.filter(@(_, _item) (_item != null));
+		local salvage = this.m.Salvage.filter(@(_, _item)(_item != null));
 		foreach (_item in salvage) {
 			points += _item.Item.getRepair();
 		}
@@ -175,7 +177,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 
 	function getRequiredTime() {
 		this.init();
-		if (this.m.Salvage == null)	{
+		if (this.m.Salvage == null) {
 			return 0;
 		}
 
@@ -194,20 +196,22 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		return this.getModifiers().Assigned;
 	}
 
-	function getResourceImage()	{
+	function getResourceImage() {
 		return "ui/buttons/icon_time.png";
 	}
 
-	function getResourceCount()	{
+	function getResourceCount() {
 		return this.getRequiredTime();
 	}
 
 	function getUpdateText() {
-		if (this.m.PointsNeeded == 0)
+		if (this.m.PointsNeeded == 0) {
 			return this.m.ItemsDestroyed == 0 ? "No salvage queued" : "Salvaged ... 100%";
+		}
 
-		if (this.getRequiredSupplies() == 0)
+		if (this.getRequiredSupplies() == 0) {
 			return "Salvaged ... 100%";
+		}
 
 		return "Salvaged ... " + (::Math.floor((this.m.PointsSalvaged / this.m.PointsNeeded) * 10000) / 100.0) + "%" + (::World.Assets.getArmorPartsF() == ::World.Assets.getMaxArmorParts() ? "(At max tools!)" : "");
 	}
@@ -217,33 +221,24 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 			return this.getUpdateText();
 		}
 
-		local modifiers = this.getModifiers();
-
-		if (modifiers.Craft > 0) {
-			// broken equipment has no condition left to salvage, so it is scrapped whole for a single tool
-			foreach (item in this.getBrokenItems()) {
-				if (::World.Assets.getArmorPartsF() >= ::World.Assets.getMaxArmorParts()) {
-					break;
-				}
-
-				this.destroyItem(item);
-				this.m.ToolsCreated += 1;
-				::World.Assets.addArmorPartsF(1);
-			}
+		foreach (item in this.getBrokenItems()) {
+			this.destroyItem(item);
 		}
 
-		foreach(i, r in this.m.Salvage)	{
+		local modifiers = this.getModifiers();
+
+		foreach (i, r in this.m.Salvage) {
 			if (r == null) {
 				continue;
 			}
 
-			if (modifiers.Craft <= 0 || ::World.Assets.getArmorPartsF() >= ::World.Assets.getMaxArmorParts()) {
+			if (modifiers.Craft <= 0 || ::World.Assets.getArmorPartsF() >= ::World.Assets.getMaxArmorParts() || this.getSalvagePoints() <= 0) {
 				break;
 			}
 
 			local consumed = r.Item.getRepair();
 
-			if (modifiers.Craft < consumed)	{
+			if (modifiers.Craft < consumed) {
 				consumed = modifiers.Craft;
 			}
 
@@ -256,8 +251,9 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 
 			if (r.Item.getRepair() <= 0) {
 				local myItem = ::World.Assets.getStash().getItemByInstanceID(r.Item.getInstanceID());
-				if (myItem == null)
+				if (myItem == null) {
 					continue;
+				}
 				this.destroyItem(myItem.item);
 				this.m.Salvage[i] = null;
 			}
@@ -285,15 +281,14 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 
 	// equipment without any condition left that is set to autosalvage
 	function getBrokenItems() {
-		return ::Stash.getItems().filter(@(_, _item) _item != null && !_item.isIndestructible() && _item.canBeSalvaged() && _item.getRepair() <= 0 && ::Legends.Inventory.getCompositeAutomationState(_item) == 4);
+		return ::Stash.getItems().filter(@(_, _item) _item != null && !_item.isIndestructible() && _item.canBeSalvaged() && _item.getRepair() <= 0 && (::Legends.Inventory.getCompositeAutomationState(_item) == 4 || ::Legends.Inventory.getCompositeAutomationState(_item) == 1));
 	}
 
-	function getListOfEquipment()
-	{
+	function getListOfEquipment() {
 		local items = [];
 		local stash = [];
-		local stashItemsToBeSalvaged = ::Stash.getItems().filter(@(_,_item) (_item != null && !_item.isIndestructible() && _item.getCondition() > 0 && !_item.isToBeRepaired() && _item.canBeSalvaged()));
-		foreach(item in stashItemsToBeSalvaged)	{
+		local stashItemsToBeSalvaged = ::Stash.getItems().filter(@(_, _item)(_item != null && !_item.isIndestructible() && _item.getCondition() > 0 && !_item.isToBeRepaired() && _item.canBeSalvaged()));
+		foreach (item in stashItemsToBeSalvaged) {
 			local target = item.isToBeSalvaged() ? items : stash;
 			target.push({
 				Bro = null,
@@ -308,7 +303,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		};
 	}
 
-	function assignAll( _filter = 0 ) {
+	function assignAll(_filter = 0) {
 		if (_filter == 0) {
 			_filter = ::Const.Items.ItemFilter.All;
 		}
@@ -319,7 +314,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 				continue;
 			}
 
-			if (_filter == 99 && s.Bro != null)	{
+			if (_filter == 99 && s.Bro != null) {
 				continue;
 			} else if ((s.Item.getItemType() & _filter) == 0) {
 				continue;
@@ -339,7 +334,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 			} else {
 				this.m.Salvage[index] = s;
 			}
-			
+
 			this.m.Stash[i] = null;
 			index++;
 		}
@@ -348,7 +343,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 	function removeAll() {
 		local index = 0;
 
-		foreach(i, s in this.m.Salvage)	{
+		foreach (i, s in this.m.Salvage) {
 			if (s == null) {
 				continue;
 			}
@@ -373,8 +368,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		}
 	}
 
-	function swapItems( sourceItemOwner, sourceItemIdx, targetItemOwner, targetItemIdx )
-	{
+	function swapItems(sourceItemOwner, sourceItemIdx, targetItemOwner, targetItemIdx) {
 		if (targetItemOwner == null) {
 			this.logError("onSwapItem #1");
 			return false;
@@ -388,30 +382,30 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		local targetList;
 		local isRepair = false;
 
-		switch(sourceItemOwner)	{
-		case "camp-screen-workshop-dialog-module.stash":
-			sourceList = this.m.Stash;
+		switch (sourceItemOwner) {
+			case "camp-screen-workshop-dialog-module.stash":
+				sourceList = this.m.Stash;
 
-			if (sourceItemOwner == targetItemOwner)	{
-				targetList = this.m.Stash;
-			} else {
-				targetList = this.m.Salvage;
-				isRepair = true;
-			}
+				if (sourceItemOwner == targetItemOwner) {
+					targetList = this.m.Stash;
+				} else {
+					targetList = this.m.Salvage;
+					isRepair = true;
+				}
 
-			break;
+				break;
 
-		case "camp-screen-workshop-dialog-module.shop":
-			sourceList = this.m.Salvage;
+			case "camp-screen-workshop-dialog-module.shop":
+				sourceList = this.m.Salvage;
 
-			if (sourceItemOwner == targetItemOwner)	{
-				targetList = this.m.Salvage;
-				isRepair = true;
-			} else {
-				targetList = this.m.Stash;
-			}
+				if (sourceItemOwner == targetItemOwner) {
+					targetList = this.m.Salvage;
+					isRepair = true;
+				} else {
+					targetList = this.m.Stash;
+				}
 
-			break;
+				break;
 		}
 
 		local sourceItem = sourceList[sourceItemIdx];
@@ -433,7 +427,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 			return true;
 		}
 
-		foreach( i, r in targetList ) {
+		foreach (i, r in targetList) {
 			if (r != null) {
 				continue;
 			}
@@ -469,4 +463,3 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		this.m.ToolsCreated = _in.readF32();
 	}
 });
-

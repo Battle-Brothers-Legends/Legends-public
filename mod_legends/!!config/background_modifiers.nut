@@ -539,8 +539,8 @@ if (!("BackgroundModifiers" in ::Legends)) {
 ::Legends.BackgroundModifiers.Peddler <- {
 	ArmorParts = 8,
 	Meds = 13,
-	Stash = 8,
-	Haggle = 0.02,
+	Stash = 11,
+	Haggle = 0.015,
 };
 
 ::Legends.BackgroundModifiers.PeddlerSouthern <- clone ::Legends.BackgroundModifiers.Peddler;
@@ -803,8 +803,6 @@ if (!("BackgroundModifiers" in ::Legends)) {
 	Cooking = 0.25,
 	Haggle = 0.02,
 };
-
-::Legends.BackgroundModifiers.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundModifiers.LegendCommanderBeggar;
 
 ::Legends.BackgroundModifiers.LegendCommanderBerserker <- {
 	Stash = 8,

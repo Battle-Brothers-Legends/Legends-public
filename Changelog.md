@@ -1,9 +1,10 @@
-19.5.0 - Name Pending
+20.0.0 - Professions & Protectors
 
 ## Mod Compatibility Patches
 - added a patch for BD+ by Sato
 - added a patch for OFF+ by Sato
 - added a patch for Stronghold by TaroEld
+- Users no longer need to use Settlement Prices, Settlement Situations, Clever Recruiter, Configurable Pause, EIMO, Find Legendary Maps, or More Save Slots (these features have all been built-in)
 
 ## Origins
 ### Legion
@@ -131,6 +132,9 @@
 - sellswords stats aligned with vanilla
 - sellswords can have up to 9 weapon trees
 
+### Shepherds
+- gain `Bows` instead of `Cleaver` tree
+
 ### Adventurous Noble & Disowned Noble
 - both backgrounds now has a ranged and melee version which can be both male and female
 
@@ -144,6 +148,7 @@
 
 ### Vala:
 - can no longer roll ranged skill stars
+- Vala's Warden will ignore charmed brothers in target acquisition
 
 ### Ranger
 - renamed to warden
@@ -170,6 +175,9 @@
 > increases hitchance by 10% each time an enemy misses you
 
 ### Perk Changes
+- `Lithe` - now has ranged between 20 and 40
+- `Deflection` - is now in the polearm tree and grants 3 Block when armed with a weapon
+- `Staff Spins` - will now also do a follow up attack with a staff against adjacent targets
 - `Magic Staff Mastery` - now also lowers the cost of `Draining Touch`, `Insect Swarm`, `Levitate`, `Miasma`, `Paralyze`, `Rust`, `Scry`, `Slumber`, `Stupefy`, `Summon Storm`, `Terrifying Visage` and `Wither`
 > also increases the maximum range of every spell it covers by 1, not only `Magic Missile`
 - `Summon Storm` - can now also be cast while holding a magic staff, not only with an empty main hand
@@ -202,7 +210,7 @@
 - `Anchor` - moved to Slings from Bow to replace `Lookout`
 - `Poisoner` - renamed from `Poison Mastery`, moved to tier 5, now increases the number of attacks on poison coats, active removed
 - `Chain Lightning` - reworked graphical effects, executes faster, is now inversely affected by height difference, doesn't get blocked by cover anymore
-- `Sword Mastery` - riposte dual wielding bonus now works with all weapons
+- `Sword Mastery` - riposte dual wielding bonus now works with all weapons, instead of granting 5% additional hitchance with swords will now grant 3 block for each sword equipped, 8 for 2h swords
 - `Horrify` - moved to tier 3 (illusionist)
 - `Stun` - moved to tier 6 (illusionist)
 - `Shields Up!` - moved to tier 5 (commander)
@@ -218,6 +226,7 @@
 - `Net Mastery` - gains the Melee Defense bonus that used to be on Net Repair, loses Break Free / Break Ally Free bonuses
 - `Freedom of Movement` - gains Break Free / Break Free Ally bonuses that used to be on Net Mastery
 - `Clarity` - the 10% armor ignore now always applies and no longer doubles with potions, and the perk grants immunity to being Dazed or Taunted
+- `Fury` and `Heightened Senses` get 25% of the regular effect on four tile distance, similarly to `Disharmony`
 
 ### Removed Perks
 - `Bags and Belts` - effect moved to the Balanced Rucksack consumable, removed from non-donkey player characters
@@ -270,6 +279,7 @@
 - certain perks will be locked unless of a certain background and certain perks will be unlocked on some of the backgrounds
 - `Hippology` is removed from the tree for now
 - `Dog Breeder` - animals unleashed in battle have 20% more hitpoints, and an unleashed animal that is downed without a fatality has a chance to survive the battle
+- `One Man's Trash` - new profession after `Scrapping`, salvaging needs 20% less durability for each tool, plus 5% for every extra brother with it, up to 40%
 
 ## Effects
 - `Redback Poison` - will now apply varying effects for each turn afflicted, first turn Baffled, second turn Dazed, third turn Stunned
@@ -288,7 +298,14 @@
 - swords now give 5 Block in the main hand instead of the chance to hit modifiers of `Slash`, `Gash`, `Overhead Strike`, `Split`, `Swing` and `Lunge`. With their mastery it is 10 Block, or 15 for two-handed swords
 - bandages now replenish up to 10 HP (only fresh wounds)
 
-## Quivers
+### Instruments
+- `Named Lute` can now roll additional `Song of Life` healing or `War Chant` recovery
+- `Named Lute` has a chance to appear in marketplaces of settlements with a tavern
+- `War chant` and `Song of Life` will now work on subsequent applications but will only apply 50% of the bonus down to a minimum of 1
+- `Martial March` will now attempt to rally on subsequent applications with a bonus of the user's resolve
+- `Song of Life` can now only heal damage received in this fight
+
+### Quivers
 - quiver recipes have been revamped and the prices adjusted
 
 ### Armors
@@ -301,7 +318,7 @@
 
 ### Helmets
 - added 5 more variations of Face Mask, art by Ivan
-- `Mountain Helm` and `Demon Alp Helm` are now full helmets of four layers (hood, helm, top and vanity) with new art, the craft makes the whole helmet and the effect sits on the helm layer, art by Misha
+- `Mountain Helm` and `Demon Alp Helm` are now full helmets of four layers (hood, helm, top and vanity) with new art, the craft makes the whole helmet and the effect sits on the vanity layer, art by Misha
 - `Jester's Hat` - no longer grants Taunt or lowers Melee Defense when surrounded, it now only makes enemies 80% more likely to attack the wearer (was 20%)
 
 ### Weapons
@@ -389,6 +406,9 @@
 - `Gut`
 > attacks repeatedly the body of the enemy depending on how many injuries they have
 
+**Militia Glaive**
+- damage reduced by 5 down to 40-50
+
 **2h Cleavers**
 - `Hew` - 70% base for each attack, 80% when specialized
 - `Harvest` - now is a single target damage ability which costs 6 action points and does 20% damage
@@ -415,6 +435,16 @@
 **Bardiche**
 - no longer has `Swing`
 
+**Named 2h Swords and staves**
+- can now roll 8-15 block
+- `Vala Named Staff` now has 15 block by default
+
+**Named 1h Swords**
+- can now roll 4-8 block
+
+**Flamberge**
+- can now roll 8-15 block and chance to apply bleed
+
 **Estoc**
 - `Perforate` - You have a chance to attack up to 1(3 with mastery) additional times based on the initiative difference between you and your target. The chance for each attack to be executed is rolled independently in increments of 100.
 - Named varieties have a chance to roll additional initiative like Fencing Swords
@@ -439,6 +469,7 @@
 ### Shields
 - Shields now have an innate new block system which works as follows: After damage calculations on attacker side (ie Killing Frenzy) and before damage calculations on defender side (Battleforged, Nimble, Lithe) subtract the damage done based on the block value of the shield, relevant perks, effects and items.
 - Shields now also have an innate minimum and maximum value which is applied to skills like `Buckler Bash` and `Knock Back`
+- Shield damage has been slightly redone - you will now deal 10% of your armor damage as shield damage when you hit the shield, unless using split shield
 - `Knock Back` - renamed to `Shield Bash`, now always does damage and can knock back on your turn, will deal additional damage against targets that are rooted
 - `Fortify` - removed
 - `Safeguard` - now transfers your block value to an ally until the start of your next turn
@@ -530,11 +561,13 @@
 - Quality Wood cost increased from 180 to 220.
 - Raw Wood cost increased from 40 to 60.
 - added more trade items to support the expanded gathering system
+- Legendary Maps no longer drop when all Legendary Locations have been cleared
 
 ## Enemies
 - champions now have the `Clarity` perk, as do the `Ijirok`, the `Kraken`, the `Lich`, the `Conqueror`, the `Grand Diviner` and the `Mummy Queen`. They can no longer be Dazed or Taunted
 ### Dynamic Troops Day To Skip
 - `Dynamic Troops Day To Skip` in the start campaign settings has now been disabled, enemies of varying difficulty will naturally appear as your company becomes stronger
+- far away camps will now provide a bigger challenge
 
 ### Ancient Undead
 - `Polearm Mastery` is now granted at day 30 instead of 100
@@ -556,7 +589,10 @@
 - `Greenwood Schrat` shield gains 15 block but now has 30 Melee Defense and Ranged Defense down from 40, condition is down to 64 from 128
 - `Hexe Coven Leader` - can now be champions and can drop named gnarly staves
 - `Hexe` - now always have a `Gnarly Staff`
+- both `Hexe` and `Hexe Coven Leader` had their Wither ai tweaked, making the spell more likely to cast when approached as well as being a smarter with targeting and reapplying
 - `Spider Cluster` - small spiders no longer exert zones of control, you can move freely around them
+- `Rock Unholds` - now receive only 75% of damage from cutting and piercing attacks and 50% from fire
+- `Lindwurms and Stollwurms` - now receive 120% damage from piercing down from 130%
 
 ### Bandits
 - `Bandit Executioner` - new enemy that will appear in bandit comps, dressed to impress and armed with cleavers - including the new executioner sword
@@ -585,6 +621,7 @@
 - `Barbarian Reavers` and `Barbarian Pillagers` now show up in smaller groups, roaming warbands are no longer only `Thralls` and `Warhounds` for most of the early game
 - roaming barbarian warbands are slightly larger
 - `Barbarian Chosen` and `Barbarian Bloodletters` need a slightly larger group before they show up
+- `Barbarian Drummers` gain `Entrancing Song` after day 30
 
 ### Zombies
 - gain Immune to Taunt
@@ -733,6 +770,7 @@
 - tooltips in the character screen now compare armor layers with the currently selected character's equipped layer
 > if the selected item is a base armor (no layers attached), the tooltip will compare against the currently equipped base armor (as if no layers are attached)
 > if the selected item is an armor set (base armor with at least 1 layer attached), the tooltip will compare against the entire currently equipped armor set
+> added a tooltip listener that regenerates tooltips on brother switch (A/D) for easier item comparison
 - buckler bash skill now uses the buckler bash overlay in battle (the icon that plays over the character's head) instead of mace overlay
 - added a functionality allowing various weapon swapping with 1h weapons with tooltips
 - divided and reorganized the starting scenarios thematically; slowed scrolling speed so its easier to navigate
@@ -750,6 +788,8 @@
 > can be turned off with `Show Crafting Uses` in the Legends Tooltips mod settings tab
 - replaced 5 different filter buttons in the character screen with a single one that cycles through the 5
 - redesigned the advanced armor filtering to better fit the game's graphical style
+- added a new option under Logging - Condensed Logging
+> removes all newlines in the combat log
 
 ## Bug Fixes
 - black market in town screens can now be highlighted on mouseover
@@ -893,6 +933,21 @@
 - Fixed the Military Warscythe showing the wrong variant on the bro, the second and third variants had their sprites swapped
 - Fixed Double Swing being usable while disarmed, it used up Action Points and Fatigue without attacking
 - Fixed the `Arena Fighter` trait showing the description of `Pit Fighter`
+- No food event won't fire anymore while escorting
+- fixed Inspired by Nearby Leader disappearing and reappearing constantly
+- fixed many Orcs not finding their leaders particularly inspiring
+- fixed the missing greyed out icons of the ghoul claws and some bite skills
+- fixed the taxidermist not opening when a submod adds blueprints without a category
+- fixed a script error when a ranged weapon broke on a delayed shot such as Aimed Shot or Sling Stone, the shot now lands before the weapon breaks
+- fixed a script error when removing or looking up a profession through the profession helpers
+- Rotting Flesh trait tooltip no longer lists the movement cost twice
+- Cat o' Nine Tails disarm tooltip shows its hit chance instead of a null value
+- the Raining effect has its own icon above units instead of the Nighttime one
+- units that join a battle after it starts, such as raised dead and unleashed dogs, now get the Raining and Nighttime effects
+- dynamic spawnlists will respect MinCount in Fixed units
+- fix Sanctified effect being loaded after injuries for the effect immunity sake
+- Legendary maps now correctly identify visited locations
+- Skin Ghouls once again hit targets at range of 2 after taking a half a year break
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

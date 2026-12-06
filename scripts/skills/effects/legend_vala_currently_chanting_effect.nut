@@ -3,50 +3,19 @@ this.legend_vala_currently_chanting_effect <- this.inherit("scripts/skills/skill
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendValaCurrentlyChanting);
+		this.m.Description = "Vala is currently chanting";
 		this.m.Order = ::Const.SkillOrder.VeryLast + 6;
-	}
-
-	function isHidden() {
-		return false;
-	}
-
-	function getTooltip() {
-		if (!this.isHidden()) {
-			return [
-				{
-					id = 1,
-					type = "title",
-					text = this.getName()
-				},
-				{
-					id = 10,
-					type = "text",
-					icon = "ui/icons/special.png",
-					text = "This character is currently chanting."
-				}
-			];
-		} else {
-			return;
-		}
-	}
-
-	function onRemoved() {
-		local ChantDisharmony = ::Legends.Perks.get(this.getContainer().getActor(), ::Legends.Perk.LegendValaChantDisharmony);
-		local ChantFury = ::Legends.Perks.get(this.getContainer().getActor(), ::Legends.Perk.LegendValaChantFury);
-
-		if (ChantDisharmony != null) {
-			ChantDisharmony.resetChant();
-		}
-		if (ChantFury != null) {
-			ChantFury.resetChant();
-		}
+		this.m.IsRemovedAfterBattle = true;
 	}
 
 	function onUpdate(_properties) {
 		_properties.TargetAttractionMult *= 1.33;
 	}
 
-	function onCombatFinished() {
-		this.removeSelf();
+	function onRemoved() {
+		local actor = this.getContainer().getActor();
+		::Legends.Effects.remove(actor, ::Legends.Effect.LegendValaChantDisharmony);
+		::Legends.Effects.remove(actor, ::Legends.Effect.LegendValaChantFury);
+		::Legends.Effects.remove(actor, ::Legends.Effect.LegendValaChantSenses);
 	}
 });

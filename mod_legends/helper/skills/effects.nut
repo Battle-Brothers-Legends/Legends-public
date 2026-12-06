@@ -87,6 +87,13 @@ if (!("Effects" in ::Legends)) {
 	return ::Legends.Effects.getContainer(_target, "on has").hasSkill(::Legends.Effects.getID(_def));
 }
 
+::Legends.Effects.hasAny <- function(_target, ...) {
+	local arr = vargv;
+	if (typeof vargv[0] == "array")
+		arr = vargv[0];
+	return ::Legends.Array.any(arr, @(_def) ::Legends.Effects.has(_target, _def));
+}
+
 ::Legends.Effects.remove <- function (_target, _def) {
 	local container = ::Legends.Effects.getContainer(_target, "on remove");
 	container.removeByID(::Legends.Effects.getID(_def));
@@ -121,4 +128,25 @@ if (!("Effects" in ::Legends)) {
 	IsImmuneToStun = "Stun",
 	IsImmuneToSurrounding = "Surrounding",
 	IsImmuneToTaunt = "Taunt",
+}
+
+::Legends.Effects.applyAuras <- function (_actor) {
+	// currently just placed into a simple config here, perhaps could be normalized later so they aren't half perks half effects
+	local auras = [
+		{
+			Source = ::Legends.Effect.LegendRssRadiance,
+			Container = ::Legends.Effects
+		},
+		{
+			Source = ::Legends.Perk.Captain
+			Container = ::Legends.Perks
+		},
+		{
+			Source = ::Legends.Effect.LegendDemonHoundAuraSource,
+			Container = ::Legends.Effects
+		}
+	];
+	foreach (aura in auras.filter(@(_, _aura)(_aura.Container.has(_actor, _aura.Source)))) {
+		aura.Container.get(_actor, aura.Source).applyAura();
+	}
 }

@@ -62,7 +62,7 @@
 
 		local settlement = this.pickWeightedRandom(settlements);
 		settlement.setLastSpawnTimeToNow();
-		local difficulty = ::Math.min(settlement.getResources(), ::Math.rand(60, 110) * ::Const.World.Scaling.getDistanceScaling(this, settlement.getTile(), true));
+		local difficulty = ::Math.min(settlement.getResources(), ::Math.rand(60, 110) * ::Const.World.Scaling.getDistanceScaling(settlement.getTile(), true));
 		local party = this.getFaction().spawnEntity(settlement.getTile(), "Brigand Hunters", false, ::Const.World.Spawn.BanditRoamers, difficulty);
 		party.getSprite("banner").setBrush(settlement.getBanner());
 		party.setDescription("A rough and tough band of brigands out to hunt for food.");

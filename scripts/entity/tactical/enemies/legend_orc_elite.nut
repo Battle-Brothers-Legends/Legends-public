@@ -13,7 +13,7 @@ this.legend_orc_elite <- this.inherit("scripts/entity/tactical/legend_orc", {
 		this.m.Sound[::Const.Sound.ActorEvent.Death] = ::Legends.S.setSounds("sounds/enemies/orc_death", 8);
 		this.m.Sound[::Const.Sound.ActorEvent.Flee] = ::Legends.S.setSounds("sounds/enemies/orc_flee", 3);
 		this.m.Sound[::Const.Sound.ActorEvent.DamageReceived] = ::Legends.S.setSounds("sounds/enemies/orc_hurt", 7);
-		this.m.Sound[::Const.Sound.ActorEvent.Idle] = ::Legends.S.setSounds("sounds/enemies/orc_death", 29);
+		this.m.Sound[::Const.Sound.ActorEvent.Idle] = ::Legends.S.setSounds("sounds/enemies/orc_idle", 29);
 		this.m.Sound[::Const.Sound.ActorEvent.Idle].extend(::Legends.S.setSounds("sounds/enemies/orc_fatigue", 3));
 		this.m.Sound[::Const.Sound.ActorEvent.Move] = ::Legends.S.setSounds("sounds/enemies/orc_fatigue", 3);
 		this.m.SoundPitch = 0.9;

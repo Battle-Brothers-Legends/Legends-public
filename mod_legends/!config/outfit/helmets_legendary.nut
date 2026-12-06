@@ -29,13 +29,13 @@
 			[1, "hood/legend_helmet_demon_alp_hood"]
 		],
 		Helms = [
-			[1, "helm/legend_helmet_demon_alp_helmet"] // the piece with Horrific Scream
+			[1, "helm/legend_helmet_demon_alp_helmet"]
 		],
 		Tops = [
 			[1, "top/legend_helmet_demon_alp_mask"]
 		],
 		Vanity = [
-			[1, "vanity/legend_helmet_demon_alp_crest"]
+			[1, "vanity/legend_helmet_demon_alp_crest"] // the piece with Horrific Scream
 		]
 	}]
 };
@@ -49,13 +49,13 @@
 			[1, "hood/legend_helmet_mountain_hood"]
 		],
 		Helms = [
-			[1, "helm/legend_helmet_mountain_helmet"] // the piece that mends the helmet
+			[1, "helm/legend_helmet_mountain_helmet"]
 		],
 		Tops = [
 			[1, "top/legend_helmet_mountain_mask"]
 		],
 		Vanity = [
-			[1, "vanity/legend_helmet_mountain_horns"]
+			[1, "vanity/legend_helmet_mountain_horns"] // the piece that mends the helmet
 		]
 	}]
 };

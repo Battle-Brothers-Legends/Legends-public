@@ -42,11 +42,22 @@
 	Script = "scripts/entity/tactical/enemies/legend_orc_behemoth"
 };
 
+::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh <- {
+	ID = ::Const.EntityType.LegendGoblinAmbusherHigh,
+	Variant = 1,
+	Strength = 30,
+	Cost = 30,
+	Row = 0,
+	Script = "scripts/entity/tactical/enemies/legend_goblin_ambusher_high",
+	NameList = ::Const.Strings.GoblinNames,
+	TitleList = ::Const.Strings.GoblinTitles
+};
+
 ::Const.World.Spawn.Troops.LegendGoblinHarrier <- {
 	ID = ::Const.EntityType.LegendGoblinHarrier,
 	Variant = 1,
-	Strength = 40,
-	Cost = 40,
+	Strength = 30,
+	Cost = 30,
 	Row = 0,
 	Script = "scripts/entity/tactical/enemies/legend_goblin_harrier",
 	NameList = ::Const.Strings.GoblinNames,
@@ -67,10 +78,21 @@
 ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider <- {
 	ID = ::Const.EntityType.LegendGoblinDirewolfRider,
 	Variant = 1,
+	Strength = 35,
+	Cost = 35,
+	Row = 1,
+	Script = "scripts/entity/tactical/enemies/legend_goblin_direwolf_rider",
+	NameList = ::Const.Strings.GoblinNames,
+	TitleList = ::Const.Strings.GoblinTitles
+};
+
+::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh <- {
+	ID = ::Const.EntityType.LegendGoblinDirewolfRiderHigh,
+	Variant = 1,
 	Strength = 50,
 	Cost = 50,
 	Row = 1,
-	Script = "scripts/entity/tactical/enemies/legend_goblin_direwolf_rider",
+	Script = "scripts/entity/tactical/enemies/legend_goblin_direwolf_rider_high",
 	NameList = ::Const.Strings.GoblinNames,
 	TitleList = ::Const.Strings.GoblinTitles
 };
@@ -344,7 +366,9 @@
 	Strength = 200,
 	Cost = 200,
 	Row = 2,
-	Script = "scripts/entity/tactical/enemies/legend_hexe_leader"
+	Script = "scripts/entity/tactical/enemies/legend_hexe_leader",
+	NameList = ::Const.Strings.HexeChampionNames,
+	TitleList = null
 };
 
 ::Const.World.Spawn.Troops.LegendBanshee <- {
@@ -934,8 +958,8 @@
 ::Const.World.Spawn.Troops.LegendGoblinFiend <- {
 	ID = ::Const.EntityType.LegendGoblinFiend,
 	Variant = 2,
-	Strength = 50,
-	Cost = 50,
+	Strength = 40,
+	Cost = 40,
 	Row = -1,
 	NameList = ::Const.Strings.GoblinNames,
 	TitleList = ::Const.Strings.GoblinTitles,
@@ -964,51 +988,14 @@
 	TitleList = ::Const.Strings.GladiatorTitles
 };
 
-::Const.World.Spawn.CaravanFort <-
-{
-	Name = "CaravanFort",
-	IsDynamic = true,
-	MovementSpeedMult = 0.4,
-	VisibilityMult = 1.0,
-	VisionMult = 0.25,
-	Body = "cart_02",
-	MaxR = 400,
-	MinR = 150,
-	Fixed = [
-		{
-			MinCount = 3,
-			MaxCount = 5,
-			Weight = 40 //percentage chance after min count is met
-			Type = ::Const.World.Spawn.Troops.CaravanDonkey,
-			Cost = 0
-		}
-	],
-	Troops = [
-		{
-			Weight = 100,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.CaravanGuard,
-					Cost = 22
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.MercenaryLOW,
-					Cost = 25
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.Mercenary,
-					Cost = 35
-				}
-			]
-		},
-		{
-			Weight = 10,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendCaravanPolearm,
-					Cost = 8
-				}
-			]
-		}
-	]
+::Const.World.Spawn.Troops.LegendExecutionerHigh <- {
+	ID = ::Const.EntityType.LegendEscapedGladiator,
+	Variant = 2,
+	Strength = 40,
+	Cost = 40,
+	Row = 0,
+	Script = "scripts/entity/tactical/humans/legend_executioner_high",
+	NameList = this.Const.Strings.ExecutionerChampionTitles,
+	TitleList = null
 };
+

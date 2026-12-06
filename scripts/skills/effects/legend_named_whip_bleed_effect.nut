@@ -25,7 +25,7 @@ this.legend_named_whip_bleed_effect <- this.inherit("scripts/skills/skill", {
 				if (_skill.getContainer().getActor().getFaction() == ::Const.Faction.Player) {
 					_effect.setActor(this.getContainer().getActor());
 				}
-				_effect.setDamage(this.getContainer().getActor().getCurrentProperties().IsSpecializedInCleavers ? 10 : 5);
+				_effect.setDamage(::Legends.Weapons.isCharacterWeaponSpecialized(this.getContainer().getActor(), this.getItem()) ? 10 : 5);
 			}.bindenv(this));
 		}
 	}

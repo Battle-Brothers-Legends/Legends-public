@@ -32,7 +32,7 @@
 					Cost = 22
 				},
 				{
-					MinR = 525,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.BarbarianChampion,
 					Cost = 35
 				},
@@ -45,14 +45,26 @@
 		},
 		{
 			Weight = 20,
+			MinR = 600,
+			MaxR = 899,
 			Types = [
 				{
-					MinR = 150,
+					Type = ::Const.World.Spawn.Troops.LegendBarbarianRunechosen,
+					Cost = 60,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 25,
+			MinR = 150,
+			Types = [
+				{
 					Type = ::Const.World.Spawn.Troops.LegendBarbarianPillager,
 					Cost = 22
 				},
 				{
-					MinR = 525,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.LegendBarbarianBloodletter,
 					Cost = 35
 				}
@@ -67,14 +79,14 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendBear,
-					MinR = 500,
+					MinR = 420,
 					Cost = 40
 				}
 			]
 		},
 		{
 			Weight = 10,
-			MinR = 650,
+			MinR = 500,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.BarbarianBeastmaster,
@@ -123,31 +135,57 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.BarbarianThrall,
-					Cost = 12
+					Cost = 15
 				},
 				{
-					MinR = 250,
+					MinR = 150,
 					Type = ::Const.World.Spawn.Troops.BarbarianMarauder,
 					Cost = 22
+				},
+				{
+					MinR = 600,
+					Type = ::Const.World.Spawn.Troops.BarbarianChampion,
+					Cost = 35
 				}
 			]
 		},
 		{
-			Weight = 15,
+			Weight = 20,
 			Types = [
 				{
-					MinR = 250,
-					Type = ::Const.World.Spawn.Troops.LegendBarbarianPillager,
-					Cost = 22
+					MinR = 450,
+					MaxR = 599,
+					Type = ::Const.World.Spawn.Troops.BarbarianChampion,
+					Cost = 35
 				}
 			]
 		},
 		{
 			Weight = 25,
+			MinR = 150,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendBarbarianPillager,
+					Cost = 22
+				},
+				{
+					MinR = 450,
+					Type = ::Const.World.Spawn.Troops.LegendBarbarianBloodletter,
+					Cost = 35
+				}
+			]
+		},
+		{
+			Weight = 10,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Warhound,
 					Cost = 10
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendBear,
+					MinR = 420,
+					Cost = 40
 				}
 			]
 		}

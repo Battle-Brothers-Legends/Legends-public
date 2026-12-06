@@ -31,7 +31,7 @@ if (!("Spawn" in ::Const.World))
 					Cost = 20
 				},
 				{
-					MinR = 400
+					MinR = 420
 					Type = ::Const.World.Spawn.Troops.SkeletonHeavy,
 					Cost = 35
 				}
@@ -46,7 +46,7 @@ if (!("Spawn" in ::Const.World))
 					Cost = 25
 				},
 				{
-					MinR = 400
+					MinR = 360
 					Type = ::Const.World.Spawn.Troops.SkeletonHeavyPolearm,
 					Cost = 35
 				}
@@ -54,7 +54,7 @@ if (!("Spawn" in ::Const.World))
 		},
 		{
 			Weight = 5,
-			MinR = 600,
+			MinR = 450,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.SkeletonPriest,
@@ -90,6 +90,11 @@ if (!("Spawn" in ::Const.World))
 					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.ZombieKnight,
 					Cost = 25
+				},
+				{
+					MinR = 600,
+					Type = ::Const.World.Spawn.Troops.ZombieBetrayer,
+					Cost = 65
 				}
 			]
 		},
@@ -98,36 +103,52 @@ if (!("Spawn" in ::Const.World))
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.VampireLOW,
-					Cost = 30
+					Cost = 30,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.Vampire,
-					Cost = 40
+					MinR = 360,
+					Cost = 50,
+					MaxCount = 5
 				},
 				{
-					MinR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendVampireLord,
+					MinR = 650,
 					Cost = 70,
-					Roll = true
+					Roll = true,
+					MaxCount = 5
 				}
 			]
 		},
 		{
-			Weight = 5
+			Weight = 10,
+			MinR = 450,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendWicht,
+					Cost = 40,
+					MaxCount = 5
+				}
+			]
+		},
+		{
+			Weight = 10,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Ghost,
 					Cost = 20
-				},
+				}
+			]
+		},
+		{
+			Weight = 10,
+			MinR = 600,
+			Types = [
 				{
-					MinR = 300,
-					Type = ::Const.World.Spawn.Troops.LegendWicht,
-					Cost = 40
-				},
-				{
-					MinR = 350,
 					Type = ::Const.World.Spawn.Troops.LegendBanshee,
-					Cost = 70
+					Cost = 70,
+					MaxCount = 3
 				}
 			]
 		},
@@ -145,7 +166,7 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendMummyHeavy,
-					MinR = 600,
+					MinR = 420,
 					Cost = 45
 				}
 			]
@@ -190,7 +211,50 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.Ghoul,
-					Cost = 19
+					Cost = 15 // Was 19
+				}
+			]
+		},
+		{
+			Weight = 5,
+			MinR = 320,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.GhoulHIGH,
+					Cost = 35,
+					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 5,
+			MinR = 550,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulLOW,
+					Cost = 80,
+					MinR = 550
+				}
+			]
+		},
+		{
+			Weight = 2,
+			MinR = 650,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulMED,
+					Cost = 120,
+				}
+			]
+		},
+		{
+			Weight = 1,
+			MinR = 750
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSkinGhoulHIGH,
+					Cost = 250,
+					Roll = true
 				}
 			]
 		},
@@ -199,7 +263,8 @@ if (!("Spawn" in ::Const.World))
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendDemonHound,
-					Cost = 20
+					Cost = 20,
+					MaxCount = 5
 				}
 			]
 		}

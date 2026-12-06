@@ -52,7 +52,7 @@ this.legend_named_goblin_crossbow <- this.inherit("scripts/items/weapons/named/n
 	}
 
 	function getTooltip() {
-		local result = this.weapon.getTooltip();
+		local result = this.named_weapon.getTooltip();
 
 		if (!this.m.IsLoaded) {
 			result.push({

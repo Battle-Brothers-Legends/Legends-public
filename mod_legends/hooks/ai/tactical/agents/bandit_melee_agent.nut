@@ -1,11 +1,8 @@
-::mods_hookExactClass("ai/tactical/agents/bandit_melee_agent", function(o)
-{
+::mods_hookExactClass("ai/tactical/agents/bandit_melee_agent", function (o) {
 	local create = o.create;
-	o.create = function ()
-	{
+	o.create = function () {
 		create();
-		if(::Legends.isLegendaryDifficulty())
-			{
+		if (::Legends.isLegendaryDifficulty()) {
 			this.m.Properties.TargetPriorityHitchanceMult = 0.9;
 			this.m.Properties.TargetPriorityHitpointsMult = 0.7;
 			this.m.Properties.TargetPriorityRandomMult = 0.0;
@@ -21,5 +18,11 @@
 			this.m.Properties.EngageTargetMultipleOpponentsMult = 0.25;
 			this.m.Properties.EngageTargetAlreadyBeingEngagedMult = 1.5;
 		}
+	}
+
+	local onAddBehaviors = o.onAddBehaviors;
+	o.onAddBehaviors = function () {
+		onAddBehaviors();
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/legend_ai_attack_haftstrike"));
 	}
 });

@@ -18,7 +18,6 @@
 			::Legends.Backgrounds.getID(::Legends.Background.Refugee),
 			::Legends.Backgrounds.getID(::Legends.Background.Slave),
 			::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBeggar),
-			::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBeggarScaling),
 			::Legends.Backgrounds.getID(::Legends.Background.LegendCompanionMelee),
 			::Legends.Backgrounds.getID(::Legends.Background.LegendCompanionRanged)
 		]);

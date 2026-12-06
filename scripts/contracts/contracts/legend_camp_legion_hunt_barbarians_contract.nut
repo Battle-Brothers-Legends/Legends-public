@@ -46,9 +46,11 @@ this.legend_camp_legion_hunt_barbarians_contract <- this.inherit("scripts/contra
 				[20, "ammo/legend_large_armor_piercing_arrows"],
 			]],
 			[5, "misc/legend_map_named_item"],
-			[5, "misc/legend_ancient_scroll_item"],
-			[2, "misc/legend_map_legendary_item"],
+			[5, "misc/legend_ancient_scroll_item"]
 		];
+		if (::Legends.Maps.getNotVisitedLegendaryLocations().len() > 0) {
+			this.m.Payment.ItemPool.push([2, "misc/legend_map_legendary_item"]);
+		}
 	}
 
 	function isVisible()

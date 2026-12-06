@@ -28,4 +28,24 @@ this.perk_legend_deflection <- this.inherit("scripts/skills/legend_specialist_ab
 			_properties.MeleeSkill += bonus;
 		}
 	}
+
+	function onBeingAttacked (_attacker, _skill, _properties) {
+		if (_skill == null) {
+			return;
+		}
+
+		if (_skill.isRanged()) {
+			return;
+		}
+		local actor = this.getContainer().getActor();
+		local items = actor.getItems();
+		local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+		local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
+		if (mh != null && mh.isItemType(::Const.Items.ItemType.MeleeWeapon) ) {
+			_properties.Block += mh.isItemType(::Const.Items.ItemType.TwoHanded) ? 8 : 3;
+		}
+		else if (oh != null && oh.isItemType(::Const.Items.ItemType.MeleeWeapon)) {
+			_properties.Block += 3;
+		}
+	}
 });

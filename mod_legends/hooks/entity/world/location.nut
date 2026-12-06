@@ -1,4 +1,6 @@
 ::mods_hookExactClass("entity/world/location", function (o) {
+	o.m.IsContractOnly <- false;
+
 	o.isShowingDefenders = function () {
 		return this.m.IsShowingDefenders || ::World.Assets.getOrigin().getID() == "scenario.rangers" || ::World.Assets.getOrigin().getID() == "scenario.legends_rangers";
 	}
@@ -162,15 +164,15 @@
 		local resources = this.m.Resources;
 
 		if (this.m.IsScalingDefenders) {
-			resources = resources * ::Math.minf(3.0, 1.0 + ::World.getTime().Days * 0.0075);
+			resources *= ::Math.minf(3.0, 1.0 + ::World.getTime().Days * 0.0075) * ::Const.World.Scaling.getCampDistanceScaling(this.getTile());
 		}
 
 		if (!this.isAlliedWithPlayer()) {
-			resources = resources * ::Const.Difficulty.EnemyMult[::World.Assets.getCombatDifficulty()];
+			resources *= ::Const.Difficulty.EnemyMult[::World.Assets.getCombatDifficulty()];
 		}
 
 		if (::Time.getVirtualTimeF() - this.m.LastSpawnTime <= 60.0) {
-			resources = resources * 0.75;
+			resources *= 0.75;
 		}
 
 		local best = {

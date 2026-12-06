@@ -29,7 +29,9 @@
 			local isLocked = ::Legends.Professions.Branches.isLocked(player, ::Legends.Professions.Branches.getDef(_professionId));
 
 			if (!player.hasProfession(_professionId)) {
-				ret.extend(::new(profession.Script).getDynamicTooltip(profession, false));
+				local dummy = ::new(profession.Script);
+				dummy.setContainer(player.getSkills()); // this ensures dynamic tooltips that call "this.getContainer().getActor()" will work
+				ret.extend(dummy.getDynamicTooltip(profession, false));
 				ret.extend(branch);
 
 				if (isLocked) {
@@ -212,7 +214,7 @@
 		local tooltip = [];
 
 		// Compare selected layer with equipped layer if applicable
-		if (::World.State.isInCharacterScreen() && (::MSU.isKindOf(_item, "legend_armor_upgrade") || ::MSU.isKindOf(_item, "legend_armor")) && _entity != null && _itemOwner == "character-screen-inventory-list-module.stash") {
+		if ("State" in ::World && ::World.State != null && ::World.State.isInCharacterScreen() && (::MSU.isKindOf(_item, "legend_armor_upgrade") || ::MSU.isKindOf(_item, "legend_armor")) && _entity != null && _itemOwner == "character-screen-inventory-list-module.stash") {
 			local equippedLayer;
 			local equippedArmor = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Body);
 
@@ -871,7 +873,7 @@
 			entity = ::Tactical.getEntityByID(_entityId);
 		}
 
-		local selectedEntity = ::Tactical.isActive() && ::Tactical.TurnSequenceBar != null ? ::Tactical.TurnSequenceBar.getActiveEntity() : (("State" in ::World && ::World.State != null) ? ::World.State.m.CharacterScreen.getSelectedActor() : null);
+		local selectedEntity = ::Tactical.isActive() && ::Tactical.TurnSequenceBar != null ? ::Tactical.TurnSequenceBar.getActiveEntity() : (("State" in ::World && ::World.State != null && ::World.State.isInCharacterScreen()) ? ::World.State.m.CharacterScreen.getSelectedActor() : null);
 		local b, c;
 		if (selectedEntity != null) {
 			b = selectedEntity.getBaseProperties();
@@ -1623,7 +1625,7 @@
 				];
 
 			case "character-stats.Hitpoints":
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1633,23 +1635,28 @@
 						id = 2,
 						type = "description",
 						text = "Hitpoints represent the damage a character can take before dying. Once these reach zero, the character is considered dead. The higher the maximum hitpoints, the less likely it is a character will suffer debilitating injuries when hit."
-					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.Hitpoints
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.Hitpoints - b.Hitpoints)
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.HitpointsMult, c.HitpointsMult, 1)
 					}
 				];
+				if (selectedEntity != null) {
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.Hitpoints
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.Hitpoints - b.Hitpoints)
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.HitpointsMult, c.HitpointsMult, 1)
+						}
+					]);
+				}
+				return tooltip;
 
 			case "character-stats.Morale":
 				return [
@@ -1666,7 +1673,7 @@
 				];
 
 			case "character-stats.Fatigue":
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1676,23 +1683,28 @@
 						id = 2,
 						type = "description",
 						text = "Fatigue is gained for every action, like moving or using skills, and when being hit in combat or dodging in melee. It is reduced at a fixed rate of 15 each turn or as much as necessary for a character to start every turn with 15 less than their maximum fatigue. If a character accumulates too much fatigue they may need to rest a turn (i.e. do nothing) before being able to use more specialized skills again."
-					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.Stamina
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.Stamina - b.Stamina)
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.StaminaMult, c.StaminaMult, 1)
 					}
 				];
+				if (selectedEntity != null) {
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.Stamina
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.Stamina - b.Stamina)
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.StaminaMult, c.StaminaMult, 1)
+						}
+					]);
+				};
+				return tooltip;
 
 			case "character-stats.MaximumFatigue":
 				return [
@@ -1737,7 +1749,7 @@
 				];
 
 			case "character-stats.MeleeSkill":
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1748,25 +1760,30 @@
 						type = "description",
 						text = "Determines the base probability of hitting a target with a melee attack, such as with swords and spears. Can be increased as the character gains experience."
 					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.MeleeSkill
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.MeleeSkill - b.MeleeSkill)
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.MeleeSkillMult, c.MeleeSkillMult, 1)
-					}
 				];
+				if (selectedEntity != null) {
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.MeleeSkill
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.MeleeSkill - b.MeleeSkill)
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.MeleeSkillMult, c.MeleeSkillMult, 1)
+						}
+					]);
+				}
+				return tooltip;
 
 			case "character-stats.RangeSkill":
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1776,28 +1793,31 @@
 						id = 2,
 						type = "description",
 						text = "Determines the base probability of hitting a target with a ranged attack, such as with bows and crossbows. Can be increased as the character gains experience."
-					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.RangedSkill
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.RangedSkill - b.RangedSkill)
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.RangedSkillMult, c.RangedSkillMult, 1)
 					}
 				];
+				if (selectedEntity != null) {
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.RangedSkill
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.RangedSkill - b.RangedSkill)
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.RangedSkillMult, c.RangedSkillMult, 1)
+						}
+					]);
+				}
+				return tooltip;
 
 			case "character-stats.MeleeDefense":
-				local def = c.MeleeDefense * c.MeleeDefenseMult;
-				local effectiveDef = def <= 50 ? def : ::Math.floor((def - 50) / 2) + 50;
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1807,33 +1827,39 @@
 						id = 2,
 						type = "description",
 						text = "A higher melee defense reduces the probability of being hit with a melee attack, such as the thrust of a spear. It can be increased as the character gains experience and by equipping a good shield. Diminishing returns above 50."
-					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.MeleeDefense
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.MeleeDefense - b.MeleeDefense)
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.MeleeDefenseMult, c.MeleeDefenseMult, 1)
-					},
-					{
-						id = 6,
-						type = "text",
-						text = "Effective: " + ::Legends.Text.colorize(effectiveDef, effectiveDef)
 					}
 				];
+				if (selectedEntity != null) {
+					local def = c.MeleeDefense * c.MeleeDefenseMult;
+					local effectiveDef = def <= 50 ? def : ::Math.floor((def - 50) / 2) + 50;
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.MeleeDefense
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.MeleeDefense - b.MeleeDefense)
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.MeleeDefenseMult, c.MeleeDefenseMult, 1)
+						},
+						{
+							id = 6,
+							type = "text",
+							text = "Effective: " + ::Legends.Text.colorize(effectiveDef, effectiveDef)
+						}
+					]);
+				};
+				return tooltip;
 
 			case "character-stats.RangeDefense":
-				local def = c.RangedDefense * c.RangedDefenseMult;
-				local effectiveDef = def <= 50 ? def : ::Math.floor((def - 50) / 2) + 50;
-				return [
+
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1843,28 +1869,35 @@
 						id = 2,
 						type = "description",
 						text = "A higher ranged defense reduces the probability of being hit with a ranged attack, such as an arrow shot from afar. It can be increased as the character gains experience and by equipping a good shield. Diminishing returns above 50."
-					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.RangedDefense
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.RangedDefense - b.RangedDefense)
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.RangedDefenseMult, c.RangedDefenseMult, 1)
-					},
-					{
-						id = 6,
-						type = "text",
-						text = "Effective: " + ::Legends.Text.colorize(effectiveDef, effectiveDef)
 					}
 				];
+				if (selectedEntity != null) {
+					local def = c.RangedDefense * c.RangedDefenseMult;
+					local effectiveDef = def <= 50 ? def : ::Math.floor((def - 50) / 2) + 50;
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.RangedDefense
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.RangedDefense - b.RangedDefense)
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.RangedDefenseMult, c.RangedDefenseMult, 1)
+						},
+						{
+							id = 6,
+							type = "text",
+							text = "Effective: " + ::Legends.Text.colorize(effectiveDef, effectiveDef)
+						}
+					]);
+				}
+				return tooltip;
 
 			case "character-stats.SightDistance":
 				return [
@@ -1937,7 +1970,7 @@
 				];
 
 			case "character-stats.Initiative":
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1947,26 +1980,31 @@
 						id = 2,
 						type = "description",
 						text = "The higher this value, the earlier the position in the turn order. Initiative is reduced by the current fatigue, as well as any penalty to maximum fatigue (such as from heavy armor). In general, someone in light armor will act before someone in heavy armor, and someone fresh will act before someone fatigued."
-					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.Initiative
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(selectedEntity.getInitiative() - ::Math.floor(b.Initiative * c.InitiativeMult))
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.InitiativeMult, c.InitiativeMult, 1)
 					}
 				];
+				if (selectedEntity != null) {
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.Initiative
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(selectedEntity.getInitiative() - ::Math.floor(b.Initiative * c.InitiativeMult))
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.InitiativeMult, c.InitiativeMult, 1)
+						}
+					]);
+				}
+				return tooltip;
 
 			case "character-stats.Bravery":
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1976,23 +2014,28 @@
 						id = 2,
 						type = "description",
 						text = "Resolve represents the willpower and bravery of characters. The higher, the less likely that characters fall to lower morale states at negative events, and the more likely that characters gain confidence from positive events. Resolve also acts as defense against certain mental attacks that inflict panic, fear or mind control. See also: Morale."
-					},
-					{
-						id = 3,
-						type = "text",
-						text = "Base: " + b.Bravery
-					},
-					{
-						id = 4,
-						type = "text",
-						text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.Bravery - b.Bravery)
-					},
-					{
-						id = 5,
-						type = "text",
-						text = "Mult: " + ::Legends.Text.colorize(c.BraveryMult, c.BraveryMult, 1)
 					}
 				];
+				if (selectedEntity != null) {
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Base: " + b.Bravery
+						},
+						{
+							id = 4,
+							type = "text",
+							text = "Bonus: " + ::Legends.Text.addSignAndColorize(c.Bravery - b.Bravery)
+						},
+						{
+							id = 5,
+							type = "text",
+							text = "Mult: " + ::Legends.Text.colorize(c.BraveryMult, c.BraveryMult, 1)
+						}
+					]);
+				}
+				return tooltip;
 
 			case "character-stats.Talent":
 				return [
@@ -3516,6 +3559,20 @@
 						id = 2,
 						type = "description",
 						text = "Sell all items marked for sale and fully repaired items marked for repair and sale."
+					}
+				];
+
+			case "character-screen.right-panel-header-module.SellSalvageButton":
+				return [
+					{
+						id = 1,
+						type = "title",
+						text = "Sell Marked For Salvage"
+					},
+					{
+						id = 2,
+						type = "description",
+						text = "Sell all items marked for salvage."
 					}
 				];
 

@@ -473,7 +473,7 @@ if (!("Traits" in ::Legends)) {
 		Name = "Rock Unhold Passive"
 	},
 	RacialLegendWerewolf = {
-		Name = "Blind Rage"
+		Name = "Cornered"
 	},
 	// unused entities
 	LegendHorse = {

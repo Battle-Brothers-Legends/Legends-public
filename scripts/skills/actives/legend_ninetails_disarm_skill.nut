@@ -39,7 +39,7 @@ this.legend_ninetails_disarm_skill <- this.inherit("scripts/skills/skill", {
 				type = "text",
 				icon = "ui/icons/hitchance.png",
 				text = "Has [color=%negative%]%_chanceHit%%[/color] chance to hit",
-				param = [["_chanceHit"], this.m.HitChanceBonus]
+				param = [["_chanceHit", this.m.HitChanceBonus]]
 			});
 		}
 

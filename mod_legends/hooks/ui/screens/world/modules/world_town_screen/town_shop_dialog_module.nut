@@ -288,7 +288,7 @@
 		return ret;
 	}
 
-	o.onSellAllButtonClicked <- function (_) {
+	o.onSellAllButtonClicked <- function (_salvage = false) {
 		local shopStash = this.m.Shop.getStash();
 		local stashItems = ::Stash.getItems();
 		local itemsSold = 0;
@@ -303,24 +303,14 @@
 
 			local state = ::Legends.Inventory.getCompositeAutomationState(item);
 
-			if (state != 1 && state != 2) {
-				continue;
-			}
-
-			if (state == 1 || (state == 2 && item.getRepair() >= item.getRepairMax())) {
+			if ((_salvage && state == 4) || (!_salvage && (state == 1 || (state == 2 && item.getRepair() >= item.getRepairMax())))) {
 				local removedItem = ::Stash.removeByIndex(i);
-
 				if (removedItem != null) {
 					removedItem.setTransactionPrice(removedItem.getSellPrice());
 					totalGold += removedItem.getSellPrice();
 					removedItem.addSettlementToTradeHistory(this.m.Shop.getSettlement());
 					shopStash.add(removedItem);
 					removedItem.setSold(true);
-
-					/*if (removedItem.isItemType(::Const.Items.ItemType.TradeGood)) {
-                        ::World.Statistics.getFlags().increment("TradeGoodsSold");
-                    }*/
-
 					itemsSold++;
 				}
 			}

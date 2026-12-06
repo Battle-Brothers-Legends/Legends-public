@@ -28,7 +28,7 @@ if (!("Perks" in ::Legends))
 		ID = ::format("perk.%s", snakeCase),
 		Script = ::format("scripts/skills/perks/perk_%s", snakeCase),
 		Name = ::Legends.DefsHelpers.convertToDisplayName(_def.Const),
-		Tooltip = ::Const.Strings.PerkDescription[_def.Const],
+		Tooltip = _def.Const in ::Const.Strings.PerkDescription ? ::Const.Strings.PerkDescription[_def.Const] : "",
 		Icon = ::format("ui/perks/%s.png", snakeCase)
 		IconDisabled = ::format("ui/perks/%s_bw.png", snakeCase),
 	}
@@ -746,15 +746,11 @@ if (!("Perks" in ::Legends))
 ::Const.Perks.addPerkDefObjects <- function (_perkDefObjects, _container = ::Legends.Perk) {
 	// TODO remove with 19.6
 	::logWarning("::Const.Perks.addPerkDefObjects deprecated, will be removed in 19.6, use ::Legends.Perks.addPerkDefObjects instead, it uses tables instead of arrays, check the impl before changing");
-	local size = ::Const.Perks.PerkDefObjects.len();
-	::Const.Perks.PerkDefObjects.extend(_perkDefObjects);
-	foreach (i, perkDefObject in _perkDefObjects) {
-		if (perkDefObject.Const in _container) {
-			_container[perkDefObject.Const] = size + i;
-		} else {
-			_container[perkDefObject.Const] <- size + i;
-		}
-		::Const.Perks.PerkDefs[perkDefObject.Const] <- size + i;
-		::Const.Perks.LookupMap[perkDefObject.ID] <- perkDefObject;
+	local defs = {};
+	foreach (perkDefObject in _perkDefObjects) {
+		local def = clone perkDefObject;
+		delete def.Const;
+		defs[perkDefObject.Const] <- def;
 	}
+	::Legends.Perks.addPerkDefObjects(defs, _container);
 }

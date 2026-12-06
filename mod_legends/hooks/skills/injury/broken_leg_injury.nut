@@ -14,8 +14,12 @@
 	}
 
 	local onUpdate = o.onUpdate;
-	o.onUpdate = function(_properties) {
+	o.onUpdate = function (_properties) {
 		onUpdate(_properties);
+
+		if (!_properties.IsAffectedByInjuries || this.m.IsFresh && !_properties.IsAffectedByFreshInjuries) {
+			return;
+		}
 		_properties.BlockMult *= 0.6;
 	}
 });

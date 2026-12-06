@@ -8,7 +8,7 @@
 		this.m.IsAgainstShields = false;
 		this.m.Value = 2900;
 		this.m.ShieldDamage = 0;
-		this.m.Variants = [1];
+		this.m.Variants = [1, 2, 3];
 		this.m.StaminaModifier = -18;
 		this.m.ShieldDamage = 0;
 		this.m.ArmorDamageMult = 1.2;
@@ -17,9 +17,10 @@
 	}
 
 	o.updateVariant <- function () {
-		this.m.Icon = "weapons/melee/sword_exe_0" + this.m.Variant + "_70x70.png";
-		this.m.IconLarge = "weapons/melee/sword_exe_0" + this.m.Variant + ".png";
-		this.m.ArmamentIcon = "icon_sword_exe_0" + this.m.Variant;
+		local name = this.m.Variant == 1 ? "sword_exe_01" : "sword_exe_01_0" + this.m.Variant;
+		this.m.Icon = "weapons/melee/" + name + "_70x70.png";
+		this.m.IconLarge = "weapons/melee/" + name + ".png";
+		this.m.ArmamentIcon = "icon_" + name;
 	}
 
 	o.onEquip = function () {

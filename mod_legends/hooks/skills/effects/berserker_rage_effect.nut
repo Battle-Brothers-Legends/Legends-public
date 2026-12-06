@@ -1,6 +1,7 @@
 ::mods_hookExactClass("skills/effects/berserker_rage_effect", function (o) {
 	o.m.IsBerserker <- false;
 	o.m.Stacks <- 0;
+	o.m.ScreamChance <- 25;
 
 	o.getDescription = function () {
 		return "The scent of blood and carnage drives this character into a primal frenzy. The rage demands constant slaughter to maintain. Every blow sustained, strike delivered, and life claimed fuels the growing bloodlust, drastically enhancing combat prowess.";
@@ -8,30 +9,38 @@
 
 	o.getTooltip <- function () {
 		local tooltip = this.skill.getTooltip();
+		local params = [
+			["_stacks", this.m.Stacks],
+			["_damageReduction", ((::Math.minf(0.7, 0.01 * this.m.Stacks)) * 100)]
+		];
 		tooltip.extend([
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = "[color=%positive%]+" + this.m.Stacks + "[/color] Damage"
+				text = "[color=%positive%]+%_stacks%[/color] Damage",
+				param = params
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=%positive%]+" + this.m.Stacks + "[/color] Resolve"
+				text = "[color=%positive%]+%_stacks%[/color] Resolve",
+				param = params
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=%positive%]+" + this.m.Stacks + "[/color] Initiative"
+				text = "[color=%positive%]+%_stacks%[/color] Initiative",
+				param = params
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/damage_received.png",
-				text = "[color=%negative%]-" + ((::Math.minf(0.7, 0.01 * this.m.Stacks)) * 100) + "%[/color] Damage received"
+				text = "[color=%negative%]-%_damageReduction%%[/color] Damage received",
+				param = params
 			}
 		]);
 		return tooltip;
@@ -39,15 +48,14 @@
 
 	o.isHidden <- function () {
 		return this.m.Stacks == 0;
-		;
 	}
 
-	o.addRage <- function (_r) {
+	o.addRage <- function (_r, _scream = false) {
 		this.m.Stacks += _r;
 		local actor = this.getContainer().getActor();
 
 		if (!actor.isHiddenToPlayer()) {
-			if (this.m.SoundOnUse.len() != 0 && ::Time.getVirtualTimeF() - this.m.LastRageSoundTime > 5.0) {
+			if ((_scream || ::Math.rand(1, 100) < this.m.ScreamChance) && this.m.SoundOnUse.len() != 0 && ::Time.getVirtualTimeF() - this.m.LastRageSoundTime > 5.0) {
 				this.m.LastRageSoundTime = ::Time.getVirtualTimeF();
 				::Sound.play(this.m.SoundOnUse[::Math.rand(0, this.m.SoundOnUse.len() - 1)], ::Const.Sound.Volume.RacialEffect * (::Math.rand(75, 100) * 0.01), actor.getPos(), ::Math.rand(75, 100) * 0.01);
 			}
@@ -103,6 +111,6 @@
 	}
 
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
-		return "[color=%positive%]" + this.m.Stacks + "[/color] " + ::Legends.Text.inlineIcons(["damage_dealt", "bravery", "initiative"]) + ", [color=%negative%]-" + ((::Math.minf(0.7, 0.01 * this.m.Stacks)) * 100) + "%[/color]" + ::Legends.Text.inlineIcons("damage_received");
+		return "[color=%positive%]+" + this.m.Stacks + "[/color] " + ::Legends.Text.inlineIcons(["damage_dealt", "bravery", "initiative"]) + ", [color=%negative%]-" + ((::Math.minf(0.7, 0.01 * this.m.Stacks)) * 100) + "%[/color]" + ::Legends.Text.inlineIcons("damage_received");
 	}
 });

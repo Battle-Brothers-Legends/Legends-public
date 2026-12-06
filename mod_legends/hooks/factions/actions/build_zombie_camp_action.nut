@@ -1,12 +1,8 @@
-::mods_hookExactClass("factions/actions/build_zombie_camp_action", function(o) 
-{
+::mods_hookExactClass("factions/actions/build_zombie_camp_action", function(o) {
 	local onUpdate = o.onUpdate;
-	o.onUpdate = function ( _faction )
-	{
+	o.onUpdate = function(_faction) {
 		onUpdate(_faction);
-
-		if (::World.Assets.getOrigin().getID() == "scenario.legends_inquisition")
-		{
+		if (::World.Assets.getOrigin().getID() == "scenario.legends_inquisition") {
 			this.m.Score = 5;
 		}
 	}

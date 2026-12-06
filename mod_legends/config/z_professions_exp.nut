@@ -11,7 +11,7 @@ if (!("Professions" in ::Legends)) {
 	// Bonus of the Scholar profession, applied after the experience is split between the workers
 	ScholarMult = 1.2,
 	// Profession level at which the Scholar profession grants an extra profession point
-	ScholarPointLevel = 6,
+	ScholarPointLevel = 5,
 	// Camp stations that grant experience and the working speed that scales it, in the order they are listed in the Professions tab
 	Stations = [
 		{ ID = ::Legends.Camp.CampBuildings.Healer, Modifier = "Healing", Name = "Healing", Icon = "ui/icons/banner_heal_icon.png" },

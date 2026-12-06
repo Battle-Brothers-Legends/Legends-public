@@ -6,8 +6,6 @@ this.legend_infantry_axe <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ID = "weapon.legend_infantry_axe";
 		this.m.Name = "Infantry Axe";
 		this.m.Description = "A long, two-handed axe used by footmen in the noble wars";
-		this.m.IconLarge = "weapons/melee/legend_footman_axe_01.png";
-		this.m.Icon = "weapons/melee/legend_footman_axe_01_70x70.png";
 		this.m.WeaponType = ::Const.Items.WeaponType.Axe;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
@@ -17,7 +15,6 @@ this.legend_infantry_axe <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = false;
 		this.m.ShowArmamentIcon = true;
-		this.m.ArmamentIcon = "icon_legend_footman_axe_01";
 		this.m.Value = 1950;
 		this.m.ShieldDamage = 24;
 		this.m.Condition = 64.0;
@@ -28,6 +25,15 @@ this.legend_infantry_axe <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ArmorDamageMult = 1.25;
 		this.m.DirectDamageMult = 0.4;
 		this.m.ChanceToHitHead = 0;
+		this.m.Variants = [1, 2, 3];
+		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+	}
+
+	function updateVariant()
+	{
+		this.m.IconLarge = "weapons/melee/infantry_axe_01_0" + this.m.Variant + ".png";
+		this.m.Icon = "weapons/melee/infantry_axe_01_0" + this.m.Variant + "_70x70.png";
+		this.m.ArmamentIcon = "icon_infantry_axe_01_0" + this.m.Variant;
 	}
 
 	function onEquip()

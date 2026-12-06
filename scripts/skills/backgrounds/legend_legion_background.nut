@@ -85,6 +85,9 @@ this.legend_legion_background <- this.inherit("scripts/skills/backgrounds/charac
 		_properties.MovementFatigueCostMult = 0.1;
 		_properties.DailyWageMult *= 0;
 		_properties.XPGainMult *= 1.0;
+	}
+
+	function onAfterUpdate(_properties) {
 		_properties.DailyFood = 0;
 	}
 

@@ -6,10 +6,10 @@ this.legend_irritable_effect <- this.inherit("scripts/skills/skill", {
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendIrritable);
 		this.m.Description = "Repeated attempts to study have made this character more than irritable. The negative effects will disappear by the next day, but this effect is not treatable and prevents the character from reading books and scrolls.";
-		this.m.Type = ::Const.SkillType.StatusEffect;
-		this.m.IsActive = false;
-		this.m.IsStacking = false;
-		this.m.IsRemovedAfterBattle = false;
+	}
+
+	function isHidden() {
+		return ::Tactical.isActive();
 	}
 
 	function getTooltip() {

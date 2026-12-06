@@ -838,10 +838,11 @@
 					if (item == null) continue;
 					if (item.isSold() && !item.isBought())
 					{
-						if (item.isItemType(::Const.Items.ItemType.TradeGood)) {
+						if (item.isItemType(::Const.Items.ItemType.TradeGood) && !item.m.WasSoldAlready) {
 							::World.Statistics.getFlags().increment("TradeGoodsSold");
 							::World.Assets.addBusinessReputation(::World.Assets.m.ProfessionEffect.LegendTradesman * item.getValue() * 0.01);
 							this.setResources(this.getResources() + item.getResourceValue());
+							item.m.WasSoldAlready = true;
 						}
 					}
 					item.setSold(false);

@@ -14,7 +14,7 @@ this.perk_legend_unburdened <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getTooltip() {
-		local items = this.getContainer().getActor();
+		local items = this.getContainer().getActor().getItems();
 		local tooltip = this.skill.getTooltip();
 
 		if (items.getItemAtSlot(::Const.ItemSlot.Body) == null && items.getItemAtSlot(::Const.ItemSlot.Head) == null) {

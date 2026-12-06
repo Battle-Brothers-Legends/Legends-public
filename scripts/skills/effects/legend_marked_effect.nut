@@ -28,20 +28,20 @@ this.legend_marked_effect <- this.inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/warning.png",
-				text = "[color=%positive%]" + getBonus() * 100 + "%[/color] Damage Received from all sources"
+				text = "[color=%positive%]+" + ::Math.round(this.getBonus() * 100) + "%[/color] Damage Received from all sources"
 			}
 		]);
 		return tooltip;
 	}
 
 	function getBonus() {
-		return 1.0 + ::Math.min(0.2, this.getContainer().getActor().getHitpointsMax() * 0.01);
+		return ::Math.minf(0.2, this.getContainer().getActor().getHitpointsMax() * 0.001);
 	}
 
 	function onUpdate(_properties) {
 		_properties.RangedDefense -= 10;
 		_properties.MeleeDefense -= 10;
-		_properties.DamageReceivedTotalMult *= this.getBonus();
+		_properties.DamageReceivedTotalMult *= 1.0 + this.getBonus();
 	}
 
 	function onRefresh() {
@@ -55,6 +55,6 @@ this.legend_marked_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "[color=%negative%]-10[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]) + ", [color=%positive%]+" + ((this.getBonus() - 1) * 100) + "%[/color] " + ::Legends.Text.inlineIcons("damage_received");
+		return "[color=%negative%]-10[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]) + ", [color=%positive%]+" + ::Math.round(this.getBonus() * 100) + "%[/color] " + ::Legends.Text.inlineIcons("damage_received");
 	}
 });

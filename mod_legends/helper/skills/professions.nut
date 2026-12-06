@@ -57,7 +57,7 @@ if (!("Professions" in ::Legends))
 
 ::Legends.Professions.get <- function (_target, _def) {
 	local container = ::Legends.Professions.getContainer(_target, "on get");
-	if (container.hasProfession(_def))
+	if (container.hasSkill(::Legends.Professions.getID(_def)))
 		return container.getSkillByID(::Legends.Professions.getID(_def));
 	return null;
 }
@@ -76,7 +76,7 @@ if (!("Professions" in ::Legends))
 
 ::Legends.Professions.remove <- function (_target, _def) {
 	local container = ::Legends.Professions.getContainer(_target, "on remove");
-	if (container.hasProfession(_def))
+	if (container.hasSkill(::Legends.Professions.getID(_def)))
 		container.removeByID(::Legends.Professions.getID(_def));
 }
 

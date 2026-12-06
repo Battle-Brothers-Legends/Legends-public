@@ -41,20 +41,20 @@
 				icon = "ui/icons/block.png",
 				text = "Grants an additional [color=%positive%]+%_block%[/color] Block against attacks",
 				param = [
-					["_block", ::Math.floor(actor.getBlock() * mult + proficiencyBonus)]
+					["_block", ::Math.floor(actor.getItems().getItemAtSlot(::Const.ItemSlot.Offhand).getBlock() * mult + proficiencyBonus)]
 				]
 			},
 			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Each use grants a single stack of [color=%status%]Shieldwall[/color], but stacks reduce by [color=%negative%]1[/color] at the start of your turn"
+				text = "Each use grants a stack of [color=%status%]Shieldwall[/color]"
 			},
 			{
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "On being attacked reduce stacks by [color=%negative%]1[/color]"
+				text = "Stacks reduce by [color=%negative%]1[/color] on being attacked and at the start of your turn"
 			}
 		];
 	}

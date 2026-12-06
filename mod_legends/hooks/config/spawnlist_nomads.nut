@@ -34,7 +34,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendSighthound,
-					Cost = 5
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},
@@ -92,18 +93,16 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendSighthound,
-					Cost = 5
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},
 		{
-			Weight = 12,
+			Weight = 20,
+			MinR = 120,
 			Types =
 			[
-				{
-					Type = ::Const.World.Spawn.Troops.NomadSlinger,
-					Cost = 15
-				},
 				{
 					Type = ::Const.World.Spawn.Troops.NomadArcher,
 					MinR = 120,
@@ -118,58 +117,80 @@
 			]
 		},
 		{
-			Weight = 6,
+			Weight = 15,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.NomadSlinger,
+					Cost = 15
+				}
+			]
+		},
+		{
+			Weight = 5,
+			MinR = 140,
 			Types =
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.NomadLeader,
-					MinR = 140,
-					Cost = 60,
-					Roll = true
+					Cost = 40,
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		},
 		{
-			Weight = 3,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendSighthound,
-					Cost = 5
-				}
-			]
-		},
-		{
-			Weight = 1,
+			Weight = 10,
+			MinR = 300,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Assassin,
 					Roll = true,
 					Cost = 45,
-					MinR = 300,
+					MaxCount = 6
 				}
 			]
 		},
 		{
-			Weight = 1,
-			Types =
-			[
-				{
-					Type = ::Const.World.Spawn.Troops.Executioner,
-					Cost = 65,
-					MinR = 160,
-					Roll = true
-				}
-			]
-		},
-		{
-			Weight = 1,
-			Types =
-			[
+			Weight = 10,
+			MinR = 420,
+			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.DesertDevil,
-					Cost = 65,
-					MinR = 310,
-					Roll = true
+					Cost = 55,
+					Roll = true,
+					MaxCount = 6
+				}
+			]
+		},
+		{
+			Weight = 10,
+			MinR = 420,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendEscapedGladiator,
+					Cost = 55,
+					Roll = true,
+					MaxCount = 6
+				}
+			]
+		},
+		{
+			Weight = 10,
+			MinR = 420,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.Executioner,
+					Cost = 50,
+					Roll = true,
+					MaxCount = 4
+				},
+				{
+					MinR = 600,
+					Type = ::Const.World.Spawn.Troops.LegendExecutionerHigh,
+					Cost = 60,
+					Roll = true,
+					MaxCount = 4
 				}
 			]
 		}
@@ -208,87 +229,104 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendSighthound,
-					Cost = 5
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},
 		{
-			Weight = 12,
+			Weight = 20,
+			MinR = 120,
 			Types =
 			[
 				{
-					Type = ::Const.World.Spawn.Troops.NomadSlinger,
-					Cost = 12
-				},
-				{
 					Type = ::Const.World.Spawn.Troops.NomadArcher,
 					MinR = 120,
-					Cost = 15
+					Cost = 20
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.DesertStalker, //looks like M.Archer
 					MinR = 420,
-					Cost = 45,
+					Cost = 65,
 					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 15,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.NomadSlinger,
+					Cost = 15
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 140,
 			Types =
 			[
 				{
 					Type = ::Const.World.Spawn.Troops.NomadLeader,
 					Cost = 40,
-					MinR = 140,
-					Roll = true
+					Roll = true,
+					MaxCount = 3
 				}
 			]
 		},
 		{
-			Weight = 2,
-			Types =
-			[
-				{
-					Type = ::Const.World.Spawn.Troops.Executioner,
-					Cost = 55,
-					MinR = 365,
-					Roll = true
-				}
-			]
-		},
-		{
-			Weight = 2,
+			Weight = 10,
+			MinR = 300,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Assassin,
 					Roll = true,
-					MinR = 300,
-					Cost = 45
+					Cost = 45,
+					MaxCount = 6
 				}
 			]
 		},
 		{
-			Weight = 2,
-			Types =
-			[
+			Weight = 10,
+			MinR = 420,
+			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.DesertDevil,
-					Cost = 50,
-					MinR = 420,
-					Roll = true
+					Cost = 55,
+					Roll = true,
+					MaxCount = 6
 				}
 			]
 		},
 		{
-			Weight = 2,
+			Weight = 10,
 			MinR = 420,
-			Types =
-			[
+			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendEscapedGladiator,
+					Cost = 55,
+					Roll = true,
+					MaxCount = 6
+				}
+			]
+		},
+		{
+			Weight = 10,
+			MinR = 420,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.Executioner,
 					Cost = 50,
-					Roll = true
+					Roll = true,
+					MaxCount = 4
+				},
+				{
+					MinR = 600,
+					Type = ::Const.World.Spawn.Troops.LegendExecutionerHigh,
+					Cost = 60,
+					Roll = true,
+					MaxCount = 4
 				}
 			]
 		}

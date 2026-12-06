@@ -54,7 +54,7 @@
 	}
 
 	o.onUpdateScore = function () {
-		if (::World.Assets.getOrigin().getID() == "scenario.lone_wolf" || ::World.Assets.getOrigin().getID() == "scenario.gladiators" || ::World.Assets.getOrigin().getID() == "scenario.legends_beggar" || ::World.Assets.getOrigin().getID() == "scenario.legends_scaling_beggar")
+		if (::World.Assets.getOrigin().getID() == "scenario.lone_wolf" || ::World.Assets.getOrigin().getID() == "scenario.gladiators" || ::World.Assets.getOrigin().getID() == "scenario.legends_beggar")
 			return;
 
 		if (::World.getTime().Days <= 10)

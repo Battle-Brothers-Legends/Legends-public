@@ -59,7 +59,7 @@
 
 		local settlement = this.pickWeightedRandom(settlements);
 		settlement.setLastSpawnTimeToNow();
-		local difficulty = ::Math.rand(75, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(this, settlement.getTile(), true) * (::World.FactionManager.isGreenskinInvasion() ? (::Legends.isLegendaryDifficulty() ? 1.2 : 1.1) : 1.0);
+		local difficulty = ::Math.rand(75, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(settlement.getTile(), true) * (::World.FactionManager.isGreenskinInvasion() ? (::Legends.isLegendaryDifficulty() ? 1.2 : 1.1) : 1.0);
 		local party = this.getFaction().spawnEntity(settlement.getTile(), "Goblin Raiders", false, ::Const.World.Spawn.GoblinRaiders, difficulty);
 		party.getSprite("banner").setBrush(settlement.getBanner());
 		party.setDescription("A band of mischievous goblins, small but cunning and not to be underestimated.");

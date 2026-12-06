@@ -12,6 +12,10 @@ this.legend_berserker_rage_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getTooltip() {
+		local params = [
+			["_stacks", this.m.Stacks],
+			["_damageReduction", ::Math.minf(70, 2 * this.m.Stacks)]
+		];
 		return [
 			{
 				id = 1,
@@ -27,25 +31,29 @@ this.legend_berserker_rage_effect <- this.inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = "[color=%positive%]" + this.m.Stacks + "%[/color] Damage increase"
+				text = "[color=%positive%]%_stacks%%[/color] Damage increase",
+				param = params
 			},
 			{
 				id = 11,
 				type = "text",
 				icon = "ui/icons/damage_received.png",
-				text = "[color=%negative%]-" + ::Math.minf(70, 2 * this.m.Stacks) + "%[/color] Damage received"
+				text = "[color=%negative%]-%_damageReduction%%[/color] Damage received",
+				param = params
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/bravery.png",
-				text = "[color=%positive%]+" + this.m.Stacks + "[/color] Resolve"
+				text = "[color=%positive%]+%_stacks%[/color] Resolve",
+				param = params
 			},
 			{
 				id = 13,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=%positive%]+" + this.m.Stacks + "[/color] Initiative"
+				text = "[color=%positive%]+%_stacks%[/color] Initiative",
+				param = params
 			}
 		];
 	}

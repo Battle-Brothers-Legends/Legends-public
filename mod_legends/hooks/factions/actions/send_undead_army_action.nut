@@ -83,7 +83,7 @@
 		}
 
 		local nearestUndead = this.getNearestLocationTo(origin, ::World.FactionManager.getFactionOfType(::Const.FactionType.Undead).getSettlements());
-		local difficulty = ::Math.rand(80, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(this, best_settlement.getTile(), true);
+		local difficulty = ::Math.rand(80, 120) * this.getScaledDifficultyMult() * ::Const.World.Scaling.getDistanceScaling(best_settlement.getTile(), true);
 		local party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Undead).spawnEntity(myTile, "Undead", false, ::Const.World.Spawn.UndeadScourge, difficulty);
 		party.getSprite("banner").setBrush(nearestUndead.getBanner());
 		party.setDescription("A legion of walking dead, back to claim from the living what was once theirs.");

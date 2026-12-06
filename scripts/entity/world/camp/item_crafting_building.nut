@@ -232,9 +232,9 @@ this.item_crafting_building <- this.inherit("scripts/entity/world/camp/camp_buil
 				::World.Statistics.getFlags().increment("ItemsCrafted");
 			}
 
+			this.m.CurrentCraft = r.Blueprint.getName();
 			if (modifiers.Craft <= 0) {
 				this.m.CurrentProgress = r.Points / r.Blueprint.getCostForCraft();
-				this.m.CurrentCraft = r.Blueprint.getName();
 				break;
 			}
 		}

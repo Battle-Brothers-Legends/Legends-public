@@ -360,6 +360,7 @@ var TooltipIdentifier =
 			MarkForRepairButton: 'character-screen.right-panel-header-module.MarkForRepairButton',
 			MarkForSalvageButton: 'character-screen.right-panel-header-module.MarkForSalvageButton',
 			SellAllButton: 'character-screen.right-panel-header-module.SellAllButton',
+			SellSalvageButton: 'character-screen.right-panel-header-module.SellSalvageButton',
 			ToggleShowItemStatesInShopButton: 'character-screen.right-panel-header-module.ToggleShowItemStatesInShopButton',
 			FormationButton: 'character-screen.right-panel-header-module.FormationButton',
 			ChangeFormationButton: 'character-screen.right-panel-header-module.ChangeFormation',

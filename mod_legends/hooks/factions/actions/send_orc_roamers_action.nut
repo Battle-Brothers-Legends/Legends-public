@@ -61,7 +61,7 @@
 
 		local settlement = this.pickWeightedRandom(settlements);
 		settlement.setLastSpawnTimeToNow();
-		local difficulty = ::Math.min(settlement.getResources(), ::Math.rand(50, 100) * ::Const.World.Scaling.getDistanceScaling(this, settlement.getTile(), true)) * this.getReputationToDifficultyLightMult();
+		local difficulty = ::Math.min(settlement.getResources(), ::Math.rand(50, 100) * ::Const.World.Scaling.getDistanceScaling(settlement.getTile(), true)) * this.getReputationToDifficultyLightMult();
 		local party = this.getFaction().spawnEntity(settlement.getTile(), "Orc Hunters", false, ::Const.World.Spawn.OrcRoamers, difficulty);
 		party.getSprite("banner").setBrush(settlement.getBanner());
 		party.setDescription("A band of menacing orcs, greenskinned and towering any man.");

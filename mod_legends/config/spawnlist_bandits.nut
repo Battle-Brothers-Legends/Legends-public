@@ -17,32 +17,25 @@
 		},
 		{
 			Type = ::Const.World.Spawn.Troops.BanditLeader, //no. 1
-			Weight = 100,
+			Weight = 20,
 			Cost = 1,
-			Roll = true
-		},
-		{
-			Type = ::Const.World.Spawn.Troops.BanditLeader, //no. 2
-			Weight = 100,
-			Cost = 1,
+			MinCount = 2,
+			MaxCount = 4,
 			Roll = true
 		},
 		{
 			Type = ::Const.World.Spawn.Troops.LegendPeasantMonk, //stops morale shenanigans
 			Weight = 75,
 			Cost = 2,
-			//Roll = true
-		},
-		{
-			Type = ::Const.World.Spawn.Troops.BanditMarauder,
-			Weight = 100,
-			Cost = 1,
-			Roll = true
+			MinCount = 1,
+			MaxCount = 1
 		},
 		{
 			Type = ::Const.World.Spawn.Troops.BanditMarksman,
 			Weight = 45,
 			Cost = 2,
+			MinCount = 1,
+			MaxCount = 2
 			//Roll = true
 		}
 	],
@@ -62,11 +55,11 @@
 				{
 					//MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditRaider,
-					MinR = 320,
+					MinR = 225,
 					Cost = 20
 				},
 				{
-					MinR = 600,
+					MinR = 400,
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
 				}
@@ -81,12 +74,12 @@
 				// 	Cost = 8
 				// },
 				{
-					MinR = 400,
+					MinR = 320,
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
-					Cost = 15
+					Cost = 18
 				},
 				{
-					MinR = 600,
+					MinR = 450,
 					Type = ::Const.World.Spawn.Troops.MasterArcher,
 					Cost = 40,
 					Roll = true
@@ -98,7 +91,8 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Wardog,
-					Cost = 5
+					Cost = 5,
+					MaxCount = 5
 				}
 			]
 		},
@@ -107,12 +101,7 @@
 			Types =
 			[
 				{
-					Type = ::Const.World.Spawn.Troops.BanditLeader,
-					Cost = 25,
-					Roll = true
-				},
-				{
-					MinR = 600,
+					MinR = 500,
 					Type = ::Const.World.Spawn.Troops.HedgeKnight,
 					Cost = 50,
 					Roll = true
@@ -124,13 +113,13 @@
 			Types =
 			[
 				{
-					MaxR = 599,
+					MaxR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutioner,
 					Cost = 30,
 					Roll = true
 				},
 				{
-					MinR = 600,
+					MinR = 500,
 					Type = ::Const.World.Spawn.Troops.LegendBanditExecutionerHigh,
 					Cost = 60,
 					Roll = true
@@ -138,14 +127,31 @@
 			]
 		},
 		{
-			Weight = 2,
+			Weight = 5,
+			MinR = 450,
 			Types =
 			[
 				{
-					MinR = 600,
 					Type = ::Const.World.Spawn.Troops.Swordmaster,
 					Cost = 40,
 					Roll = true
+				}
+			]
+		},
+		{
+			Weight = 8,
+			MinR = 200,
+			Types =
+			[
+				{
+					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
+					MaxCount = 3,
+					Cost = 20
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					MaxCount = 3,
+					Cost = 20
 				}
 			]
 		}

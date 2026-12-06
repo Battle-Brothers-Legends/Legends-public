@@ -48,6 +48,16 @@
 			]);
 		}
 
+		if (this.m.Settlement.hasBuilding("building.tavern")) {
+			if (this.Math.rand(1, 100) <= 3 * this.m.Settlement.getSize()) {
+				list.push({
+					R = 99,
+					P = 2.0,
+					S = "weapons/named/legend_named_lute"
+				});
+			}
+		}
+
 		if (this.m.Settlement.getTile().SquareCoords.Y > ::World.getMapSize().Y * 0.4) {
 			list.extend([
 				item(30, 1.0, "weapons/staff_sling"),

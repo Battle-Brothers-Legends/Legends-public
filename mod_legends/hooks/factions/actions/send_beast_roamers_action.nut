@@ -758,7 +758,7 @@
 				return false;
 			}
 
-			local party = _action.getFaction().spawnEntity(tile, _config.Name, false, _config.Spawn, ::Math.rand(80, 120) * _action.getScaledDifficultyMult() * ::Const.World.Scaling.Beasts.getDistanceScaling(_action, tile, "DistanceScalingMult" in _config ? _config.DistanceScalingMult : 1.0));
+			local party = _action.getFaction().spawnEntity(tile, _config.Name, false, _config.Spawn, ::Math.rand(80, 120) * _action.getScaledDifficultyMult() * ::Const.World.Scaling.Beasts.getDistanceScaling(tile, "DistanceScalingMult" in _config ? _config.DistanceScalingMult : 1.0));
 			party.getSprite("banner").setBrush("banner_beasts_01");
 			party.setDescription(_config.Description);
 			party.setFootprintType(_config.Footprints);

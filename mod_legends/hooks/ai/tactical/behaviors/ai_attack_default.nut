@@ -23,9 +23,44 @@
 		::Legends.Actives.getID(::Legends.Active.LegendBreach),
 		::Legends.Actives.getID(::Legends.Active.LegendFlowingSlash),
 		::Legends.Actives.getID(::Legends.Active.LegendBackstab),
-		::Legends.Actives.getID(::Legends.Active.LegendCull),
-		::Legends.Actives.getID(::Legends.Active.Deathblow) // added temporarily until we figure out what to do, as of now katar wielding assassins never attack
+		::Legends.Actives.getID(::Legends.Active.LegendCull)
 	]);
+
+	// no general hook changes other than maxf at the end to prevent overflow by taunted Stollwurms (and perhaps other entities)
+	o.onEvaluate = function (_entity) {
+		this.m.TargetTile = null;
+		this.m.Skill = null;
+		local score = this.getProperties().BehaviorMult[this.m.ID];
+
+		if (_entity.getActionPoints() < ::Const.Movement.AutoEndTurnBelowAP || _entity.getMoraleState() == ::Const.MoraleState.Fleeing || !this.getAgent().hasVisibleOpponent()) {
+			return ::Const.AI.Behavior.Score.Zero;
+		}
+
+		this.m.Skill = this.selectSkill(this.m.PossibleSkills);
+
+		if (this.m.Skill == null) {
+			return ::Const.AI.Behavior.Score.Zero;
+		}
+
+		score *= this.getFatigueScoreMult(this.m.Skill);
+
+		local targets = this.queryTargetsInMeleeRange(this.m.Skill.getMinRange(), this.m.Skill.getMaxRange() + (this.m.Skill.isRanged() ? _entity.getTile().Level : 0), this.m.Skill.getMaxLevelDifference());
+		if (targets.len() == 0) {
+			return ::Const.AI.Behavior.Score.Zero;
+		}
+
+		local bestTarget = this.m.Skill.isRanged() ? this.queryBestRangedTarget(_entity, this.m.Skill, targets) : this.queryBestMeleeTarget(_entity, this.m.Skill, targets);
+		if (bestTarget.Target == null) {
+			return ::Const.AI.Behavior.Score.Zero;
+		}
+
+		if (this.getAgent().getIntentions().IsChangingWeapons) {
+			score *= ::Const.AI.Behavior.AttackAfterSwitchWeaponMult;
+		}
+		this.m.TargetTile = bestTarget.Target.getTile();
+
+		return ::Math.maxf(0, ::Const.AI.Behavior.Score.Attack * bestTarget.Score * score);
+	}
 
 	// A weapon can have attacks with different ranges now, like a Pike with Impale and Heartseekers
 	// Basically it would pick one at random and then roll with it, so if it rolled a range 1 attack it would just afk like a goober

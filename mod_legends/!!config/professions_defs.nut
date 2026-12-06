@@ -153,7 +153,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.05
     },
     LegendEfficientPacking = {
-        ScalingArray = [0, 2], // % extra slots
+        ScalingArray = [0, 10], // extra slots
         ScalingFactor = 0.5
     },
     LegendEnchantersAssistant = {
@@ -298,14 +298,14 @@ if (!("Professions" in ::Legends)) {
     },
     LegendOffBookDeal = {
         ScalingArray = [0, 1], // improves off book deal prices
-        ScalingFactor = 0.03
+        ScalingFactor = 0.06
     },
     LegendOnTheGrapevine = {
         ScalingArray = [0, 4], // reveals contracts, prices and situations in nearest settlements
         ScalingFactor = 0.25
     },
     LegendPaymaster = {
-        ScalingArray = [0, 1.1], // lowers wages
+        ScalingArray = [0, 1.2, 1.4, 1.5], // lowers wages
         ScalingFactor = 0.05
     },
     LegendPersonalSeal = {
@@ -321,7 +321,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.5
     },
     LegendRationing = {
-        ScalingArray = [0, 1.1], // lowers food consumption
+        ScalingArray = [0, 1.2, 1.4, 1.5], // lowers food consumption
         ScalingFactor = 0.05
     },
     LegendRepairing = {
@@ -337,16 +337,21 @@ if (!("Professions" in ::Legends)) {
         ScalingArray = [0, 1], // personal profession
         ScalingFactor = 0
     },
+    LegendScrapEfficiency = {
+        Name = "One Man's Trash",
+        ScalingArray = [0, 0.2], // less condition salvaged per tool
+        ScalingFactor = 0.25
+    },
     LegendScrapping = {
         ScalingArray = [0, 1], // personal profession
         ScalingFactor = 0
     },
     LegendShadyDeals = {
-        ScalingArray = [0, 1.1], // lowers black market prices
+        ScalingArray = [0, 1, 1.2, 1.4, 1.5], // lowers black market prices
         ScalingFactor = 0.05
     },
     LegendSilverTongued = {
-        ScalingArray = [0, 1.1], // divide recruitment and tryout costs
+        ScalingArray = [0, 1.2, 1.4, 1.5], // divide recruitment and tryout costs
         ScalingFactor = 0.05
     },
     LegendSizeThemUp = {
@@ -358,7 +363,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.2
     },
     LegendSkillfulStacking = {
-        ScalingArray = [0, 0.05], // extra inventory space percentage
+        ScalingArray = [0, 0.06], // extra inventory space percentage
         ScalingFactor = 0.5
     },
     LegendSpareParts = {
@@ -382,8 +387,8 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.2
     },
     LegendTradesman = {
-        ScalingArray = [0, 0.5], // renown for selling trade goods 0.1 equals to 1 per 1k
-        ScalingFactor = 0.05
+        ScalingArray = [0, 0.3], // renown for selling trade goods 0.1 equals to 1 per 1k
+        ScalingFactor = 0.1
     },
     LegendTrailblazer = {
         ScalingArray = [0, 0.1], // extra speed on difficult terrain

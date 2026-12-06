@@ -36,6 +36,9 @@ this.legend_meat_hacker <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.Chop, function (_skill) {
 			_skill.m.IsHack = true;
+			_skill.m.Icon = "skills/legend_hack_orc.png";
+			_skill.m.IconDisabled = "skills/legend_hack__orc_bw.png";
+			_skill.m.Overlay = "legend_hack_orc";
 		}.bindenv(this));
 		::Legends.Actives.grant(this, ::Legends.Active.LegendHaftstrike);
 		::Legends.Actives.grant(this, ::Legends.Active.SplitShield, function (_skill) {

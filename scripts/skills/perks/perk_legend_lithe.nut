@@ -55,8 +55,8 @@ this.perk_legend_lithe <- this.inherit("scripts/skills/skill", {
 		_totalArmorStaminaModifier *= -1;
 
 		local steepnessFactor = 2.6;
-		local armorIdealMin = 25;
-		local armorIdealMax = 35;
+		local armorIdealMin = 20;
+		local armorIdealMax = 40;
 
 		local mult = 1;
 

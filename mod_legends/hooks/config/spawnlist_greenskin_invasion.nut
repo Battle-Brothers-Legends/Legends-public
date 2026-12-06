@@ -7,6 +7,30 @@
 	Body = "figure_orc_02",
 	MinR = 136,
 	MaxR = 1115,
+	Fixed = [
+		{
+			Weight = 100 //percentage chance after min count is met
+			Type = ::Const.World.Spawn.Troops.OrcWarlord,
+			Cost = 50,
+			MinCount = 1,
+			MaxCount = 1,
+		},
+		{
+			Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
+			MinR = 900,
+			Cost = 70,
+			MinCount = 1,
+			MaxCount = 1,
+			Weight = 100 //percentage chance after min count is met
+		},
+		{
+			Type = ::Const.World.Spawn.Troops.GoblinOverseer,
+			Cost = 35,
+			MinCount = 3,
+			MaxCount = 3,
+			Weight = 100 //percentage chance after min count is met
+		}
+	],
 	Troops = [
 		{
 			Weight = 20,
@@ -21,18 +45,14 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 1200,
-					Cost = 40
+					MinR = 800,
+					Cost = 30
 				}
 			]
 		},
 		{
-			Weight = 20,
+			Weight = 30,
 			Types = [
-				// {
-				// 	Type = ::Const.World.Spawn.Troops.KoboldFighter,
-				// 	Cost = 10
-				// },
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusherLOW,
 					Cost = 15
@@ -40,34 +60,37 @@
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinAmbusher,
 					Cost = 20
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh,
+					MinR = 600,
+					Cost = 30
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 300,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinWolfrider,
-					Cost = 40
+					MinR = 300,
+					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider,
-					MinR = 1000,
+					MinR = 600,
+					Cost = 35
+				},
+				{
+					Type = ::Const.World.Spawn.Troops.LegendGoblinDirewolfRiderHigh,
+					MinR = 800,
 					Cost = 50
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWhiteDirewolfRider,
-					MinR = 1400,
+					MinR = 1000,
 					Cost = 60
-				}
-			]
-		},
-		{
-			Weight = 3,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.GoblinOverseer,
-					Cost = 35
 				}
 			]
 		},
@@ -76,21 +99,23 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.GoblinShaman,
-					Cost = 35
+					Cost = 35,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1600,
-					Cost = 60
+					MinR = 1200,
+					Cost = 50
+					MaxCount = 3
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 800,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinTribeDefender,
-					MinR = 450,
 					Cost = 40
 				}
 			]
@@ -117,7 +142,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.OrcWarrior,
-					MinR = 0.15 * 1115,
+					MinR = 400,
 					Cost = 40
 				}
 			]
@@ -132,13 +157,25 @@
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinFiend,
 					MinR = 900,
-					Cost = 50
+					Cost = 50,
+					MaxCount = 6
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 1200,
 					Cost = 60,
-					Roll = true
+					Roll = true,
+					MaxCount = 4
+				}
+			]
+		},
+		{
+			Weight = 15,
+			MinR = 800,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendOrcElite,
+					Cost = 50,
 				}
 			]
 		},
@@ -147,27 +184,25 @@
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.OrcWarlord,
-					Cost = 50
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendOrcElite,
-					MinR = 0.75 * 1115,
-					Cost = 60
+					Cost = 50,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
-					MinR = 1300,
-					Cost = 70
+					MinR = 900,
+					Cost = 70,
+					MaxCount = 2
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 400,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcBehemoth,
-					MinR = 0.50 * 1115,
-					Cost = 80
+					Cost = 80,
+					MaxCount = 2
 				}
 			]
 		}

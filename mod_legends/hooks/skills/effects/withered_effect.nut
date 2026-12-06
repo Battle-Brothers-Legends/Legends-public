@@ -8,7 +8,7 @@
 
 	o.getTooltip = function () {
 		local tooltip = this.skill.getTooltip();
-		param = [
+		local param = [
 			["_smallMalus", this.m.TurnsLeft * 5],
 			["_bigMalus", this.m.TurnsLeft * 10]
 		];
@@ -70,14 +70,14 @@
 			}
 			this.removeSelf();
 		} else {
-			this.m.TurnsLeft = ::Math.max(1, 2 + properties.NegativeStatusEffectDuration);
+			this.m.TurnsLeft = ::Math.max(1, 3 + properties.NegativeStatusEffectDuration);
 			this.m.Stacks = this.m.TurnsLeft;
 		}
 	}
 
 	o.onRefresh = function () {
 		local actor = this.getContainer().getActor();
-		this.m.TurnsLeft = ::Math.max(1, 2 + actor.getCurrentProperties().NegativeStatusEffectDuration);
+		this.m.TurnsLeft = ::Math.max(1, 3 + actor.getCurrentProperties().NegativeStatusEffectDuration);
 		this.m.Stacks = this.m.TurnsLeft;
 		this.spawnIcon("status_effect_123", actor.getTile());
 	}

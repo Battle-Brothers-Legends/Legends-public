@@ -996,8 +996,6 @@ if (!("BackgroundsStats" in ::Legends)) {
 	Initiative = [20, 20]
 }
 
-::Legends.BackgroundsStats.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundsStats.LegendCommanderBeggar;
-
 ::Legends.BackgroundsStats.LegendCommanderBerserker <- {
 	Hitpoints = [20, 25],
 	Bravery = [5, 10],
@@ -1112,8 +1110,8 @@ if (!("BackgroundsStats" in ::Legends)) {
 	Hitpoints = [-2, 3],
 	Bravery = [-6, -1],
 	Stamina = [-10, -5],
-	MeleeSkill = [0, 10],
-	RangedSkill = [5, 15],
+	MeleeSkill = [-5, 5],
+	RangedSkill = [10, 25],
 	MeleeDefense = [-3, 2],
 	RangedDefense = [0, 5],
 	Initiative = [5, 10]

@@ -121,9 +121,9 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.LegendCat <-
 	::Const.EntityType.addNew("cat_orientation", "Cat", "Cats");
 ::Const.EntityType.LegendOrcElite <-
-	::Const.EntityType.addNew("orc_elite_orientation", "Orc Elite", "Orc Elites", ::Const.FactionType.Orcs);
+	::Const.EntityType.addNew("orc_elite_orientation", "Orc Dreadnought", "Orc Dreadnoughts", ::Const.FactionType.Orcs);
 ::Const.EntityType.LegendOrcTyrant <-
-	::Const.EntityType.addNew("orc_elite_orientation", "Orc Tyrant", "Orc Tyrant", ::Const.FactionType.Orcs);
+	::Const.EntityType.addNew("orc_elite_orientation", "Orc Tyrant", "Orc Tyrants", ::Const.FactionType.Orcs);
 ::Const.EntityType.LegendOrcBehemoth <-
 	::Const.EntityType.addNew("orc_behemoth_orientation", "Orc Behemoth", "Orc Behemoths", ::Const.FactionType.Orcs);
 ::Const.EntityType.LegendOrcMadBerserker <-
@@ -151,7 +151,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.LegendWhiteWarwolf <-
 	::Const.EntityType.addNew("white_direwolf_orientation", "White Warwolf", "White Warwolves", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendBanshee <-
-	::Const.EntityType.addNew("banshee_orientation_2", "Winselmutter", "Winselmutters", ::Const.FactionType.Undead);
+	::Const.EntityType.addNew("banshee_orientation", "Winselmutter", "Winselmutters", ::Const.FactionType.Undead);
 ::Const.EntityType.LegendDemonHound <-
 	::Const.EntityType.addNew("hollenhound_orientation", "Höllenhund", "Höllenhunds", ::Const.FactionType.Undead);
 ::Const.EntityType.LegendVampireLord <-
@@ -259,7 +259,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.NobleSureshot <-
 	::Const.EntityType.addNew("arbalester_orientation", "Sureshot", "Sureshots", ::Const.FactionType.NobleHouse);
 ::Const.EntityType.LegendBasiliskSentry <-
-	::Const.EntityType.addNew("basilisk_drone_orientation", "Basilisk Sentry", "Basilisk Sentries", ::Const.FactionType.Beasts);
+	::Const.EntityType.addNew("basilisk_sentry_orientation", "Basilisk Sentry", "Basilisk Sentries", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendSighthound <-
 	::Const.EntityType.addNew("dawg_orientation", "Sighthound", "Sighthounds", ::Const.FactionType.OrientalBandits);
 ::Const.EntityType.LegendArmoredSighthound <-
@@ -270,9 +270,13 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 	::Const.EntityType.addNew("goblin_harrier_orientation", "Goblin Harrier", "Goblin Harriers", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinFiend <-
 	::Const.EntityType.addNew("goblin_fiend_orientation", "Goblin Fiend", "Goblin Fiends", ::Const.FactionType.Goblins);
+::Const.EntityType.LegendGoblinAmbusherHigh <-
+	::Const.EntityType.addNew("goblin_04_orientation", "Goblin Ambusher", "Goblin Ambushers", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinTribeDefender <-
 	::Const.EntityType.addNew("goblin_tribe_defender_orientation", "Goblin Tribe Defender", "Goblin Tribe Defenders", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinDirewolfRider <-
+	::Const.EntityType.addNew("goblin_direwolf_rider_orientation", "Direwolf Rider", "Direwolf Riders", ::Const.FactionType.Goblins);
+::Const.EntityType.LegendGoblinDirewolfRiderHigh <-
 	::Const.EntityType.addNew("goblin_direwolf_rider_orientation", "Direwolf Rider", "Direwolf Riders", ::Const.FactionType.Goblins);
 ::Const.EntityType.LegendGoblinWhiteDirewolfRider <-
 	::Const.EntityType.addNew("goblin_white_direwolf_rider_orientation", "White Direwolf Rider", "White Direwolf Riders", ::Const.FactionType.Goblins);
@@ -290,5 +294,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 	::Const.EntityType.addNew("bandit_executioner_orientation", "Bandit Executioner", "Bandit Executioners", ::Const.FactionType.Bandits);
 ::Const.EntityType.LegendBanditExecutionerHigh <-
 	::Const.EntityType.addNew("bandit_executioner_orientation", "Bandit Executioner", "Bandit Executioners", ::Const.FactionType.Bandits);
+::Const.EntityType.LegendExecutionerHigh <-
+	::Const.EntityType.addNew("nomad_05_orientation", "Executioner", "Executioners", ::Const.FactionType.OrientalBandits);
 ::Const.EntityType.LegendEscapedGladiator <-
 	::Const.EntityType.addNew("gladiator_orientation", "Escaped Gladiator", "Escaped Gladiators", ::Const.FactionType.OrientalBandits);

@@ -1,5 +1,6 @@
 ::mods_hookExactClass("entity/world/settlements/buildings/tavern_building", function(o)
 {
+	o.m.ShowingPinpointText <- false;
 	local create = o.create;
 	o.create = function()
 	{
@@ -186,6 +187,7 @@
 			return (_isPaidFor ? "The patrons raise their cups to you, but it seems there is nothing more to be learned by talking to them tonight." : "The patrons talk about this and that.");
 		} else {
 			this.m.LastRumorTime = ::Time.getVirtualTimeF();
+			this.m.ShowingPinpointText = false;
 			local rumor = "";
 
 			if (_isPaidFor) {
@@ -243,7 +245,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer())	{
+					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer() || s.m.IsContractOnly)	{
 						continue;
 					}
 
@@ -258,6 +260,7 @@
 				if (best != null) {
 					candidates.extend(::Const.Strings.RumorsLocation);
 					this.m.Location = this.WeakTableRef(best);
+					this.m.ShowingPinpointText = true;
 				} else {
 					candidates.extend(this.getGeneralRumors());
 				}
@@ -266,7 +269,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty()) {
+					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly) {
 						continue;
 					}
 
@@ -308,6 +311,7 @@
 					}
 
 					this.m.Location = this.WeakTableRef(best);
+					this.m.ShowingPinpointText = true;
 				} else {
 					candidates.extend(this.getGeneralRumors());
 				}
@@ -343,7 +347,7 @@
 
 			rumor += "\n\n[color=#bcad8c]\"" + candidates[::Math.rand(0, candidates.len() - 1)] + "\"[/color]\n\n";
 
-			if (::World.Assets.m.ProfessionEffect.LegendCutToTheChase > 0 && this.m.Location != null && !this.m.Location.isNull()) {
+			if (::World.Assets.m.ProfessionEffect.LegendCutToTheChase > 0 && this.m.Location != null && !this.m.Location.isNull() && this.m.ShowingPinpointText) {
 				if (!this.m.Location.isDiscovered()) {
 					this.m.Location.setDiscovered(true);
 					this.m.Location.onDiscovered();

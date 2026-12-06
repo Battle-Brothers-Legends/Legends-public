@@ -1,4 +1,17 @@
 ::mods_hookExactClass("items/weapons/weapon", function (o) {
+	// a broken weapon is dropped after 300ms, which is before the shot of a delayed attack such as Aimed Shot or Sling Stone lands
+	// so it waits until its user is no longer busy, at most 3 seconds
+	local onDelayedRemoveSelf = o.onDelayedRemoveSelf;
+	o.onDelayedRemoveSelf = function (_tag) {
+		local tries = _tag == null ? 0 : _tag;
+		local container = this.getContainer();
+		if (tries < 30 && container != null && container.getActor() != null && container.getActor().isAlive() && container.getActor().getSkills().isBusy()) {
+			::Time.scheduleEvent(::TimeUnit.Virtual, 100, this.onDelayedRemoveSelf, tries + 1);
+			return;
+		}
+		onDelayedRemoveSelf(_tag);
+	}
+
 	o.m.Variants <- [];
 	o.m.PossibleEffectIdx <- -1;
 
@@ -41,21 +54,6 @@
 				type = "text",
 				icon = "ui/icons/special.png",
 				text = "When scrapped, rune will be refunded"
-			});
-		}
-
-		if (this.isWeaponType(::Const.Items.WeaponType.Sword)) {
-			local block = this.isItemType(::Const.Items.ItemType.TwoHanded) ? ::Legends.Weapons.SwordBlock.TwoHanded : ::Legends.Weapons.SwordBlock.OneHanded;
-			local actor = ::Legends.S.isNull(this.getContainer()) ? null : this.getContainer().getActor();
-			local isSpecialized = !::Legends.S.isNull(actor) && ::Legends.Weapons.isCharacterWeaponSpecialized(actor.getCurrentProperties(), this);
-			result.push({
-				id = 22,
-				type = "text",
-				icon = "ui/icons/block.png",
-				text = "Block [color=%positive%]+%_block%[/color]",
-				param = [
-					["_block", block[isSpecialized && this.getCurrentSlotType() == ::Const.ItemSlot.Mainhand ? 1 : 0]]
-				]
 			});
 		}
 
@@ -225,20 +223,13 @@
 		}
 	}
 
+	local onUpdateProperties = o.onUpdateProperties;
 	o.onUpdateProperties = function (_properties) {
-		_properties.Stamina += this.m.StaminaModifier;
-
 		if (this.getCurrentSlotType() == ::Const.ItemSlot.Mainhand) {
-			_properties.DamageRegularMin += this.m.RegularDamage;
-			_properties.DamageRegularMax += this.m.RegularDamageMax;
-			_properties.DamageArmorMult *= this.m.ArmorDamageMult;
-			_properties.DamageDirectAdd += this.m.DirectDamageAdd;
-			_properties.HitChance[::Const.BodyPart.Head] += this.m.ChanceToHitHead;
+			onUpdateProperties(_properties);
 		}
-
-		if (this.isWeaponType(::Const.Items.WeaponType.Sword)) {
-			local block = this.isItemType(::Const.Items.ItemType.TwoHanded) ? ::Legends.Weapons.SwordBlock.TwoHanded : ::Legends.Weapons.SwordBlock.OneHanded;
-			_properties.Block += block[::Legends.Weapons.isCharacterWeaponSpecialized(this.getContainer().getActor().getCurrentProperties(), this) && this.getCurrentSlotType() == ::Const.ItemSlot.Mainhand ? 1 : 0];
+		else {
+			_properties.Stamina += this.m.StaminaModifier;
 		}
 	}
 

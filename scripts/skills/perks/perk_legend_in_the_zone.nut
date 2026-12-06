@@ -35,19 +35,12 @@ this.perk_legend_in_the_zone <- this.inherit("scripts/skills/skill", {
 			});
 		}
 
-		if (!actor.isPlacedOnMap()) {
+		if (!actor.isPlacedOnMap() || actor.getOpponentsInRange(1) == 0) {
 			tooltip.push({
 				id = 6,
 				type = "text",
 				icon = "ui/icons/warning.png",
-				text = "The Melee Damage bonus will be [color=%negative%]halved[/color] when not engaged in melee"
-			});
-		} else if (actor.getOpponentsInRange(1) == 0) {
-			tooltip.push({
-				id = 6,
-				type = "text",
-				icon = "ui/icons/warning.png",
-				text = "Melee Damage bonus [color=%negative%]halved[/color] due to not being engaged in melee"
+				text = "The Melee Damage bonus will be [color=%positive%]doubled[/color] when engaged in melee"
 			});
 		}
 
@@ -90,11 +83,15 @@ this.perk_legend_in_the_zone <- this.inherit("scripts/skills/skill", {
 
 	function onBeforeDamageReceived(_attacker, _skill, _hitInfo, _properties) {
 		if (_attacker != null && _skill != null && _skill.isAttack()) {
-			this.m.Stacks -= 2;
+			this.m.Stacks = ::Math.max(0, this.m.Stacks - 2);
 		}
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "[color=%positive%]+" + this.m.Stacks * 1 + "[/color] Melee " + ::Legends.Text.inlineIcons(["damage_dealt", "melee_skill"]);
+		if (this.getContainer().getActor().getOpponentsInRange(1) > 0) {
+			return "[color=%positive%]+" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("melee_skill") + "[color=%positive%]+" + this.getBonus() * 2 + "[/color] Melee " + ::Legends.Text.inlineIcons("damage_dealt");
+		} else {
+			return "[color=%positive%]+" + this.getBonus() + "[/color] Melee " + ::Legends.Text.inlineIcons(["damage_dealt", "melee_skill"]);
+		}
 	}
 });

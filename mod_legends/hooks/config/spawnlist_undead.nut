@@ -33,7 +33,7 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.SkeletonHeavy,
-					MinR = 500,
+					MinR = 420,
 					Cost = 35
 				}
 			]
@@ -47,12 +47,18 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.SkeletonHeavyPolearm,
-					MinR = 450,
+					MinR = 360,
 					Cost = 35
-				},
+				}
+			]
+		},
+		{
+			Weight = 20,
+			MinR = 450,
+			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.SkeletonGladiator,
-					MinR = 650,
+					MinR = 320,
 					Cost = 40
 				}
 			]
@@ -84,27 +90,32 @@ if (!("Spawn" in ::Const.World))
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.VampireLOW,
-					Cost = 30
+					Cost = 30,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.Vampire,
-					MinR = 450,
-					Cost = 50
+					MinR = 360,
+					Cost = 50,
+					MaxCount = 5
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendVampireLord,
 					MinR = 650,
 					Cost = 70,
-					Roll = true
+					Roll = true,
+					MaxCount = 5
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 250,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendDemonHound,
-					Cost = 25
+					Cost = 25,
+					MaxCount = 5
 				}
 			]
 		}
@@ -132,7 +143,7 @@ if (!("Spawn" in ::Const.World))
 				{
 					Type = ::Const.World.Spawn.Troops.Vampire,
 					Cost = 50
-					MinR = 450,
+					MinR = 360,
 				}
 			]
 		},
@@ -175,38 +186,42 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.SkeletonHeavy,
-					MinR = 450,
+					MinR = 420,
 					Cost = 35
 				}
 			]
 		},
 		{
-			Weight = 30,
+			Weight = 30
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.VampireLOW,
-					Cost = 30
+					Cost = 30,
+					MaxCount = 3
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.Vampire,
-					MinR = 400,
-					Cost = 40
+					MinR = 360,
+					Cost = 50,
+					MaxCount = 5
 				},
 				{
-					MinR = 600,
 					Type = ::Const.World.Spawn.Troops.LegendVampireLord,
+					MinR = 650,
 					Cost = 70,
-					Roll = true
+					Roll = true,
+					MaxCount = 5
 				}
 			]
 		},
 		{
 			Weight = 5,
+			MinR = 250,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.LegendDemonHound,
-					MinR = 800,
-					Cost = 25
+					Cost = 25,
+					MaxCount = 5
 				}
 			]
 		}

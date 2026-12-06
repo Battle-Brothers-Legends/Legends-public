@@ -814,9 +814,7 @@ if (!("Effects" in ::Legends)) {
 	LegendBandOfBrothers = {
 		Overlay = ""
 	},
-	LegendMarked = {
-		Overlay = ""
-	},
+	LegendMarked = {},
 	LegendMartialMarch = {},
 	LegendMeadWarmth = {
 		// to be remade/removed
@@ -829,7 +827,7 @@ if (!("Effects" in ::Legends)) {
 		IconMini = "",
 		Overlay = ""
 	},
-	LegendNamedEstoc = {
+	LegendNamedBlock = {
 		Icon = "",
 		IconMini = "",
 		Overlay = ""
@@ -855,6 +853,16 @@ if (!("Effects" in ::Legends)) {
 		Overlay = ""
 	},
 	LegendNamedShamshir = {
+		Icon = "",
+		IconMini = "",
+		Overlay = ""
+	},
+	LegendNamedLifesong = {
+		Icon = "",
+		IconMini = "",
+		Overlay = ""
+	},
+	LegendNamedWarsong = {
 		Icon = "",
 		IconMini = "",
 		Overlay = ""
@@ -1198,7 +1206,6 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendRain = {
 		Name = "Raining",
-		IconMini = "status_effect_35_mini",
 		Overlay = "",
 		Type = "special"
 	},

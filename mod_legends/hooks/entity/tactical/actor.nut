@@ -226,6 +226,12 @@
 		this.m.IsMoving = false;
 	}
 
+	local hasRangedWeapon = o.hasRangedWeapon;
+	o.hasRangedWeapon = @(_trueRangedOnly = false) this.isAMagician() ? true : hasRangedWeapon(_trueRangedOnly);
+
+	//tbd make this and auras (in effects helper) hookable, perhaps add more spells and could make a special case for behavior's isRangedUnit if using stuff like firefield which requires no ranged skills
+	o.isAMagician <- @() this.isArmedWithMagicStaff() && ::Legends.Perks.hasAny(this, ::Legends.Perk.LegendChainLightning, ::Legends.Perk.LegendFirefield, ::Legends.Perk.LegendMagicMissile);
+
 	o.isArmedWithMagicStaff <- function () {
 		local item = this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
 		return item != null && item.isWeaponType(::Const.Items.WeaponType.MagicStaff);
@@ -712,6 +718,20 @@
 
 		if (this.m.IsRaising || this.m.IsSinking) {
 			this.setRenderCallbackEnabled(true);
+		}
+	}
+
+	local onPlacedOnMap = o.onPlacedOnMap;
+	o.onPlacedOnMap = function () {
+		onPlacedOnMap();
+		local properties = this.getBaseProperties();
+
+		if (properties.IsAffectedByNight && !::World.getTime().IsDaytime && !::Legends.Effects.has(this, ::Legends.Effect.Night)) {
+			::Legends.Effects.grant(this, ::Legends.Effect.Night);
+		}
+
+		if (properties.IsAffectedByRain && ::Tactical.Entities.m.IsLegendRaining && !::Legends.Effects.has(this, ::Legends.Effect.LegendRain)) {
+			::Legends.Effects.grant(this, ::Legends.Effect.LegendRain);
 		}
 	}
 });

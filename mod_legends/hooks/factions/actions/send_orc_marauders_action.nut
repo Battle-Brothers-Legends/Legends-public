@@ -56,7 +56,7 @@
 
 		local settlement = this.pickWeightedRandom(settlements);
 		settlement.setLastSpawnTimeToNow();
-		local difficulty = ::Math.rand(75, 120) * this.getReputationToDifficultyLightMult() * ::Const.World.Scaling.getDistanceScaling(this, settlement.getTile(), true) * (::World.FactionManager.isGreenskinInvasion() ? (::Legends.isLegendaryDifficulty() ? 1.2 : 1.1) : 1.0);
+		local difficulty = ::Math.rand(75, 120) * this.getReputationToDifficultyLightMult() * ::Const.World.Scaling.getDistanceScaling(settlement.getTile(), true) * (::World.FactionManager.isGreenskinInvasion() ? (::Legends.isLegendaryDifficulty() ? 1.2 : 1.1) : 1.0);
 		local party = this.getFaction().spawnEntity(settlement.getTile(), "Orc Marauders", false, ::Const.World.Spawn.OrcRaiders, difficulty);
 		party.getSprite("banner").setBrush(settlement.getBanner());
 		party.setDescription("A band of menacing orcs, greenskinned and towering any man.");

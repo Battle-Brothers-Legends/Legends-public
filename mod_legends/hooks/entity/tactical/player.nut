@@ -99,6 +99,9 @@
 		if (::World.Assets.m.ProfessionEffect.LegendRationing > 0) {
 			food /= ::World.Assets.m.ProfessionEffect.LegendRationing;
 		}
+		if (::World.Retinue.hasFollower(::Legends.Camp.Upgrades[::Legends.Camp.CampBuildings.Kitchen])) {
+			food *= 0.8;
+		}
 		return ::Math.maxf(0.0, food);
 	}
 	//for zombies
@@ -178,7 +181,8 @@
 
 		foreach (s in this.m.Skills.m.Skills) {
 			if (s.getType() == ::Const.SkillType.Trait && !s.isHidden()) {
-				if (!(s.getID() in this.m.Hiring.Traits)) { // trait was granted after setStartValuesEx, e.g. by a scenario in onGenerateBro
+				if (!(s.getID() in this.m.Hiring.Traits)) {
+					// trait was granted after setStartValuesEx, e.g. by a scenario in onGenerateBro
 					this.m.Hiring.Traits[s.getID()] <- ::Math.rand(1, 100);
 				}
 				local def = s.getID() in ::Legends.Traits.LookupMap ? ::Legends.Traits.LookupMap[s.getID()] : null; // null for a trait another mod never registered
@@ -680,9 +684,12 @@
 			return onDeath(_killer, _skill, _tile, _fatalityType);
 		}
 		local bro = this;
-		if (::Tactical.State.isScenarioMode()) {
-			onDeath(_killer, _skill, _tile, _fatalityType);
-			return; // scenario mode has no obituary and crashes with our changes
+
+		if(this.getItems() != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.player_banner") {
+			foreach(ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(_ally.getID() != this.getID() && _ally.isPlacedOnMap()))) {
+				ally.getSkills().update(); // clear banner buff overlay on banner bearer's death
+				ally.setDirty(true);
+			}
 		}
 
 		local originalAddFallen = ::World.Statistics.addFallen;
@@ -1609,11 +1616,17 @@
 		this.m.LastCampTime = _t;
 	}
 
-	o.getDeadTraits <- @() this.getSkills().query(::Const.SkillType.Trait, false, true).filter(@(_, _skill)(!_skill.isType(::Const.SkillType.Special))).map(@(_skill) {id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()});
+	o.getDeadTraits <- @() this.getSkills().query(::Const.SkillType.Trait, false, true).filter(@(_, _skill)(!_skill.isType(::Const.SkillType.Special))).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	});
 
-	o.getDeadPerks <- @() this.getSkills().query(::Const.SkillType.Perk, true, true).map(@(_skill) {id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()});
-	
-	o.getDeadPermanentInjury <- @() this.getSkills().query(::Const.SkillType.PermanentInjury, true, true).map(@(_skill) {id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()});
+	o.getDeadPerks <- @() this.getSkills().query(::Const.SkillType.Perk, true, true).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	});
+
+	o.getDeadPermanentInjury <- @() this.getSkills().query(::Const.SkillType.PermanentInjury, true, true).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	});
 
 	o.playSound <- function (_type, _volume, _pitch = 1.0) {
 		if (this.m.Sound[_type].len() == 0) {
@@ -1791,9 +1804,9 @@
 			_out.writeI16(limit[1]); // max
 		}
 
-		foreach (attributeID, value in this.m.Hiring.AttributeBias) {
+		foreach (attributeID, _ in this.m.Hiring.AttributeLimits) {
 			_out.writeString(attributeID);
-			_out.writeF32(value);
+			_out.writeF32(attributeID in this.m.Hiring.AttributeBias ? this.m.Hiring.AttributeBias[attributeID] : 0.5);
 		}
 	}
 

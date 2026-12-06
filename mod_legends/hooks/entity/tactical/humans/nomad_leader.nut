@@ -94,7 +94,6 @@
 				[3, ::Legends.Armor.Southern.plated_nomad_mail],
 				[2, ::Legends.Armor.Southern.southern_long_mail_with_padding],
 				[1, ::Legends.Armor.Standard.theamson_nomad_leader_armor_heavy],
-				[2, ::Legends.Armor.Standard.citrene_nomad_leader_armor_00],
 				[1, ::Legends.Armor.Standard.southern_knight_armor]
 			]));
 		}

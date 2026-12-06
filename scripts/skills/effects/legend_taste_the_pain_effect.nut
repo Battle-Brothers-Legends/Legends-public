@@ -30,7 +30,7 @@ this.legend_taste_the_pain_effect <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		if (::Tactical.TurnSequenceBar.getActiveEntity() == null && ::Tactical.TurnSequenceBar.getActiveEntity().getID() != _attacker.getID()) {
+		if (::Tactical.TurnSequenceBar.getActiveEntity() != null && ::Tactical.TurnSequenceBar.getActiveEntity().getID() != _attacker.getID()) {
 			return;
 		}
 

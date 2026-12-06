@@ -14,6 +14,7 @@ this.legend_spider_nest_location <- this.inherit("scripts/entity/world/location"
 		this.m.IsDespawningDefenders = false;
 		this.m.IsAttackable = false; // No enemies in the location; currently relies on the contract to define it. TODO: make this a naturally spawnable location with spiders?
 		this.m.Resources = 0;
+		this.m.IsContractOnly = true;
 	}
 
 	function onSpawned()

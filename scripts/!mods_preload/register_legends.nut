@@ -1,14 +1,14 @@
 ::Legends <- {
 	ID = "mod_legends",
-	Version = "19.5.0-alpha1",
+	Version = "20.0.0",
 	Name = "Legends Mod",
-	BuildName = "Bandits & Greenskins",
+	BuildName = "Professions & Protectors",
 	IsStartingNewCampaign = false
 };
 
 ::mods_registerMod(::Legends.ID, ::Legends.Version, ::Legends.Name);
 ::mods_queue(::Legends.ID, [
-	"mod_legends_assets(>=19.5.0-alpha1)",
+	"mod_legends_assets(>=20.0.0)",
 	"mod_msu(>=1.9.0)",
 	"vanilla(>=1.5.2-3)",
 	"vanilla(<1.5.3)",

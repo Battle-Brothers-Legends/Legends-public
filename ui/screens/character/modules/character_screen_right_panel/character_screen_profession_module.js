@@ -39,6 +39,7 @@ var CharacterScreenProfessionModule = function (_parent, _dataSource) {
 CharacterScreenProfessionModule.prototype.createDIV = function (_parentDiv) {
 	this.mContainer = $('<div class="professions-module opacity-none"/>');
 	_parentDiv.append(this.mContainer);
+
 	this.mCampPanelFrame = $('<img class="camp-background opacity-none"/>').attr('src', Path.GFX + "ui/skin/inventory_profession_camp_panel.png");
 	_parentDiv.append(this.mCampPanelFrame);
 
@@ -155,7 +156,14 @@ CharacterScreenProfessionModule.prototype.createProfessionTreeDIV = function (_p
 			profession.Image.attr('src', Path.GFX + profession.IconDisabled);
 			profession.Container.append(profession.Image);
 
-			if (!this.mIsIndependent) {
+			if (this.mIsIndependent && profession.IsLearned) {
+				profession.Unlocked = true;
+				
+				profession.Image.attr('src', Path.GFX + profession.Icon);
+
+				var selectionLayer = profession.Container.find('.selection-image-layer:first');
+				selectionLayer.removeClass('display-none').addClass('display-block');
+			} else {
 				profession.PlanImage = $('<img class="plan-image-layer display-none"/>');
 	            profession.Container.append(profession.PlanImage);
         	}
@@ -559,12 +567,16 @@ CharacterScreenProfessionModule.prototype.isRegistered = function () {
 
 CharacterScreenProfessionModule.prototype.show = function () {
 	this.mContainer.removeClass('opacity-none').addClass('opacity-full');
-	this.mCampPanelFrame.removeClass('opacity-none').addClass('opacity-full');
+	if (!this.mIsIndependent) {
+		this.mCampPanelFrame.removeClass('opacity-none').addClass('opacity-full');
+	}
 };
 
 CharacterScreenProfessionModule.prototype.hide = function () {
 	this.mContainer.removeClass('opacity-full is-top').addClass('opacity-none');
-	this.mCampPanelFrame.removeClass('opacity-full').addClass('opacity-none');
+	if (!this.mIsIndependent) {
+		this.mCampPanelFrame.removeClass('opacity-full').addClass('opacity-none');
+	}
 };
 
 CharacterScreenProfessionModule.prototype.isVisible = function () {

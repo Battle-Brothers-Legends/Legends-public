@@ -167,7 +167,7 @@ Too fast for you!
 Become one with your weapon and go for the weak spots!
 
 [color=%passive%][u]Passive:[/u][/color]
-• When holding a Buckler or Mummy Shield in your offhand an extra [color=%positive%]+25%[/color] of damage ignores armor on Melee Attacks.
+• When holding a Buckler in your offhand an extra [color=%positive%]+25%[/color] of damage ignores armor on Melee Attacks.
 
 [color=%passive%][u]Active:[/u][/color] Unlocks the [color=%skill%]Flourish[/color] skill, which will increase fatigue cost by [color=%positive%]75%[/color], Action Point Cost [color=%positive%]1[/color] and as long as you are faster than your target grants a chance on each attack to ignore armor completely based on the initiative difference between you and your target. As long as you are faster than the target, any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target.
 ";
@@ -599,7 +599,7 @@ Master the art of swordfighting and using your opponent's mistakes to your advan
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
 
-• A Sword in the main hand gives [color=%positive%]+5[/color] more Block, or [color=%positive%]+10[/color] more if it is two-handed.
+• Against melee attacks, each One-handed sword equipped grants [color=%positive%]+3[/color] Block, while Two-handed swords grant [color=%positive%]+8[/color].
 
 • [color=%status%]Riposting[/color] no longer has a penalty to hitchance.
 

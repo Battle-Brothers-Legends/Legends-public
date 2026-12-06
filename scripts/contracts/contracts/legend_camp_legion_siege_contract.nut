@@ -52,9 +52,11 @@ this.legend_camp_legion_siege_contract <- ::inherit("scripts/contracts/legend_ca
 				[20, "shields/ancient/tower_shield"],
 			]],
 			[5, "misc/legend_map_named_item"],
-			[5, "misc/legend_ancient_scroll_item"],
-			[2, "misc/legend_map_legendary_item"],
+			[5, "misc/legend_ancient_scroll_item"]
 		];
+		if (::Legends.Maps.getNotVisitedLegendaryLocations().len() > 0) {
+			this.m.Payment.ItemPool.push([2, "misc/legend_map_legendary_item"]);
+		}
 	}
 
 	function start() {
@@ -1729,6 +1731,8 @@ this.legend_camp_legion_siege_contract <- ::inherit("scripts/contracts/legend_ca
 	}
 
 	function onIsValid() {
+		return false; // temporarily disabled until it can be fixed
+
 		if (this.m.Origin == null || this.m.Origin.isNull() || this.m.Origin.getFaction() == this.getFaction()) {
 			return false;
 		}

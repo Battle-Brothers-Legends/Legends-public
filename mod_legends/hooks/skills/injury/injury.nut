@@ -1,9 +1,8 @@
-::mods_hookExactClass("skills/injury/injury", function(o)
-{
+::mods_hookExactClass("skills/injury/injury", function (o) {
 	o.m.Points <- 0.0;
 	o.m.Queue <- 0;
 
-	o.getHealingTime = function() {
+	o.getHealingTime = function () {
 		local time = this.getTime();
 		local properties = this.getContainer().getActor().getCurrentProperties();
 		local secondsPerDay = ::World.getTime().SecondsPerDay;
@@ -21,40 +20,32 @@
 		};
 	}
 
-	o.getQueue <- function ()
-	{
+	o.getQueue <- function () {
 		return this.m.Queue;
 	}
 
-	o.setQueue <- function ( _f )
-	{
+	o.setQueue <- function (_f) {
 		this.m.Queue = _f;
 	}
 
-	o.getCost <- function ()
-	{
+	o.getCost <- function () {
 		return this.m.HealingTimeMax + this.m.HealingTimeMin;
 	}
 
-	o.getPoints <- function ()
-	{
+	o.getPoints <- function () {
 		return this.m.Points;
 	}
 
-	o.setPoints <- function ( _v)
-	{
+	o.setPoints <- function (_v) {
 		this.m.Points = _v;
 	}
 
-	o.getTreatedPercentage <- function ()
-	{
- 		return this.m.Points / this.getCost();
+	o.getTreatedPercentage <- function () {
+		return this.m.Points / this.getCost();
 	}
 
-	o.addTooltipHint = function ( _tooltip )
-	{
-		if (this.m.IsContentWithReserve)
-		{
+	o.addTooltipHint = function (_tooltip) {
+		if (this.m.IsContentWithReserve) {
 			_tooltip.push({
 				id = 16,
 				type = "text",
@@ -63,29 +54,22 @@
 			});
 		}
 
-		if (this.m.IsFresh && !this.m.IsAlwaysInEffect && !this.getContainer().getActor().getCurrentProperties().IsAffectedByFreshInjuries && this.m.IsHealingMentioned)
-		{
+		if (this.m.IsFresh && !this.m.IsAlwaysInEffect && !this.getContainer().getActor().getCurrentProperties().IsAffectedByFreshInjuries && this.m.IsHealingMentioned) {
 			_tooltip.push({
 				id = 7,
 				type = "text",
 				icon = "ui/icons/warning.png",
 				text = "Will take effect only after combat ends due to the Iron Will effect"
 			});
-		}
-
-		if (!this.m.IsAlwaysInEffect && !this.getContainer().getActor().getCurrentProperties().IsAffectedByInjuries && this.m.IsHealingMentioned)
-		{
-			if (("State" in ::Tactical) && ::Tactical.State != null)
-			{
+		} else if (!this.m.IsAlwaysInEffect && !this.getContainer().getActor().getCurrentProperties().IsAffectedByInjuries && this.m.IsHealingMentioned) {
+			if (("State" in ::Tactical) && ::Tactical.State != null) {
 				_tooltip.push({
 					id = 7,
 					type = "text",
 					icon = "ui/icons/warning.png",
 					text = "Will take effect only after combat ends due to the Iron Will effect"
 				});
-			}
-			else
-			{
+			} else {
 				_tooltip.push({
 					id = 7,
 					type = "text",
@@ -95,41 +79,30 @@
 			}
 		}
 
-		if (("State" in ::World) && ::World.State != null && ::World.Assets.getMedicine() <= 0 && this.m.IsHealingMentioned)
-		{
+		if (("State" in ::World) && ::World.State != null && ::World.Assets.getMedicine() <= 0 && this.m.IsHealingMentioned) {
 			_tooltip.push({
 				id = 7,
 				type = "hint",
 				icon = "ui/icons/warning.png",
 				text = "Will not heal because you have no medical supplies"
 			});
-		}
-		else if (this.getContainer().getActor().getSkills().hasTrait(::Legends.Trait.OathOfSacrifice) && this.m.IsHealingMentioned)
-		{
+		} else if (this.getContainer().getActor().getSkills().hasTrait(::Legends.Trait.OathOfSacrifice) && this.m.IsHealingMentioned) {
 			_tooltip.push({
 				id = 7,
 				type = "hint",
 				icon = "ui/icons/warning.png",
 				text = "Will not heal because this character has taken an oath of sacrifice"
 			});
-		}
-		else
-		{
+		} else {
 			local ht = this.getHealingTime();
 			local d;
 
-			if (this.m.IsHealingMentioned)
-			{
-				if (ht.Max > 1 && ht.Min == ht.Max)
-				{
+			if (this.m.IsHealingMentioned) {
+				if (ht.Max > 1 && ht.Min == ht.Max) {
 					d = "Will heal in " + ht.Min + " days";
-				}
-				else if (ht.Max > 1)
-				{
+				} else if (ht.Max > 1) {
 					d = "Will heal in " + ht.Min + " to " + ht.Max + " days";
-				}
-				else
-				{
+				} else {
 					d = "Will heal by tomorrow";
 				}
 
@@ -139,19 +112,12 @@
 					icon = "ui/icons/days_wounded.png",
 					text = d
 				});
-			}
-			else
-			{
-				if (ht.Max > 1 && ht.Min == ht.Max)
-				{
+			} else {
+				if (ht.Max > 1 && ht.Min == ht.Max) {
 					d = "Will be gone in " + ht.Min + " days";
-				}
-				else if (ht.Max > 1)
-				{
+				} else if (ht.Max > 1) {
 					d = "Will be gone in " + ht.Min + " to " + ht.Max + " days";
-				}
-				else
-				{
+				} else {
 					d = "Will be gone by tomorrow";
 				}
 
@@ -165,12 +131,9 @@
 		}
 	}
 
-	o.onNewDay = function ()
-	{
-		if (!(this.getContainer().getActor().getSkills().hasTrait(::Legends.Trait.OathOfSacrifice) && this.m.IsTreatable) && (::World.Assets.getMedicine() >= ::Const.World.Assets.MedicinePerInjuryDay || !this.m.IsHealingMentioned))
-		{
-			if (this.m.IsHealingMentioned)
-			{
+	o.onNewDay = function () {
+		if (!(this.getContainer().getActor().getSkills().hasTrait(::Legends.Trait.OathOfSacrifice) && this.m.IsTreatable) && (::World.Assets.getMedicine() >= ::Const.World.Assets.MedicinePerInjuryDay || !this.m.IsHealingMentioned)) {
+			if (this.m.IsHealingMentioned) {
 				::World.Assets.addMedicine(-::Const.World.Assets.MedicinePerInjuryDay);
 			}
 
@@ -179,39 +142,32 @@
 			local minTime = this.m.HealingTimeMin * (this.m.IsTreated ? 0.5 : (1.0 - 0.5 * this.getTreatedPercentage()));
 			local maxTime = this.m.HealingTimeMax * (this.m.IsTreated ? 0.5 : (1.0 - 0.5 * this.getTreatedPercentage()));
 
-			if (::World.Assets.m.ProfessionEffect.LegendFieldSurgery > 0)
-			{
+			if (::World.Assets.m.ProfessionEffect.LegendFieldSurgery > 0) {
 				minTime = ::Math.max(1, minTime - 1);
 				maxTime = ::Math.max(1, maxTime - 1);
 			}
 
-			if (this.getContainer().getActor().getSkills().hasEffect(::Legends.Effect.NachzehrerPotion))
-			{
+			if (this.getContainer().getActor().getSkills().hasEffect(::Legends.Effect.NachzehrerPotion)) {
 				minTime = ::Math.max(1, minTime - 1);
 				maxTime = ::Math.max(1, maxTime - 1);
 			}
 
-			if (daysPassed < minTime)
-			{
+			if (daysPassed < minTime) {
 				return;
 			}
 
 			local chance = daysPassed / (maxTime * 1.0) * 100.0;
 
-			if (::Math.rand(1, 100) <= chance)
-			{
+			if (::Math.rand(1, 100) <= chance) {
 				this.removeSelf();
 				return;
 			}
-		}
-		else
-		{
+		} else {
 			this.m.TimeApplied = ::Math.minf(::Time.getVirtualTimeF(), this.m.TimeApplied + ::World.getTime().SecondsPerDay);
 		}
 	}
 
-	o.onSerialize = function ( _out )
-	{
+	o.onSerialize = function (_out) {
 		_out.writeF32(this.m.TimeApplied);
 		_out.writeBool(this.m.IsTreated);
 		_out.writeU32(this.m.HealingTimeMin);
@@ -221,8 +177,7 @@
 		//_out.writeBool(false);
 	}
 
-	o.onDeserialize = function ( _in )
-	{
+	o.onDeserialize = function (_in) {
 		this.m.IsFresh = false;
 		this.m.IsShownOutOfCombat = true;
 		this.m.TimeApplied = _in.readF32();

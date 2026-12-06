@@ -8,7 +8,7 @@
 		[25, ::Const.World.Spawn.Troops.LegendGoblinDirewolfRider]
 	];
 	o.m.RangedEnemies <- [
-		[35, ::Const.World.Spawn.Troops.GoblinAmbusher],
+		[35, ::Const.World.Spawn.Troops.LegendGoblinAmbusherHigh],
 		[65, ::Const.World.Spawn.Troops.LegendGoblinTribeDefender]
 	];
 	o.m.SpecialEnemies <- [

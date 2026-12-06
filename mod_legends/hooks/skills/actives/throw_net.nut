@@ -69,7 +69,7 @@
 				if (_targetTile.hasNextTile(i)) {
 					local next = _targetTile.getNextTile(i);
 
-					if (next.IsOccupiedByActor && ::Math.abs(next.Level - _targetTile.Level) <= 1 && !next.getEntity().isAlliedWithPlayer()) {
+					if (next.IsOccupiedByActor && ::Math.abs(next.Level - _targetTile.Level) <= 1 && !next.getEntity().isAlliedWith(_user)) {
 						if (::Math.rand(1, 100) < ::Math.floor(chance / (successes + 1.0))) {
 							successes += (onUse(_user, next) != false ? 1.0 : 0.0);
 						}

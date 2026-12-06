@@ -220,6 +220,7 @@
 			local vetLevelsPerPerk = _entity.getVeteranPerks();
 			local perksFromLevels = ((currentLevel <= ::Const.XP.MaxLevelWithPerkpoints) ? currentLevel : (::Const.XP.MaxLevelWithPerkpoints + ::Math.floor((currentLevel - ::Const.XP.MaxLevelWithPerkpoints) / vetLevelsPerPerk)));
 			local pointsRequired = perksFromLevels - _entity.getPerkPoints() + plannedCount;
+			pointsRequired -= (::Legends.Perks.has(_entity, ::Legends.Perk.Student) && currentLevel < 12 && pointsRequired > 12) ? 1 : 0;
 			local requiredLevel = (pointsRequired <= ::Const.XP.MaxLevelWithPerkpoints) ? pointsRequired : ::Const.XP.MaxLevelWithPerkpoints + ((pointsRequired - ::Const.XP.MaxLevelWithPerkpoints) * vetLevelsPerPerk);
 			result.PlannedLevelRequired <- ::Math.max(1, requiredLevel);
     		result.TentativePerksCount <- tentativeCount;
@@ -234,7 +235,10 @@
     		}
 			local professionLevel = _entity.getProfessionLevel();
 			local professionLevels = ::Legends.Professions.Exp.Levels;
-			result.PlannedProfessionLevelRequired <- plannedCount + professionLevel - _entity.getProfessionPoints();
+			local pointsRequired = plannedCount + professionLevel - _entity.getProfessionPoints();
+			pointsRequired -= (::Legends.Professions.has(_entity, ::Legends.Profession.LegendScholar) && professionLevel < 12 && pointsRequired > ::Legends.Professions.Exp.ScholarPointLevel) ? 1 : 0;
+			::Legends.Professions.Exp.ScholarPointLevel
+			result.PlannedProfessionLevelRequired <- pointsRequired;
 			result.ProfessionExperience <- professionLevel < professionLevels.len() ? professionLevel + " (" + ::Math.floor(_entity.getProfessionExp() * 100 / professionLevels[professionLevel]) + "%)" : professionLevel.tostring();
     		result.TentativeProfessionCount <- tentativeCount;
 

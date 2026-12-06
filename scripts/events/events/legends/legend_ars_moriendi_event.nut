@@ -11,7 +11,7 @@ this.legend_ars_moriendi_event <- this.inherit("scripts/events/event", {
 	function create() {
 		this.m.ID = "event.legend_ars_moriendi";
 		this.m.Title = "During camp...";
-		this.m.Cooldown = 90.0 * ::World.getTime().SecondsPerDay;
+		this.m.Cooldown = 120.0 * ::World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
 			Text = "[img]gfx/ui/events/event_39.png[/img]Ambling through the camp, you hear a raised voice syllabizing words forcibly as to give a lecture. Your pace quickens as you locate the noise.\n\nOnly a few moments later, you spot %scholar% holding court before a flickering fire. In %their_scholar% hands is a crumbling, leather-bound tome, its pages thick with age.%SPEECH_ON%...and so the fourth failing is despair! When the veil tears and the blood runs cold - the mind will try to convince you that your struggles were for naught! You must not let the abyss break your spirit before your heart stops!%SPEECH_OFF%You notice the book is filled with macabre woodcuts: skeletal hands dragging men into the earth, towering greenskins standing over broken bodies...and terrified mercenaries surrounded by creeping, formless shadows.\n\nSpotting you, %scholar% quickly explains the tome as a salvaged text from the days of the Old Empire - a treatise on how to die well, and how to best prepare for it. The company looks uneasy, glancing at the flickering shadows beyond the firelight, acutely aware of their own mortality.",

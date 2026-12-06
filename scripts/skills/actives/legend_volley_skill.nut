@@ -178,8 +178,8 @@ this.legend_volley_skill <- this.inherit("scripts/skills/skill", {
 				local attackerCurrentInitiative = this.getContainer().getActor().getInitiative();
 				local diff = defenderCurrentInitiative - attackerCurrentInitiative;
 				if (diff > 0) {
-					_properties.DamageRegularMin += ::Math.floor(this.m.InitiativeAdditionalDamage * diff);
-					_properties.DamageRegularMax += ::Math.floor(this.m.InitiativeAdditionalDamage * diff); 
+					_properties.DamageRegularMin += ::Math.floor(this.m.InitiativeAdditionalDamage * diff * 3);
+					_properties.DamageRegularMax += ::Math.floor(this.m.InitiativeAdditionalDamage * diff * 3); 
 				}
 			}
 		}

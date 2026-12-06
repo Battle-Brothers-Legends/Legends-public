@@ -24,19 +24,22 @@ local count = ::Const.AI.Behavior.ID.COUNT;
 ::Const.AI.Behavior.ID.SpawnShadow <- count++;
 ::Const.AI.Behavior.ID.Corruption <- count++;
 ::Const.AI.Behavior.ID.SlingstaffMoveIntoRange <- count++;
+::Const.AI.Behavior.ID.LegendHaftstrike <- count++;
 ::Const.AI.Behavior.ID.COUNT = count;
 
 ::Const.AI.Behavior.Name.extend([
 	"Howl",
 	"SpawnShadow",
 	"Corruption",
-	"SlingstaffMoveIntoRange"
+	"SlingstaffMoveIntoRange",
+	"Haftstrike"
 ]);
 
 ::Const.AI.Behavior.Order.Corruption <- 39;
 ::Const.AI.Behavior.Order.SpawnShadow <- 39;
 ::Const.AI.Behavior.Order.Howl <- 39;
 ::Const.AI.Behavior.Order.SlingstaffMoveIntoRange <- 60;
+::Const.AI.Behavior.Order.LegendHaftstrike <- 20;
 
 ::Const.AI.Behavior.Score.Howl <- 60;
 ::Const.AI.Behavior.Score.Corruption <- 480;

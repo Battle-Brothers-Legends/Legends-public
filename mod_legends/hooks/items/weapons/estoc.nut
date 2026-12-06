@@ -3,14 +3,15 @@
 	local create = o.create;
 	o.create = function() {
 		create();
-		this.m.Variants = [1];
+		this.m.Variants = [1, 2, 3];
 		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
 	}
 
 	o.updateVariant <- function() {
-		this.m.Icon = "weapons/melee/estoc_0" + this.m.Variant + "_70x70.png";
-		this.m.IconLarge = "weapons/melee/estoc_0" + this.m.Variant + ".png";
-		this.m.ArmamentIcon = "icon_estoc_0" + this.m.Variant;
+		local name = this.m.Variant == 1 ? "estoc_01" : "estoc_01_0" + this.m.Variant;
+		this.m.Icon = "weapons/melee/" + name + "_70x70.png";
+		this.m.IconLarge = "weapons/melee/" + name + ".png";
+		this.m.ArmamentIcon = "icon_" + name;
 	}
 
 	o.onEquip = function () {

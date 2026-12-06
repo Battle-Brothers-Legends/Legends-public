@@ -357,7 +357,7 @@ if (!("Actives" in ::Legends)) {
 	GhoulClaws = {
 		Script = "scripts/skills/actives/ghoul_claws",
 		Icon = "skills/active_21.png",
-		IconDisabled = "skills/active_21_sw.png",
+		IconDisabled = "skills/active_21_bw.png",
 		Overlay = "active_21"
 	},
 	GoblinWhip = {
@@ -1080,7 +1080,7 @@ if (!("Actives" in ::Legends)) {
 		Script = "scripts/skills/actives/werewolf_bite",
 		Name = "Direwolf Bite",
 		Icon = "skills/active_71.png",
-		IconDisabled = "skills/active_71_sw.png",
+		IconDisabled = "skills/active_71_bw.png",
 		Overlay = "active_71"
 	},
 	Whip = {
@@ -1102,14 +1102,14 @@ if (!("Actives" in ::Legends)) {
 		Script = "scripts/skills/actives/wolf_bite",
 		Name = "Bite",
 		Icon = "skills/active_71.png",
-		IconDisabled = "skills/active_71_sw.png",
+		IconDisabled = "skills/active_71_bw.png",
 		Overlay = "active_71"
 	},
 	ZombieBite = {
 		Script = "scripts/skills/actives/zombie_bite",
 		Name = "Bite",
 		Icon = "skills/active_24.png",
-		IconDisabled = "skills/active_24_sw.png",
+		IconDisabled = "skills/active_24_bw.png",
 		Overlay = "active_24"
 	},
 	LegendAlpSummonNightmare = {
@@ -1168,16 +1168,12 @@ if (!("Actives" in ::Legends)) {
 		Overlay = "active_21"
 	},
 	LegendBreach = {
-		Icon = "skills/active_01.png",
-		IconDisabled = "skills/active_01_sw.png",
-		Overlay = "active_01"
+		Icon = "skills/active_78.png",
+		IconDisabled = "skills/active_78_sw.png",
+		Overlay = "active_78"
 	},
 	LegendBucklerBash = {},
-	LegendCacophony = {
-		Icon = "skills/legend_stupefy.png",
-		IconDisabled = "skills/legend_stupefy_bw.png",
-		Overlay = "legend_stupefy"
-	},
+	LegendCacophony = {},
 	LegendCatBite = {},
 	LegendCatapultBoulder = {
 		Icon = "skills/active_12.png",
@@ -1193,11 +1189,7 @@ if (!("Actives" in ::Legends)) {
 	},
 	LegendCommandLegionary = {},
 	LegendCoordinatedVolleys = {},
-	LegendCull = {
-		Icon = "skills/active_25.png",
-		IconDisabled = "skills/active_25_sw.png",
-		Overlay = "active_25"
-	},
+	LegendCull = {},
 	LegendDeathTouch = {},
 	LegendDebilitate = {
 		Icon = "ui/perks/perk_34_active.png",
@@ -1442,7 +1434,7 @@ if (!("Actives" in ::Legends)) {
 	},
 	LegendSkinGhoulClaws = {
 		Icon = "skills/active_21.png",
-		IconDisabled = "skills/active_21_sw.png",
+		IconDisabled = "skills/active_21_bw.png",
 		Overlay = "active_21"
 	},
 	LegendSkinGhoulSwallowWhole = {
@@ -1524,6 +1516,18 @@ if (!("Actives" in ::Legends)) {
 		// perk summoning, to be remade?
 		Name = "Summon Wolf",
 		Overlay = "active_165"
+	},
+	LegendValaChantDisharmony = {
+		Name = "Disharmony",
+		Overlay = "status_effect_65"
+	},
+	LegendValaChantFury = {
+		Name = "Fury",
+		Overlay = "perk_36"
+	},
+	LegendValaChantHeightenedSenses = {
+		Name = "Heightened Senses",
+		Overlay = "status_effect_73"
 	},
 	LegendValaWardenPaleTouch = {
 		Name = "Pale Touch",

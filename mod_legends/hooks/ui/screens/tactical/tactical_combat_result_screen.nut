@@ -61,7 +61,9 @@
 		local loot = ::Tactical.CombatResultLoot.getItems();
 
 		// eat supplies
-		::World.Assets.refillAmmo();
+		if ("Assets" in ::World && ::World.Assets != null) {
+			::World.Assets.refillAmmo();
+		}
 		for (local i = 0; i < loot.len(); i++) {
 			local item = loot[i];
 			if (item != null && item.isItemType(::Const.Items.ItemType.Supply)) {
@@ -149,6 +151,10 @@
 	}
 
 	o.onValueLootItemsButtonPressed <- function () {
+		if (!("State" in ::World) || ::World.State == null) {
+			return this.onLootAllItemsButtonPressed();
+		}
+
 		::Sound.play("sounds/combat/armor_leather_impact_01.wav", ::Const.Sound.Volume.Inventory);
 
 		local loot = ::Tactical.CombatResultLoot.getItems();
@@ -225,6 +231,10 @@
 
 	// unlocks the inventory temporarily, dumps the loot inside, unlayers, sorts by named and value potential, layers most expensive on most expensive, removes surplus back to loot, locks inventory back | owned food and quest stuff stays untouched
 	o.onPotentialValueLootItemsButtonPressed <- function () {
+		if (!("State" in ::World) || ::World.State == null) {
+			return this.onLootAllItemsButtonPressed();
+		}
+
 		::Sound.play("sounds/combat/armor_leather_impact_01.wav", ::Const.Sound.Volume.Inventory);
 
 		local loot = ::Tactical.CombatResultLoot.getItems();
@@ -298,12 +308,13 @@
 			::Stash.add(item.item);
 		}
 		::Legends.Inventory.organizeLayeredItems(false, true);
+		::Stash.sort();
 
 		// sort by value again now that stuff was combined to see what's what fr
 		local finalPool = [];
 		for (local i = 0; i < stash.len(); i++) {
 			local item = stash[i];
-			if (item == null || item.isItemType(::Const.Items.ItemType.Food) || item.isNamed() || item.isItemType(::Const.Items.ItemType.Quest)) {
+			if (item == null || item.isItemType(::Const.Items.ItemType.Food) || item.isNamed() || item.isItemType(::Const.Items.ItemType.Quest) || item.getID() == ::Legends.Maps.Type.Named || item.getID() == ::Legends.Maps.Type.Legendary) {
 				continue;
 			}
 
@@ -344,7 +355,9 @@
 	}
 
 	o.onOrganizeLayeredItems <- function () {
-		::Legends.Inventory.organizeLayeredItems();
+		if ("State" in ::World && ::World.State != null) {
+			::Legends.Inventory.organizeLayeredItems();
+		}
 
 		return {
 			stash = ::UIDataHelper.convertStashToUIData(true),

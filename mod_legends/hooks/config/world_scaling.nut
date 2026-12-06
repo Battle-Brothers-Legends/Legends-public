@@ -21,16 +21,19 @@
 ::Const.World.Scaling.Beasts.LegendsSpiderDamageIncreaseDay <- 30;
 ::Const.World.Scaling.Beasts.LegendsUnholdDamageIncreaseDay2 <- 190;
 ::Const.World.Scaling.Beasts.LegendsStollwurmStatIncreaseDay <- 170;
-::Const.World.Scaling.Beasts.getDistanceScaling <- @(_action, _tile, _multiplier = 1.0) ::Math.maxf(0.7, ::Math.minf(1.5, _multiplier * _action.getDistanceToSettlements(_tile) / 14.0)); // legends beasts set multiplier to 2.0
+::Const.World.Scaling.Beasts.getDistanceScaling <- function(_tile, _multiplier = 1.0) {
+    _multiplier *= ::Const.World.Scaling.getDistanceToHumanSettlements(_tile) / 14.0;
+    return ::Math.maxf(0.7, ::Math.minf(1.5, _multiplier)); // legends beasts set multiplier to 2.0
+}
 
 ::Const.World.Scaling.Brigands.LegendsRabbleDefIncreaseDay <- 40; // do they even spawn then?
-::Const.World.Scaling.Brigands.LegendsBanditExecutionerSwordDay <- 40;
+::Const.World.Scaling.Brigands.LegendsBanditExecutionerSwordDay <- 60;
 
 ::Const.World.Scaling.Barbarians.LegendsMarauderPillagerNewPerksDay <- 60;
 
 ::Const.World.Scaling.Goblins.LegendsAmbusherHeavyBowDay <- 60;
 ::Const.World.Scaling.Goblins.LegendDirewolfRiderHarrierDay <- 80;
-::Const.World.Scaling.Goblins.LegendsFighterMeleeSkillIncreaseDay <- 180;
+::Const.World.Scaling.Goblins.LegendsFighterMeleeSkillIncreaseDay <- 100;
 
 ::Const.World.Scaling.Nomads.LegendsManhunterBetterArmorDay <- 18;
 ::Const.World.Scaling.Nomads.LegendsManhunterVeteranBetterArmorDay <- 50;
@@ -49,4 +52,24 @@
 ::Const.World.Scaling.UndeadMummies <- {};
 ::Const.World.Scaling.UndeadMummies.LegendsMummyPolearmSpecDay <- 100;
 
-::Const.World.Scaling.getDistanceScaling <- @(_action, _tile, _isAttacker = false) ::Math.maxf(1.0, _action.getDistanceToSettlements(_tile) / 14.0 * (_isAttacker ? ::Math.minf(1.0, ::World.getTime().Days / 100.0) : 1.0)); // attackers distance scaling is reduced until day 100
+::Const.World.Scaling.getDistanceScaling <- function (_tile, _isAttacker = false) {
+    // attackers distance scaling is reduced until day 100
+    local attacker_mult = _isAttacker ? ::Math.minf(1.0, ::World.getTime().Days / 100.0) : 1.0;
+    return ::Math.maxf(1.0, ::Const.World.Scaling.getDistanceToHumanSettlements(_tile) / 14.0 * attacker_mult);
+}
+::Const.World.Scaling.getCampDistanceScaling <-
+    @(_tile) ::Math.maxf(1.0, ::Const.World.Scaling.getDistanceToHumanSettlements(_tile) / 25.0);
+
+::Const.World.Scaling.getDistanceToHumanSettlements <- function (_tile) {
+    local settlements = ::World.EntityManager.getSettlements();
+    local dist = 1000;
+
+    foreach (s in settlements) {
+        local d = _tile.getDistanceTo(s.getTile());
+
+        if (d < dist) {
+            dist = d;
+        }
+    }
+    return dist;
+}

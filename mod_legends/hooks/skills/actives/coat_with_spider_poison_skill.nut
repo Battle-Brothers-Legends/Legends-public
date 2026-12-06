@@ -3,7 +3,7 @@
 	o.create = function () {
 		create();
 		this.m.IsStacking = false;
-		this.m.Description = "Coat your weapons and arrowtips with poison. Can not be used while engaged in melee. Costs 0 Action Points during the first round of combat.";
+		this.m.Description = "Coat your weapons and arrowtips with poison. Can not be used while engaged in melee.";
 	}
 
 	o.onAfterUpdate <- function (_properties) {

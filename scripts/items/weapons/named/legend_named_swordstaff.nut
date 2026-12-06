@@ -1,5 +1,12 @@
 this.legend_named_swordstaff <- this.inherit("scripts/items/weapons/named/named_weapon", {
-	m = {},
+	m = {
+		PossibleEffects = ["scripts/skills/effects/legend_named_block_effect"],
+		EffectBounds = [ [8, 15] ],
+		EffectTooltip = {
+			Text = @(_item) ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+			Icon = "ui/icons/block.png"
+		}
+	},
 	function create()
 	{
 		this.named_weapon.create();

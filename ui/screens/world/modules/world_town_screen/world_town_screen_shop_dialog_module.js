@@ -72,6 +72,7 @@ var WorldTownScreenShopDialogModule = function (_parent) {
     this.mFilterMiscButton = null;
     this.mFilterUsableButton = null;
     this.mSellAllButton = null;
+    this.mSellSalvageButton = null;
     this.mToggleShowItemStatesInShopButton = null;
 
     this.mIsRepairOffered = false;
@@ -220,6 +221,36 @@ WorldTownScreenShopDialogModule.prototype.createDIV = function (_parentDiv) {
         self.notifyBackendSellAllButtonClicked(function (data) {
             if (data === undefined || data == null || typeof (data) !== 'object' || data.Result != 0) {
                 console.error("ERROR: Failed to sell all items. Reason: Invalid data result.");
+                return;
+            }
+
+            // update assets
+            self.mParent.loadAssetData(data.Assets);
+
+            if ('StashSpaceUsed' in data) {
+                self.mStashSpaceUsed = data.StashSpaceUsed;
+            }
+
+            if ('StashSpaceMax' in data) {
+                self.mStashSpaceMax = data.StashSpaceMax;
+            }
+
+            if ('Stash' in data) {
+                self.updateStashList(data.Stash);
+            }
+
+            if ('Shop' in data) {
+                self.updateShopList(data.Shop);
+            }
+        });
+    }, '', 3);
+
+    var layout = $('<div class="l-button is-sell-salvage-button"/>');
+    buttonContainer.append(layout);
+    this.mSellSalvageButton = layout.createImageButton(Path.GFX + Asset.BUTTON_AUTOMATION_SELL_SALVAGE, function () {
+        self.notifyBackendSellSalvageButtonClicked(function (data) {
+            if (data === undefined || data == null || typeof (data) !== 'object' || data.Result != 0) {
+                console.error("ERROR: Failed to sell all salvage. Reason: Invalid data result.");
                 return;
             }
 
@@ -490,6 +521,7 @@ WorldTownScreenShopDialogModule.prototype.bindTooltips = function () {
     this.mFilterMiscButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.CharacterScreen.RightPanelHeaderModule.FilterMiscButton });
     this.mFilterUsableButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.CharacterScreen.RightPanelHeaderModule.FilterUsableButton });
     this.mSellAllButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.CharacterScreen.RightPanelHeaderModule.SellAllButton });
+    this.mSellSalvageButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.CharacterScreen.RightPanelHeaderModule.SellSalvageButton });
     this.mToggleShowItemStatesInShopButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.CharacterScreen.RightPanelHeaderModule.ToggleShowItemStatesInShopButton });
 };
 
@@ -505,6 +537,7 @@ WorldTownScreenShopDialogModule.prototype.unbindTooltips = function () {
     this.mFilterMiscButton.unbindTooltip();
     this.mFilterUsableButton.unbindTooltip();
     this.mSellAllButton.unbindTooltip();
+    this.mSellSalvageButton.unbindTooltip();
     this.mToggleShowItemStatesInShopButton.unbindTooltip();
 };
 
@@ -1453,7 +1486,11 @@ WorldTownScreenShopDialogModule.prototype.notifyBackendFilterUsableButtonClicked
 };
 
 WorldTownScreenShopDialogModule.prototype.notifyBackendSellAllButtonClicked = function (_callback) {
-    SQ.call(this.mSQHandle, 'onSellAllButtonClicked', [], _callback);
+    SQ.call(this.mSQHandle, 'onSellAllButtonClicked', false, _callback);
+}
+
+WorldTownScreenShopDialogModule.prototype.notifyBackendSellSalvageButtonClicked = function (_callback) {
+    SQ.call(this.mSQHandle, 'onSellAllButtonClicked', true, _callback);
 }
 
 WorldTownScreenShopDialogModule.prototype.notifyBackendToggleShowItemStatesInShopButtonClicked = function (_callback) {

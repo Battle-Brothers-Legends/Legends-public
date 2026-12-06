@@ -2,7 +2,9 @@
 	o.m.AllowedWeapons <- [
 		"shield.buckler",
 		"shield.named_buckler",
-		"shield.legend_mummy_shield"
+		"shield.legend_mummy_shield",
+		"shield.goblin_heavy_shield",
+		"shield.goblin_light_shield"
 	];
 
 	o.create = function () {

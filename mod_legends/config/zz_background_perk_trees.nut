@@ -1485,7 +1485,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.SlingTree,
 		::Const.Perks.PolearmTree,
 		::Const.Perks.ThrowingTree,
-		::Const.Perks.CleaverTree
+		::Const.Perks.BowTree
 	],
 	Defense = [
 		::Const.Perks.ClothArmorTree,
@@ -1941,8 +1941,6 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Class = [],
 	Magic = []
 };
-
-::Legends.BackgroundPerkTrees.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundPerkTrees.LegendCommanderBeggar;
 
 ::Legends.BackgroundPerkTrees.LegendCommanderBerserker <- {
 	Weapon = [

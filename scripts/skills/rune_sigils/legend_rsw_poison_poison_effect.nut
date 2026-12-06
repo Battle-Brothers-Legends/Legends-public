@@ -22,6 +22,10 @@ this.legend_rsw_poison_poison_effect <- this.inherit("scripts/skills/skill", {
 		return "This character has poison running through his veins. His vision is blurred, his speech slurred and it takes a great deal of effort for him to move in a coordinated fashion. The effect will slowly wear off over [color=%negative%]" + this.m.TurnsLeft + "[/color] more turn(s).";
 	}
 
+	function getBonus() {
+		return ::Math.round(10.0 * (this.m.Strength / 8.0) * this.m.TurnsLeft)
+	}
+
 	function getTooltip() {
 		return [
 			{
@@ -50,7 +54,7 @@ this.legend_rsw_poison_poison_effect <- this.inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=%negative%]-" + 10 * this.m.TurnsLeft + "[/color] Initiative"
+				text = "[color=%negative%]-" + this.getBonus() * this.m.TurnsLeft + "[/color] Initiative"
 			}
 		];
 	}
@@ -74,8 +78,8 @@ this.legend_rsw_poison_poison_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onUpdate(_properties) {
-		_properties.ActionPoints -= ::Math.round(1.0 * this.m.TurnsLeft);
-		_properties.Initiative -= ::Math.round(10.0 * (this.m.Strength / 8.0) * this.m.TurnsLeft);
+		_properties.ActionPoints -= this.m.TurnsLeft;
+		_properties.Initiative -= this.getBonus();
 	}
 
 	function onTurnEnd() {
@@ -89,6 +93,6 @@ this.legend_rsw_poison_poison_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "[color=%negative%]-" + (this.m.TurnsLeft) + "[/color] " + ::Legends.Text.inlineIcons(["action_points", "vision"]) + ", [color=%negative%]-" + (10 * this.m.TurnsLeft) + "[/color] " + ::Legends.Text.inlineIcons("initiative");
+		return "[color=%negative%]-" + (this.m.TurnsLeft) + "[/color] " + ::Legends.Text.inlineIcons(["action_points", "vision"]) + ", [color=%negative%]-" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("initiative");
 	}
 });

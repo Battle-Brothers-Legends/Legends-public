@@ -33,7 +33,7 @@
 					a.setFatigue(a.getFatigue() - 20);
 					local rage = ::Legends.Effects.get(a, ::Legends.Effect.BerserkerRage);
 					if (rage != null) {
-						rage.addRage(5);
+						rage.addRage(5, true);
 					}
 					if (!skill.m.IsUpgraded)
 						continue;

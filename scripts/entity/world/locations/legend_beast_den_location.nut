@@ -11,6 +11,7 @@ this.legend_beast_den_location <- this.inherit("scripts/entity/world/location", 
 		this.m.IsShowingDefenders = false;
 		this.m.IsDroppingLoot = false;
 		this.m.Resources = 0;
+		this.m.IsContractOnly = true;
 	}
 
 	function onSpawned()

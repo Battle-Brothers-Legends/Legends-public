@@ -309,6 +309,8 @@ For some - a staff is something to lean on, for others - something to trust thei
 [color=%passive%][u]Passive:[/u][/color]
 • Gain [color=%positive%]+16[/color] Melee Skill and [color=%positive%]+16[/color] Defense while wielding a staff or a magic staff.
 
+• A weapon in either hand grants [color=%positive%]+3[/color] Block, Dual Wielding will grant [color=%positive%]+6[/color] Block or [color=%positive%]+8[/color] if it is two-handed against melee attacks.
+
 • When wielding slingstaves, musical instruments and other hybrid staves the bonus is only [color=%positive%]+8[/color].
 ";
 
@@ -432,7 +434,7 @@ Stand your ground, but be ready to leave if necessary.
 
 • The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].
 
-• Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] and [color=%perk%]Quick Step[/color] to your perk tree.
+• Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] to your perk tree.
 
 • When freeing yourself or allies gain a baseline [color=%positive%]99%[/color] chance to succeed in removing rooting effects, such as nets, vines, webs, and ensnarement by some beasts.
 
@@ -476,7 +478,7 @@ Who would have thought that hitting the head would feel better than hitting the 
 ";
 
 ::Const.Strings.PerkDescription.LegendHammerTheGap <- @"
-Onward unto death die like a nail hammered into a coffin.
+Onward unto death! Die like a nail hammered into a coffin.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Grants a stacking [color=%positive%]+5%[/color] to hit as long as you attack the same tile. The bonus is capped at [color=%positive%]10%[/color].
@@ -639,7 +641,7 @@ It's a bird!.. it's a plane!.. it's me!
 Never put all your eggs in one basket.
 
 [color=%passive%][u]Passive:[/u][/color]
-• All incoming damage to your Armor and Hitpoints is reduced by [color=%negative%]30%[/color], when the combined weight of head and body armor is between 25 and 35.
+• All incoming damage to your Armor and Hitpoints is reduced by [color=%negative%]30%[/color], when the combined weight of head and body armor is between 20 and 40.
 
 • Outside this range, the bonus drops exponentially.
 
@@ -795,7 +797,7 @@ Some train with a weapon, others become one themselves.
 You have stepped up above playing shameful songs, ridiculing nobles and are a musician of some renown, whose fine melodies can whip any company into a battle frenzy.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Martial March[/color] skill which increases AP by [color=%negative%]1[/color] for one turn to all allies within an 8 tile range.
+• Unlocks the [color=%skill%]Martial March[/color] skill which increases AP by [color=%negative%]1[/color] for one turn to all allies within an 8 tile range. The second time it's applied it'll instead attempt to increase their morale them based on your Resolve.
 
 • Costs [color=%negative%]9[/color] AP and [color=%negative%]45[/color] Fatigue.
 
@@ -1424,7 +1426,7 @@ Cracking rocks and cracking skulls aren't that much different.
 Taverns have taught you that instruments can be used to make spin tunes, bash heads and block a thrown vegetable.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.
+• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]2[/color].
 
 • Gain [color=%positive%]+10[/color] Melee Defense when using Musical Instruments.
 ";
@@ -1536,6 +1538,8 @@ Spin to win.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Any strike with a staff that would normally [color=%status%]Daze[/color], also [color=%status%]Stuns[/color] and [color=%status%]Staggers[/color].
+
+• Attacking with a staff will target a random adjacent target with a follow up attack.
 ";
 
 // currently not in use
@@ -1716,11 +1720,9 @@ I'm used to it.
 A very disagreeable and cacophonous chant can make it almost impossible for enemies to focus and concentrate properly.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Disharmony[/color] chant which afflicts enemies within 4 tiles of the Vala will be afflicted by a malus to Initiative.
+• Unlocks the [color=%skill%]Disharmony[/color] chant which afflicts enemies within four tiles of the Vala with a malus to Initiative equal to [color=%negative%]1%[/color] per every 5 points of Vala's Resolve.
 
-• The debuff to Initiative increases by [color=%negative%]1%[/color] for every 5 points of Resolve the Vala has.
-
-• The reduction weakens by [color=%negative%]25%[/color] per one tile the target is away from the Vala.
+• Adjacent enemies get the full effect, then the malus is reduced by [color=%negative%]25%[/color] per tile of distance.
 
 • Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.
 ";
@@ -1729,13 +1731,11 @@ A very disagreeable and cacophonous chant can make it almost impossible for enem
 A chant that gets the blood boiling, making your allies eager to fight.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Fury[/color] chant which grants all allies within three tiles of the Vala, including the Vala herself, a scaling increase in damage based on [color=%positive%]5%[/color] of the Vala's resolve.
+• Unlocks the [color=%skill%]Fury[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, an increase in damage equal to [color=%positive%]5%[/color] of the Vala's Resolve.
 
-• Also grants a chance for allies to retaliate against attackers that hit them in melee range that is equal to [color=%positive%]40%[/color] of the Vala's Resolve.
+• Grants a chance to retaliate against melee attackers equal to [color=%positive%]40%[/color] of the Vala's Resolve for [color=%positive%]30%[/color] of the Vala's Resolve of regular Damage.
 
-• Retaliation damage is scales by [color=%positive%]30%[/color] of the Vala's resolve.
-
-• This chants effectiveness is decreased by [color=%negative%]25%[/color] per one tile away from the Vala.
+• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.
 
 • Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.
 ";
@@ -1753,11 +1753,11 @@ Obtain mastery over chants.
 An intriguing chant that stimulates the senses.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Heightened Senses[/color] chant which grants all allies within three tiles of the Vala, including the Vala herself, a bonus to Melee Defense and Ranged Defense.
+• Unlocks the [color=%skill%]Heightened Senses[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, a bonus to Melee Defense and Ranged Defense.
 
-• The bonus defense is increased by [color=%positive%]1[/color] for every 15 points of Resolve the vala has, as well as every 15 points of avaliable Fatigue the recipient has.
+• Grants [color=%positive%]1[/color] Defense for every 15 points of Resolve the Vala has and every 15 points of available Fatigue the recipient has.
 
-• The bonus is reduced by [color=%negative%]25%[/color] per one tile the target is away from the Vala.
+• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.
 
 • Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.
 ";
@@ -1785,14 +1785,14 @@ The bond between the Vala and her Warden has grown strong with the passing of ti
 ";
 
 ::Const.Strings.PerkDescription.LegendValaThreads <- @"
-As the Vala swings and weaves her staff she spins and twines the threads of fate of those she hits with it.
+A-tishoo! A-tishoo! We all fall down.
 
 [color=%passive%][u]Passive:[/u][/color]
-• The Vala needs her staff equipped for this perk to work
-
-• When the Vala hits a target, gain a chance based on Resolve, to apply a stacking debuff that lowers maximum Hitpoints and increases the amount of damage taken.
+• Gain a chance equal to your Resolve to apply a stacking debuff on hitting a target, that lowers maximum Hitpoints and increases the amount of damage taken.
 
 • Each stack reduces maximum Hitpoints by [color=%negative%]10%[/color] and increases damage taken by [color=%positive%]10%[/color], up to a maximum of 5 stacks.
+
+• Applies only to hits made with Vala's chosen staff.
 ";
 
 ::Const.Strings.PerkDescription.LegendValaTranceMalevolent <- @"

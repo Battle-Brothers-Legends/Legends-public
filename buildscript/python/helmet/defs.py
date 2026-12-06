@@ -12,8 +12,10 @@ class Defs:
         ### Top
         {"name": "warlock_skull", "min" : 1, "max" : 3, "layer": "top", "impactSound" : "bone", "invSound" : "bone"},
         ### Vanity
+        {"name": "demon_alp_crest", "min" : 1, "max" : 1, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
         {"name": "hunter_cap", "min" : 1, "max" : 17, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
         {"name": "jester_hat", "min" : 1, "max" : 66, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
+        {"name": "mountain_horns", "min" : 1, "max" : 2, "layer": "vanity", "impactSound" : "bone", "invSound" : "bone"},
         {"name": "lindwurm_helm", "min" : 1, "max" : 1, "layer": "vanity", "impactSound" : "leather", "invSound" : "leather"},
         {"name": "nach_helm", "min" : 1, "max" : 1, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
         {"name": "pimp_hat", "min" : 1, "max" : 2, "layer": "vanity", "impactSound" : "leather", "invSound" : "cloth"},
@@ -164,7 +166,7 @@ class Defs:
  "desc" :  "A rigid plate of shaped steel designed to guard the neck and the lower face.",
   "adesc" : "Includes a rigid steel neck guard."
  },
-{"name" : "southern_chain_hood"                     , "layer" : "hood", "min" : 1, "max" : 3, "base" : True, "value" : 260, "con" : 75, "stam" : -4, "vis" : 0, "hair" : "false", "beard" : "true", "impactSound" : "chain", "invSound" : "chain",
+{"name" : "southern_chain_hood"                     , "layer" : "hood", "min" : 1, "max" : 3, "base" : True, "value" : 260, "con" : 75, "stam" : -4, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "chain", "invSound" : "chain",
  "title" :  "Southern Mail Hood",
  "desc" :  "A mail hood of southern design with a reinforced circular face opening.",
   "adesc" : "Includes a southern mail hood."
@@ -671,7 +673,7 @@ class Defs:
  "desc" :  "A rusted and dented metal cap that provides protection against bumps to the head.",
  "adesc": "Includes a rusted metal cap."
  },
- {"name" : "diviner_top"                  , "layer" : "helm", "lower": True, "min" : 1, "max" : 6, "value" : 5000, "con" : 65, "stam" : -3, "vis" : -5, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+ {"name" : "diviner_top"                  , "layer" : "helm", "lower": True, "min" : 1, "max" : 6, "value" : 5000, "con" : 65, "stam" : -3, "vis" : 1, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
   "title" :  "Diviner's Crown",
   "desc" :  "The crown of The Diviner. Upon placing it on your head it was as if your mind expanded out from your body.",
   "adesc" : "Includes the crown of The Diviner."
@@ -917,7 +919,7 @@ class Defs:
  "desc" :  "A gracefully curved iron visor, featuring two eye-slits and a few breaths in the center.",
   "adesc" : "Includes a curved iron visor."
  },
-{"name" : "wallace_sallet_visor_named"                     , "layer" : "top", "min" : 1, "max" : 1, "value" : 700, "con" : 35, "stam" : -1, "vis" : -1, "hair" : "false", "beard" : "true", "impactSound" : "plate", "invSound" : "plate", "named" : { "con": { "min" : 35, "max" : 50 }, "fat": { "min" : 2, "max" : 1 }, "vis": { "min" : 1, "max" : 1 }, "names" : Names  },
+{"name" : "wallace_sallet_visor_named"                     , "layer" : "top", "min" : 1, "max" : 1, "value" : 700, "con" : 35, "stam" : -1, "vis" : -1, "hair" : "false", "beard" : "true", "impactSound" : "plate", "invSound" : "plate", "named" : { "con": { "min" : 35, "max" : 50 }, "fat": { "min" : 1, "max" : 1 }, "vis": { "min" : 1, "max" : 1 }, "names" : Names  },
  "title" :  "Sallet Visor",
  "desc" :  "A beautifully painted visor bearing an exquisite caricature of a beast's visage upon the front, striking terror - and perhaps a touch of bewilderment - into any who gaze upon it.",
  "adesc" : "Includes a beautifully painted curved iron visor."
@@ -1389,16 +1391,6 @@ class Defs:
   "desc" :  "A spattering of supple leather straps that once belonged to a twisted flesh cultist.",
   "adesc" : "Includes some leather straps."
 },
-{"name" : "mountain_horns"                     , "layer" : "vanity", "min" : 1, "max" : 2, "value" : 200, "con" : 20, "stam" : 0, "vis" : 0, "hair" : "false", "beard" : "false", "impactSound" : "bone", "invSound" : "bone",
- "title" :  "Mountain Horns",
- "desc" :  "The horns and tusks of a rock unhold, mounted as a crest.",
- "adesc" : "Includes a crest of rock unhold horns."
- },
-{"name" : "demon_alp_crest"                     , "layer" : "vanity", "min" : 1, "max" : 1, "value" : 200, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "false", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
- "title" :  "Demon Alp Crest",
- "desc" :  "A crest of flesh taken from a demon that hunts in the night.",
- "adesc" : "Includes a crest of demon flesh."
- },
 
 ### Vanity - lower
 

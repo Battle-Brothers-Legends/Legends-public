@@ -936,8 +936,6 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 	}
 };
 
-::Legends.BackgroundProfessionTrees.LegendCommanderBeggarScaling <- clone ::Legends.BackgroundProfessionTrees.LegendCommanderBeggar;
-
 ::Legends.BackgroundProfessionTrees.LegendCommanderBerserker <- {
 	CustomProfessionTree = null,
 	Profession = {
@@ -1445,7 +1443,10 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [::Legends.Profession.LegendScholar],
 		Known = [],
-		Special = [::Legends.Profession.LegendAncientKnowledge]
+		Special = [::Legends.Profession.LegendAncientKnowledge],
+		// Ancient Knowledge sits under Scholar in place of Enchanter's Assistant
+		Hidden = [::Legends.Profession.LegendEnchantersAssistant],
+		Unlocks = [[::Legends.Profession.LegendScholar, [::Legends.Profession.LegendAncientKnowledge]]]
 	}
 };
 

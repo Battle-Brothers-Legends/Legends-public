@@ -1,5 +1,7 @@
 this.legend_named_staff_vala <- this.inherit("scripts/items/weapons/named/named_weapon", {
-	m = {},
+	m = {
+		Bonus = 15
+	},
 	function create()
 	{
 		this.named_weapon.create();
@@ -33,6 +35,17 @@ this.legend_named_staff_vala <- this.inherit("scripts/items/weapons/named/named_
 		this.m.Flags.add("vala_staff");
 	}
 
+	function getTooltip() {
+		local result = this.named_weapon.getTooltip();
+		result.push({
+			id = 8,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "[color=%positive%]+15[/color] Block"
+		});
+		return result;
+	}
+
 	function onEquip()
 	{
 		this.named_weapon.onEquip();
@@ -47,5 +60,8 @@ this.legend_named_staff_vala <- this.inherit("scripts/items/weapons/named/named_
 			_skill.m.IsStaffKnockOut = true;
 		}.bindenv(this));
 		::Legends.Actives.grant(this, ::Legends.Active.Riposte);
+		::Legends.Effects.grant(this, ::Legends.Effect.LegendNamedBlock, function (_skill) {
+			_skill.m.Bonus = this.m.Bonus;
+		}.bindenv(this));
 	}
 });

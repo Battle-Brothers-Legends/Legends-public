@@ -1,3 +1,7 @@
+// needs Blazing Deserts+, which has the base class and is the only mod that uses these
+if (::mods_getRegisteredMod("blazing_deserts_plus") == null)
+	return;
+
 this.legend_barbarians_arena_composition <- this.inherit("scripts/arena/compositions/legend_barbarians_low_arena_composition", {
 	m = {},
 

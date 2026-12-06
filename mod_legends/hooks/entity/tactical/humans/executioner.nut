@@ -26,10 +26,14 @@
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Mainhand))
 		{
 			local weapons = [
+				"weapons/oriental/two_handed_saif",
+				"weapons/oriental/two_handed_saif",
+				"weapons/oriental/two_handed_saif",
+				"weapons/oriental/two_handed_saif",
 				"weapons/oriental/two_handed_scimitar",
 				"weapons/oriental/two_handed_scimitar",
 				"weapons/two_handed_hammer",
-				"weapons/two_handed_flanged_mace",
+				"weapons/two_handed_mace",
 				"weapons/two_handed_flail",
 				"weapons/bardiche"
 			];
@@ -41,7 +45,7 @@
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body))
 		{
 			this.m.Items.equip(::Legends.Items.pickArmor([
-				[1, ::Legends.Armor.Standard.lamellar_harness],
+				[9, ::Legends.Armor.Standard.lamellar_harness],
 				[1, ::Legends.Armor.Standard.heavy_lamellar_armor]
 			]));
 		}
@@ -49,9 +53,9 @@
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head))
 		{
 			local helm = [
-				[3, ::Legends.Helmet.Southern.nomad_reinforced_helmet],
-				[3, ::Legends.Helmet.Southern.southern_helmet_with_coif],
-				[3, ::Legends.Helmet.Southern.turban_helmet],
+				[9, ::Legends.Helmet.Southern.nomad_reinforced_helmet],
+				[1, ::Legends.Helmet.Southern.southern_helmet_with_coif],
+				[1, ::Legends.Helmet.Southern.turban_helmet],
 				[1, ::Legends.Helmet.Southern.janissary_helmet]
 			];
 			this.m.Items.equip(::Legends.Items.pickHelmet(helm));

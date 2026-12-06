@@ -7,20 +7,12 @@
 	o.m.IsExecutingOffhand <- false;
 	o.m.BlockBypass <- 0.0; // you add it forward - ie 25% is means block on target is 75%
 
-	o.onShieldHitSkills <- function (_skill, _attacker, _shield) {}
-
 	// For onAnySkillUsed of an attack skill: adds _bonus to the HitChanceBonus of this skill and returns its own hit chance bonus,
 	// which is the one it was created with plus _bonus, to add to MeleeSkill or RangedSkill of the properties.
 	// Never add HitChanceBonus as a whole to them, as perks and effects add their bonuses to it too after applying them on their own
 	o.addHitChanceBonus <- function (_bonus = 0) {
 		this.m.HitChanceBonus += _bonus;
 		return (this.m.IsBaseValuesSaved ? this.getBaseValue("HitChanceBonus") : 0) + _bonus;
-	}
-
-	local onShieldHit = o.onShieldHit;
-	o.onShieldHit = function (_info) {
-		onShieldHit(_info);
-		_info.TargetEntity.m.Skills.onShieldHitSkills(this, _info.User, _info.Shield);
 	}
 
 	o.getTooltip = function () {
@@ -1507,24 +1499,15 @@
 			} else if (this.m.IsShieldRelevant && shield != null && r <= toHit + shieldBonus * 2) {
 				local info = {
 					Skill = this,
+					Container = this.getContainer(),
 					User = _user,
 					TargetEntity = _targetEntity,
+					Properties = properties,
+					DistanceToTarget = distanceToTarget,
 					Shield = shield
 				};
 
-				if (this.m.IsShowingProjectile && this.m.ProjectileType != 0) {
-					local divertTile = _targetEntity.getTile();
-					local flip = !this.m.IsProjectileRotated && _targetEntity.getPos().X > _user.getPos().X;
-					local time = 0;
-
-					if (_user.getTile().getDistanceTo(divertTile) >= ::Const.Combat.SpawnProjectileMinDist) {
-						time = ::Tactical.spawnProjectileEffect(::Const.ProjectileSprite[this.m.ProjectileType], _user.getTile(), divertTile, 1.0, this.m.ProjectileTimeScale, this.m.IsProjectileRotated, flip);
-					}
-
-					::Time.scheduleEvent(::TimeUnit.Virtual, time, this.onShieldHit, info);
-				} else {
-					this.onShieldHit(info);
-				}
+				this.onScheduledTargetHit(info);
 			} else {
 				if (this.m.SoundOnMiss.len() != 0) {
 					::Sound.play(this.m.SoundOnMiss[::Math.rand(0, this.m.SoundOnMiss.len() - 1)], ::Const.Sound.Volume.Skill * this.m.SoundVolume, _targetEntity.getPos());
@@ -1550,6 +1533,44 @@
 
 			return false;
 		}
+	}
+
+
+	o.onShieldHitSkills <- function (_skill, _attacker, _shield) {}
+
+
+	o.onShieldHit = function ( _info ) {
+		local shield = _info.Shield;
+		local user = _info.User;
+		local targetEntity = _info.TargetEntity;
+		local damage = "DamageArmor" in _info ? _info.DamageArmor : this.Const.Combat.BasicShieldDamage;
+
+
+		if (_info.Skill.m.SoundOnHitShield.len() != 0) {
+			this.Sound.play(_info.Skill.m.SoundOnHitShield[this.Math.rand(0, _info.Skill.m.SoundOnHitShield.len() - 1)], this.Const.Sound.Volume.Skill * this.m.SoundVolume, user.getPos());
+		}
+		local conditionBefore = shield.getCondition();
+		shield.applyShieldDamage(this.Math.max(1, damage * 0.1), _info.Skill.m.SoundOnHitShield.len() == 0);
+
+		if (shield.getCondition() == 0) {
+			if (!user.isHiddenToPlayer()) {
+				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has destroyed " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield");
+			}
+		}
+		else {
+			if (!user.isHiddenToPlayer()) {
+				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has hit " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield for " + (conditionBefore - shield.getCondition()) + " damage");
+			}
+
+			if (!this.Tactical.getNavigator().isTravelling(targetEntity)) {
+				this.Tactical.getShaker().shake(targetEntity, user.getTile(), 2, this.Const.Combat.ShakeEffectSplitShieldColor, this.Const.Combat.ShakeEffectSplitShieldHighlight, this.Const.Combat.ShakeEffectSplitShieldFactor, 1.0, [
+					"shield_icon"
+				], 1.0);
+			}
+		}
+
+		_info.TargetEntity.getItems().onShieldHit(_info.User, this);
+		_info.TargetEntity.m.Skills.onShieldHitSkills(this, _info.User, _info.Shield);
 	}
 
 	o.onScheduledTargetHit = function (_info) {
@@ -1605,24 +1626,24 @@
 		hitInfo.InjuryThresholdMult = _info.Properties.ThresholdToInflictInjuryMult;
 		hitInfo.Tile = _info.TargetEntity.getTile();
 		_info.Container.onBeforeTargetHit(_info.Skill, _info.TargetEntity, hitInfo);
-
-		local blockValue = ::Math.floor(_info.TargetEntity.getBlock() * (1.0 - this.m.BlockBypass));
+		local defenderProperties = _info.TargetEntity.getSkills().buildPropertiesForDefense(_info.User, this); // allows to easily affect this in skills using #onBeingAttacked
+		local blockValue = ::Math.floor(defenderProperties.getBlock() * (1.0 - this.m.BlockBypass));
 
 		// an attack whose damage all ignores armor can pierce through Block as well, the more Block the target has the less likely
-		if (blockValue > 0 && hitInfo.DamageDirect >= 1.0) {
+		if (blockValue > 0 && hitInfo.DamageDirect >= 1.0 && !("Shield" in _info)) {
 			local chance = ::Math.max(0, 100 - _info.TargetEntity.getBlock());
 			local roll = ::Math.rand(1, 100);
 			if (roll <= chance) {
 				blockValue = 0;
 				if (!::Legends.S.isEntityNullOrDead(_info.User) && !_info.TargetEntity.isHiddenToPlayer()) {
-					::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_info.User) + "\'s " + this.getName() + " pierces through the Block of " + ::Const.UI.getColorizedEntityName(_info.TargetEntity) + " (Chance: " + chance + ", Rolled: " + roll + ")");
+					::Tactical.EventLog.logEx(format("%s\'s %s pierces through the Block of %s (Chance: %u, Rolled: %u)", ::Const.UI.getColorizedEntityName(_info.User), this.getName(), ::Const.UI.getColorizedEntityName(_info.TargetEntity), chance, roll));
 				}
 			}
 		}
 		hitInfo.DamageRegular = ::Math.max(::Math.round(damageRegular) - blockValue, 0);
 		hitInfo.DamageArmor = ::Math.max(::Math.round(damageArmor) - blockValue, 0);
 		
-		if (blockValue > 0 && !_info.User.isHiddenToPlayer() && !_info.TargetEntity.isHiddenToPlayer()) {
+		if (blockValue > 0 && !_info.User.isHiddenToPlayer() && !_info.TargetEntity.isHiddenToPlayer() && !("Shield" in _info)) {
 			local message = format("%s blocked %u", ::Const.UI.getColorizedEntityName(_info.TargetEntity), blockValue);
 			if (hitInfo.DamageRegular == 0.0 && hitInfo.DamageArmor == 0.0) {
 				::Tactical.EventLog.logEx(format("%s fully blocked the attack! (%s)", ::Const.UI.getColorizedEntityName(_info.TargetEntity), message));
@@ -1637,8 +1658,8 @@
 		// the third param in #onMissed is _dontShake which only happens when the shield is hit
 		// you've got a new #onShieldHitSkills which calls the container if you want to add any fancy logic
 
-		if (hitInfo.DamageRegular == 0 && hitInfo.DamageArmor == 0) {
-			local shield = _info.TargetEntity.getItems().getItemAtSlot(::Const.ItemSlot.Offhand);
+		if (hitInfo.DamageRegular == 0 && hitInfo.DamageArmor == 0 || "Shield" in _info) {
+			local shield = "Shield" in _info ? _info.Shield : _info.TargetEntity.getItems().getItemAtSlot(::Const.ItemSlot.Offhand);
 			if (shield != null && !shield.isItemType(::Const.Items.ItemType.Shield)) {
 				shield = null;
 			}
@@ -1648,9 +1669,27 @@
 					Skill = this,
 					User = _info.User,
 					TargetEntity = _info.TargetEntity,
-					Shield = shield
+					Shield = shield,
+					DamageArmor = damageArmor
 				};
-				this.onShieldHit(info);
+
+				if (this.m.IsShowingProjectile && this.m.ProjectileType != 0) {
+					local divertTile = _info.TargetEntity.getTile();
+					local flip = !this.m.IsProjectileRotated && _info.TargetEntity.getPos().X > _info.User.getPos().X;
+					local time = 0;
+
+					if (_info.User.getTile().getDistanceTo(divertTile) >= ::Const.Combat.SpawnProjectileMinDist) {
+						time = ::Tactical.spawnProjectileEffect(::Const.ProjectileSprite[this.m.ProjectileType], _info.User.getTile(), divertTile, 1.0, this.m.ProjectileTimeScale, this.m.IsProjectileRotated, flip);
+					}
+
+					::Time.scheduleEvent(::TimeUnit.Virtual, time, this.onShieldHit, info);
+				} else {
+					this.onShieldHit(info);
+				}
+				if ("Shield" in _info) {
+					return;
+				}
+
 				_info.TargetEntity.onMissed(_info.User, this, true);
 			} else {
 				_info.TargetEntity.onMissed(_info.User, this, false);
