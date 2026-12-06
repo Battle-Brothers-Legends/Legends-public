@@ -601,7 +601,7 @@ The more you see, the more you know.
 Rip and tear, bite and scratch, with ferocity unmatched.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to with any weapon.
+• Cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to any attack.
 
 • The [color=%status%]Bleed[/color] deals [color=%damage%]2[/color] damage per turn and lasts five turns.
 
@@ -903,7 +903,7 @@ The crow wished everything was black. The owl - that everything was white.
 The only real power comes behind a heavy blade.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any weapon, when your Initiative is higher than that of your opponent.
+• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any attack, when your Initiative is higher than that of your opponent.
 
 • [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.
 
