@@ -104,7 +104,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinWitchDoctor,
-					MinR = 1200,
+					MinR = 900,
 					Cost = 50
 					MaxCount = 3
 				}
@@ -156,14 +156,14 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinFiend,
-					MinR = 900,
+					MinR = 600,
 					Cost = 50,
 					MaxCount = 6
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
-					MinR = 1200,
-					Cost = 60,
+					MinR = 600,
+					Cost = 40,
 					Roll = true,
 					MaxCount = 4
 				}
