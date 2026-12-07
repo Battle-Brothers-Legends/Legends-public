@@ -1089,6 +1089,11 @@
 	}
 
 	o.attackEntity = function (_user, _targetEntity, _allowDiversion = true) {
+		// the target can be gone by the time a delayed attack lands, such as during the lunge animation
+		if (_targetEntity == null) {
+			return false;
+		}
+
 		// if (_targetEntity.isRock())
 		// {
 		// 	if (_user.getSkills().hasSkill("perk.legend_specialist_pickaxe_damage"))

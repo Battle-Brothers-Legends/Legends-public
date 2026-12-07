@@ -950,6 +950,7 @@
 - the Living Greenwood Tree Shield no longer loses its icon and look in the crafting preview and when crafted
 - `Evasion` can no longer be used with a total armor weight above 30, as its description says
 - possessed undead with an injury that lowers Action Points (like a dislocated shoulder) now get 12 minus the penalty instead of being stuck at their injured amount
+- `Lunge` no longer breaks the character (invisible, no more animations) when its target dies before the lunge arrives
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
