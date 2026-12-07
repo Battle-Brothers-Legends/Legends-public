@@ -39,6 +39,10 @@ this.legend_grisly_scythe <- this.inherit("scripts/items/weapons/weapon", {
 		::Legends.Actives.grant(this, ::Legends.Active.Decapitate, function (_skill) {
 			_skill.m.IsScytheDecapitate = true;
 		}.bindenv(this));
+		::Legends.Actives.grant(this, ::Legends.Active.LegendExsanguinate, function (_skill) {
+		
+			_skill.m.IsScytheExsanguinate = true;
+		}.bindenv(this));
 	}
 
 	function onDamageDealt( _target, _skill, _hitInfo )
