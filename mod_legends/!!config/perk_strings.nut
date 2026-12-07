@@ -195,18 +195,6 @@ If it bleeds, it can die.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Gain [color=%positive%]20%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy.
-
-[color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Prepare to Bleed[/color] skill which primes your next strike to inflict [color=%damage%]5[/color] [color=%status%]Bleed[/color] damage for the next two turns.
-
-• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.
-
-• When [color=%status%]Dual Wielding[/color] cleavers or whips, both attacks apply [color=%status%]Bleed[/color].
-
-[color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Prepare to Graze[/color] skill which primes your next strike to inflict [color=%damage%]2[/color] [color=%status%]Bleed[/color] damage for the next five turns.
-
-• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.
 ";
 
 ::Const.Strings.PerkDescription.LegendChainLightning <- @"
