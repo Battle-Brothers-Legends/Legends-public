@@ -9,10 +9,10 @@ this.legend_bandit_army_contract <- this.inherit("scripts/contracts/contract", {
 		Briber = null,
 		Reward = 0,
 		OriginalReward = 0,
-		MinStrength = 10, // player needs to earn 10% of bonus (not including base 5% bonus) for this contract to be valid
+		MinStrength = 5, // player needs to earn 5% of bonus (not including base 5% bonus) for this contract to be valid
 		BribeMoney = 1000,
 		Profession = ::Legends.Profession.LegendFavouredEnemyOutlaw,
-		Category = ::Legends.FavoriteEnemy.Types.Outlaw,
+		EnemyCategory = ::Legends.FavoriteEnemy.Types.Outlaw,
 		LevelSumRequiredForRandomSpawn = 50,
 		IsRandomlyAdded = null,
 	},
@@ -733,7 +733,7 @@ this.legend_bandit_army_contract <- this.inherit("scripts/contracts/contract", {
 		foreach (bro in ::World.getPlayerRoster().getAll()) {
 			sumLevels += bro.getLevel();
 			if (::Legends.Professions.has(bro, this.m.Profession)) {
-				local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.Category);
+				local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.EnemyCategory);
 				if (stats.Strength >= this.m.MinStrength) {
 					return true;
 				}

@@ -3,9 +3,9 @@ this.legend_hunting_skin_ghouls_contract <- this.inherit("scripts/contracts/cont
 		Target = null,
 		Dude = null,
 		IsPlayerAttacking = false,
-		MinStrength = 10, // player needs to earn 10% of bonus (not including base 5% bonus) for this contract to be valid
+		MinStrength = 5, // player needs to earn 5% of bonus (not including base 5% bonus) for this contract to be valid
 		Profession = ::Legends.Profession.LegendFavouredEnemyBeast,
-		Category = ::Legends.FavoriteEnemy.Types.Beast,
+		EnemyCategory = ::Legends.FavoriteEnemy.Types.Beast,
 		LevelSumRequiredForRandomSpawn = 50,
 		IsRandomlyAdded = null,
 	},
@@ -347,7 +347,7 @@ this.legend_hunting_skin_ghouls_contract <- this.inherit("scripts/contracts/cont
 		{
 			sumLevels += bro.getLevel();
 			if (::Legends.Professions.has(bro, this.m.Profession)) {
-				local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.Category);
+				local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.EnemyCategory);
 				if (stats.Strength >= this.m.MinStrength) {
 					return true;
 				}

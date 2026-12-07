@@ -7,9 +7,9 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		BarbCampTile = null,
 		BarbRetal = null,
 		IsEscortUpdated = false,
-		MinStrength = 10, // player needs to earn 10% of bonus (not including base 5% bonus) for this contract to be valid
+		MinStrength = 5, // player needs to earn 5% of bonus (not including base 5% bonus) for this contract to be valid
 		Profession = ::Legends.Profession.LegendFavouredEnemyOutlaw,
-		Category = ::Legends.FavoriteEnemy.Types.Outlaw,
+		EnemyCategory = ::Legends.FavoriteEnemy.Types.Outlaw,
 		LevelSumRequiredForRandomSpawn = 50,
 		IsRandomlyAdded = null,
 	},
@@ -742,7 +742,7 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		{
 			sumLevels += bro.getLevel();
 			if (::Legends.Professions.has(bro, this.m.Profession)) {
-				local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.Category);
+				local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.EnemyCategory);
 				if (stats.Strength >= this.m.MinStrength) {
 					return true;
 				}
