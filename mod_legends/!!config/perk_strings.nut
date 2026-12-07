@@ -1713,7 +1713,7 @@ True berserkers prefer fighting without the burden of armor, relying purely on t
 I'm used to it.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Gain an additional stacking [color=%positive%]+10%[/color] chance to hit each time you dodge an attack.
+• Gain an additional stacking [color=%positive%]+10%[/color] chance to hit on your next attack each time you dodge an attack.
 ";
 
 ::Const.Strings.PerkDescription.LegendValaChantDisharmony <- @"

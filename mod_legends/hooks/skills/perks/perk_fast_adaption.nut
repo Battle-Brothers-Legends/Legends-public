@@ -1,5 +1,9 @@
 ::mods_hookExactClass("skills/perks/perk_fast_adaption", function(o) {
 
+	o.isHidden <- function () {
+		return this.m.Stacks == 0;
+	}
+
 	local onTargetHit = o.onTargetHit;
 	o.onTargetHit = function ( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
 	{
