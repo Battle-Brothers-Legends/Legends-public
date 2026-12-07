@@ -854,10 +854,15 @@
 	o.resetProfessions <- function () {
 		local known = this.getBackground().getProfessionBranches().Known;
 		local refunded = 0;
+		local keepScholar = this.m.ProfessionLevel >= ::Legends.Professions.Exp.ScholarPointLevel;
 
 		foreach (skill in this.getSkills().query(::Const.SkillType.Profession, true)) {
 			local profession = ::Legends.Professions.Branches.getDef(skill.getID());
 			if (profession == null || known.find(profession) != null) {
+				continue;
+			}
+
+			if (keepScholar && skill.getID() == ::Legends.Professions.getID(::Legends.Profession.LegendScholar)) {
 				continue;
 			}
 
