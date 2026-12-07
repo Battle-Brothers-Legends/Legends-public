@@ -573,7 +573,7 @@
 - `Shield Mastery` is now granted at day 60
 
 ### Orcs
-- `Orc Elite` - now have `Charge`
+- `Orc Elite` - are now called `Orc Dreadnought` and gain `Charge`
 
 ### Goblins
 - `Goblin Berserkers` are now called `Goblin Fiends` and have new art from Ivan
