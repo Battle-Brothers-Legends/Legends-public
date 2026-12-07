@@ -947,6 +947,7 @@
 - fix Sanctified effect being loaded after injuries for the effect immunity sake
 - Legendary maps now correctly identify visited locations
 - Skin Ghouls once again hit targets at range of 2 after taking a half a year break
+- the Living Greenwood Tree Shield no longer loses its icon and look in the crafting preview and when crafted
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
