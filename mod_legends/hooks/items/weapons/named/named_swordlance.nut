@@ -7,6 +7,7 @@
 		this.m.WeaponType = ::Const.Items.WeaponType.Cleaver | ::Const.Items.WeaponType.Polearm;
 		this.m.Variants = [1, 2, 3, 4, 5];
 		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.m.DirectDamageAdd = 0.1;
 	}
 
 	o.addSkill <- function (_skill) {
@@ -29,5 +30,9 @@
 		::Legends.Actives.grant(this, ::Legends.Active.Decapitate, function (_skill) {
 			_skill.m.IsScytheDecapitate = true;
 		}.bindenv(this));
+		::Legends.Actives.grant(this, ::Legends.Active.LegendExsanguinate, function (_skill) {
+			_skill.m.IsScytheExsanguinate = true;
+		}.bindenv(this));
+		
 	}
 });
