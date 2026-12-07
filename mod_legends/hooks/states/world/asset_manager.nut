@@ -1128,5 +1128,6 @@
 		this.m.RepairPotentialValue = _in.readU16();
 		this.m.SalvagePotentialValue = _in.readU16();
 		this.m.ShowItemStatesInShop = _in.readBool();
+		::Legends.Professions.recalculateAllProfessions();
 	}
 });
