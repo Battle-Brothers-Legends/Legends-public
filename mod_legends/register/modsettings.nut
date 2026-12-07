@@ -79,7 +79,7 @@ tooltip.addElement(::MSU.Class.BooleanSetting("ShowItemTradeHistory", true, "Sho
 tooltip.addElement(::MSU.Class.BooleanSetting("ShowItemCrafts", true, "Show Crafting Uses", "Show on an item's tooltip what it can be crafted into."));
 tooltip.addDivider("TooltipDivider2");
 tooltip.addTitle("TooltipCharacter", "Tooltips - Character");
-tooltip.addElement(::MSU.Class.BooleanSetting("ShowFatalityChance", true, "Show fatality on skill tooltip", "Shows the fatality chance for each skill when hovering.\n\nUseful to understand if you can Decapitate or Smash an enemy's head to in example prevent resurrection."));
+tooltip.addElement(::MSU.Class.BooleanSetting("ShowFatalityChance", false, "Show fatality on skill tooltip", "Shows the fatality chance for each skill when hovering.\n\nUseful to understand if you can Decapitate or Smash an enemy's head to in example prevent resurrection."));
 tooltip.addElement(::MSU.Class.BooleanSetting("ShowCharacterBackgroundType", true, "Show Character Background Types", "Show a character's Background Types in Tooltips.\n\nUseful when playing Origins with additional gameplay mechanics based on Background Types"));
 tooltip.addDivider("TooltipDivider3");
 tooltip.addTitle("TooltipWorldMap", "Tooltips - World Map");
