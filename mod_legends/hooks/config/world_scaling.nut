@@ -21,7 +21,7 @@
 ::Const.World.Scaling.Beasts.LegendsSpiderDamageIncreaseDay <- 30;
 ::Const.World.Scaling.Beasts.LegendsUnholdDamageIncreaseDay2 <- 190;
 ::Const.World.Scaling.Beasts.LegendsStollwurmStatIncreaseDay <- 170;
-::Const.World.Scaling.Beasts.getDistanceScaling <- function(_tile, _multiplier = 1.0) {
+::Const.World.Scaling.Beasts.getDistanceScaling <- function (_tile, _multiplier = 1.0) {
     _multiplier *= ::Const.World.Scaling.getDistanceToHumanSettlements(_tile) / 14.0;
     return ::Math.maxf(0.7, ::Math.minf(1.5, _multiplier)); // legends beasts set multiplier to 2.0
 }
@@ -57,8 +57,8 @@
     local attacker_mult = _isAttacker ? ::Math.minf(1.0, ::World.getTime().Days / 100.0) : 1.0;
     return ::Math.maxf(1.0, ::Const.World.Scaling.getDistanceToHumanSettlements(_tile) / 14.0 * attacker_mult);
 }
-::Const.World.Scaling.getCampDistanceScaling <-
-    @(_tile) ::Math.maxf(1.0, ::Const.World.Scaling.getDistanceToHumanSettlements(_tile) / 25.0);
+
+::Const.World.Scaling.getCampDistanceScaling <- @(_tile) 1.0 + 1.5 * ::Math.pow((::Math.maxf(::Const.World.Scaling.getDistanceToHumanSettlements(_tile), 12) - 12) / 52, 0.5);
 
 ::Const.World.Scaling.getDistanceToHumanSettlements <- function (_tile) {
     local settlements = ::World.EntityManager.getSettlements();
