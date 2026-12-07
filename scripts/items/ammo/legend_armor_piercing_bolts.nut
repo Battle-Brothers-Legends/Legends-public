@@ -66,7 +66,8 @@ this.legend_armor_piercing_bolts <- this.inherit("scripts/items/ammo/ammo", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
-				text = "Contains [color=%positive%]" + this.m.Ammo + "[/color] bolts"
+				text = "Contains [color=%positive%]%_ammo%[/color] bolts",
+				param = [["_ammo", this.m.Ammo]]
 			});
 		}
 		else
@@ -88,7 +89,7 @@ this.legend_armor_piercing_bolts <- this.inherit("scripts/items/ammo/ammo", {
 		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Crossbow))
 		{
 			_properties.DamageDirectMult *= 1.2;
-			_properties.RangedDamageMult *= 0.9;
+			_properties.RangedDamageMult *= 0.75;
 		}
 	}
 });
