@@ -26,3 +26,9 @@ if (!("Professions" in ::Legends)) {
 		{ ID = ::Legends.Camp.CampBuildings.Enchanter, Modifier = "Enchanting", Name = "Enchanting", Icon = "ui/icons/banner_enchant_icon.png" }
 	]
 };
+
+// Negotiator profession: how much slower the employer gets annoyed, and how far the advance payment can be pushed
+::Legends.Professions.Negotiator <- {
+	NegotiationAnnoyanceMult = 0.5,
+	AdvancePaymentCap = 0.75
+};

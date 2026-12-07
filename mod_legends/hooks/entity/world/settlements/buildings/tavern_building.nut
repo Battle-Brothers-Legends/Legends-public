@@ -270,7 +270,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly || this.m.Location.getFlags().get("RevealedByLayOfTheLand")) {
+					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly || s.getFlags().get("RevealedByLayOfTheLand")) {
 						continue;
 					}
 

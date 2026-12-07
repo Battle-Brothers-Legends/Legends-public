@@ -60,7 +60,7 @@
 				function getResult() {
 					::Const.Contracts.Negotiation.addAskMalus(this.Contract, 10, 66);
 
-					this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.NegotiationAnnoyanceMult : 1.0));
+					this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::Legends.Professions.Negotiator.NegotiationAnnoyanceMult : 1.0));
 
 					if (this.Contract.m.Payment.Annoyance > ::Const.Contracts.Settings.NegotiationMaxAnnoyance) {
 						return "Negotiation.Fail";

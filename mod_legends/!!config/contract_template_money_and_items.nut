@@ -38,7 +38,7 @@
 			function getResult() {
 				::Const.Contracts.Negotiation.addAskMalus(this.Contract, 10, 66);
 
-				this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.NegotiationAnnoyanceMult : 1.0));
+				this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::Legends.Professions.Negotiator.NegotiationAnnoyanceMult : 1.0));
 
 				if (this.Contract.m.Payment.Annoyance > ::Const.Contracts.Settings.NegotiationMaxAnnoyance) {
 					return "Negotiation.Fail";
@@ -71,9 +71,9 @@
 				Text = this.Contract.m.Payment.Advance == 0 ? "We need payment in advance." : "We need more payment in advance.",
 				function getResult()
 				{
-					this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.NegotiationAnnoyanceMult : 1.0));
+					this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::Legends.Professions.Negotiator.NegotiationAnnoyanceMult : 1.0));
 
-					if (this.Contract.m.Payment.Advance >= (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.AdvancePaymentCap : 0.5) || this.Contract.m.Payment.Annoyance > ::Const.Contracts.Settings.NegotiationMaxAnnoyance)
+					if (this.Contract.m.Payment.Advance >= (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::Legends.Professions.Negotiator.AdvancePaymentCap : 0.5) || this.Contract.m.Payment.Annoyance > ::Const.Contracts.Settings.NegotiationMaxAnnoyance)
 					{
 						return "Negotiation.Fail";
 					}
@@ -101,7 +101,7 @@
 				Text = this.Contract.m.Payment.Completion == 0 ? "We need payment once the work is done." : "We need more payment once the work is done.",
 				function getResult()
 				{
-					this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.NegotiationAnnoyanceMult : 1.0));
+					this.Contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::Legends.Professions.Negotiator.NegotiationAnnoyanceMult : 1.0));
 
 					if (this.Contract.m.Payment.Annoyance > ::Const.Contracts.Settings.NegotiationMaxAnnoyance)
 					{
