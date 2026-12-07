@@ -34,7 +34,7 @@
 			});
 		}
 
-		local damage = actor.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getShieldDamage();
+		local damage = this.getItem().getShieldDamage();
 		tooltip.push({
 			id = 7,
 			type = "text",
