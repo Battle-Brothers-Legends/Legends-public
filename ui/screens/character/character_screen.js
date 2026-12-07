@@ -84,6 +84,10 @@ CharacterScreen.prototype.createDIV = function (_parentDiv)
 {
 	// create: containers (init hidden!)
 	this.mContainer = $('<div class="character-screen ui-control dialog-modal-background display-none opacity-none"/>');
+
+	if (window.innerHeight >= 1024)	{
+		this.mContainer.addClass('large');
+	}
 	_parentDiv.append(this.mContainer);
 
 	this.mBackgroundImage = this.mContainer.createImage(null, function (_image)

@@ -29,11 +29,16 @@
 	position: absolute;
 	margin-right: 0.2rem;
 
-	height: 53.5rem;
+	height: 44.4rem;
 
 	/*background-image: url("coui://gfx/ui/skin/raster.png");
 	background-repeat: no-repeat;
 	background-position: 0.0rem 0.5rem;*/
+}
+
+.character-screen.large .character-screen-container .inventory-list-module .l-list-container
+{
+	height: 53.5rem;
 }
 
 .character-screen-container .inventory-list-module .l-list-container.is-filter-panel-visible
