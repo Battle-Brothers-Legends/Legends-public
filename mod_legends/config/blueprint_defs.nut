@@ -1528,7 +1528,7 @@ if (!("Blueprints" in ::Legends)) {
         Cost = 350,
         Ingredients = [
             {
-                Script = "scripts/items/ammo/large_quiver_of_arrows",
+                Script = "scripts/items/ammo/large_quiver_of_bolts",
                 Num = 1
             },
             {
@@ -1544,7 +1544,7 @@ if (!("Blueprints" in ::Legends)) {
         Cost = 350,
         Ingredients = [
             {
-                Script = "scripts/items/ammo/large_quiver_of_bolts",
+                Script = "scripts/items/ammo/large_quiver_of_arrows",
                 Num = 1
             },
             {
