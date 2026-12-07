@@ -58,6 +58,13 @@
 // compat mod
 ::include("mod_legends/compat_defs.nut");
 ::mods_registerMod(::Legends.ID + "_compat_check", ::Legends.Version, ::Legends.Name + " - Compat");
-::mods_queue(::Legends.ID + "_compat_check", ">mod_legends", function () {
+::mods_queue(::Legends.ID + "_compat_check", ">mod_legends, >mod_stronghold", function () {
 	::include("mod_legends/compat.nut");
+
+	// patches that wrap what the other mod hooks, so they have to load after it
+	// I don't really know how else to do this so it's a little ugly but works ig
+	if (::mods_getRegisteredMod("mod_stronghold") != null) {
+		foreach (file in ::IO.enumerateFiles("mod_legends/patch_late/stronghold/"))
+			::include(file);
+	}
 });
