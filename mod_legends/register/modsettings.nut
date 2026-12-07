@@ -103,6 +103,9 @@ local cpDark = tooltip.addElement(::MSU.Class.ColorPickerSetting("HighlightDarkB
 local cpFade = tooltip.addElement(::MSU.Class.ColorPickerSetting("FadeDarkBackground", "135,114,81,1", "Faded Text (Dark Background)", "Customize the color of faded text occurring in dark backgrounds, such as in events"));
 ::Const.UI.Color.getFadeDarkBackgroundValue <- @()"#" + cpFade.getValueAsHexString().slice(0, 6);
 tooltip.addElement(::MSU.Class.EnumSetting("ContractCategoryIconAlignment", "Middle", ["Left", "Middle", "Right", "Below"], "Contract Category Icon Alignment", "Adjust the position of the Contract Category icon at the bottom of Contracts in the Settlement screen"));
+tooltip.addDivider("TooltipDivider7");
+tooltip.addTitle("TooltipDebug", "Debug");
+tooltip.addElement(::MSU.Class.BooleanSetting("PartyResources", false, "Show resources", "Display exact party resources."));
 
 local betterobituary = ::Legends.Mod.ModSettings.addPage("Obituary");
 betterobituary.addBooleanSetting("SwapPerks", false, "Show Perks", "Swaps the trait/permanent injuries columns for perks.");

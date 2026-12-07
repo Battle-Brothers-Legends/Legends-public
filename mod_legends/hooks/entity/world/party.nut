@@ -95,6 +95,14 @@
 			}
 		}
 
+		if (::Legends.Mod.ModSettings.getSetting("PartyResources").getValue()) {
+			ret.push({
+				id = 66,
+				type = "hint",
+				text = "Party resources: " + this.getStrength()
+			});
+		}
+
 		if (::Const.LegendMod.DebugMode)
 		{
 			ret.extend([
