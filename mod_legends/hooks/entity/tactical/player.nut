@@ -686,7 +686,7 @@
 		local bro = this;
 
 		if(this.getItems() != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.player_banner") {
-			foreach(ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(!::Legends.S.isEntityNullOrDead(_ally) && _ally.getID() != this.getID() && _ally.isPlacedOnMap()))) {
+			foreach(ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(!::Legends.S.isEntityNullOrDead(_ally, this) && _ally.getID() != this.getID() && _ally.isPlacedOnMap()))) {
 				ally.getSkills().update(); // clear banner buff overlay on banner bearer's death
 				ally.setDirty(true);
 			}
