@@ -555,14 +555,10 @@
 
 				foreach (item in items) {
 					if (item.getRepair() < item.getRepairMax()) {
-						local d = ::Math.ceil(::Math.minf(::Const.World.Assets.ArmorPerHour * ::Const.Difficulty.RepairMult[::World.Assets.getEconomicDifficulty()] * this.m.RepairSpeedMult, item.getRepairMax() - item.getRepair())); //rounding is crucial because otherwise it repairs nothing but eats tools if below 1, and in any case repair value has to be a round value
-						if (::World.Assets.m.ProfessionEffect.LegendHammerThemOut > 0) {
-							// Round blacksmith bonus for better determinism
-							d = ::Math.ceil(d * (1 + ::World.Assets.m.ProfessionEffect.LegendHammerThemOut));
-						}
-						item.onRepair(item.getRepair() + d);
+						local repairedAmount = ::Math.minf(::Const.World.Assets.ArmorPerHour * ::Const.Difficulty.RepairMult[::World.Assets.getEconomicDifficulty()] * this.m.RepairSpeedMult * (1 + ::World.Assets.m.ProfessionEffect.LegendHammerThemOut), item.getRepairMax() - item.getRepair());
+						item.onRepair(item.getRepair() + repairedAmount);
 						// Round to 3 decimal places for better determinism
-						local toolsUsed = ::Math.round(d * this.m.ArmorPartsPerArmor * toolEfficiency * 1000.0) / 1000.0;
+						local toolsUsed = ::Math.round(repairedAmount * this.m.ArmorPartsPerArmor * toolEfficiency * 1000.0) / 1000.0;
 						this.m.ArmorParts = ::Math.maxf(0, this.m.ArmorParts - toolsUsed);
 						updateBro = true;
 					}
@@ -587,10 +583,7 @@
 			}
 
 			local items = this.m.Stash.getItems();
-			local stashmaxrepairpotential = ::Math.ceil(roster.len() * ::Const.Difficulty.RepairMult[::World.Assets.getEconomicDifficulty()] * this.m.RepairSpeedMult * ::Const.World.Assets.ArmorPerHour); //otherwise fixed version will be too good
-			if (::World.Assets.m.ProfessionEffect.LegendHammerThemOut > 0) {
-				stashmaxrepairpotential *= (1 + ::World.Assets.m.ProfessionEffect.LegendHammerThemOut); // should be taken into account (blacksmith influence)
-			}
+			local stashRepairPotential = ::Const.World.Assets.ArmorPerHour * ::Const.Difficulty.RepairMult[::World.Assets.getEconomicDifficulty()] * this.m.RepairSpeedMult * (1 + ::World.Assets.m.ProfessionEffect.LegendHammerThemOut) * roster.len();
 			foreach (item in items) {
 				if (this.isCamping()) //disable in camp, otherwise mess
 				{
@@ -599,7 +592,7 @@
 				if (this.m.ArmorParts == 0) {
 					break;
 				}
-				if (stashmaxrepairpotential <= 0) {
+				if (stashRepairPotential <= 0) {
 					break;
 				}
 				if (item == null) {
@@ -608,12 +601,12 @@
 
 				if (item.isToBeRepaired()) {
 					if (item.getRepair() < item.getRepairMax()) {
-						local d = ::Math.ceil(::Math.minf(stashmaxrepairpotential, item.getRepairMax() - item.getRepair()));
-						item.onRepair(item.getRepair() + d);
+						local repairedAmount = ::Math.minf(stashRepairPotential, item.getRepairMax() - item.getRepair());
+						item.onRepair(item.getRepair() + repairedAmount);
 						// Round to 3 decimal places for better determinism
-						local toolsUsed = ::Math.round(d * this.m.ArmorPartsPerArmor * toolEfficiency * 1000.0) / 1000.0;
+						local toolsUsed = ::Math.round(repairedAmount * this.m.ArmorPartsPerArmor * toolEfficiency * 1000.0) / 1000.0;
 						this.m.ArmorParts = ::Math.maxf(0, this.m.ArmorParts - toolsUsed);
-						stashmaxrepairpotential = stashmaxrepairpotential - d;
+						stashRepairPotential -= repairedAmount;
 					}
 
 					if (item.getRepair() >= item.getRepairMax()) {

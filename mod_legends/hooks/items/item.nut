@@ -152,7 +152,7 @@
 
 	o.onRepair <- function ( _a)
 	{
-		this.setArmor(_a);
+		this.improveCondition(_a - this.getRepair());
 		return 0;
 	}
 
