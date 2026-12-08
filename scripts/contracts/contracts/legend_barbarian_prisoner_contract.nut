@@ -149,7 +149,7 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 				this.Contract.spawnCaravan();
 				this.Contract.setScreen("Overview");
 				::World.Contracts.setActiveContract(this.Contract);
-				::World.State.setCampingAllowed(false);
+				::World.State.setCampingAllowed(true);
 
 				if (this.Contract.m.BarbCampTile == null || this.Contract.m.BarbCampTile.IsOccupied)
 				{
@@ -221,7 +221,7 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 					this.Contract.m.IsEscortUpdated = true;
 				}
 
-				::World.State.setCampingAllowed(false);
+				::World.State.setCampingAllowed(true);
 				::World.State.getPlayer().setPos(this.Contract.m.Caravan.getPos());
 				::World.State.getPlayer().setVisible(false);
 				::World.Assets.setUseProvisions(false);
