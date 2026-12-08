@@ -954,6 +954,7 @@
 - fixed a crash when a hostile party was revealed close to the player with `Pause On Enemy Sighted` on, the pause now waits for the main thread
 - fixed the daily update (wages, mood, food) stopping with an error when a brother with a daily medicine cost was in the company
 - the ranged mastery ambition tooltip now lists sling mastery too
+- the possible roll shown for armor penetration on named weapons now includes the bonus the base weapon already has (e.g. skull hammer, 68% - 76% instead of 58% - 66%)
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
