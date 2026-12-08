@@ -18,7 +18,7 @@ this.legend_harvest_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = ::Const.Injury.CuttingBody;
 		this.m.InjuriesOnHead = ::Const.Injury.CuttingHead;
 		this.m.DirectDamageMult = 0.35;
-		this.m.ActionPointCost = 5;
+		this.m.ActionPointCost = 4;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
@@ -39,7 +39,7 @@ this.legend_harvest_skill <- this.inherit("scripts/skills/skill", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Killing your target will refund this skill's Action Point cost"
+			text = "Killing your target will grant [color=%positive%]6[/color] Action Points"
 		});
 		return ret;
 	}
@@ -56,7 +56,7 @@ this.legend_harvest_skill <- this.inherit("scripts/skills/skill", {
 	function onTargetKilled( _targetEntity, _skill ) {
 		if (_skill == this) {
 			local actor = this.getContainer().getActor();
-			actor.setActionPoints(::Math.min(actor.getActionPointsMax(), actor.getActionPoints() + this.m.ActionPointCost));
+			actor.setActionPoints(actor.getActionPoints() + 6);
 		}
 	}
 
