@@ -7,11 +7,10 @@
 		this.m.WeaponType = ::Const.Items.WeaponType.Cleaver | ::Const.Items.WeaponType.Polearm;
 		this.m.Variants = [1, 2, 3, 4, 5];
 		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
-		this.randomizeValues();
 	}
 
 	o.randomizeValues <- function () {
-		this.m.DamageDirectAdd = 0.1;
+		this.m.DirectDamageAdd = 0.1;
 		this.m.RegularDamage = 55;
 		this.m.RegularDamageMax = 75;
 		this.named_weapon.randomizeValues();
