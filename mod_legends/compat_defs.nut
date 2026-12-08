@@ -605,6 +605,9 @@
 	"scripts/skills/effects/yrden_effect.nut",
 	"scripts/skills/traits/sign_trait.nut"
 ]); // Witcher Mod Revamp
+::Legends.Compat.IncompatNotRegistered.add("Breditor 5.0.0 (mod_breditor_legends)", [
+	"scripts/config/zz_breditor.nut"
+], "Only use the Breditor version from the Breditor Containment Chamber on the Legends Discord server (#submod_files)."); // AI Slop
 //endregion
 
 //region TNF
