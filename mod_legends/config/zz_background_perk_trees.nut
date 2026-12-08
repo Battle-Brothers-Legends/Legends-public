@@ -3069,10 +3069,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.CalmTree,
 		::Const.Perks.IndestructibleTree
 	],
-	Class = [
-		::Const.Perks.StaffClassTree,
-		//::Const.Perks.HealerClassTree
-	],
+	Class = [],
 	Magic = [
 		::Const.Perks.ValaChantMagicTree,
 		::Const.Perks.ValaTranceMagicTree,

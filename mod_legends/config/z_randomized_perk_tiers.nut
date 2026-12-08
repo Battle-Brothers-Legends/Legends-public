@@ -772,10 +772,6 @@
         case _item.getID() == "weapon.legend_dilapidated_sling" || _item.getID() == "weapon.legend_sturdy_sling" || _item.getID() == "weapon.legend_slingshot":
             return ::Const.Perks.SlingClassTree;
 
-    //Staves
-        case _item.getID() == "weapon.legend_staff":
-            return ::Const.Perks.StaffClassTree;
-
     //Inquisition
         case _item.getID() == "weapon.legend_wooden_stake":
             return ::Const.Perks.InquisitionClassTree;
