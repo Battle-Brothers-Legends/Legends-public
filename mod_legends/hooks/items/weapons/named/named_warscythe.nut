@@ -13,7 +13,7 @@
 	o.randomizeValues <- function () {
 		this.m.ArmorDamageMult = 1.2;
 		this.m.RegularDamage = 50;
-		this.m.RegularDamageMax = 70;
+		this.m.RegularDamageMax = 75;
 		this.named_weapon.randomizeValues();
 	}
 
