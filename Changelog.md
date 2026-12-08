@@ -953,6 +953,7 @@
 - `Lunge` no longer breaks the character (invisible, no more animations) when its target dies before the lunge arrives
 - fixed a crash when a hostile party was revealed close to the player with `Pause On Enemy Sighted` on, the pause now waits for the main thread
 - fixed the daily update (wages, mood, food) stopping with an error when a brother with a daily medicine cost was in the company
+- the ranged mastery ambition tooltip now lists sling mastery too
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
