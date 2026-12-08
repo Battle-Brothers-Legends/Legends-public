@@ -291,12 +291,13 @@ this.legend_armor <- this.inherit("scripts/items/armor/armor", {
 		this.doOnFunction("clearSkills");
 	}
 
+	// returns what did not fit
 	function addArmor( _a )
 	{
 		if (_a + this.m.Condition <= this.m.ConditionMax)
 		{
 			this.m.Condition += _a;
-			return;
+			return 0;
 		}
 
 		local delta = _a - (this.m.ConditionMax - this.m.Condition);
@@ -311,6 +312,15 @@ this.legend_armor <- this.inherit("scripts/items/armor/armor", {
 				if (delta <= 0) break;
 			}
 		}
+
+		return delta;
+	}
+
+	function improveCondition( _a )
+	{
+		local left = this.addArmor(_a);
+		this.updateAppearance();
+		return _a - left;
 	}
 
 	function removeArmor( _a)

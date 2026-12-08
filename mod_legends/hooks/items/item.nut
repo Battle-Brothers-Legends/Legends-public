@@ -150,6 +150,15 @@
 		this.setCondition( _a);
 	}
 
+	// vanilla, but returns the amount restored
+	o.improveCondition = function ( _a )
+	{
+		local before = this.m.Condition;
+		this.m.Condition = ::Math.minf(before + _a, this.m.ConditionMax);
+		this.updateAppearance();
+		return this.m.Condition - before;
+	}
+
 	o.onRepair <- function ( _a)
 	{
 		this.improveCondition(_a - this.getRepair());

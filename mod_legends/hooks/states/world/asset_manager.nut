@@ -422,6 +422,33 @@
 		this.updateFood();
 	}
 
+	// Durability one brother repairs per hour outside of camp
+	// We hook this to add modifiers
+	o.getPassiveRepairPerHour <- function (_bro = null) {
+		local rate = ::Const.World.Assets.ArmorPerHour * ::Const.Difficulty.PassiveRepairMult[this.getEconomicDifficulty()];
+		rate *= this.m.RepairSpeedMult;
+		rate *= 1.0 + this.m.ProfessionEffect.LegendHammerThemOut;
+		return rate;
+	}
+
+	// Durability the company repairs in the stash per hour outside of camp
+	o.getPassiveStashRepairPerHour <- function () {
+		local rate = 0.0;
+		foreach (bro in ::World.getPlayerRoster().getAll()) {
+			rate += this.getPassiveRepairPerHour(bro);
+		}
+		return rate * ::Const.Difficulty.PassiveStashRepairMult[this.getEconomicDifficulty()];
+	}
+
+	// Repairs up to _amount, pays for it in tools and returns the amount restored
+	o.passiveRepairItem <- function (_item, _amount, _toolEfficiency) {
+		local repaired = _item.improveCondition(_amount);
+		// Round to 3 decimal places for better determinism
+		local toolsUsed = ::Math.round(repaired * this.m.ArmorPartsPerArmor * _toolEfficiency * 1000.0) / 1000.0;
+		this.m.ArmorParts = ::Math.maxf(0, this.m.ArmorParts - toolsUsed);
+		return repaired;
+	}
+
 	o.update = function (_worldState) {
 		if (this.isCamping()) {
 			::World.State.m.Camp.update(_worldState);
@@ -555,11 +582,7 @@
 
 				foreach (item in items) {
 					if (item.getRepair() < item.getRepairMax()) {
-						local repairedAmount = ::Math.minf(::Const.World.Assets.ArmorPerHour * ::Const.Difficulty.RepairMult[::World.Assets.getEconomicDifficulty()] * this.m.RepairSpeedMult * (1 + ::World.Assets.m.ProfessionEffect.LegendHammerThemOut), item.getRepairMax() - item.getRepair());
-						item.onRepair(item.getRepair() + repairedAmount);
-						// Round to 3 decimal places for better determinism
-						local toolsUsed = ::Math.round(repairedAmount * this.m.ArmorPartsPerArmor * toolEfficiency * 1000.0) / 1000.0;
-						this.m.ArmorParts = ::Math.maxf(0, this.m.ArmorParts - toolsUsed);
+						this.passiveRepairItem(item, this.getPassiveRepairPerHour(bro), toolEfficiency);
 						updateBro = true;
 					}
 
@@ -583,7 +606,7 @@
 			}
 
 			local items = this.m.Stash.getItems();
-			local stashRepairPotential = ::Const.World.Assets.ArmorPerHour * ::Const.Difficulty.RepairMult[::World.Assets.getEconomicDifficulty()] * this.m.RepairSpeedMult * (1 + ::World.Assets.m.ProfessionEffect.LegendHammerThemOut) * roster.len();
+			local stashRepairPotential = this.getPassiveStashRepairPerHour();
 			foreach (item in items) {
 				if (this.isCamping()) //disable in camp, otherwise mess
 				{
@@ -601,12 +624,7 @@
 
 				if (item.isToBeRepaired()) {
 					if (item.getRepair() < item.getRepairMax()) {
-						local repairedAmount = ::Math.minf(stashRepairPotential, item.getRepairMax() - item.getRepair());
-						item.onRepair(item.getRepair() + repairedAmount);
-						// Round to 3 decimal places for better determinism
-						local toolsUsed = ::Math.round(repairedAmount * this.m.ArmorPartsPerArmor * toolEfficiency * 1000.0) / 1000.0;
-						this.m.ArmorParts = ::Math.maxf(0, this.m.ArmorParts - toolsUsed);
-						stashRepairPotential -= repairedAmount;
+						stashRepairPotential -= this.passiveRepairItem(item, stashRepairPotential, toolEfficiency);
 					}
 
 					if (item.getRepair() >= item.getRepairMax()) {

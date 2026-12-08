@@ -379,6 +379,13 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 		return delta;
 	}
 
+	function improveCondition( _a )
+	{
+		local before = this.m.Condition;
+		this.setCondition(::Math.minf(this.m.ConditionMax, before + _a));
+		return this.m.Condition - before;
+	}
+
 	function onRepair( _a)
 	{
 		this.setCondition(_a);
