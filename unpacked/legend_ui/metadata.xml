@@ -197,6 +197,10 @@
 	<sprite id="legend_threw_sand_effect_mini" offsetY="35" ic="FF344955" img="skills\mini\legend_threw_sand_effect.png" />
 	<sprite id="legend_vengeance_effect_mini" ic ="322E2DFF" img="skills\mini\legend_vengeance_effect.png" />
 	<sprite id="legend_war_chant_effect_mini" offsetY="35" ic="FF374B50" img="skills/mini/legend_war_chant_effect.png" />
+	<sprite id="legend_vala_chant_disharmony_effect_mini" offsetY="35" ic="FF344955" img="skills\mini\legend_vala_chant_disharmony_effect.png" />
+	<sprite id="legend_vala_chant_fury_effect_mini" offsetY="35" ic="FF344955" img="skills\mini\legend_vala_chant_fury_effect.png" />
+	<sprite id="legend_vala_chant_senses_effect_mini" offsetY="35" ic="FF344955" img="skills\mini\legend_vala_chant_senses_effect.png" />
+	<sprite id="legend_vala_currently_chanting_effect_mini" offsetY="35" ic="FF344955" img="skills\mini\legend_vala_currently_chanting_effect.png" />
 
 	<!-- Perks Mini (?) -->
 	<sprite id="backswing_mini" ic="FF4C4B4D" img="skills\mini\backswing_mini.png" />
