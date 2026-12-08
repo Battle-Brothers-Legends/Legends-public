@@ -488,9 +488,9 @@
 
 				// for zombies
 				if (bro.getDailyMedicine() > 0) {
-					if (::Legends.Trait.has(bro, ::Legends.Trait.LegendRottingFlesh)) {
+					if (::Legends.Traits.has(bro, ::Legends.Trait.LegendRottingFlesh)) {
 						bro.addLightInjury();
-						bro.MoodChanges = [];
+						bro.m.MoodChanges = [];
 						bro.improveMood(0.0, "A lack of medicine has caused me to deteriorate");
 					}
 				}
