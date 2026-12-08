@@ -7,6 +7,8 @@
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.MeleeWeapon | ::Const.Items.ItemType.TwoHanded;
 		this.setCategories("Cleaver/Polearm, Two-Handed");
 		this.m.ArmorDamageMult = 1.2;
+		this.m.RegularDamage = 50;
+		this.m.RegularDamageMax = 70;
 	}
 
 	o.addSkill <- function( _skill )

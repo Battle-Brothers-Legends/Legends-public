@@ -27,8 +27,8 @@ this.legend_named_military_warscythe <- this.inherit("scripts/items/weapons/name
 		this.m.RangeIdeal = 2;
 		this.m.Condition = 72.0;
 		this.m.ConditionMax = 72.0;
-		this.m.RegularDamage = 70;
-		this.m.RegularDamageMax = 90;
+		this.m.RegularDamage = 65;
+		this.m.RegularDamageMax = 85;
 		this.m.ArmorDamageMult = 1.05;
 		this.m.DirectDamageMult = 0.3;
 		this.randomizeValues();

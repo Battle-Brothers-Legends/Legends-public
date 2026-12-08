@@ -9,6 +9,8 @@
 		this.m.Variants = [0, 1, 2];
 		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
 		this.m.DirectDamageAdd = 0.1;
+		this.m.RegularDamage = 55;
+		this.m.RegularDamageMax = 75;
 	}
 
 	o.updateVariant <- function () {
