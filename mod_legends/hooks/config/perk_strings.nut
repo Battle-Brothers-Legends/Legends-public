@@ -421,7 +421,7 @@ Learn to better deflect hits to the side instead of blocking them head on.
 [color=%passive%][u]Passive:[/u][/color]
 • The shield defense bonus is increased by [color=%positive%]25%[/color] and shield's Block value is increased by [color=%positive%]100%[/color].
 
-• Shield damage received is reduced by [color=%negative%]-50%[/color] to a minimum of 1.
+• Shield damage received is reduced by [color=%negative%]50%[/color] to a minimum of 1, stacks with [color=%effect%]Shieldwall[/color] multiplicativly.
 
 • [color=%skill%]Knock Back[/color] and [color=%skill%]Buckler Bash[/color] gains [color=%positive%]+15%[/color] chance to hit.
 
