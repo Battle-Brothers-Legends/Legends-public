@@ -956,6 +956,7 @@
 - the ranged mastery ambition tooltip now lists sling mastery too
 - the possible roll shown for armor penetration on named weapons now includes the bonus the base weapon already has (e.g. skull hammer, 68% - 76% instead of 58% - 66%)
 - the named rusty warblade keeps both of its named rolls, damage, durability, weight and armor penetration rolls were reset after being rolled
+- fixed the hire screen not opening when a recruit in town was missing its hidden attribute range data
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

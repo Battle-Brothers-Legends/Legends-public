@@ -234,12 +234,15 @@
 					exact = true
 				};
 			} else {
-				local minBound = this.m.Hiring.AttributeLimits[key][0];
-				local maxBound = this.m.Hiring.AttributeLimits[key][1];
+				// recruits that did not go through setStartValuesEx, or come from an older save, can lack these
+				local hasLimits = key in this.m.Hiring.AttributeLimits;
+				local minBound = hasLimits ? this.m.Hiring.AttributeLimits[key][0] : val;
+				local maxBound = hasLimits ? this.m.Hiring.AttributeLimits[key][1] : val;
+				local bias = key in this.m.Hiring.AttributeBias ? this.m.Hiring.AttributeBias[key] : 0.5;
 				local targetSize = ::Math.round((maxBound - minBound) * (1.0 - ::World.Assets.m.ProfessionEffect.LegendSizeThemUp));
 				local lowestPossibleMin = ::Math.max(minBound, val - targetSize);
 				local highestPossibleMin = ::Math.min(val, maxBound - targetSize);
-				local displayMin = ::Math.round(lowestPossibleMin + ((highestPossibleMin - lowestPossibleMin) * this.m.Hiring.AttributeBias[key]));
+				local displayMin = ::Math.round(lowestPossibleMin + ((highestPossibleMin - lowestPossibleMin) * bias));
 				local displayMax = displayMin + targetSize;
 				if (::World.Assets.m.ProfessionEffect.LegendSizeThemUp == 0 && !::Legends.Mod.ModSettings.getSetting("ShowPotentialOnRecruits").getValue() && !this.m.IsTryoutDone) {
 					displayMin = " ? ";
