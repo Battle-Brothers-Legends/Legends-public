@@ -76,4 +76,57 @@
 			}
 		}.bindenv(this), null);
 	}
+
+	o.m.IsWaitingRound <- false;
+
+	o.setWaitingRound <- function (_f) {
+		this.m.IsWaitingRound = _f;
+		this.m.JSHandle.call("setWaitTurnAllButtonVisible", !_f);
+	}
+
+	o.onWaitTurnAllButtonPressed <- function () {
+		if (this.m.IsWaitingRound || this.m.IsSkippingRound || this.getActiveEntity() == null || !this.getActiveEntity().isPlayerControlled()) {
+			return;
+		}
+
+		::Tactical.State.showDialogPopup("Wait Round", "Have all your characters wait until their turn comes up again later this round?", function () {
+			this.setWaitingRound(true);
+		}.bindenv(this), null);
+	}
+
+	// every player character waits as their turn comes up, until one comes up that can not wait anymore
+	o.updateWaitRound <- function () {
+		if (this.m.IsSkippingRound || this.m.IsBattleEnded) {
+			this.setWaitingRound(false);
+			return;
+		}
+
+		local active = this.getActiveEntity();
+
+		if (active == null || this.m.IsInitNextRound || !active.isPlayerControlled() || !active.isTurnStarted()) {
+			return;
+		}
+
+		if (!this.canEntityWait(active)) {
+			this.setWaitingRound(false);
+			return;
+		}
+
+		this.entityWaitTurn(active);
+	}
+
+	local update = o.update;
+	o.update = function () {
+		update();
+
+		if (this.m.IsWaitingRound) {
+			this.updateWaitRound();
+		}
+	}
+
+	local initNextRound = o.initNextRound;
+	o.initNextRound = function () {
+		initNextRound();
+		this.setWaitingRound(false);
+	}
 });
