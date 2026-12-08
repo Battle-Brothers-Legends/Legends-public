@@ -951,6 +951,7 @@
 - `Evasion` can no longer be used with a total armor weight above 30, as its description says
 - possessed undead with an injury that lowers Action Points (like a dislocated shoulder) now get 12 minus the penalty instead of being stuck at their injured amount
 - `Lunge` no longer breaks the character (invisible, no more animations) when its target dies before the lunge arrives
+- fixed a crash when a hostile party was revealed close to the player with `Pause On Enemy Sighted` on, the pause now waits for the main thread
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

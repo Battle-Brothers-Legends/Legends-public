@@ -338,7 +338,7 @@
 	o.onDiscovered = function () {
 		this.world_entity.onDiscovered();
 		if(::Legends.Mod.ModSettings.getSetting("PauseOnEnemySighted").getValue() && !::World.State.isPaused() && this.isAttackable() && this.getFaction() != 0 && !this.isAlliedWithPlayer() && this.getTile().getDistanceTo(::World.State.getPlayer().getTile()) <= 12) {
-			::World.State.setPause(true);
+			::World.State.m.IsPauseOnEnemySightedRequested = true;
 		}
 	}
 
