@@ -291,24 +291,6 @@ if (!("Perks" in ::Const))
 	]
 };
 
-::Const.Perks.StaffClassTree <- {
-	ID = "StaffClassTree",
-	Name = "Staff Defense",
-	Icon = "ui/perks/legend_deflection.png",
-	Descriptions = [
-		"staves"
-	],
-	Tree = [
-		[],
-		[],
-		[::Legends.Perk.LegendDeflection],
-		[],
-		[],
-		[],
-		[]
-	]
-};
-
 ::Const.Perks.InventorClassTree <- {
 	ID = "InventorClassTree",
 	Name = "Inventor",
@@ -538,7 +520,6 @@ if (!("Perks" in ::Const))
 		// ::Const.Perks.ShovelClassTree,
 		// ::Const.Perks.SlingClassTree,
 		// ::Const.Perks.SpearfisherClassTree,
-		// ::Const.Perks.StaffClassTree,
 		// ::Const.Perks.RaiderClassTree,
 	],
 	function getRandom(_exclude)
