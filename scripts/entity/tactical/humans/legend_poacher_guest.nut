@@ -19,8 +19,8 @@ this.legend_poacher_guest <- this.inherit("scripts/entity/tactical/player", {
 		this.m.Beards = ::Const.Beards.All;
 		this.m.AIAgent = ::new("scripts/ai/tactical/player_agent");
 		this.m.AIAgent.setActor(this);
-		if (this.randomizeEnemyGender() == 1) {
-			this.setGender(1);
+		this.setGender(this.m.Gender, false);
+		if(this.m.Gender == 1) {
 			this.m.Faces = ::Const.Faces.WildFemale;
 		}
 	}

@@ -23,7 +23,7 @@ this.legend_hunting_white_direwolf_contract <- this.inherit("scripts/contracts/c
 	{
 		this.contract.create();
 		this.m.Type = "contract.legend_hunting_white_direwolf";
-		this.m.Name = "Hunting the white wolf (Legendary)";
+		this.m.Name = "Hunting the White Wolf (Legendary)";
 		this.m.TimeOut = ::Time.getVirtualTimeF() + ::World.getTime().SecondsPerDay * 7.0;
 		this.m.DifficultyMult = ::Math.rand(145, 175) * 0.01;
 		this.m.DescriptionTemplates = [

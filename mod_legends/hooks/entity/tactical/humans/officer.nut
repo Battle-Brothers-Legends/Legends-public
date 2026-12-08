@@ -10,9 +10,7 @@
 			[1.0, "scripts/items/misc/legend_masterwork_tools"]
 		]);
 
-		if (this.randomizeEnemyGender() == 1) {
-			this.setGender(1);
-		}
+		this.setGender(this.m.Gender, false);
 	}
 
 	local onInit = o.onInit;

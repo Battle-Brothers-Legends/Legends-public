@@ -114,7 +114,6 @@ this.legend_randomized_unit_noble_abstract <- this.inherit("scripts/entity/tacti
 
     function setFemale()
     {
-        this.setGender(1);
         this.m.Faces = ::Const.Faces.AllFemale;
 		this.m.Hairs = ::Const.Hair.BarberFemale;
 		this.m.HairColors = ::Const.HairColors.All;
@@ -123,7 +122,6 @@ this.legend_randomized_unit_noble_abstract <- this.inherit("scripts/entity/tacti
 
     function setMale()
     {
-		this.setGender(0);
         this.m.Faces = ::Const.Faces.AllMale;
 		this.m.Hairs = ::Const.Hair.CommonMale;
 		this.m.HairColors = ::Const.HairColors.All;

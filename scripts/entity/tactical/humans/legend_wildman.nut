@@ -1,7 +1,7 @@
 this.legend_wildman <- this.inherit("scripts/entity/tactical/human", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		this.m.Type = ::Const.EntityType.Wildman;
 		this.m.BloodType = ::Const.BloodType.Red;
 		this.m.XP = ::Const.Tactical.Actor.Wildman.XP;
@@ -13,14 +13,13 @@ this.legend_wildman <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Beards = ::Const.Beards.All;
 		this.m.AIAgent = ::new("scripts/ai/tactical/agents/bandit_melee_agent");
 		this.m.AIAgent.setActor(this);
-		if (this.randomizeEnemyGender() == 1) {
-			this.setGender(1);
+		this.setGender(this.m.Gender, false);
+		if (this.m.Gender == 1) {
 			this.m.Faces = ::Const.Faces.WildFemale;
 		}
 	}
 
-	function onInit()
-	{
+	function onInit() {
 		this.human.onInit();
 		local b = this.m.BaseProperties;
 		b.setValues(::Const.Tactical.Actor.Wildman);
@@ -61,8 +60,7 @@ this.legend_wildman <- this.inherit("scripts/entity/tactical/human", {
 		::Legends.Perks.grant(this, ::Legends.Perk.SteelBrow);
 		::Legends.Perks.grant(this, ::Legends.Perk.HoldOut);
 		::Legends.Perks.grant(this, ::Legends.Perk.KillingFrenzy);
-		if(::Legends.isLegendaryDifficulty())
-		{
+		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendUnburdened);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendMuscularity);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendMasteryUnarmed);
@@ -72,8 +70,7 @@ this.legend_wildman <- this.inherit("scripts/entity/tactical/human", {
 
 	}
 
-	function assignRandomEquipment()
-	{
+	function assignRandomEquipment() {
 		this.getItems().equip(::Legends.Items.pickItem([
 			[1, "weapons/hatchet"],
 			[1, "weapons/wooden_stick"],

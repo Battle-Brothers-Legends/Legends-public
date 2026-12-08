@@ -9,6 +9,7 @@
 			[0.3, "scripts/items/misc/legend_masterwork_metal"],
 			[0.2, "scripts/items/misc/legend_masterwork_tools"]
 		]);
+		this.setGender(this.m.Gender, false);
 	}
 
 	o.onInit = function() {
