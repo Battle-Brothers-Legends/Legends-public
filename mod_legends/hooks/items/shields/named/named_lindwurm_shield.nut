@@ -17,19 +17,8 @@
 		this.m.Block = 13;
 		this.m.RegularDamage = 10;
 		this.m.RegularDamageMax = 25;
-		this.randomizeValues();
-	}
-
-	o.resetStats <- function () {
-		this.m.MeleeDefense = 25;
-		this.m.RangedDefense = 25;
-		this.m.StaminaModifier = -14;
-		this.m.Condition = 64;
-		this.m.ConditionMax = 64;
-		this.m.Block = 13;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 25;
 		this.m.Value = 2100;
+		this.randomizeValues();
 	}
 
 	o.getTooltip <- function () {

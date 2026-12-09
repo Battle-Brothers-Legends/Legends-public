@@ -26,18 +26,6 @@ this.legend_craftable_greenwood_schrat_shield <- this.inherit("scripts/items/shi
 		this.randomizeValues();
 	}
 
-	function resetStats() {
-		this.m.MeleeDefense = 30;
-		this.m.RangedDefense = 25;
-		this.m.StaminaModifier = -10;
-		this.m.Condition = 72;
-		this.m.ConditionMax = 72;
-		this.m.Block = 13;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 25;
-		this.m.FatigueOnSkillUse = 0;
-	}
-
 	function updateVariant()
 	{
 		this.m.Sprite = "shield_heartwood";
