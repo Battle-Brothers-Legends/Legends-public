@@ -75,6 +75,7 @@ this.legend_kick_skill <- this.inherit("scripts/skills/skill", {
 		}
 
 		local success = this.attackEntity(_user, target);
+		this.m.SkillsUsed = 0;
 
 		if (::Legends.S.isEntityNullOrDead(_user, target)) {
 			return success;
@@ -83,8 +84,6 @@ this.legend_kick_skill <- this.inherit("scripts/skills/skill", {
 		if (!success) {
 			return success;
 		}
-
-		this.m.SkillsUsed = 0;
 
 		this.applyFatigueDamage(target, this.m.FatigueDamage);
 
