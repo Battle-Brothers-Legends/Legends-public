@@ -958,6 +958,7 @@
 - the named rusty warblade keeps both of its named rolls, damage, durability, weight and armor penetration rolls were reset after being rolled
 - fixed the hire screen not opening when a recruit in town was missing its hidden attribute range data
 - fixed undead brothers with Rotting Flesh losing 5-20 hitpoints every day even when the company had medicine. They now use 2 medicine per day (1 while a Preserver is in the company) and only deteriorate when there is not enough
+- fixed the Large Quiver of Bolts, Large Powder Bag and Heater Shield recipes not needing their profession (Leatherworking for the first two, Woodworking for the shield) like the other quivers and shields do
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
