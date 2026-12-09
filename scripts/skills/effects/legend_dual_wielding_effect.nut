@@ -190,9 +190,6 @@ this.legend_dual_wielding_effect <- this.inherit("scripts/skills/skill", {
 				::Legends.S.delayEvaluationForFollowUp(actor, skillToUse);
 				::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, function (_skill) {
 					if (!::Legends.S.isEntityNullOrDead(actor, _targetEntity) && _targetEntity.isPlacedOnMap()) {
-						if (actor.getTile().getDistanceTo(_targetEntity.getTile()) > skillToUse.getMaxRange()) {
-							return;
-						}
 						_skill.executeFollowUpAttack({
 							TargetTile = _targetEntity.getTile(),
 							Skill = skillToUse
@@ -210,6 +207,10 @@ this.legend_dual_wielding_effect <- this.inherit("scripts/skills/skill", {
 
 	function executeFollowUpAttack(_info) {
 		if (::Legends.S.isNull(_info.Skill)) {
+			return;
+		}
+
+		if (_info.Skill.getContainer().getActor().getTile().getDistanceTo(_info.TargetTile) > _info.Skill.getMaxRange()) {
 			return;
 		}
 
