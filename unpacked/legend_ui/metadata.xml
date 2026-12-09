@@ -39,6 +39,7 @@
 	<sprite id="legend_kick" ic="FF2B206C" img="skills\legend_kick.png" />
 	<sprite id="legend_leap" ic="FF1B293C" img="skills\legend_leap.png" />
 	<sprite id="legend_levitate_person" ic="FF1B293C" img="skills\legend_levitate_person.png" />
+	<sprite id="legend_line_them_up" ic="FF1B293C" img="skills\legend_line_them_up.png" />
 	<sprite id="legend_magic_missile" ic="FF23165B" img="skills\legend_magic_missile.png" />
 	<sprite id="legend_mark_target" ic="FF23165B" img="skills\legend_mark_target.png" />
 	<sprite id="legend_martial_march" ic="FF23165B" img="skills\legend_martial_march.png" />
