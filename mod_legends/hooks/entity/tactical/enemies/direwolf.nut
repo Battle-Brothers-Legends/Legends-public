@@ -6,7 +6,7 @@
 		for (local i = 0; i < rolls; i++) {
 			this.m.OnDeathLootTable.extend([
 				[35, "scripts/items/misc/werewolf_pelt_item"],
-				[15, "scripts/items/supplies/adrenaline_gland_item"],
+				[15, "scripts/items/misc/adrenaline_gland_item"],
 				[16, "scripts/items/supplies/strange_meat_item"]
 			]);
 		}
