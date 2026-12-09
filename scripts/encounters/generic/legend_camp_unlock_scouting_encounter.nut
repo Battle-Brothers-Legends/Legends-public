@@ -7,6 +7,7 @@ this.legend_camp_unlock_scouting_encounter <- this.inherit("scripts/encounters/e
 		this.m.Name = ::Const.Strings.randomCityEncounterName();
 		this.m.Icon = "ui/encounters/encounter_03.png";
 		this.m.Cooldown = 999999.0 * ::World.getTime().SecondsPerDay;
+		this.m.SpawnChance = 100;
 	}
 
 	function createScreens() {
