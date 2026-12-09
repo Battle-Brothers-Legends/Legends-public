@@ -124,7 +124,7 @@ this.legend_warhoundowner_event <- this.inherit("scripts/events/event", {
 					Text = "May we meet again.",
 					function getResult(_event) {
 						::World.Assets.addMoralReputation(4);
-						return 0
+						return 0;
 					}
 				}
 			],
@@ -335,7 +335,7 @@ this.legend_warhoundowner_event <- this.inherit("scripts/events/event", {
 		}
 		this.m.Houndhandler = candidates_warhound_owner[::Math.rand(0, candidates_warhound_owner.len() - 1)];
 
-		local candidates_merchant = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Backgrounds.has(_bro, ::Legends.Background.Peddler)));
+		local candidates_merchant = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Backgrounds.has(_bro, ::Legends.Background.Peddler)));
 		if (candidates_merchant.len() != 0) {
 			this.m.Merchant = candidates_merchant[::Math.rand(0, candidates_merchant.len() - 1)];
 		}
