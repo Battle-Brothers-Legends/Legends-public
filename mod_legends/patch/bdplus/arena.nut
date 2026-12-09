@@ -157,6 +157,38 @@
 	o.giveRewards = function (_list, _reputationOverride = null) {
 		this.creditArenaFight(true);
 		giveRewards(_list, _reputationOverride);
+
+		if (this.isTournamentFinal()) {
+			this.giveTournamentPrize(_list);
+		}
+	}
+
+	o.isTournamentFinal <- function () {
+		local arena = ::World.Arena.getCurrentArena();
+		return arena != null && arena.isActiveTournament() && arena.getCompositions().len() <= 1;
+	}
+
+	o.giveTournamentPrize <- function (_list) {
+		local item;
+		switch (::Math.rand(1, 3)) {
+			case 1:
+				item = ::new("scripts/items/" + ::Legends.Array.rand(::Const.Items.NamedWeapons));
+				break;
+			case 2:
+				item = ::Legends.Items.pickHelmet(::Legends.Items.convNameToList(::Const.Items.NamedHelmets));
+				break;
+			default:
+				item = ::Legends.Items.pickArmor(::Legends.Items.convNameToList(::Const.Items.NamedArmors));
+		}
+
+		::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
+		::World.Assets.getStash().makeEmptySlots(1);
+		::World.Assets.getStash().add(item);
+		_list.push({
+			id = 10,
+			icon = "ui/items/" + item.getIcon(),
+			text = "As champion of the tournament you gain " + ::Const.Strings.getArticle(item.getName()) + item.getName()
+		});
 	}
 
 	local postFightCleanup = o.postFightCleanup;
@@ -274,6 +306,18 @@ local grantWins = ::Legends.Arena.grantWins;
 	// and it has to go again once that settlement is gone, BD+ expects every arena to have one when it updates and saves
 	o.removeLostArenas <- function () {
 		this.m.Arenas = this.m.Arenas.filter(@(_, _arena) _arena.getCityState() != null && !_arena.getCityState().isNull() && _arena.getCityState().isAlive());
+	}
+
+	// BD+ leaves the tournament situation up once the tournament is over, so it would start again the next day
+	local cleanup = o.cleanup;
+	o.cleanup = function () {
+		local arena = this.m.CurrentArena;
+		local wasTournament = arena.isActiveTournament();
+		cleanup();
+
+		if (wasTournament && !arena.isActiveTournament()) {
+			arena.getCityState().removeSituationByID("situation.arena_tournament");
+		}
 	}
 
 	local update = o.update;
