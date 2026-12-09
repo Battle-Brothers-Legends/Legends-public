@@ -36,9 +36,7 @@
 
 			local weapon = weapons[::Math.rand(0, weapons.len() - 1)];
 			this.m.Items.equip(this.new("scripts/items/" + weapon));
-			if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand)
-				&& ::Math.rand(1, 100) <= 50)
-			{
+			if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand) && ::Math.rand(1, 100) <= 50) {
 				this.m.Items.equip(this.new("scripts/items/" + weapon));
 				::Legends.Perks.grant(this, ::Legends.Perk.LegendAmbidextrous);
 				this.m.Items.updateDualWield();
@@ -48,7 +46,7 @@
 		this.m.Items.equip(::Legends.Items.pickArmor([
 			[1, ::Legends.Armor.Southern.assassin_robe],
 			[1, ::Legends.Armor.Southern.blade_dancer_armor_00]
-            // [1, ::Legends.Armor.Standard.leather_scale_armor]
+			// [1, ::Legends.Armor.Standard.leather_scale_armor]
 		]));
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head)) {
 			local helm = ::Legends.Items.pickHelmet([
@@ -74,9 +72,7 @@
 		if (::Math.rand(1, 100) <= 75) {
 			local weapon = weapons[::Math.rand(0, weapons.len() - 1)];
 			this.m.Items.equip(this.new("scripts/items/" + weapon));
-			if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand)
-				&& ::Math.rand(1, 100) <= 50)
-			{
+			if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand) && ::Math.rand(1, 100) <= 50) {
 				this.m.Items.equip(this.new("scripts/items/" + weapon));
 				::Legends.Perks.grant(this, ::Legends.Perk.LegendAmbidextrous);
 				this.m.Items.updateDualWield();

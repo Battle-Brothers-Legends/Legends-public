@@ -35,11 +35,8 @@
 			this.m.BaseProperties.IsImmuneToStun = true;
 			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
-			::Legends.Actives.grant(this, ::Legends.Active.LegendMagicMissile);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 			b.Initiative += 50;
-			b.RangedSkill += 75;
-			b.Stamina += 70;
 		}
 	}
 

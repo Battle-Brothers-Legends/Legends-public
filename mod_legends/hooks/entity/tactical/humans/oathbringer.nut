@@ -1,6 +1,6 @@
 ::mods_hookExactClass("entity/tactical/humans/oathbringer", function (o) {
 	local create = o.create;
-	o.create = function(){
+	o.create = function () {
 		create();
 		this.setGender(this.m.Gender, false);
 	}

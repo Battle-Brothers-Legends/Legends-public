@@ -1,7 +1,7 @@
 this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		this.m.Type = ::Const.EntityType.LegendBear;
 		this.m.BloodType = ::Const.BloodType.Red;
 		this.m.XP = ::Const.Tactical.Actor.LegendBear.XP;
@@ -22,12 +22,11 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/legend_bear_agent");
 		this.m.AIAgent.setActor(this);
 
-
 		this.m.OnDeathLootTable.extend([
 			[66, "scripts/items/supplies/strange_meat_item"]
 		]);
 		local rolls = ::Legends.Items.extraLootChance(1);
-		for(local i = 0; i < rolls; i++) {
+		for (local i = 0; i < rolls; i++) {
 			this.m.OnDeathLootTable.extend([
 				[40, "scripts/items/trade/furs_item"],
 				[40, "scripts/items/trade/furs_item"],
@@ -36,19 +35,17 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		}
 	}
 
-	function playSound( _type, _volume, _pitch = 1.0 )
-	{
-		if (_type == ::Const.Sound.ActorEvent.Move && ::Math.rand(1, 100) <= 50)
+	function playSound(_type, _volume, _pitch = 1.0) {
+		if (_type == ::Const.Sound.ActorEvent.Move && ::Math.rand(1, 100) <= 50) {
 			return;
+		}
 		this.actor.playSound(_type, _volume, _pitch);
 	}
 
-	function onDeath( _killer, _skill, _tile, _fatalityType )
-	{
+	function onDeath(_killer, _skill, _tile, _fatalityType) {
 		local flip = ::Math.rand(1, 100) < 50;
 
-		if (_tile != null)
-		{
+		if (_tile != null) {
 			this.m.IsCorpseFlipped = flip;
 			this.spawnBloodPool(_tile, 1);
 			local decal;
@@ -61,17 +58,14 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 			decal.Scale = 0.9;
 			decal.setBrightness(0.9);
 
-			if (appearance.CorpseArmor != "")
-			{
+			if (appearance.CorpseArmor != "") {
 				decal = _tile.spawnDetail(appearance.CorpseArmor, ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = 0.9;
 				decal.setBrightness(0.9);
 			}
 
-			if (_fatalityType != ::Const.FatalityType.Decapitated)
-			{
-				if (!appearance.HideCorpseHead)
-				{
+			if (_fatalityType != ::Const.FatalityType.Decapitated) {
+				if (!appearance.HideCorpseHead) {
 					decal = _tile.spawnDetail(sprite_head.getBrush().Name + "_dead", ::Const.Tactical.DetailFlag.Corpse, flip);
 					decal.Color = sprite_head.Color;
 					decal.Saturation = sprite_head.Saturation;
@@ -79,32 +73,26 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 					decal.setBrightness(0.9);
 				}
 
-				if (appearance.HelmetCorpse.len() != 0)
-				{
+				if (appearance.HelmetCorpse.len() != 0) {
 					decal = _tile.spawnDetail(appearance.HelmetCorpse, ::Const.Tactical.DetailFlag.Corpse, flip);
 					decal.Scale = 0.9;
 					decal.setBrightness(0.9);
 				}
-			}
-			else if (_fatalityType == ::Const.FatalityType.Decapitated)
-			{
+			} else if (_fatalityType == ::Const.FatalityType.Decapitated) {
 				local layers = [];
 
-				if (!appearance.HideCorpseHead)
-				{
+				if (!appearance.HideCorpseHead) {
 					layers.push(sprite_head.getBrush().Name + "_dead");
 				}
 
-				if (appearance.HelmetCorpse.len() != 0)
-				{
+				if (appearance.HelmetCorpse.len() != 0) {
 					layers.push(appearance.HelmetCorpse);
 				}
 
 				local decap = ::Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(-75, 50), 90.0, sprite_head.getBrush().Name + "_dead_bloodpool");
 				local idx = 0;
 
-				if (!appearance.HideCorpseHead)
-				{
+				if (!appearance.HideCorpseHead) {
 					decap[idx].Color = sprite_head.Color;
 					decap[idx].Saturation = sprite_head.Saturation;
 					decap[idx].Scale = 0.9;
@@ -112,26 +100,20 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 					idx = ++idx;
 				}
 
-				if (appearance.HelmetCorpse.len() != 0)
-				{
+				if (appearance.HelmetCorpse.len() != 0) {
 					decap[idx].Scale = 0.9;
 					decap[idx].setBrightness(0.9);
 					idx = ++idx;
 				}
 			}
 
-			if (_fatalityType == ::Const.FatalityType.Disemboweled)
-			{
+			if (_fatalityType == ::Const.FatalityType.Disemboweled) {
 				decal = _tile.spawnDetail("bust_unhold_guts", ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = 0.9;
-			}
-			else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Arrow)
-			{
+			} else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Arrow) {
 				decal = _tile.spawnDetail(sprite_body.getBrush().Name + "_dead_arrows", ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = 0.9;
-			}
-			else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Javelin)
-			{
+			} else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Javelin) {
 				decal = _tile.spawnDetail(sprite_body.getBrush().Name + "_dead_javelin", ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = 0.9;
 			}
@@ -154,8 +136,7 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
 
-	function generateCorpse( _tile, _fatalityType, _killer )
-	{
+	function generateCorpse(_tile, _fatalityType, _killer) {
 		local corpse = clone ::Const.Corpse;
 		corpse.CorpseName = "A Bear";
 		corpse.Tile = _tile;
@@ -166,8 +147,7 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		return corpse;
 	}
 
-	function onFactionChanged()
-	{
+	function onFactionChanged() {
 		this.actor.onFactionChanged();
 		local flip = this.isAlliedWithPlayer();
 		this.getSprite("body").setHorizontalFlipping(flip);
@@ -177,8 +157,7 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		this.getSprite("helmet").setHorizontalFlipping(flip);
 	}
 
-	function onInit()
-	{
+	function onInit() {
 		this.actor.onInit();
 		local b = this.m.BaseProperties;
 		b.setValues(::Const.Tactical.Actor.LegendBear);
@@ -186,13 +165,11 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		b.IsImmuneToStun = true;
 		b.IsImmuneToKnockBackAndGrab = true;
 
-		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Beasts.LegendsBearDamageIncreaseDay)
-		{
+		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Beasts.LegendsBearDamageIncreaseDay) {
 			b.DamageTotalMult += 0.1;
 		}
 
-		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Beasts.LegendsBearDamageIncreaseDay2)
-		{
+		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Beasts.LegendsBearDamageIncreaseDay2) {
 			b.DamageTotalMult += 0.2;
 		}
 
@@ -231,22 +208,18 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBearClaws);
 		::Legends.Actives.grant(this, ::Legends.Active.UnstoppableCharge);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendBattleheart);
-		if(::Legends.isLegendaryDifficulty())
-		{
+		if (::Legends.isLegendaryDifficulty()) {
 			b.Armor[::Const.BodyPart.Head] += 50;
-			b.ArmorMax[::Const.BodyPart.Head] += 50;		
+			b.ArmorMax[::Const.BodyPart.Head] += 50;
 			b.Armor[::Const.BodyPart.Body] += 120;
 			b.ArmorMax[::Const.BodyPart.Body] += 120;
-			b.Hitpoints *= 2;			
+			b.Hitpoints *= 2;
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendLastStand);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 		this.m.CurrentProperties = clone b;
 	}
 
-	function assignRandomEquipment()
-	{
-	}
+	function assignRandomEquipment() {}
 
 });
-

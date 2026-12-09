@@ -1,8 +1,6 @@
-::mods_hookExactClass("entity/tactical/humans/officer", function(o)
-{
+::mods_hookExactClass("entity/tactical/humans/officer", function (o) {
 	local create = o.create;
-	o.create = function ()
-	{
+	o.create = function () {
 		create();
 		this.m.OnDeathLootTable.extend([
 			[2.5, "scripts/items/misc/legend_masterwork_fabric"],
@@ -14,27 +12,20 @@
 	}
 
 	local onInit = o.onInit;
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		onInit();
 		::Legends.Perks.grant(this, ::Legends.Perk.Rotation);
 		::Legends.Perks.grant(this, ::Legends.Perk.Recover);
 	}
 
-	o.assignRandomEquipment = function ()
-	{
-		local r;
-		local banner = 3;
-
-		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Mainhand))
-		{
+	o.assignRandomEquipment = function () {
+		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Mainhand)) {
 			local weapons = [
 				"weapons/shamshir",
 				"weapons/oriental/heavy_southern_mace"
 			];
 
-			if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Offhand))
-			{
+			if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Offhand)) {
 				weapons.extend([
 					"weapons/oriental/two_handed_scimitar"
 				]);
@@ -43,13 +34,11 @@
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
 		}
 
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null)
-		{
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null) {
 			this.m.Items.equip(this.new("scripts/items/shields/oriental/metal_round_shield"));
 		}
 
-		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body))
-		{
+		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body)) {
 			this.m.Items.equip(::Legends.Items.pickArmor([
 				[1, ::Legends.Armor.Southern.padded_mail_and_lamellar_hauberk],
 				[1, ::Legends.Armor.Southern.southern_long_mail_with_padding],
@@ -57,8 +46,7 @@
 			]));
 		}
 
-		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head))
-		{
+		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head)) {
 			local helmet = [
 				[1, ::Legends.Helmet.Southern.turban_helmet],
 				[1, ::Legends.Helmet.Southern.heavy_lamellar_helmet],
@@ -68,10 +56,8 @@
 		}
 	}
 
-	o.makeMiniboss = function ()
-	{
-		if (!this.actor.makeMiniboss())
-		{
+	o.makeMiniboss = function () {
+		if (!this.actor.makeMiniboss()) {
 			return false;
 		}
 
@@ -90,24 +76,17 @@
 		local armor = clone ::Const.Items.NamedSouthernArmors;
 		local helmets = clone ::Const.Items.NamedSouthernHelmets;
 
-		if (r == 1)
-		{
+		if (r == 1) {
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
-		}
-		else if (r == 2)
-		{
+		} else if (r == 2) {
 			this.m.Items.equip(this.new("scripts/items/" + shields[::Math.rand(0, shields.len() - 1)]));
-		}
-		else if (r == 3)
-		{
+		} else if (r == 3) {
 			this.m.Items.equip(::Legends.Items.pickArmor(
 				::Legends.Items.convNameToList(
 					armor
 				)
 			));
-		}
-		else
-		{
+		} else {
 			this.m.Items.equip(::Legends.Items.pickArmor(
 				::Legends.Items.convNameToList(
 					helmets

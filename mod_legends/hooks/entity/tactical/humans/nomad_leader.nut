@@ -1,13 +1,12 @@
-::mods_hookExactClass("entity/tactical/humans/nomad_leader", function(o) {
+::mods_hookExactClass("entity/tactical/humans/nomad_leader", function (o) {
 	local create = o.create;
-	o.create = function(){
+	o.create = function () {
 		create();
 		this.setGender(this.m.Gender, false);
 	}
 
 	local create = o.create;
-	o.create = function ()
-	{
+	o.create = function () {
 		create();
 		this.m.OnDeathLootTable.extend([
 			[1.5, "scripts/items/misc/legend_masterwork_fabric"],
@@ -17,26 +16,22 @@
 	}
 
 	local onInit = o.onInit;
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		onInit();
 		::Legends.Perks.grant(this, ::Legends.Perk.Dodge);
 		::Legends.Perks.grant(this, ::Legends.Perk.Rotation);
 		::Legends.Perks.grant(this, ::Legends.Perk.Recover);
 	}
 
-	o.assignRandomEquipment = function ()
-	{
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null)
-		{
+	o.assignRandomEquipment = function () {
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null) {
 			local weapons = [
 				"weapons/shamshir",
 				"weapons/oriental/heavy_southern_mace",
 				"weapons/fighting_spear"
 			];
 
-			if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null)
-			{
+			if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null) {
 				weapons.extend([
 					"weapons/oriental/two_handed_scimitar"
 				]);
@@ -45,8 +40,7 @@
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
 		}
 
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null && ::Math.rand(1, 100) <= 66)
-		{
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null && ::Math.rand(1, 100) <= 66) {
 			local shields = [
 				"shields/oriental/metal_round_shield"
 			];
@@ -62,8 +56,7 @@
 			this.m.Items.addToBag(this.new("scripts/items/" + secondaryWeapons[::Math.rand(0, secondaryWeapons.len() - 1)]));
 		}
 
-		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body) && this.m.Items.hasEmptySlot(::Const.ItemSlot.Head))
-		{
+		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body) && this.m.Items.hasEmptySlot(::Const.ItemSlot.Head)) {
 			local armor = [
 				[1, ::Legends.Armor.Southern.plated_nomad_mail],
 				[1, ::Legends.Armor.Southern.southern_long_mail_with_padding],
@@ -79,15 +72,13 @@
 				[1, ::Legends.Outfit.white_nomad_leader_outfit_00]
 			];
 
-			foreach( item in ::Legends.Items.pickOutfit(outfits, armor, helmet) )
-			{
+			foreach (item in ::Legends.Items.pickOutfit(outfits, armor, helmet)) {
 				this.m.Items.equip(item);
 			}
 			return;
 		}
 
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Body) == null)
-		{
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Body) == null) {
 			this.m.Items.equip(::Legends.Items.pickArmor([
 				[3, ::Legends.Armor.Southern.plated_nomad_mail],
 				[2, ::Legends.Armor.Southern.southern_long_mail_with_padding],
@@ -96,8 +87,7 @@
 			]));
 		}
 
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Head) == null)
-		{
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Head) == null) {
 			local helmet = [
 				[4, ::Legends.Helmet.Southern.southern_helmet_with_coif],
 				[1, ::Legends.Helmet.Standard.theamson_nomad_leader_helmet_facemask],
@@ -112,10 +102,8 @@
 		}
 	}
 
-	o.makeMiniboss = function()
-	{
-		if (!this.actor.makeMiniboss())
-		{
+	o.makeMiniboss = function () {
+		if (!this.actor.makeMiniboss()) {
 			return false;
 		}
 
@@ -125,24 +113,17 @@
 		local armor = clone ::Const.Items.NamedSouthernArmors;
 		local helmets = clone ::Const.Items.NamedSouthernHelmets;
 
-		if (r == 1)
-		{
+		if (r == 1) {
 			this.m.Items.equip(this.new("scripts/items/" + ::Const.Items.NamedSouthernMeleeWeapons[::Math.rand(0, ::Const.Items.NamedSouthernMeleeWeapons.len() - 1)]));
-		}
-		else if (r == 2)
-		{
+		} else if (r == 2) {
 			this.m.Items.equip(this.new("scripts/items/" + ::Const.Items.NamedSouthernShields[::Math.rand(0, ::Const.Items.NamedSouthernShields.len() - 1)]));
-		}
-		else if (r == 3)
-		{
+		} else if (r == 3) {
 			this.m.Items.equip(::Legends.Items.pickArmor(
 				::Legends.Items.convNameToList(
 					armor
 				)
-				));
-		}
-		else
-		{
+			));
+		} else {
 			this.m.Items.equip(::Legends.Items.pickHelmet(
 				::Legends.Items.convNameToList(
 					helmets
