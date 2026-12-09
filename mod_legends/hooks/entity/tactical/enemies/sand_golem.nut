@@ -7,7 +7,9 @@
 			[5, "scripts/items/trade/uncut_gems_item"]
 		]);
 		local rolls = ::Legends.Items.extraLootChance(::Math.rand(0, 1));
-		for (local i = 0; i < rolls; i++) this.m.OnDeathLootTable.push([100, "scripts/items/misc/sulfurous_rocks_item"]);
+		for (local i = 0; i < rolls; i++) {
+			this.m.OnDeathLootTable.push([100, "scripts/items/misc/sulfurous_rocks_item"]);
+		};
 	}
 
 	local onInit = o.onInit;
@@ -18,5 +20,9 @@
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 			::Legends.Traits.grant(this, ::Legends.Trait.Determined);
 		}
+	}
+
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 });
