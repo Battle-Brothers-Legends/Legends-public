@@ -8,6 +8,15 @@ if (!("Items" in ::Legends)) {
 
 ::Legends.Items.extraLootChance <- @(_baseLootAmount = 0)(_baseLootAmount + (!::Tactical.State.isScenarioMode() && ::Math.rand(1, 100) <= (::World.Assets.getExtraLootChance() + ::World.Assets.m.ProfessionEffect.LegendSkinning) ? 1 : 0));
 
+::Legends.Items.getDroppableRunes <- function (_droppableRunes = []) {
+	local selected = ::Legends.Array.rand(_droppableRunes);
+	local rune = ::new(::Legends.Runes.get(selected).Script);
+	rune.setRuneVariant(selected);
+	rune.setRuneBonus(true);
+	rune.updateRuneSigilToken();
+	return rune;
+}
+
 local ItemImagePaths = [];
 local items_directory = "gfx/";
 foreach (_, directory in ::IO.enumerateFiles(items_directory + "ui/items/")) {

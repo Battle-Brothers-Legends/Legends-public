@@ -1,4 +1,17 @@
 ::mods_hookExactClass("entity/tactical/enemies/direwolf", function (o) {
+	local create = o.create;
+	o.create = function () {
+		create();
+		local rolls = ::Legends.Items.extraLootChance(1);
+		for (local i = 0; i < rolls; i++) {
+			this.m.OnDeathLootTable.extend([
+				[35, "scripts/items/misc/werewolf_pelt_item"],
+				[15, "scripts/items/supplies/adrenaline_gland_item"],
+				[16, "scripts/items/supplies/strange_meat_item"]
+			]);
+		}
+	}
+
 	local onInit = o.onInit;
 	o.onInit = function () {
 		onInit();
@@ -33,5 +46,9 @@
 		} else {
 			this.setDirty(true);
 		}
+	}
+
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 });

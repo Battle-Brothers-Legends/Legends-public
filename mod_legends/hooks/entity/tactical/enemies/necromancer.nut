@@ -1,29 +1,22 @@
-::mods_hookExactClass("entity/tactical/enemies/necromancer", function(o)
-{
+::mods_hookExactClass("entity/tactical/enemies/necromancer", function (o) {
 	local create = o.create;
-	o.create = function()
-	{
+	o.create = function () {
 		create();
 		this.setGender(this.m.Gender, false);
 	}
 
 	local onInit = o.onInit;
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		onInit();
-		if(::Legends.isLegendaryDifficulty())
-		{
+		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
 			::Legends.Perks.grant(this, ::Legends.Perk.Nimble);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for(local i = 0; i < rolls; i++)
-			this.m.OnDeathLootTable.push([0.5, "scripts/items/misc/legend_ancient_scroll_item"]);
+		this.m.OnDeathLootTable.push([0.5, "scripts/items/misc/legend_ancient_scroll_item"]);
 	}
 
-	o.assignRandomEquipment = function ()
-	{
+	o.assignRandomEquipment = function () {
 		local weapons = [
 			"dagger",
 			"knife",
@@ -46,19 +39,19 @@
 	}
 
 	o.setGender <- function (_gender = -1, _reroll = true) {
-		if (_gender == -1) _gender = this.randomizeEnemyGender();
+		if (_gender == -1) {
+			_gender = this.randomizeEnemyGender();
+		}
 
 		this.m.Gender = _gender;
-		if(this.m.Gender == 1)
-		{
+		if (this.m.Gender == 1) {
 			this.m.Faces = ::Const.Faces.NecromancerFemale;
 			this.m.Beards = null;
 			this.m.Bodies = ::Const.Bodies.NorthernFemale;
 			this.m.BeardChance = 0;
 			this.m.Hairs = ::Const.Hair.AllFemale;
 
-			if (_reroll)
-			{
+			if (_reroll) {
 				this.m.VoiceSet = ::Math.rand(0, ::Const.WomanSounds.len() - 1);
 				this.m.Body = ::Math.rand(0, this.m.Bodies.len() - 1);
 			}
@@ -72,10 +65,8 @@
 		}
 	}
 
-	o.makeMiniboss = function ()
-	{
-		if (!this.actor.makeMiniboss())
-		{
+	o.makeMiniboss = function () {
+		if (!this.actor.makeMiniboss()) {
 			return false;
 		}
 
@@ -99,9 +90,7 @@
 		this.m.BaseProperties.ActionPoints = 9;
 		this.m.Skills.update();
 
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for(local i = 0; i < rolls; i++)
-			this.m.OnDeathLootTable.push([3, "scripts/items/misc/legend_ancient_scroll_item"]);
+		this.m.OnDeathLootTable.push([3, "scripts/items/misc/legend_ancient_scroll_item"]);
 		return true;
 	}
 });

@@ -11,15 +11,27 @@
 		this.m.Flags.add("alp");
 		local rolls = ::Legends.Items.extraLootChance(1);
 		for (local i = 0; i < rolls; i++) {
-			this.m.OnDeathLootTable.push([1, function () {
-				local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-				local rune = ::new(::Legends.Runes.get(selected).Script);
-				rune.setRuneVariant(selected);
-				rune.setRuneBonus(true);
-				rune.updateRuneSigilToken();
-				return rune;
-			}.bindenv(this)
+			this.m.OnDeathLootTable.extend([
+				[40, "scripts/items/misc/parched_skin_item"],
+				[40, "scripts/items/misc/glowing_resin_item"],
+				[20, "scripts/items/misc/petrified_scream_item"]
 			]);
+		}
+		local self = this;
+		this.m.OnDeathLootTable.push([1, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)]);
+	}
+
+	local onInit = o.onInit;
+	o.onInit = function () {
+		onInit();
+		if (::Legends.isLegendaryDifficulty()) {
+			::Legends.Perks.grant(this, ::Legends.Perk.LegendPushTheAdvantage);
+			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
+			::Legends.Perks.grant(this, ::Legends.Perk.Dodge);
+			::Legends.Perks.grant(this, ::Legends.Perk.Overwhelm);
+			::Legends.Perks.grant(this, ::Legends.Perk.LegendReturnFavor);
+			::Legends.Perks.grant(this, ::Legends.Perk.FortifiedMind);
+			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 	}
 
@@ -118,17 +130,7 @@
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
 
-	local onInit = o.onInit;
-	o.onInit = function () {
-		onInit();
-		if (::Legends.isLegendaryDifficulty()) {
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendPushTheAdvantage);
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
-			::Legends.Perks.grant(this, ::Legends.Perk.Dodge);
-			::Legends.Perks.grant(this, ::Legends.Perk.Overwhelm);
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendReturnFavor);
-			::Legends.Perks.grant(this, ::Legends.Perk.FortifiedMind);
-			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
-		}
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 });

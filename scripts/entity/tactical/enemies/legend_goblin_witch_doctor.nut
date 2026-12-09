@@ -1,5 +1,6 @@
 this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin", {
 	m = {},
+
 	function create() {
 		this.m.Type = ::Const.EntityType.LegendGoblinWitchDoctor;
 		this.m.XP = ::Const.Tactical.Actor.LegendGoblinWitchDoctor.XP;
@@ -7,9 +8,7 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 		this.m.SoundPitch = ::Math.rand(90, 100) * 0.01;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/goblin_shaman_agent");
 		this.m.AIAgent.setActor(this);
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for(local i = 0; i < rolls; i++)
-			this.m.OnDeathLootTable.push([5, "scripts/items/misc/legend_ancient_scroll_item"]);
+		this.m.OnDeathLootTable.push([5, "scripts/items/misc/legend_ancient_scroll_item"]);
 	}
 
 	function onInit() {
@@ -31,13 +30,13 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 		::Legends.Actives.grant(this, ::Legends.Active.Insects);
 		::Legends.Actives.grant(this, ::Legends.Active.Root);
 		::Legends.Actives.grant(this, ::Legends.Active.GrantNightVision);
-		if(::Legends.isLegendaryDifficulty()) {
+		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 	}
 
-	function onDeath( _killer, _skill, _tile, _fatalityType ) {
+	function onDeath(_killer, _skill, _tile, _fatalityType) {
 		if (!::Tactical.State.isScenarioMode() && _killer != null && _killer.isPlayerControlled()) {
 			this.updateAchievement("Wildgrowth", 1, 1);
 		}
@@ -46,7 +45,6 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 	}
 
 	function assignRandomEquipment() {
-		local r;
 		this.m.Items.equip(this.new("scripts/items/weapons/greenskins/goblin_staff"));
 		local item = ::Legends.Items.pickArmor([
 			[1, ::Legends.Armor.Greenskin.goblin_shaman_armor]
@@ -59,8 +57,7 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 	}
 
 	function makeMiniboss() {
-		if (!this.actor.makeMiniboss())
-		{
+		if (!this.actor.makeMiniboss()) {
 			return false;
 		}
 
@@ -73,4 +70,3 @@ this.legend_goblin_witch_doctor <- this.inherit("scripts/entity/tactical/goblin"
 	}
 
 });
-

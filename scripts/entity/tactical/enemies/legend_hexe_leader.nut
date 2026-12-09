@@ -27,16 +27,10 @@ this.legend_hexe_leader <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/hexe_agent");
 		this.m.AIAgent.setActor(this);
 
+		local self = this;
 		this.m.OnDeathLootTable.extend([
-			[20, function () {
-				local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-				local rune = ::new(::Legends.Runes.get(selected).Script);
-				rune.setRuneVariant(selected);
-				rune.setRuneBonus(true);
-				rune.updateRuneSigilToken();
-				return rune;
-			}.bindenv(this)
-			]
+			[20, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[3, "scripts/items/misc/legend_ancient_scroll_item"]
 		]);
 		local rolls = ::Legends.Items.extraLootChance(2);
 		for (local i = 0; i < rolls; i++) {
@@ -46,8 +40,6 @@ this.legend_hexe_leader <- this.inherit("scripts/entity/tactical/actor", {
 				[30, "scripts/items/misc/poisoned_apple_item"],
 			]);
 		}
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for (local i = 0; i < rolls; i++) this.m.OnDeathLootTable.push([3, "scripts/items/misc/legend_ancient_scroll_item"]);
 	}
 
 	function playIdleSound() {
@@ -233,7 +225,7 @@ this.legend_hexe_leader <- this.inherit("scripts/entity/tactical/actor", {
 		this.getItems().equip(this.new("scripts/items/weapons/greenskins/goblin_staff"));
 	}
 
-	function makeMiniboss () {
+	function makeMiniboss() {
 		if (!this.actor.makeMiniboss()) {
 			return false;
 		}

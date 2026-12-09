@@ -8,17 +8,21 @@
 	local create = o.create;
 	o.create = function () {
 		create();
-		this.m.OnDeathLootTable.push([1, function () {
-			local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-			local rune = ::new(::Legends.Runes.get(selected).Script);
-			rune.setRuneVariant(selected);
-			rune.setRuneBonus(true);
-			rune.updateRuneSigilToken();
-			return rune;
-		}.bindenv(this)
-		]);
 		local rolls = ::Legends.Items.extraLootChance(1);
-		for (local i = 0; i < rolls; i++) this.m.OnDeathLootTable.push([0.5, "scripts/items/misc/legend_ancient_scroll_item"]);
+		for (local i = 0; i < rolls; i++) {
+			this.m.OnDeathLootTable.extend([
+				[35, "scripts/items/misc/witch_hair_item"],
+				[35, "scripts/items/misc/mysterious_herbs_item"],
+				[30, "scripts/items/misc/poisoned_apple_item"]
+			]);
+		}
+		local self = this;
+		this.m.OnDeathLootTable.extend([
+			[1, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[0.5, "scripts/items/misc/legend_ancient_scroll_item"],
+			[30, "scripts/items/loot/jade_broche_item"],
+			[20, "scripts/items/supplies/black_marsh_stew_item"]
+		]);
 	}
 
 	local onInit = o.onInit;
@@ -37,6 +41,10 @@
 			b.RangedSkill += 75;
 			b.Stamina += 70;
 		}
+	}
+
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 
 	o.assignRandomEquipment = function () {
