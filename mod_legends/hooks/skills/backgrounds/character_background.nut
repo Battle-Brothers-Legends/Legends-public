@@ -1131,6 +1131,7 @@
 
 		::Const.LegendMod.extendVarsWithPronouns(vars, this.getContainer().getActor());
 
+		this.m.BackgroundDescription = this.buildTextFromTemplate(this.m.BackgroundDescription, vars);
 		this.m.Description = this.buildTextFromTemplate(this.m.RawDescription, vars);
 	}
 
