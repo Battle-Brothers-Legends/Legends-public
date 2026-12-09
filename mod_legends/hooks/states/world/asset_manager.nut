@@ -478,6 +478,8 @@
 
 			local roster = ::World.getPlayerRoster().getAll();
 			local mood = 0;
+			local preserverID = ::Legends.Backgrounds.getID(::Legends.Background.LegendPreserver);
+			local hasPreserver = roster.filter(@(_, _bro) _bro.getBackground() != null && _bro.getBackground().getID() == preserverID).len() > 0;
 			foreach (bro in roster) {
 				bro.getSkills().onNewDay();
 				bro.updateInjuryVisuals();
@@ -487,8 +489,11 @@
 				}
 
 				// for zombies
-				if (bro.getDailyMedicine() > 0) {
-					if (::Legends.Traits.has(bro, ::Legends.Trait.LegendRottingFlesh)) {
+				local dailyMedicine = bro.getDailyMedicine() * (hasPreserver ? 0.5 : 1.0);
+				if (dailyMedicine > 0) {
+					if (this.m.Medicine >= dailyMedicine) {
+						this.addMedicine(-dailyMedicine);
+					} else if (::Legends.Traits.has(bro, ::Legends.Trait.LegendRottingFlesh)) {
 						bro.addLightInjury();
 						bro.m.MoodChanges = [];
 						bro.improveMood(0.0, "A lack of medicine has caused me to deteriorate");
