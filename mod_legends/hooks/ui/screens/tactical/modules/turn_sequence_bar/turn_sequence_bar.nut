@@ -129,4 +129,34 @@
 		initNextRound();
 		this.setWaitingRound(false);
 	}
+
+	o.insertEntity = function (_entity) {
+		if (this.m.InShutdown == true) {
+			return false;
+		}
+
+		if ((!this.isRemovingEntity() || _entity.getIsActingImmediately()) && this.m.CurrentEntities.len() >= 1) {
+			this.m.AllEntities.push(_entity);
+			// changing timeout to isTurnStarted from the vanilla check, normally dogs freeze on death if spawning with 1 and if LastCurrentRemoveTime was equal at this point, it would spawn with 1 and freeze as the UI and SQ have the entities mismatched
+			this.m.CurrentEntities.insert(_entity.getIsActingImmediately() && !this.m.CurrentEntities[0].isTurnStarted() ? 0 : 1, _entity);
+
+			this.m.JSHandle.call("insertEntity", {
+				id = _entity.getID(),
+				index = 1
+			});
+
+			if (this.m.CurrentEntities.len() > this.m.MaxVisibleEntities) {
+				local indexToRemove = ::Math.min(this.m.CurrentEntities.len(), this.m.MaxVisibleEntities);
+				this.m.JSHandle.asyncCall("removeEntity", this.m.CurrentEntities[indexToRemove].getID());
+				this.m.LastRemoveTime = ::Time.getRealTimeF();
+
+				if (indexToRemove == 0) {
+					this.m.LastCurrentRemoveTime = ::Time.getRealTimeF();
+				}
+			}
+			_entity.onRoundStart();
+		} else {
+			this.addEntity(_entity);
+		}
+	}
 });
