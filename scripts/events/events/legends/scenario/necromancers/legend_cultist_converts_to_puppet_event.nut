@@ -47,22 +47,24 @@ this.legend_cultist_converts_to_puppet_event <- this.inherit("scripts/events/eve
 			],
 
 			function start(_event) {
-				local roster = ::World.getTemporaryRoster();
-				_event.m.Cultist = roster.create("scripts/entity/tactical/player");
-				_event.m.Cultist.getFlags().add("PlayerZombie");
-				_event.m.Cultist.getFlags().add("undead");
-				_event.m.Cultist.getFlags().add("zombie_minion");
-
-				_event.m.Cultist.addLightInjury();
-				_event.m.Cultist.resetPerks();
-				_event.m.Cultist.getBaseProperties().Initiative -= 35;
-				_event.m.Cultist.getBaseProperties().Hitpoints += 25;
-				_event.m.Cultist.getBaseProperties().Stamina += 15;
-				_event.m.Cultist.getBaseProperties().MeleeSkill += 25;
-				_event.m.Cultist.getBaseProperties().RangedDefense += 1;
-				_event.m.Cultist.getBaseProperties().MeleeDefense += 2;
+				this.Characters.push(_event.m.Cultist.getImagePath());
+				local bg = ::Legends.Backgrounds.new(::Legends.Background.LegendPuppet);
+				bg.m.IsNew = false;
+				local oldPerkTree = _event.m.Cultist.getBackground().m.CustomPerkTree;
+				local oldProfessionTree = _event.m.Cultist.getBackground().m.CustomProfessionTree;
+				_event.m.Cultist.getSkills().removeByID(::Legends.Backgrounds.getID(::Legends.Background.Cultist));
+				_event.m.Cultist.getSkills().add(bg);
 				_event.m.Cultist.getBackground().m.RawDescription = "%name% was, or perhaps still somewhat is, a cultist of Davkul — but now serves a different master. You wonder if they have any regrets behind those lifeless, pallid eyes...";
 				_event.m.Cultist.getBackground().buildDescription(true);
+				_event.m.Cultist.getBackground().rebuildPerkTree(oldPerkTree);
+				_event.m.Cultist.getBackground().rebuildProfessionTree(oldProfessionTree);
+				_event.m.Cultist.resetPerks();
+				this.List.push(::Legends.EventList.changeMeleeSkill(_event.m.Dude, 25));
+				this.List.push(::Legends.EventList.changeMeleeDefense(_event.m.Dude, 1));
+				this.List.push(::Legends.EventList.changeRangedDefense(_event.m.Dude, 2));
+				this.List.push(::Legends.EventList.changeHitpoints(_event.m.Dude, 15));
+				this.List.push(::Legends.EventList.changeFatigue(_event.m.Dude, 10));
+				this.List.push(::Legends.EventList.changeInitiative(_event.m.Dude, -35));
 				::Legends.Traits.grant(_event.m.Cultist, ::Legends.Trait.LegendRottingFlesh);
 				::Legends.Perks.grant(_event.m.Cultist, ::Legends.Perk.LegendZombieBite);
 				this.Characters.push(_event.m.Cultist.getImagePath());
