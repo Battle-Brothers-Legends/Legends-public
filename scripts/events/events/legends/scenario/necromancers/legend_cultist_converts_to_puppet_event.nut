@@ -59,12 +59,12 @@ this.legend_cultist_converts_to_puppet_event <- this.inherit("scripts/events/eve
 				_event.m.Cultist.getBackground().rebuildPerkTree(oldPerkTree);
 				_event.m.Cultist.getBackground().rebuildProfessionTree(oldProfessionTree);
 				_event.m.Cultist.resetPerks();
-				this.List.push(::Legends.EventList.changeMeleeSkill(_event.m.Dude, 25));
-				this.List.push(::Legends.EventList.changeMeleeDefense(_event.m.Dude, 1));
-				this.List.push(::Legends.EventList.changeRangedDefense(_event.m.Dude, 2));
-				this.List.push(::Legends.EventList.changeHitpoints(_event.m.Dude, 15));
-				this.List.push(::Legends.EventList.changeFatigue(_event.m.Dude, 10));
-				this.List.push(::Legends.EventList.changeInitiative(_event.m.Dude, -35));
+				this.List.push(::Legends.EventList.changeMeleeSkill(_event.m.Cultist, 25));
+				this.List.push(::Legends.EventList.changeMeleeDefense(_event.m.Cultist, 1));
+				this.List.push(::Legends.EventList.changeRangedDefense(_event.m.Cultist, 2));
+				this.List.push(::Legends.EventList.changeHitpoints(_event.m.Cultist, 15));
+				this.List.push(::Legends.EventList.changeFatigue(_event.m.Cultist, 10));
+				this.List.push(::Legends.EventList.changeInitiative(_event.m.Cultist, -35));
 				::Legends.Traits.grant(_event.m.Cultist, ::Legends.Trait.LegendRottingFlesh);
 				::Legends.Perks.grant(_event.m.Cultist, ::Legends.Perk.LegendZombieBite);
 				this.Characters.push(_event.m.Cultist.getImagePath());
