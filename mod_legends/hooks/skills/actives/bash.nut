@@ -74,7 +74,10 @@
 
 	local onAnySkillUsed = o.onAnySkillUsed;
 	o.onAnySkillUsed = function ( _skill, _targetEntity, _properties ) {
-		if (_skill == this && this.m.IsDrumBash) {
+		if (_skill != this) {
+			return onAnySkillUsed( _skill, _targetEntity, _properties );
+		}
+		if (this.m.IsDrumBash) {
 			_properties.FatigueDealtPerHitMult += 1.0;
 		}
 		else if (this.m.IsSlingBash) {
