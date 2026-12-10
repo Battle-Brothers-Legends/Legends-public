@@ -49,7 +49,7 @@ this.legend_vala_chant_senses_effect <- this.inherit("scripts/skills/skill", {
 		}
 
 		local masteryMult = ::Legends.Perks.has(this.m.Vala, ::Legends.Perk.LegendValaChantMastery) ? 1.1 : 1.0;
-		local distanceMult = ::Math.maxf(0, ::Math.minf(1.0, 1.0 - (0.25 * (this.m.Vala.getTile().getDistanceTo(actor.getTile()) - 1))));
+		local distanceMult = ::Math.maxf(0.0, ::Math.minf(1.0, 1.0 - (0.25 * (this.m.Vala.getTile().getDistanceTo(actor.getTile()) - 1))));
 		this.m.Bonus = ::Math.round((this.m.Vala.getBravery() + actor.getFatigueMax() - actor.getFatigue()) / 15.0 * masteryMult * distanceMult);
 	}
 

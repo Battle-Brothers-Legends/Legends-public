@@ -53,12 +53,13 @@ this.legend_vala_chant_fury_effect <- this.inherit("scripts/skills/skill", {
 		}
 
 		local masteryMult = ::Legends.Perks.has(this.m.Vala, ::Legends.Perk.LegendValaChantMastery) ? 1.1 : 1.0;
-		local distanceMult = ::Math.maxf(0, ::Math.minf(1.0, 1.0 - (0.25 * (this.m.Vala.getTile().getDistanceTo(actor.getTile()) - 1))));
+		local distanceMult = ::Math.maxf(0.0, ::Math.minf(1.0, 1.0 - (0.25 * (this.m.Vala.getTile().getDistanceTo(actor.getTile()) - 1))));
 
 		this.m.WardenDamage = ::Math.round(this.m.Vala.getBravery() * 0.05);
-		this.m.Damage = ::Math.max(0, ::Math.floor(this.m.Vala.getBravery() * 0.05 * masteryMult * distanceMult));
-		this.m.RiposteChance = ::Math.min(100, ::Math.max(0, this.m.Vala.getBravery() * 0.4 * masteryMult * distanceMult));
-		this.m.RiposteDamage = ::Math.min(100, this.m.Vala.getBravery() * 0.3 * masteryMult * distanceMult);
+		local braveryFactor = this.m.Vala.getBravery() * masteryMult * distanceMult;
+		this.m.Damage = ::Math.max(0, ::Math.floor(braveryFactor * 0.05));
+		this.m.RiposteChance = ::Math.min(100, ::Math.round(braveryFactor * 0.4));
+		this.m.RiposteDamage = ::Math.min(100, ::Math.round(braveryFactor * 0.3));
 	}
 
 	function onDamageReceived(_attacker, _damageHitpoints, _damageArmor) {
