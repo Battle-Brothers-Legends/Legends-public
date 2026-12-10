@@ -568,6 +568,8 @@ Master maces to beat your opponents into submission, armored or not.
 Master polearms and keeping the enemy at bay.
 
 [color=%passive%][u]Passive:[/u][/color]
+• Affects both polearms and staves.
+
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
 
 • [color=%skill%]Rupture[/color] deals [color=%positive%]10[/color] [color=%status%]Bleeding[/color] damage.

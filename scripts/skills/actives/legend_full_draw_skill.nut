@@ -17,6 +17,65 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.BlockBypass = 0.5;
 	}
 
+	function getTooltip() {
+		local tooltip = this.getDefaultTooltip();
+
+		tooltip.push({
+				id = 6,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Aim at a tile and release an arrow with a delay",
+			});
+
+		local actor = this.getContainer().getActor();
+		if (!::Legends.Weapons.isCharacterWeaponSpecialized(actor.getCurrentProperties(), this.getItem())) {
+			tooltip.push({
+				id = 7,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Releases the shot on the following turn"
+			});
+		} else {
+			tooltip.push({
+				id = 7,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = (!::Tactical.isActive() || actor.isAbleToWait()) ? "Releases the shot at the end of the current round of combat": "Releases the shot at the beginning of your next turn",
+			});
+		}
+
+		local ammo = this.getAmmo();
+		if (ammo > 0) {
+			tooltip.push({
+				id = 8,
+				type = "text",
+				icon = "ui/icons/ammo.png",
+				text = "Has [color=%positive%]%_ammo%[/color] arrows left",
+				param = [
+					["_ammo", ammo]
+				]
+			});
+		} else {
+			tooltip.push({
+				id = 8,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "[color=%negative%]Needs a non-empty quiver of arrows equipped[/color]"
+			});
+		}
+
+		if (this.getContainer().getActor().isEngagedInMelee()) {
+			tooltip.push({
+				id = 9,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "[color=%negative%]Can not be used because this character is engaged in melee[/color]"
+			});
+		}
+
+		return tooltip;
+	}
+
 	function onResumeUse() {
 		this.m.Prepared = false;
 		local actor = this.getContainer().getActor();
