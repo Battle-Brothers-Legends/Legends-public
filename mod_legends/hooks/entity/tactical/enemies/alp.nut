@@ -13,7 +13,7 @@
 		for (local i = 0; i < rolls; i++) {
 			this.m.OnDeathLootTable.extend([
 				[40, "scripts/items/misc/parched_skin_item"],
-				[40, "scripts/items/misc/glowing_resin_item"],
+				[40, "scripts/items/misc/third_eye_item"],
 				[20, "scripts/items/misc/petrified_scream_item"]
 			]);
 		}
