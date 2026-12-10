@@ -38,7 +38,11 @@ this.legend_vala_chant_disharmony_effect <- this.inherit("scripts/skills/skill",
 
 	function calculateBonus() {
 		local actor = this.getContainer().getActor();
-		if (!::Tactical.isActive() || !actor.isPlacedOnMap() || ::Legends.S.isEntityNullOrDead(this.m.Vala) || !this.m.Vala.isPlacedOnMap()) {
+		if (::Legends.S.isEntityNullOrDead(this.m.Vala, actor)) {
+			return;
+		}
+
+		if (!actor.isPlacedOnMap() || !this.m.Vala.isPlacedOnMap()) {
 			this.m.Bonus = 0;
 		}
 
