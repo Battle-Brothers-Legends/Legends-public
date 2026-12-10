@@ -108,6 +108,11 @@
 			player.m.PauseOnMovementStop = false;
 			this.setPause(true);
 		}
+
+		if (this.m.AIEngageCallback != null && (this.m.CombatDialog.isAnimating() || this.m.WorldScreen.isAnimating())) {
+			this.m.AIEngageCallback = null;
+		}
+
 		onUpdate();
 	}
 
