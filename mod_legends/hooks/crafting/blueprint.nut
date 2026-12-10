@@ -146,8 +146,24 @@
 		return false;
 	}
 
+	o.getIngredientStashes <- function () {
+		return [::World.Assets.getStash()];
+	}
+
+	o.getIngredientsMap <- function () {
+		local itemsMap = {};
+
+		foreach (stash in this.getIngredientStashes()) {
+			foreach (id, num in stash.getNumItemsMap(true)) {
+				itemsMap[id] <- (id in itemsMap ? itemsMap[id] : 0) + num;
+			}
+		}
+
+		return itemsMap;
+	}
+
 	o.isPartlyCraftable <- function () {
-		local itemsMap = ::World.Assets.getStash().getNumItemsMap(true);
+		local itemsMap = this.getIngredientsMap();
 
 		foreach (c in this.m.PreviewSkills) {
 			local ids = [];
@@ -177,7 +193,7 @@
 	}
 
 	o.isCraftable = function () {
-		local itemsMap = ::World.Assets.getStash().getNumItemsMap(true);
+		local itemsMap = this.getIngredientsMap();
 
 		foreach (c in this.m.PreviewComponents) {
 			local num = 0;
@@ -249,22 +265,7 @@
 
 	o.getIngredients = function () {
 		local ret = [];
-		local itemsMap = {};
-
-		foreach (item in ::World.Assets.getStash().getItems()) {
-			if (item == null) {
-				continue;
-			}
-
-			if (!(item.getID() in itemsMap)) {
-				itemsMap[item.getID()] <- 0;
-			}
-			if ("Uses" in item.m) {
-				itemsMap[item.getID()] = itemsMap[item.getID()] + item.m.Uses;
-			} else {
-				itemsMap[item.getID()] = itemsMap[item.getID()] + 1;
-			}
-		}
+		local itemsMap = this.getIngredientsMap();
 
 		foreach (c in this.m.PreviewSkills) {
 			local groupIDs = [];
@@ -319,16 +320,31 @@
 
 		this.updateAchievement("IMadeThis", 1, 1);
 		local stash = ::World.Assets.getStash();
+		local stashes = this.getIngredientStashes();
 
 		foreach (c in this.m.PreviewComponents) {
 			for (local j = 0; j < c.Num; j++) {
-				local item = stash.getItemByID(c.Instance.getID());
+				local item = null;
+				local itemStash = null;
+
+				foreach (s in stashes) {
+					item = s.getItemByID(c.Instance.getID());
+
+					if (item != null) {
+						itemStash = s;
+						break;
+					}
+				}
+
+				if (item == null) {
+					break;
+				}
 
 				if (::World.Assets.m.ProfessionEffect.LegendThrifty <= 0 || item.getMagicNumber() > ::World.Assets.m.ProfessionEffect.LegendThrifty * 100) {
 					if ("Uses" in item.m && item.m.Uses > 1) {
 						item.m.Uses -= 1;
 					} else {
-						stash.remove(item);
+						itemStash.remove(item);
 					}
 				} else {
 					item.setMagicNumber(::Math.rand(1, 100));
