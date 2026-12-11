@@ -678,11 +678,14 @@
 			local basePerkDefObject = ::Const.Perks.findById(_perk);
 			perkDef = ::Legends.Perk[basePerkDefObject.Const];
 		} else {
+			if (!(_perk in ::Const.Perks.PerkDefObjects)) {
+				return null;
+			}
 			id = ::Const.Perks.PerkDefObjects[_perk].ID;
 			perkDef = _perk;
 		}
 
-		if (!(id in this.m.PerkTreeMap)) {
+		if (this.m.PerkTreeMap == null || !(id in this.m.PerkTreeMap)) {
 			return null;
 		}
 
@@ -1208,6 +1211,13 @@
 	}
 
 	o.rebuildPerkTree <- function (_tree) {
+		if (_tree == null) {
+			this.m.CustomPerkTree = null;
+			this.m.PerkTree = null;
+			this.buildPerkTree();
+			return;
+		}
+
 		this.m.CustomPerkTree = _tree;
 		this.m.CustomPerkTree = ::Const.Perks.MergeDynamicPerkTree(_tree, this.m.PerkTreeDynamic);
 		local pT = ::Const.Perks.BuildCustomPerkTree(this.m.CustomPerkTree);
@@ -1641,7 +1651,7 @@
 		}
 
 		local nonRefundablePerks = [];
-		foreach (row in this.m.PerkTree) {
+		foreach (row in (this.m.PerkTree == null ? [] : this.m.PerkTree)) {
 			foreach (perk in row) {
 				if (!perk.IsRefundable) {
 					nonRefundablePerks.push(::Legends.Perk[perk.Const]);
@@ -1703,7 +1713,10 @@
 
 		local num = _in.readU8();
 		for (local i = 0; i < num; i++) {
-			this.getPerk(_in.readU32()).IsRefundable <- false;
+			local perk = this.getPerk(_in.readU32());
+			if (perk != null) {
+				perk.IsRefundable <- false;
+			}
 		}
 
 		this.m.CustomProfessionTree = [];

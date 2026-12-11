@@ -10,11 +10,11 @@
 					local bg = ::Legends.Backgrounds.new(::Legends.Background.Militia);
 					bg.m.IsNew = false;
 					local oldPerkTree = _event.m.MilitiaCaptain.getBackground().m.CustomPerkTree;
+					bg.rebuildPerkTree(oldPerkTree);
 					_event.m.MilitiaCaptain.getSkills().removeByID(::Legends.Backgrounds.getID(::Legends.Background.Vagabond));
 					_event.m.MilitiaCaptain.getSkills().add(bg);
 					_event.m.MilitiaCaptain.getBackground().m.RawDescription = "You found %name% being buried alive for carrying some unknown blight. The anatomists took interest in %them% and rescued %them%, nursing %them% back to health. Now, %they% fights for you, putting to use the skills that made %them% captain of the guard in a previous life.";
 					_event.m.MilitiaCaptain.getBackground().buildDescription(true);
-					_event.m.MilitiaCaptain.getBackground().rebuildPerkTree(oldPerkTree);
 					_event.m.MilitiaCaptain.resetPerks();
 					_event.m.MilitiaCaptain.improveMood(1.0, "Recovered from the blight afflicting him");
 

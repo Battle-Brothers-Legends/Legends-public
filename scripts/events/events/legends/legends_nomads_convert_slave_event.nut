@@ -62,11 +62,11 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 				local bg = this.new("scripts/skills/backgrounds/nomad_background");
 				bg.m.IsNew = false;
 				local oldPerkTree = _event.m.Slave.getBackground().m.CustomPerkTree;
+				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.getSkills().removeByID("background.slave");
 				_event.m.Slave.getSkills().add(bg);
 				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% found a new home in your tribe with the first line of defense, further cementing their place as a true and fearless nomad.";
 				_event.m.Slave.getBackground().buildDescription(true);
-				_event.m.Slave.getBackground().rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.resetPerks();
 
 				local mood = ::Legends.EventList.changeMood(_event.m.Slave, 2.0, "Escaped a long life of servitude");
@@ -104,11 +104,12 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 				local bg = this.new("scripts/skills/backgrounds/nomad_ranged_background");
 				bg.m.IsNew = false;
 				local oldPerkTree = _event.m.Slave.getBackground().m.CustomPerkTree;
+				// trees first, skills read them when the background is added
+				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.getSkills().removeByID("background.slave");
 				_event.m.Slave.getSkills().add(bg);
 				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% adjusted well enough in your tribe to become one of the elite few of nomad marksmen.";
 				_event.m.Slave.getBackground().buildDescription(true);
-				_event.m.Slave.getBackground().rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.resetPerks();
 
 				local mood = ::Legends.EventList.changeMood(_event.m.Slave, 2.0, "Escaped a long life of servitude");
@@ -143,11 +144,12 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 				local bg = this.new("scripts/skills/backgrounds/legend_muladi_background");
 				bg.m.IsNew = false;
 				local oldPerkTree = _event.m.Slave.getBackground().m.CustomPerkTree;
+				// trees first, skills read them when the background is added
+				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.getSkills().removeByID("background.slave");
 				_event.m.Slave.getSkills().add(bg);
 				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% became much more interested in the northerners than your own culture.";
 				_event.m.Slave.getBackground().buildDescription(true);
-				_event.m.Slave.getBackground().rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.resetPerks();
 
 				local mood = ::Legends.EventList.changeMood(_event.m.Slave, 2.0, "Escaped a long life of servitude");
@@ -187,11 +189,12 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 				local bg = this.new("scripts/skills/backgrounds/legend_bladedancer_background");
 				bg.m.IsNew = false;
 				local oldPerkTree = _event.m.Slave.getBackground().m.CustomPerkTree;
+				// trees first, skills read them when the background is added
+				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.getSkills().removeByID("background.slave");
 				_event.m.Slave.getSkills().add(bg);
 				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% earned their place in the nomadic tribe as an elite Bladedancer";
 				_event.m.Slave.getBackground().buildDescription(true);
-				_event.m.Slave.getBackground().rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.resetPerks();
 
 				local mood = ::Legends.EventList.changeMood(_event.m.Slave, 2.0, "Escaped a long life of servitude");

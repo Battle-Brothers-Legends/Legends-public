@@ -52,12 +52,12 @@ this.legend_cultist_converts_to_puppet_event <- this.inherit("scripts/events/eve
 				bg.m.IsNew = false;
 				local oldPerkTree = _event.m.Cultist.getBackground().m.CustomPerkTree;
 				local oldProfessionTree = _event.m.Cultist.getBackground().m.CustomProfessionTree;
+				bg.rebuildPerkTree(oldPerkTree);
+				bg.rebuildProfessionTree(oldProfessionTree);
 				_event.m.Cultist.getSkills().removeByID(::Legends.Backgrounds.getID(::Legends.Background.Cultist));
 				_event.m.Cultist.getSkills().add(bg);
 				_event.m.Cultist.getBackground().m.RawDescription = "%name% was, or perhaps still somewhat is, a cultist of Davkul — but now serves a different master. You wonder if they have any regrets behind those lifeless, pallid eyes...";
 				_event.m.Cultist.getBackground().buildDescription(true);
-				_event.m.Cultist.getBackground().rebuildPerkTree(oldPerkTree);
-				_event.m.Cultist.getBackground().rebuildProfessionTree(oldProfessionTree);
 				_event.m.Cultist.resetPerks();
 				this.List.push(::Legends.EventList.changeMeleeSkill(_event.m.Cultist, 25));
 				this.List.push(::Legends.EventList.changeMeleeDefense(_event.m.Cultist, 1));
