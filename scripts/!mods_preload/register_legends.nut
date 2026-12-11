@@ -1,6 +1,6 @@
 ::Legends <- {
 	ID = "mod_legends",
-	Version = "20.0.0",
+	Version = "20.0.6",
 	Name = "Legends Mod",
 	BuildName = "Professions & Protectors",
 	IsStartingNewCampaign = false
@@ -8,7 +8,7 @@
 
 ::mods_registerMod(::Legends.ID, ::Legends.Version, ::Legends.Name);
 ::mods_queue(::Legends.ID, [
-	"mod_legends_assets(>=20.0.0)",
+	"mod_legends_assets(>=20.0.6)",
 	"mod_msu(>=1.9.0)",
 	"vanilla(>=1.5.2-3)",
 	"vanilla(<1.5.3)",
@@ -58,6 +58,13 @@
 // compat mod
 ::include("mod_legends/compat_defs.nut");
 ::mods_registerMod(::Legends.ID + "_compat_check", ::Legends.Version, ::Legends.Name + " - Compat");
-::mods_queue(::Legends.ID + "_compat_check", ">mod_legends", function () {
+::mods_queue(::Legends.ID + "_compat_check", ">mod_legends, >mod_stronghold", function () {
 	::include("mod_legends/compat.nut");
+
+	// patches that wrap what the other mod hooks, so they have to load after it
+	// I don't really know how else to do this so it's a little ugly but works ig
+	if (::mods_getRegisteredMod("mod_stronghold") != null) {
+		foreach (file in ::IO.enumerateFiles("mod_legends/patch_late/stronghold/"))
+			::include(file);
+	}
 });

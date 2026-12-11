@@ -14,7 +14,8 @@ this.legend_mark_target_skill <- this.inherit("scripts/skills/skill", {
 		this.m.Order = ::Const.SkillOrder.UtilityTargeted;
 		this.m.IsSerialized = false;
 		this.m.IsActive = true;
-		this.m.IsRanged = false;
+		this.m.IsRanged = true;
+		this.m.IsShowingBlockedTiles = false;
 		this.m.IsTargeted = true;
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;
@@ -66,7 +67,7 @@ this.legend_mark_target_skill <- this.inherit("scripts/skills/skill", {
 	function onUse(_user, _targetTile) {
 		local target = _targetTile.getEntity();
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectBash);
-		this.m.Uses = ::Math.max(0, this.m.Uses - 1)
+		this.m.Uses = ::Math.max(0, this.m.Uses - 1);
 		if (target.isAlive() && !target.isDying()) {
 			::Legends.Effects.grant(target, ::Legends.Effect.LegendMarked);
 

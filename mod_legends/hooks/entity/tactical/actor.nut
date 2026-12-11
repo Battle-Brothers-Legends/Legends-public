@@ -589,7 +589,12 @@
 				if (typeof(entry[1]) == "function") {
 					_loot.push(entry[1]());
 				} else {
-					_loot.push(::new(entry[1]));
+					local item = ::new(entry[1]);
+					if (item.isItemType(::Const.Items.ItemType.Food)) {
+						item.randomizeAmount();
+						item.randomizeBestBefore();
+					}
+					_loot.push(item);
 				}
 			}
 		}

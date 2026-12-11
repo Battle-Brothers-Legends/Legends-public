@@ -4,7 +4,17 @@ this.legend_unleash_white_wolf_skill <- this.inherit("scripts/skills/actives/leg
 		Sounds0 = ::Legends.S.setSounds("sounds/enemies/wolf_death", 6, 0),
 		Sounds1 = ::Legends.S.setSounds("sounds/enemies/wolf_flee", 3, 0),
 		Sounds2 = ::Legends.S.setSounds("sounds/enemies/wolf_hurt", 4, 0),
-		Sounds3 = ::Legends.S.setSounds("sounds/enemies/wolf_idle", 10, 0)
+		Sounds3 = [
+			"sounds/enemies/wolf_idle_00.wav",
+			"sounds/enemies/wolf_idle_01.wav",
+			"sounds/enemies/wolf_idle_02.wav",
+			"sounds/enemies/wolf_idle_03.wav",
+			"sounds/enemies/wolf_idle_04.wav",
+			"sounds/enemies/wolf_idle_06.wav",
+			"sounds/enemies/wolf_idle_07.wav",
+			"sounds/enemies/wolf_idle_08.wav",
+			"sounds/enemies/wolf_idle_09.wav"
+		],
 	},
 	function setItem( _i ) {
 		this.m.Item = this.WeakTableRef(_i);
@@ -14,7 +24,7 @@ this.legend_unleash_white_wolf_skill <- this.inherit("scripts/skills/actives/leg
 	{
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendUnleashWhiteWolf);
 		this.m.Description = "Unleash your white wolf and send him charging into the enemy. Needs a free tile adjacent.";
-		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/enemies/wolf_idle", 10, 0);
+		this.m.SoundOnUse = this.m.Sounds3;
 		this.m.Type = ::Const.SkillType.Active;
 		this.m.Order = ::Const.SkillOrder.Last + 5;
 		this.m.IsSerialized = false;

@@ -1,30 +1,23 @@
-::mods_hookExactClass("entity/tactical/humans/executioner", function(o)
-{
+::mods_hookExactClass("entity/tactical/humans/executioner", function (o) {
 	local create = o.create;
-	o.create = function ()
-	{
+	o.create = function () {
 		create();
 		this.m.OnDeathLootTable.extend([
 			[1.5, "scripts/items/misc/legend_masterwork_fabric"],
 			[1.0, "scripts/items/misc/legend_masterwork_metal"],
 			[0.5, "scripts/items/misc/legend_masterwork_tools"]
 		]);
-		if (this.randomizeEnemyGender() == 1) {
-			this.setGender(1);
-		}
+		this.setGender(this.m.Gender, false);
 	}
 
 	local onInit = o.onInit;
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		onInit();
 		::Legends.Perks.grant(this, ::Legends.Perk.Recover);
 	}
 
-	o.assignRandomEquipment = function ()
-	{
-		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Mainhand))
-		{
+	o.assignRandomEquipment = function () {
+		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Mainhand)) {
 			local weapons = [
 				"weapons/oriental/two_handed_saif",
 				"weapons/oriental/two_handed_saif",
@@ -41,17 +34,14 @@
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
 		}
 
-
-		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body))
-		{
+		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body)) {
 			this.m.Items.equip(::Legends.Items.pickArmor([
 				[9, ::Legends.Armor.Standard.lamellar_harness],
 				[1, ::Legends.Armor.Standard.heavy_lamellar_armor]
 			]));
 		}
 
-		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head))
-		{
+		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head)) {
 			local helm = [
 				[9, ::Legends.Helmet.Southern.nomad_reinforced_helmet],
 				[1, ::Legends.Helmet.Southern.southern_helmet_with_coif],
@@ -62,10 +52,8 @@
 		}
 	}
 
-	o.makeMiniboss = function ()
-	{
-		if (!this.actor.makeMiniboss())
-		{
+	o.makeMiniboss = function () {
+		if (!this.actor.makeMiniboss()) {
 			return false;
 		}
 
@@ -82,12 +70,9 @@
 		local armor = clone ::Const.Items.NamedSouthernArmors;
 		local r = ::Math.rand(1, 2);
 
-		if (r == 1)
-		{
+		if (r == 1) {
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
-		}
-		else
-		{
+		} else {
 			this.m.Items.equip(::Legends.Items.pickArmor(
 				::Legends.Items.convNameToList(armor)
 			));

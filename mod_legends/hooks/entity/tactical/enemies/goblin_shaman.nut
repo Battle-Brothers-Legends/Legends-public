@@ -1,20 +1,15 @@
-::mods_hookExactClass("entity/tactical/enemies/goblin_shaman", function(o)
-{
+::mods_hookExactClass("entity/tactical/enemies/goblin_shaman", function (o) {
 	local create = o.create;
 	o.create = function () {
 		create();
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for(local i = 0; i < rolls; i++)
-			this.m.OnDeathLootTable.push([0.5, "scripts/items/misc/legend_ancient_scroll_item"]);
+		this.m.OnDeathLootTable.push([0.5, "scripts/items/misc/legend_ancient_scroll_item"]);
 	}
 
 	local onInit = o.onInit;
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		onInit();
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendTrueBeliever);
-		if(::Legends.isLegendaryDifficulty())
-		{
+		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.Nimble);
 			::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);

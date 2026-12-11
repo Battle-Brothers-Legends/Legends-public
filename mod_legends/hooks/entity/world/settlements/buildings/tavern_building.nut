@@ -245,7 +245,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer() || s.m.IsContractOnly)	{
+					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer() || s.m.IsContractOnly || s.m.WasAlreadyRumoured)	{
 						continue;
 					}
 
@@ -261,6 +261,7 @@
 					candidates.extend(::Const.Strings.RumorsLocation);
 					this.m.Location = this.WeakTableRef(best);
 					this.m.ShowingPinpointText = true;
+					this.m.Location.m.WasAlreadyRumoured = true;
 				} else {
 					candidates.extend(this.getGeneralRumors());
 				}
@@ -269,7 +270,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly) {
+					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly || s.getFlags().get("RevealedByLayOfTheLand")) {
 						continue;
 					}
 
@@ -312,6 +313,7 @@
 
 					this.m.Location = this.WeakTableRef(best);
 					this.m.ShowingPinpointText = true;
+					this.m.Location.m.WasAlreadyRumoured = true;
 				} else {
 					candidates.extend(this.getGeneralRumors());
 				}

@@ -38,10 +38,10 @@
 		local cultist_candidates = [];
 		local oathtaker_candidates = [];
 		local cultist_backgrounds = [
-			"background.cultist"
-			"background.converted_cultist"
-			"background.legend_magister"
-			"background.legend_husk"
+			"background.cultist",
+			"background.converted_cultist",
+			"background.legend_magister",
+			"background.legend_husk",
 			"background.legend_lurker"
 		];
 

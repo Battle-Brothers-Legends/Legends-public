@@ -8,6 +8,7 @@ this.legend_possessed_effect <- this.inherit("scripts/skills/skill", {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendPossessed);
 		this.m.SoundOnUse = [];
 		this.m.IsRemovedAfterBattle = true;
+		this.m.Order = ::Const.SkillOrder.First;
 	}
 
 	function onUpdate(_properties) {

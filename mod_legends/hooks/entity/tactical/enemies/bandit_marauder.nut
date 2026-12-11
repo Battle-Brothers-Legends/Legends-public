@@ -1,6 +1,6 @@
-::mods_hookExactClass("entity/tactical/enemies/bandit_marauder", function(o) {
+::mods_hookExactClass("entity/tactical/enemies/bandit_marauder", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/legend_bandit_melee_agent_less_flanking");
 		this.m.AIAgent.setActor(this);
@@ -9,9 +9,10 @@
 			[0.3, "scripts/items/misc/legend_masterwork_metal"],
 			[0.2, "scripts/items/misc/legend_masterwork_tools"]
 		]);
+		this.setGender(this.m.Gender, false);
 	}
 
-	o.onInit = function() {
+	o.onInit = function () {
 		this.human.onInit();
 		local b = this.m.BaseProperties;
 		b.setValues(::Const.Tactical.Actor.BanditMarauder);
@@ -57,8 +58,7 @@
 		}
 	}
 
-	o.assignRandomEquipment = function() {
-		local r;
+	o.assignRandomEquipment = function () {
 		local weapons = [];
 
 		if (::Math.rand(1, 100) <= 55) {
@@ -119,7 +119,6 @@
 		}
 
 		this.getItems().equip(::Legends.Items.pickArmor(armorList));
-
 
 		local helmetList = [];
 		if (::Math.rand(1, 100) <= 90) {

@@ -484,6 +484,13 @@
 	background-repeat: no-repeat;
 }
 
+.turnsequencebar-module .buttons-container .l-button-container.is-wait-all {
+	position: absolute;
+	float: none;
+	left: 0;
+	bottom: 4.7rem;
+}
+
 .turnsequencebar-module .buttons-container .l-button {
 	width: 4.5rem;
 	height: 4.1rem;

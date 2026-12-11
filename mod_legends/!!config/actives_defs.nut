@@ -1349,11 +1349,7 @@ if (!("Actives" in ::Legends)) {
 	},
 	LegendLevitatePerson = {},
 	LegendLeap = {},
-	LegendLineThemUp = {
-		Icon = "skills/active_203.png",
-		IconDisabled = "skills/active_203_sw.png",
-		Overlay = "active_203"
-	},
+	LegendLineThemUp = {},
 	LegendMagicMissile = {},
 	LegendMarkTarget = {},
 	LegendMartialMarch = {},

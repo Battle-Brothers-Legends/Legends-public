@@ -9,16 +9,19 @@
 		create();
 		local rolls = ::Legends.Items.extraLootChance(1);
 		for (local i = 0; i < rolls; i++) {
-			this.m.OnDeathLootTable.push([1, function () {
-				local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-				local rune = ::new(::Legends.Runes.get(selected).Script);
-				rune.setRuneVariant(selected);
-				rune.setRuneBonus(true);
-				rune.updateRuneSigilToken();
-				return rune;
-			}.bindenv(this)
+			this.m.OnDeathLootTable.extend([
+				[40, "scripts/items/misc/ancient_wood_item"],
+				[40, "scripts/items/misc/glowing_resin_item"],
+				[20, "scripts/items/misc/heart_of_the_forest_item"],
+				[25, "scripts/items/loot/ancient_amber_item"]
 			]);
 		}
+		local self = this;
+		this.m.OnDeathLootTable.push([1, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)]);
+	}
+
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 
 	local onInit = o.onInit;

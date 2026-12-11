@@ -96,7 +96,8 @@ if (!("Items" in ::Legends)) {
         Text = "",
 		function isRightTooltip(_tooltip, _properties, _item = null) {
 			local range = ::Legends.Items.Named.randomizeRanges.DirectDamageAdd;
-			local bVal = _properties.DirectDamageMult * 100;
+			// the roll is added on top of what the weapon ignores before it, which is both of its base values
+			local bVal = ::Math.round((_properties.DirectDamageMult + ("DirectDamageAdd" in _properties ? _properties.DirectDamageAdd : 0)) * 100);
 			this.Text = ::Legends.Items.Named.wrapTooltip((bVal + range[0]) + "% - " + (bVal + range[1]) + "%");
 			return _tooltip.id == 64 && _tooltip.icon == "ui/icons/direct_damage.png";
 		}

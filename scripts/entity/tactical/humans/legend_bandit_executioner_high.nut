@@ -4,7 +4,6 @@ this.legend_bandit_executioner_high <- this.inherit("scripts/entity/tactical/hum
 		this.legend_bandit_executioner.create();
 		this.m.Type = ::Const.EntityType.LegendBanditExecutionerHigh;
 		this.m.XP = ::Const.Tactical.Actor.LegendBanditExecutionerHigh.XP;
-		this.actor.create();
 	}
 
 	function onInit() {

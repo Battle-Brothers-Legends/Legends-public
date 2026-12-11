@@ -6,6 +6,7 @@
 	o.m.MinRangeForPerTile <- 2; // to fix HitChanceAdditionalWithEachTile in cases where the min range is higher than 2
 	o.m.IsExecutingOffhand <- false;
 	o.m.BlockBypass <- 0.0; // you add it forward - ie 25% is means block on target is 75%
+	o.m.IsShowingBlockedTiles <- true;
 
 	// For onAnySkillUsed of an attack skill: adds _bonus to the HitChanceBonus of this skill and returns its own hit chance bonus,
 	// which is the one it was created with plus _bonus, to add to MeleeSkill or RangedSkill of the properties.
@@ -392,7 +393,7 @@
 		return ret;
 	}
 
-	o.getForcedMovementDestinationTile <- function ( _userTile, _targetTile, _push = true, _distance = 1) {
+	o.getForcedMovementDestinationTile <- function (_userTile, _targetTile, _push = true, _distance = 1) {
 		local dir = _targetTile.getDirectionTo(_userTile);
 		local result = null;
 		local maxDist = _distance;
@@ -552,6 +553,20 @@
 
 		if (this.m.IsAttack) {
 			local oath = ::Legends.Traits.get(this, ::Legends.Trait.OathOfWrath);
+
+			local factoringPerks = [ // if we don't want these to show up on getHitFactors, delete this part
+				::Legends.Perk.FastAdaption,
+				::Legends.Perk.LegendUnderdog
+			];
+			foreach (perkDef in factoringPerks) {
+				local perk = ::Legends.Perks.get(user, perkDef);
+				if (perk != null && !perk.isHidden()) {
+					ret.push({
+						icon = "ui/tooltips/positive.png",
+						text = (perk.m.Stacks * 10) + "% " + perk.m.Name
+					});
+				}
+			}
 
 			if (oath != null) {
 				local items = user.getItems();
@@ -1074,6 +1089,11 @@
 	}
 
 	o.attackEntity = function (_user, _targetEntity, _allowDiversion = true) {
+		// the target can be gone by the time a delayed attack lands, such as during the lunge animation
+		if (_targetEntity == null) {
+			return false;
+		}
+
 		// if (_targetEntity.isRock())
 		// {
 		// 	if (_user.getSkills().hasSkill("perk.legend_specialist_pickaxe_damage"))
@@ -1535,16 +1555,13 @@
 		}
 	}
 
-
 	o.onShieldHitSkills <- function (_skill, _attacker, _shield) {}
 
-
-	o.onShieldHit = function ( _info ) {
+	o.onShieldHit = function (_info) {
 		local shield = _info.Shield;
 		local user = _info.User;
 		local targetEntity = _info.TargetEntity;
 		local damage = "DamageArmor" in _info ? _info.DamageArmor : this.Const.Combat.BasicShieldDamage;
-
 
 		if (_info.Skill.m.SoundOnHitShield.len() != 0) {
 			this.Sound.play(_info.Skill.m.SoundOnHitShield[this.Math.rand(0, _info.Skill.m.SoundOnHitShield.len() - 1)], this.Const.Sound.Volume.Skill * this.m.SoundVolume, user.getPos());
@@ -1556,8 +1573,7 @@
 			if (!user.isHiddenToPlayer()) {
 				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has destroyed " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield");
 			}
-		}
-		else {
+		} else {
 			if (!user.isHiddenToPlayer()) {
 				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has hit " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield for " + (conditionBefore - shield.getCondition()) + " damage");
 			}
@@ -1642,14 +1658,13 @@
 		}
 		hitInfo.DamageRegular = ::Math.max(::Math.round(damageRegular) - blockValue, 0);
 		hitInfo.DamageArmor = ::Math.max(::Math.round(damageArmor) - blockValue, 0);
-		
+
 		if (blockValue > 0 && !_info.User.isHiddenToPlayer() && !_info.TargetEntity.isHiddenToPlayer() && !("Shield" in _info)) {
 			local message = format("%s blocked %u", ::Const.UI.getColorizedEntityName(_info.TargetEntity), blockValue);
 			if (hitInfo.DamageRegular == 0.0 && hitInfo.DamageArmor == 0.0) {
 				::Tactical.EventLog.logEx(format("%s fully blocked the attack! (%s)", ::Const.UI.getColorizedEntityName(_info.TargetEntity), message));
-			}
-			else {
-				::Tactical.EventLog.logEx(message);	
+			} else {
+				::Tactical.EventLog.logEx(message);
 			}
 		}
 
@@ -1748,6 +1763,17 @@
 
 	o.getEffectOwner <- function () {
 		return ((!::Legends.S.isEntityNullOrDead(this.m.Actor) && this.m.Actor.isPlacedOnMap()) ? this.m.Actor : this.getContainer().getActor());
+	}
+
+	o.onTargetSelected = function (_targetTile) {
+		local userTile = this.m.Container.getActor().getTile();
+		if (this.m.IsRanged && this.m.IsShowingBlockedTiles && userTile.getDistanceTo(_targetTile) > 1) {
+			local blockedTiles = ::Const.Tactical.Common.getBlockedTiles(userTile, _targetTile, this.m.Container.getActor().getFaction(), true);
+
+			foreach (tile in blockedTiles) {
+				::Tactical.getHighlighter().addOverlayIcon(::Const.Tactical.Settings.RangedSkillBlockedIcon, tile, tile.Pos.X, tile.Pos.Y);
+			}
+		}
 	}
 
 	o.noDescriptionDefaultTooltip <- function (startID) {

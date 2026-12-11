@@ -1,6 +1,12 @@
 ::mods_hookExactClass("skills/effects/possessed_undead_effect", function (o) {
 	o.m.IsControlledByPlayer <- false;
 
+	local create = o.create;
+	o.create = function () {
+		create();
+		this.m.Order = ::Const.SkillOrder.First;
+	}
+
 	o.getDescription <- function () {
 		return "Possessed and empowered by a master.";
 	}

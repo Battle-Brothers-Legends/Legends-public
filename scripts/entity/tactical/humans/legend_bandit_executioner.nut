@@ -12,6 +12,7 @@ this.legend_bandit_executioner <- this.inherit("scripts/entity/tactical/human", 
 		this.m.Beards = ::Const.Beards.All;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/legend_butcher_agent");
 		this.m.AIAgent.setActor(this);
+		this.setGender(this.m.Gender, false);
 	}
 
 	function onInit() {

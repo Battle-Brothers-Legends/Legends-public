@@ -21,17 +21,14 @@ this.legend_vampire_lord <- this.inherit("scripts/entity/tactical/actor", {
 		this.getFlags().add("vampire");
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/vampire_agent");
 		this.m.AIAgent.setActor(this);
-
 		this.m.OnDeathLootTable.extend([
-			[100, "scripts/items/misc/vampire_dust_item"],
 			[8, "scripts/items/misc/legend_masterwork_metal"],
-			[7, "scripts/items/misc/legend_masterwork_tools"]
+			[7, "scripts/items/misc/legend_masterwork_tools"],
+			[3, "scripts/items/misc/legend_ancient_scroll_item"]
 		]);
 		local rolls = ::Legends.Items.extraLootChance(1);
 		for (local i = 0; i < rolls; i++) {
-			this.m.OnDeathLootTable.extend([
-				[3, "scripts/items/misc/legend_ancient_scroll_item"]
-			]);
+			this.m.OnDeathLootTable.push([100, "scripts/items/misc/vampire_dust_item"]);
 		}
 	}
 

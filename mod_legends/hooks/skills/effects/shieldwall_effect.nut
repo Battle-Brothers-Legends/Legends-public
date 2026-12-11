@@ -37,6 +37,12 @@
 				param = [
 					["_stacks", this.m.Stacks]
 				]
+			},
+			{
+				id = 5,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Shield damage received is reduced by [color=%negative%]50%[/color] to a minimum of 1, stacks with [color=%effect%]Shield Expert[/color] multiplicativly"
 			}
 		];
 	}
@@ -79,6 +85,6 @@
 	}
 
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
-		return "[color=%positive%]+" + this.calculateBlock(this.getBonus()) + "[/color] " + ::Legends.Text.inlineIcons("block");
+		return "[color=%positive%]+" + this.calculateBlock(this.getBonus()) + "[/color] " + ::Legends.Text.inlineIcons("block") + ",  shield damage is reduced by [color=%negative%]50%[/color]" + ::Legends.Text.inlineIcons("special");
 	}
 });

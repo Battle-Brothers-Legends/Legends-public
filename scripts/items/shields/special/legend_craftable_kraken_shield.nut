@@ -24,18 +24,6 @@ this.legend_craftable_kraken_shield <- this.inherit("scripts/items/shields/named
 		this.randomizeValues();
 	}
 
-	function resetStats() {
-		this.m.MeleeDefense = 24;
-		this.m.RangedDefense = 24;
-		this.m.StaminaModifier = -15;
-		this.m.Condition = 65;
-		this.m.ConditionMax = 65;
-		this.m.Block = 10;
-		this.m.RegularDamage = 25;
-		this.m.RegularDamageMax = 50;
-		this.m.FatigueOnSkillUse = 0;
-	}
-
 	function updateVariant() {
 		this.m.Sprite = "shield_named_0" + this.m.Variant;
 		this.m.SpriteDamaged = "shield_named_0" + this.m.Variant + "_damaged";

@@ -71,16 +71,7 @@
 			return;
 		}
 
-		local volume = 1.0;
-		if (this.m.Gender == 1) {
-			if (this.m.VoiceSet > ::Const.WomanSounds.len() - 1) {
-				this.m.VoiceSet = ::Math.rand(0, ::Const.WomanSounds.len() - 1);
-			}
-			volume *= ::Const.WomanSounds[this.m.VoiceSet].Volume;
-		} else {
-			volume *= ::Const.HumanSounds[this.m.VoiceSet].Volume;
-		}
-
+		local volume = 1.0 * ::Legends.Array.rand(this.m.Gender == 1 ? ::Const.WomanSounds : ::Const.HumanSounds).Volume;
 		::Sound.play(this.m.Sound[_type][::Math.rand(0, this.m.Sound[_type].len() - 1)], volume, this.getPos(), _pitch);
 	}
 

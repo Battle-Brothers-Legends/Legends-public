@@ -12,13 +12,8 @@ this.legend_catapult <- this.inherit("scripts/entity/tactical/human", {
 		this.m.AIAgent.setActor(this);
 		this.m.OnDeathLootTable.extend([
 			[100, "scripts/items/supplies/ammo_item"],
+			[100, "scripts/items/trade/quality_wood_item"]
 		]);
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for (local i = 0; i < rolls; i++) {
-			this.m.OnDeathLootTable.extend([
-				[100, "scripts/items/trade/quality_wood_item"],
-			]);
-		}
 	}
 
 	function onInit() {

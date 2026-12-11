@@ -113,6 +113,7 @@ var TacticalScreenTurnSequenceBarModule = function () {
 	this.mEndTurnButton = null;
 	this.mEndTurnAllButton = null;
 	this.mWaitTurnButton = null;
+	this.mWaitTurnAllButton = null;
 	this.mOpenInventoryButton = null;
 
 	this.mEndTurnButtonContainer = null;
@@ -282,6 +283,15 @@ TacticalScreenTurnSequenceBarModule.prototype.createDIV = function (_parentDiv) 
 	}, '', 6);
 	this.mEndTurnAllButtonContainer = buttonBackground;
 
+	// wait round, sits above the end round button and is shown and hidden with it
+	buttonBackground = $('<div class="l-button-container is-wait-all"/>');
+	this.mEndTurnAllButtonContainer.append(buttonBackground);
+	layout = $('<div class="l-button"/>');
+	buttonBackground.append(layout);
+	this.mWaitTurnAllButton = layout.createImageButton(Path.GFX + Asset.BUTTON_DELAY_TURN, function () {
+		self.notifyBackendWaitTurnAllButtonPressed();
+	}, '', 6);
+
 	// create: turn sequence bar
 	this.mEntitySliderClippingContainer = $('<div class="entity-slider-clipping-container"/>');
 	this.mEntityContainer.append(this.mEntitySliderClippingContainer);
@@ -330,6 +340,10 @@ TacticalScreenTurnSequenceBarModule.prototype.destroyDIV = function () {
 	this.mEndTurnAllButton.empty();
 	this.mEndTurnAllButton.remove();
 	this.mEndTurnAllButton = null;
+
+	this.mWaitTurnAllButton.empty();
+	this.mWaitTurnAllButton.remove();
+	this.mWaitTurnAllButton = null;
 
 	this.mEndTurnAllButtonContainer.empty();
 	this.mEndTurnAllButtonContainer.remove();
@@ -627,6 +641,7 @@ TacticalScreenTurnSequenceBarModule.prototype.bindTooltips = function () {
 	this.mEndTurnAllButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.TacticalScreen.TurnSequenceBarModule.EndTurnAllButton });
 	this.mEndTurnButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.TacticalScreen.TurnSequenceBarModule.EndTurnButton });
 	this.mWaitTurnButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.TacticalScreen.TurnSequenceBarModule.WaitTurnButton });
+	this.mWaitTurnAllButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.TacticalScreen.TurnSequenceBarModule.WaitTurnAllButton });
 	this.mOpenInventoryButton.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.TacticalScreen.TurnSequenceBarModule.OpenInventoryButton });
 
 	$.each(this.mLeftStatsRows, function (_key, _value) {
@@ -641,6 +656,7 @@ TacticalScreenTurnSequenceBarModule.prototype.unbindTooltips = function () {
 	this.mEndTurnAllButton.unbindTooltip();
 	this.mEndTurnButton.unbindTooltip();
 	this.mWaitTurnButton.unbindTooltip();
+	this.mWaitTurnAllButton.unbindTooltip();
 	this.mOpenInventoryButton.unbindTooltip();
 
 	$.each(this.mLeftStatsRows, function (_key, _value) {
@@ -2139,6 +2155,10 @@ TacticalScreenTurnSequenceBarModule.prototype.setEndTurnAllButtonVisible = funct
 	this.mEndTurnAllButton.enableButton(_visible);
 }
 
+TacticalScreenTurnSequenceBarModule.prototype.setWaitTurnAllButtonVisible = function (_visible) {
+	this.mWaitTurnAllButton.enableButton(_visible);
+}
+
 
 TacticalScreenTurnSequenceBarModule.prototype.clear = function () {
 	clearInterval(this.mFirstEntitySelectionTimer);
@@ -2160,6 +2180,10 @@ TacticalScreenTurnSequenceBarModule.prototype.clear = function () {
 
 TacticalScreenTurnSequenceBarModule.prototype.notifyBackendEndTurnAllButtonPressed = function () {
 	SQ.call(this.mSQHandle, 'onEndTurnAllButtonPressed');
+};
+
+TacticalScreenTurnSequenceBarModule.prototype.notifyBackendWaitTurnAllButtonPressed = function () {
+	SQ.call(this.mSQHandle, 'onWaitTurnAllButtonPressed');
 };
 
 TacticalScreenTurnSequenceBarModule.prototype.notifyBackendNextTurnButtonPressed = function () {

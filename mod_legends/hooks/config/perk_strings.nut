@@ -421,7 +421,7 @@ Learn to better deflect hits to the side instead of blocking them head on.
 [color=%passive%][u]Passive:[/u][/color]
 • The shield defense bonus is increased by [color=%positive%]25%[/color] and shield's Block value is increased by [color=%positive%]100%[/color].
 
-• Shield damage received is reduced by [color=%negative%]-50%[/color] to a minimum of 1.
+• Shield damage received is reduced by [color=%negative%]50%[/color] to a minimum of 1, stacks with [color=%effect%]Shieldwall[/color] multiplicativly.
 
 • [color=%skill%]Knock Back[/color] and [color=%skill%]Buckler Bash[/color] gains [color=%positive%]+15%[/color] chance to hit.
 
@@ -555,7 +555,7 @@ Master maces to beat your opponents into submission, armored or not.
 
 • [color=%skill%]Knock Out[/color], [color=%skill%]Knock Over[/color], and [color=%skill%]Strike Down[/color] have a [color=%positive%]100%[/color] chance to [color=%status%]Stun[/color] the target if not immune.
 
-• [color=%skill%]Return Favor[/color] now has [color=%positive%]75%[/color] to apply [color=%effect%]Stunned[/color].
+• [color=%skill%]Retaliation[/color] now has [color=%positive%]75%[/color] to apply [color=%effect%]Stunned[/color].
 
 • The Polemace no longer has a penalty for attacking targets directly adjacent.
 
@@ -568,6 +568,8 @@ Master maces to beat your opponents into submission, armored or not.
 Master polearms and keeping the enemy at bay.
 
 [color=%passive%][u]Passive:[/u][/color]
+• Affects both polearms and staves.
+
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
 
 • [color=%skill%]Rupture[/color] deals [color=%positive%]10[/color] [color=%status%]Bleeding[/color] damage.

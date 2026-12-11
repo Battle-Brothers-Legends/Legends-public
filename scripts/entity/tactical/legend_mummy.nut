@@ -363,7 +363,9 @@ this.legend_mummy <- this.inherit("scripts/entity/tactical/actor", {
 		::Legends.Perks.grant(this, ::Legends.Perk.Rotation);
 		::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
 		::Legends.Perks.grant(this, ::Legends.Perk.SteelBrow);
-		::Legends.Perks.grant(this, ::Legends.Perk.ShieldExpert);
+		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.AncientDead.LegendsSkeletonShieldSpecDay) {
+			::Legends.Perks.grant(this, ::Legends.Perk.ShieldExpert);
+		}
 		::Legends.Perks.grant(this, ::Legends.Perk.Fearsome);
 	}
 });

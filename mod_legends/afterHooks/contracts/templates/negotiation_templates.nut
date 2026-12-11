@@ -244,7 +244,7 @@ local OverviewStart = ::Const.Contracts.Overview[0].start;
 ::Const.Contracts.Negotiation.askForAdvancePayment <- function (_contract) {
 	::Const.Contracts.Negotiation.addAskMalus(_contract, 0, 10);
 
-	local negotiationResult = ::Const.Contracts.Negotiation.getNegotiationResult(_contract, 2, false, _contract.m.Payment.Advance >= (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.AdvancePaymentCap : 0.5));
+	local negotiationResult = ::Const.Contracts.Negotiation.getNegotiationResult(_contract, 2, false, _contract.m.Payment.Advance >= (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::Legends.Professions.Negotiator.AdvancePaymentCap : 0.5));
 	if (negotiationResult == true) {
 		local p = ((::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? 2.0 : 1.0) * ::Math.rand(15, 30)) / 100.0;
 		_contract.m.Payment.Advance = ::Math.minf(1.0, _contract.m.Payment.Advance + p);
@@ -258,7 +258,7 @@ local OverviewStart = ::Const.Contracts.Overview[0].start;
 ::Const.Contracts.Negotiation.askForAdvanceHeadPayment <- function (_contract) {
 	::Const.Contracts.Negotiation.addAskMalus(_contract, 0, 10);
 
-	local negotiationResult = ::Const.Contracts.Negotiation.getNegotiationResult(_contract, 2, false, _contract.m.Payment.Advance >= (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.AdvancePaymentCap : 0.5));
+	local negotiationResult = ::Const.Contracts.Negotiation.getNegotiationResult(_contract, 2, false, _contract.m.Payment.Advance >= (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0 ? ::Legends.Professions.Negotiator.AdvancePaymentCap : 0.5));
 	if (negotiationResult == true) {
 		::Const.Contracts.Negotiation.switchPaymentType(_contract, "Advance");
 		return "Negotiation";
@@ -300,7 +300,7 @@ local OverviewStart = ::Const.Contracts.Overview[0].start;
 }
 
 ::Const.Contracts.Negotiation.getNegotiationResult <- function (_contract, _annoyanceMultiplier = 1 , _canNegotiationFail = false, _extraFailCondition = false) {
-	_contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0	? ::World.Assets.m.ProfessionEffect.LegendNegotiator.m.NegotiationAnnoyanceMult : 1.0));
+	_contract.m.Payment.Annoyance += ::Math.maxf(1.0, ::Math.rand(::Const.Contracts.Settings.NegotiationAnnoyanceGainMin, ::Const.Contracts.Settings.NegotiationAnnoyanceGainMax) * (::World.Assets.m.ProfessionEffect.LegendNegotiator > 0	? ::Legends.Professions.Negotiator.NegotiationAnnoyanceMult : 1.0));
 	local failChance = ::Math.min(90, ::Const.Contracts.Settings.NegotiationRefuseChance * _contract.m.Payment.Annoyance * _annoyanceMultiplier);
 
 	if (_canNegotiationFail && ::Math.rand(1, 100) <= failChance) {

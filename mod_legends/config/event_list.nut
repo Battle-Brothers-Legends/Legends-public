@@ -81,7 +81,10 @@
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/initiative.png", "Initiative");
 }
 
-::Legends.EventList.changeMood <- function (_bro, _value = 0, _cause = "") {
+::Legends.EventList.changeMood <- function (_bro, _value = 0, _cause = "", _event = null) {
+	if(_event != null) {
+		_cause = _event.buildText(_cause);
+	}
 	if (_value > 0)
 		_bro.improveMood(_value, _cause);
 	else if (_value < 0)

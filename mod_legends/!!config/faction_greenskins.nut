@@ -41,7 +41,7 @@
 ::Const.Tactical.Actor.LegendOrcMadBerserker <- {
 	XP = 700,
 	ActionPoints = 12,
-	Hitpoints = 250,
+	Hitpoints = 350,
 	Bravery = 120,
 	Stamina = 360,
 	MeleeSkill = 85,

@@ -74,7 +74,7 @@ this.legend_blacksmith_fix_equipment <- this.inherit("scripts/events/event", {
 			}],
 			function start(_event) {
 				this.Characters.push(_event.m.Blacksmith.getImagePath());
-				this.List.push(::Legends.EventList.changeMood(_event.m.Blacksmith, -1.0, "Accidentally injured himself"));
+				this.List.push(::Legends.EventList.changeMood(_event.m.Blacksmith, -1.0, "Accidentally injured %themselves_blacksmith%", _event));
 				this.List.push(::Legends.EventList.addInjury(_event.m.Blacksmith, ::Const.Injury.Helping));
 				this.List.push(::Legends.EventList.addLightInjury(_event.m.Blacksmith));
 			}

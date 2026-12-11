@@ -234,12 +234,15 @@
 					exact = true
 				};
 			} else {
-				local minBound = this.m.Hiring.AttributeLimits[key][0];
-				local maxBound = this.m.Hiring.AttributeLimits[key][1];
+				// recruits that did not go through setStartValuesEx, or come from an older save, can lack these
+				local hasLimits = key in this.m.Hiring.AttributeLimits;
+				local minBound = hasLimits ? this.m.Hiring.AttributeLimits[key][0] : val;
+				local maxBound = hasLimits ? this.m.Hiring.AttributeLimits[key][1] : val;
+				local bias = key in this.m.Hiring.AttributeBias ? this.m.Hiring.AttributeBias[key] : 0.5;
 				local targetSize = ::Math.round((maxBound - minBound) * (1.0 - ::World.Assets.m.ProfessionEffect.LegendSizeThemUp));
 				local lowestPossibleMin = ::Math.max(minBound, val - targetSize);
 				local highestPossibleMin = ::Math.min(val, maxBound - targetSize);
-				local displayMin = ::Math.round(lowestPossibleMin + ((highestPossibleMin - lowestPossibleMin) * this.m.Hiring.AttributeBias[key]));
+				local displayMin = ::Math.round(lowestPossibleMin + ((highestPossibleMin - lowestPossibleMin) * bias));
 				local displayMax = displayMin + targetSize;
 				if (::World.Assets.m.ProfessionEffect.LegendSizeThemUp == 0 && !::Legends.Mod.ModSettings.getSetting("ShowPotentialOnRecruits").getValue() && !this.m.IsTryoutDone) {
 					displayMin = " ? ";
@@ -686,7 +689,7 @@
 		local bro = this;
 
 		if(this.getItems() != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.player_banner") {
-			foreach(ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(_ally.getID() != this.getID() && _ally.isPlacedOnMap()))) {
+			foreach(ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(_ally.getID() != bro.getID() && _ally.isPlacedOnMap()))) {
 				ally.getSkills().update(); // clear banner buff overlay on banner bearer's death
 				ally.setDirty(true);
 			}
@@ -854,10 +857,15 @@
 	o.resetProfessions <- function () {
 		local known = this.getBackground().getProfessionBranches().Known;
 		local refunded = 0;
+		local keepScholar = this.m.ProfessionLevel >= ::Legends.Professions.Exp.ScholarPointLevel;
 
 		foreach (skill in this.getSkills().query(::Const.SkillType.Profession, true)) {
 			local profession = ::Legends.Professions.Branches.getDef(skill.getID());
 			if (profession == null || known.find(profession) != null) {
+				continue;
+			}
+
+			if (keepScholar && skill.getID() == ::Legends.Professions.getID(::Legends.Profession.LegendScholar)) {
 				continue;
 			}
 

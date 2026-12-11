@@ -50,7 +50,7 @@ this.legend_shoot_precise_stone_skill <- this.inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Inflicts [color=%damage%]%fatPerHit%[/color] extra fatigue",
+			text = "Inflicts [color=%damage%]%_fatPerHit%[/color] extra fatigue",
 			param = [["_fatPerHit", fatPerHit]]
 		},
 		{

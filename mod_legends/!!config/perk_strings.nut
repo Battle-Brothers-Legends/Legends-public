@@ -195,18 +195,6 @@ If it bleeds, it can die.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Gain [color=%positive%]20%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy.
-
-[color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Prepare to Bleed[/color] skill which primes your next strike to inflict [color=%damage%]5[/color] [color=%status%]Bleed[/color] damage for the next two turns.
-
-• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.
-
-• When [color=%status%]Dual Wielding[/color] cleavers or whips, both attacks apply [color=%status%]Bleed[/color].
-
-[color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Prepare to Graze[/color] skill which primes your next strike to inflict [color=%damage%]2[/color] [color=%status%]Bleed[/color] damage for the next five turns.
-
-• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.
 ";
 
 ::Const.Strings.PerkDescription.LegendChainLightning <- @"
@@ -601,7 +589,7 @@ The more you see, the more you know.
 Rip and tear, bite and scratch, with ferocity unmatched.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to with any weapon.
+• Cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to any attack.
 
 • The [color=%status%]Bleed[/color] deals [color=%damage%]2[/color] damage per turn and lasts five turns.
 
@@ -903,7 +891,7 @@ The crow wished everything was black. The owl - that everything was white.
 The only real power comes behind a heavy blade.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any weapon, when your Initiative is higher than that of your opponent.
+• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any attack, when your Initiative is higher than that of your opponent.
 
 • [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.
 
@@ -1713,7 +1701,7 @@ True berserkers prefer fighting without the burden of armor, relying purely on t
 I'm used to it.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Gain an additional stacking [color=%positive%]+10%[/color] chance to hit each time you dodge an attack.
+• Gain an additional stacking [color=%positive%]+10%[/color] chance to hit on your next attack each time you dodge an attack.
 ";
 
 ::Const.Strings.PerkDescription.LegendValaChantDisharmony <- @"

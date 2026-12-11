@@ -1,20 +1,35 @@
-::mods_hookExactClass("entity/tactical/enemies/unhold", function(o) {
+::mods_hookExactClass("entity/tactical/enemies/unhold", function (o) {
+	local create = o.create;
+	o.create = function () {
+		create();
+		local rolls = ::Legends.Items.extraLootChance(1);
+		for (local i = 0; i < rolls; i++) {
+			this.m.OnDeathLootTable.extend([
+				[40, "scripts/items/misc/unhold_bones_item"],
+				[20, "scripts/items/misc/unhold_heart_item"]
+			]);
+			this.m.OnDeathLootTable.push([40, "scripts/items/misc/" + (::isKindOf(this, "unhold_frost") ? "frost_unhold_fur_item" : "unhold_hide_item")]);
+		}
+		this.m.OnDeathLootTable.extend([
+			[33, "scripts/items/supplies/strange_meat_item"],
+			[20, "scripts/items/loot/deformed_valuables_item"]
+		]);
+	}
+
 	local onFactionChanged = o.onFactionChanged;
-	o.onFactionChanged = function()
-	{
+	o.onFactionChanged = function () {
 		onFactionChanged();
 		local flip = this.isAlliedWithPlayer();
-		foreach (a in ::Const.CharacterSprites.Helmets)
-		{
-			if (!this.hasSprite(a))
+		foreach (a in ::Const.CharacterSprites.Helmets) {
+			if (!this.hasSprite(a)) {
 				continue;
+			}
 
 			this.getSprite(a).setHorizontalFlipping(flip);
 		}
 	}
 
-	o.onInit = function()
-	{
+	o.onInit = function () {
 		this.actor.onInit();
 		local b = this.m.BaseProperties;
 		b.setValues(::Const.Tactical.Actor.Unhold);
@@ -39,12 +54,9 @@
 		this.m.Items.getAppearance().Body = "bust_unhold_body_02";
 		this.addSprite("socket").setBrush("bust_base_beasts");
 		local body = this.addSprite("body");
-		if (::Math.rand(1, 100) < 5)
-		{
+		if (::Math.rand(1, 100) < 5) {
 			body.setBrush("bust_unhold_body_04");
-		}
-		else
-		{
+		} else {
 			body.setBrush("bust_unhold_body_02");
 		}
 		body.varySaturation(0.1);
@@ -54,18 +66,14 @@
 		injury_body.setBrush("bust_unhold_02_injured");
 		this.addSprite("armor");
 		local head = this.addSprite("head");
-		if (::Math.rand(1, 100) < 3)
-		{
+		if (::Math.rand(1, 100) < 3) {
 			head.setBrush("bust_unhold_head_04");
-		}
-		else
-		{
+		} else {
 			head.setBrush("bust_unhold_head_02");
 		}
 		head.Saturation = body.Saturation;
 		head.Color = body.Color;
-		foreach (a in ::Const.CharacterSprites.Helmets)
-		{
+		foreach (a in ::Const.CharacterSprites.Helmets) {
 			this.addSprite(a);
 		}
 		this.addSprite("accessory");
@@ -84,8 +92,7 @@
 		::Legends.Actives.grant(this, ::Legends.Active.SweepZoc);
 		::Legends.Actives.grant(this, ::Legends.Active.FlingBack);
 		::Legends.Actives.grant(this, ::Legends.Active.UnstoppableCharge);
-		if (::Legends.isLegendaryDifficulty())
-		{
+		if (::Legends.isLegendaryDifficulty()) {
 			this.m.Hitpoints = 2 * b.Hitpoints;
 			b.MeleeSkill += 10;
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendBattleheart);
@@ -94,7 +101,7 @@
 		}
 	}
 
-	o.assignRandomEquipment = function()
-	{
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 });

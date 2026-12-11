@@ -44,7 +44,7 @@ this.legend_evasion_skill <- this.inherit("scripts/skills/skill", {
 
 	function isHidden()
 	{	
-		if (this.getContainer().getActor().getItems().getStaminaModifier([::Const.ItemSlot.Body, ::Const.ItemSlot.Head]) > 30)
+		if (this.getContainer().getActor().getItems().getStaminaModifier([::Const.ItemSlot.Body, ::Const.ItemSlot.Head]) < -30)
 			return true;
 		return false;
 	}

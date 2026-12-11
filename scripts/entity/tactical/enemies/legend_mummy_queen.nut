@@ -12,20 +12,15 @@ this.legend_mummy_queen <- this.inherit("scripts/entity/tactical/legend_mummy", 
 		this.m.OnDeathLootTable.extend([
 			[100, "scripts/items/loot/ancient_gold_coins_item"],
 			[100, "scripts/items/loot/jeweled_crown_item"],
+			[3, "scripts/items/misc/legend_ancient_scroll_item"]
 		]);
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for (local i = 0; i < rolls; i++) {
-			this.m.OnDeathLootTable.extend([
-				[3, "scripts/items/misc/legend_ancient_scroll_item"]
-			]);
-		}
 	}
 
 	function onInit() {
 		this.legend_mummy.onInit();
 		local b = this.m.BaseProperties;
 		b.IsImmuneToDisarm = true;
-		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.UndeadMummies.LegendsMummyPolearmSpecDay)	{
+		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.UndeadMummies.LegendsMummyPolearmSpecDay) {
 			b.IsSpecializedInPolearms = true;
 		}
 		this.m.CurrentProperties = clone b;

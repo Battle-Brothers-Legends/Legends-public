@@ -5,7 +5,7 @@ this.legend_infantry_axe <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.legend_infantry_axe";
 		this.m.Name = "Infantry Axe";
-		this.m.Description = "A long, two-handed axe used by footmen in the noble wars";
+		this.m.Description = "A long, two-handed axe used by footmen in the noble wars.";
 		this.m.WeaponType = ::Const.Items.WeaponType.Axe;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;

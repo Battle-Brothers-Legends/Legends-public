@@ -111,6 +111,9 @@
 	local applyShieldDamage = o.applyShieldDamage;
 	o.applyShieldDamage = function (_damage, _playHitSound = true) {
 		local actor = this.getContainer().getActor();
+		if (::Legends.Effects.has(actor, ::Legends.Effect.Shieldwall)) {
+			_damage = this.Math.max(1, this.Math.ceil(_damage * 0.5));
+		}
 
 		if (::Legends.Effects.has(actor, ::Legends.Effect.LegendRssDurability)) {
 			if (::Math.rand(0, 100) > this.getRuneBonus2()) {
@@ -127,9 +130,13 @@
 			}
 			local isBlacksmithed = isPlayer && !::Tactical.State.isScenarioMode() && ::World.Assets.m.ProfessionEffect.LegendMaterialist > 0;
 
-			if (isBlacksmithed || this.isNamed()) {
+			if ((isBlacksmithed || this.isNamed()) && ::Tactical.State.getStrategicProperties().IsArenaMode) {
 				//no longer dropped from vanilla blacksmithed as its based on materialist now
-				this.drop(actor.getTile());
+				local tile = actor.getTile();
+				tile.Items.push(this);
+				tile.IsContainingItems = true;
+				this.m.Tile = tile;
+				this.onDrop(tile);
 			}
 		}
 	}
@@ -169,7 +176,8 @@
 				skillsGranted.push(_skill);
 			}
 		};
-		dummyItem.shield.onEquip = @() {};
+		dummyItem.shield.onEquip = @() {
+		};
 		dummyItem.setContainer(dummy.getItems());
 		dummyItem.onEquip();
 		::World.getTemporaryRoster().clear();

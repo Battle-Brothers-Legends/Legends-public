@@ -6,7 +6,16 @@ if (!("Items" in ::Legends)) {
 
 ::Legends.Items.isWarhoundAllowedIntoBags <- @(_item, _entity)((_item.getID().find("wardog") == null && _item.getID().find("warhound") == null) || ::Legends.Perks.has(_entity, ::Legends.Perk.LegendPackLeader));
 
-::Legends.Items.extraLootChance <- @(_baseLootAmount = 0)(_baseLootAmount + (!::Tactical.State.isScenarioMode() && ::Math.rand(1, 100) <= (::World.Assets.getExtraLootChance() + ::World.Assets.m.ProfessionEffect.LegendSkinning) ? 1 : 0));
+::Legends.Items.extraLootChance <- @(_baseLootAmount = 0)(_baseLootAmount + ("State" in ::Tactical && ::Tactical.State != null && !::Tactical.State.isScenarioMode() && ::Math.rand(1, 100) <= (::World.Assets.getExtraLootChance() + ::World.Assets.m.ProfessionEffect.LegendSkinning) ? 1 : 0));
+
+::Legends.Items.getDroppableRunes <- function (_droppableRunes = []) {
+	local selected = ::Legends.Array.rand(_droppableRunes);
+	local rune = ::new(::Legends.Runes.get(selected).Script);
+	rune.setRuneVariant(selected);
+	rune.setRuneBonus(true);
+	rune.updateRuneSigilToken();
+	return rune;
+}
 
 local ItemImagePaths = [];
 local items_directory = "gfx/";
