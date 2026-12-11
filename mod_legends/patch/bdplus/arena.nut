@@ -95,6 +95,28 @@
 			this.m.Entities.resize(max);
 		}
 	}
+
+	o.getEntityList <- function () {
+		local entities = {};
+		foreach (entity in this.getEntities()) {
+			if (!(entity.Type in entities)) {
+				entities[entity.Type] <- {
+					Script = entity.Script,
+					Icon = entity.DisplayIcon,
+					Count = 1,
+					Text = ""
+				}
+			} else {
+				entities[entity.Type].Count++;
+			}
+		}
+		foreach (type, entity in entities) {
+			local actor = ::new(entity.Script);
+			::logDebug(actor.m.IsGeneratingKillName)
+			entity.Text += entity.Count + "x " + (!actor.m.IsGeneratingKillName ? ::Legends.DefsHelpers.tokenizeConst(type).reduce(@(p, c)(p + " " + c)) : actor.getName());
+		}
+		return entities;
+	}
 });
 
 ::mods_hookExactClass("events/events/special/arena_event", function (o) {
@@ -333,5 +355,31 @@ local grantWins = ::Legends.Arena.grantWins;
 	o.onSerialize = function (_out) {
 		this.removeLostArenas();
 		onSerialize(_out);
+	}
+});
+
+::mods_hookExactClass("ui/screens/world/world_town_screen/town_arena_dialog_module", function (o) {
+	local queryArenaInformation = o.queryArenaInformation;
+	o.queryArenaInformation = function () {
+		local arenaInfo = queryArenaInformation();
+		local arena = ::World.Arena.getArenaByCityStateID(this.m.ArenaBuilding.getSettlement().getID());
+		local comps = [];
+
+		foreach (comp in arena.getCompositions()) {
+			comps.push({
+				CompositionID = comp.getID(),
+				ImagePath = comp.getDisplayIcon(),
+				Difficulty = comp.getDifficulty(),
+				Pay = comp.getPay(),
+				Name = comp.getDisplayName(),
+				Text = comp.getDisplayText(),
+				Composition = comp.getEntityList(),
+				MaxBros = comp.getAllowedEntrants(),
+				Conditions = comp.getConditions([]),
+				Tournament = arena.isActiveTournament()
+			});
+		}
+		arenaInfo.Fights = comps;
+		return arenaInfo;
 	}
 });
