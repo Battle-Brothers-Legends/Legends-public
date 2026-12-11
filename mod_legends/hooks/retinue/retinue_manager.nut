@@ -127,6 +127,7 @@
 		upgradeInventory();
 		::Legends.Stash.upgradeCart();
 		::Legends.Stash.resize();
+		::World.State.updateTopbarAssets();
 	}
 
 	o.onSerialize = function (_out) {

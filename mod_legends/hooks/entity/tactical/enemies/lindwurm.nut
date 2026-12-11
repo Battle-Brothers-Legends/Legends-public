@@ -10,7 +10,7 @@
 		::Legends.Effect.Taunted,
 		::Legends.Effect.Withered,
 		::Legends.Effect.LegendBaffled,
-		::Legends.Effect.LegendStupefied		
+		::Legends.Effect.LegendStupefied
 	];
 	o.m.EffectsSharedWithTailLookup <- {};
 
@@ -19,16 +19,18 @@
 		create();
 		local rolls = ::Legends.Items.extraLootChance(1);
 		for (local i = 0; i < rolls; i++) {
-			this.m.OnDeathLootTable.push([1, function () {
-				local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-				local rune = ::new(::Legends.Runes.get(selected).Script);
-				rune.setRuneVariant(selected);
-				rune.setRuneBonus(true);
-				rune.updateRuneSigilToken();
-				return rune;
-			}.bindenv(this)
+			this.m.OnDeathLootTable.extend([
+				[35, "scripts/items/misc/lindwurm_blood_item"],
+				[35, "scripts/items/misc/lindwurm_scales_item"],
+				[30, "scripts/items/misc/lindwurm_bones_item"],
 			]);
 		}
+
+		local self = this;
+		this.m.OnDeathLootTable.extend([
+			[1, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[33, "scripts/items/loot/lindwurm_hoard_item"]
+		]);
 		foreach (def in this.m.EffectsSharedWithTail) {
 			this.m.EffectsSharedWithTailLookup[::Legends.Effects.getID(def)] <- def;
 		}
@@ -64,6 +66,10 @@
 				});
 			}
 		}.bindenv(skills);
+	}
+
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 
 	local kill = o.kill;

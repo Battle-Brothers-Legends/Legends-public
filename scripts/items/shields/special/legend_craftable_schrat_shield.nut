@@ -26,18 +26,6 @@ this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named
 		this.randomizeValues();
 	}
 
-	function resetStats() {
-		this.m.MeleeDefense = 20;
-		this.m.RangedDefense = 17;
-		this.m.StaminaModifier = -8;
-		this.m.Condition = 48;
-		this.m.ConditionMax = 48;
-		this.m.Block = 13;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 25;
-		this.m.FatigueOnSkillUse = 0;
-	}
-
 	function updateVariant()
 	{
 		this.m.Sprite = "shield_named_0" + this.m.Variant;

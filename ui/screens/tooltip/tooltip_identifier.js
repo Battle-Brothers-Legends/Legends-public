@@ -194,6 +194,7 @@ var TooltipIdentifier =
 			EndTurnAllButton: 'tactical-screen.turn-sequence-bar-module.EndTurnAllButton',
 			EndTurnButton: 'tactical-screen.turn-sequence-bar-module.EndTurnButton',
 			WaitTurnButton: 'tactical-screen.turn-sequence-bar-module.WaitTurnButton',
+			WaitTurnAllButton: 'tactical-screen.turn-sequence-bar-module.WaitTurnAllButton',
 			OpenInventoryButton: 'tactical-screen.turn-sequence-bar-module.OpenInventoryButton'
 		}
 	},

@@ -52,6 +52,9 @@ this.legend_named_military_warscythe <- this.inherit("scripts/items/weapons/name
 		::Legends.Actives.grant(this, ::Legends.Active.Decapitate, function (_skill) {
 			_skill.m.IsScytheDecapitate = true;
 		}.bindenv(this));
+		::Legends.Actives.grant(this, ::Legends.Active.LegendExsanguinate, function (_skill) {
+			_skill.m.IsScytheExsanguinate = true;
+		}.bindenv(this));
 	}
 
 });

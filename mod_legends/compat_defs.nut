@@ -240,7 +240,7 @@
 ::Legends.Compat.HardIncompat.add("sato_corpse_loot_fix"); // Sato's Corpse Loot Fix
 ::Legends.Compat.HardIncompat.add("mod_career_stats", "1.0.2"); // I've seen this mod being the issue in logs as cause of errors
 ::Legends.Compat.HardIncompat.add("mod_black_pyramid", "1.0.2"); // ai slop
-::Legends.Compat.HardIncompat.add("mod_bbforge", "0.4.3", "The ai slop equivalent of Breditor, if you are using bbforge do not report bug reports to the Legends Mod Team"); // ai slop
+::Legends.Compat.HardIncompat.add("mod_bbforge", null, "The ai slop equivalent of Breditor, if you are using bbforge do not report bug reports to the Legends Mod Team"); // ai slop
 ::Legends.Compat.HardIncompat.add("mod_more_save_slots", null, "Use Legends built in save options instead");
 ::Legends.Compat.HardIncompat.add("mod_settlement_prices_msu", null, "Use Legends professions instead");
 //endregion
@@ -605,6 +605,9 @@
 	"scripts/skills/effects/yrden_effect.nut",
 	"scripts/skills/traits/sign_trait.nut"
 ]); // Witcher Mod Revamp
+::Legends.Compat.IncompatNotRegistered.add("Breditor 5.0.0 (mod_breditor_legends)", [
+	"scripts/config/zz_breditor.nut"
+], "Only use the Breditor version from the Breditor Containment Chamber on the Legends Discord server (#submod_files)."); // AI Slop
 //endregion
 
 //region TNF

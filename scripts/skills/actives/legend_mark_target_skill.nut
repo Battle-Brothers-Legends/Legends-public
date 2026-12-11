@@ -14,7 +14,8 @@ this.legend_mark_target_skill <- this.inherit("scripts/skills/skill", {
 		this.m.Order = ::Const.SkillOrder.UtilityTargeted;
 		this.m.IsSerialized = false;
 		this.m.IsActive = true;
-		this.m.IsRanged = false;
+		this.m.IsRanged = true;
+		this.m.IsShowingBlockedTiles = false;
 		this.m.IsTargeted = true;
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;

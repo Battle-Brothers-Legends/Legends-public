@@ -26,7 +26,7 @@ this.profession_legend_favoured_enemy <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getDynamicTooltip(_def, _active) {
-		local actor = ("getActor" in this.getContainer() ? this.getContainer().getActor() : ::World.State.m.CharacterScreen.getSelectedActor());
+		local actor = ("getActor" in this.getContainer()) ? this.getContainer().getActor() : (::Tactical.isActive() ? ::Tactical.State.m.CharacterScreen.getSelectedActor() : ::World.State.m.CharacterScreen.getSelectedActor());
 		local stats = this.getTotalKillStats(actor);
 		local tooltip = [
 			{

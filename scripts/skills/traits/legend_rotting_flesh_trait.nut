@@ -25,7 +25,7 @@ this.legend_rotting_flesh_trait <- this.inherit("scripts/skills/traits/character
 				id = 7,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Recovers hitpoints at only 10% of the normal rate and requires 1 medicine per day to maintain instead of food. Is immune to most types of injuries including bleeding and poison."
+				text = "Recovers hitpoints at only 10% of the normal rate and requires 2 medicine per day to maintain instead of food. Is immune to most types of injuries including bleeding and poison."
 			},
 			{
 				id = 7,
@@ -140,7 +140,7 @@ this.legend_rotting_flesh_trait <- this.inherit("scripts/skills/traits/character
 		_properties.MovementFatigueCostMult *= 0.0;
 		_properties.XPGainMult *= 0.75;
 		_properties.DailyWageMult *= 0;
-		_properties.DailyMedicine += 1;
+		_properties.DailyMedicine += 2;
 		_properties.MovementAPCostAdditional += 1;
 	}
 

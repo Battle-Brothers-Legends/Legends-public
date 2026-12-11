@@ -169,12 +169,12 @@ this.legend_golden_goose_superstitious_event <- this.inherit("scripts/events/eve
 					text = "The Golden Goose will now lay more gold"
 				});
 
-				local entry = ::Legends.EventList.changeMood(_event.m.Superstitious, 1.0, "%Their% superstition was proven right");
+				local entry = ::Legends.EventList.changeMood(_event.m.Superstitious, 1.0, "%Their_superstitious% superstition was proven right", _event);
 				if (_event.m.Superstitious.getMoodState() > ::Const.MoodState.Neutral) {
 					this.List.push(entry);
 				}
 
-				entry = ::Legends.EventList.changeMood(_event.m.Greedy, 1.5, "Realised %their% greedy dreams");
+				entry = ::Legends.EventList.changeMood(_event.m.Greedy, 1.5, "Realised %their_greedy% greedy dreams", _event);
 				if (_event.m.Greedy.getMoodState() > ::Const.MoodState.Neutral) {
 					this.List.push(entry);
 				}

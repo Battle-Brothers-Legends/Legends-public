@@ -4,7 +4,7 @@ this.legend_firewood_item <- this.inherit("scripts/items/trade/trading_good_item
 	{
 		this.trading_good_item.create();
 		this.m.ID = "misc.legend_firewood";
-		this.m.Name = "Raw Wood";
+		this.m.Name = "Firewood";
 		this.m.Description = "Mostly dry kindling. Fit to feed any fire.";
 		this.m.Icon = "trade/legend_firewood.png";
 		this.m.Culture = ::Const.World.Culture.Neutral;

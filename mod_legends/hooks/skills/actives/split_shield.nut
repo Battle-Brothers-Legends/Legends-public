@@ -150,7 +150,9 @@
 		return true;
 	}
 
+	local onAfterUpdate = o.onAfterUpdate;
 	o.onAfterUpdate = function (_properties) {
+		onAfterUpdate(_properties);
 		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 		if (::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) && this.m.MaxRange == 2) {
 			this.m.ActionPointCost -= 1;

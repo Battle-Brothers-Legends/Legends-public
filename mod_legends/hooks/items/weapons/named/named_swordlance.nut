@@ -9,6 +9,13 @@
 		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
 	}
 
+	o.randomizeValues <- function () {
+		this.m.DirectDamageAdd = 0.1;
+		this.m.RegularDamage = 55;
+		this.m.RegularDamageMax = 75;
+		this.named_weapon.randomizeValues();
+	}
+
 	o.addSkill <- function (_skill) {
 		if (_skill.getID() == ::Legends.Actives.getID(::Legends.Active.Strike)) {
 			::Legends.Actives.grant(this, ::Legends.Active.Cleave, function (_skill) {
@@ -29,5 +36,9 @@
 		::Legends.Actives.grant(this, ::Legends.Active.Decapitate, function (_skill) {
 			_skill.m.IsScytheDecapitate = true;
 		}.bindenv(this));
+		::Legends.Actives.grant(this, ::Legends.Active.LegendExsanguinate, function (_skill) {
+			_skill.m.IsScytheExsanguinate = true;
+		}.bindenv(this));
+		
 	}
 });

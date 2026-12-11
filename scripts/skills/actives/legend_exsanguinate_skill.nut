@@ -5,7 +5,8 @@ this.legend_exsanguinate_skill <- this.inherit("scripts/skills/skill", {
 			::Legends.Effect.LegendRedbackSpiderPoison,
 			::Legends.Effect.LegendGrazed,
 			::Legends.Effect.Bleeding
-		]
+		],
+		IsScytheExsanguinate = false
 	},
 	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendExsanguinate);
@@ -25,13 +26,21 @@ this.legend_exsanguinate_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = ::Const.Injury.CuttingBody;
 		this.m.InjuriesOnHead = ::Const.Injury.CuttingHead;
 		this.m.DirectDamageMult = 0.35;
-		this.m.ActionPointCost = 6;
+		this.m.ActionPointCost = 5;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 		this.m.ChanceDecapitate = 99;
 		this.m.ChanceDisembowel = 50;
 		this.m.ChanceSmash = 0;
+	}
+
+	function setItem (_item) {
+		if (this.m.IsScytheExsanguinate) {
+			this.m.ActionPointCost = 6;
+			this.m.MaxRange = 2;
+		}
+		this.skill.setItem(_item);
 	}
 
 	function getTooltip() {
@@ -46,12 +55,24 @@ this.legend_exsanguinate_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onAfterUpdate( _properties ) {
+		if (this.m.IsScytheExsanguinate && ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem())) {
+			this.m.ActionPointCost -= 1;
+		}
 		this.m.FatigueCostMult = _properties.IsSpecializedInCleavers ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 	}
 
 	function onUse( _user, _targetTile ) {
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectSlash);
 		return this.attackEntity(_user, _targetTile.getEntity());
+	}
+
+	function onAnySkillUsed ( _skill, _targetEntity, _properties ) {
+		if (_skill == this && this.m.IsScytheExsanguinate) {
+			if (_targetEntity != null && !::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) && this.getContainer().getActor().getTile().getDistanceTo(_targetEntity.getTile()) == 1) {
+				this.m.HitChanceBonus += -15;
+				_properties.MeleeSkill += -15;
+			}
+		}
 	}
 
 	function onTargetHit ( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor ) {

@@ -35,7 +35,7 @@
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
-					Cost = 60,
+					Cost = 40,
 					MaxCount = 4,
 					Roll = true
 				}
@@ -163,7 +163,7 @@
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
 					MinR = 900,
-					Cost = 60,
+					Cost = 40,
 					Roll = true,
 					MaxCount = 4
 				}
@@ -281,8 +281,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
-					MinR = 900,
-					Cost = 60,
+					MinR = 600,
+					Cost = 40,
 					Roll = true,
 					MaxCount = 4
 				}
@@ -300,7 +300,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcTyrant,
-					MinR = 900,
+					MinR = 600,
 					Cost = 60,
 					Roll = true,
 					MaxCount = 3
@@ -389,8 +389,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
-					MinR = 900,
-					Cost = 60,
+					MinR = 600,
+					Cost = 40,
 					Roll = true,
 					MaxCount = 4
 				}
@@ -476,8 +476,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
-					MinR = 900,
-					Cost = 60,
+					MinR = 600,
+					Cost = 40,
 					Roll = true,
 					MaxCount = 4
 				}
@@ -535,8 +535,8 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendOrcMadBerserker,
-					MinR = 900,
-					Cost = 60,
+					MinR = 600,
+					Cost = 40,
 					Roll = true,
 					MaxCount = 4
 				}

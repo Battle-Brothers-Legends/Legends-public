@@ -92,13 +92,27 @@
 		::World.setPlayerVisionRadius(this.getPlayer().getVisionRadius());
 	}
 
+	o.m.IsPauseOnEnemySightedRequested <- false;
+
 	local onUpdate = o.onUpdate;
 	o.onUpdate = function () {
+		if (this.m.IsPauseOnEnemySightedRequested) {
+			this.m.IsPauseOnEnemySightedRequested = false;
+			if (!this.isPaused()) {
+				this.setPause(true);
+			}
+		}
+
 		local player = this.getPlayer();
 		if (player.m.PauseOnMovementStop && this.m.AutoAttack == null && this.m.AutoEnterLocation == null) {
 			player.m.PauseOnMovementStop = false;
 			this.setPause(true);
 		}
+
+		if (this.m.AIEngageCallback != null && (this.m.CombatDialog.isAnimating() || this.m.WorldScreen.isAnimating())) {
+			this.m.AIEngageCallback = null;
+		}
+
 		onUpdate();
 	}
 
@@ -1542,6 +1556,5 @@
 		::World.Camp.clear();
 		::World.Camp.onDeserialize(_in);
 		this.onCalculatePlayerPartyModifiers();
-		::Legends.Professions.recalculateAllProfessions();
 	}
 });

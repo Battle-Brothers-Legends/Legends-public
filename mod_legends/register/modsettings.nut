@@ -22,8 +22,8 @@ addNCSetting(campaign, ::MSU.Class.SettingsSpacer("Spacer1t", "72rem", "1rem"));
 addNCSetting(campaign, ::MSU.Class.SettingsDivider("Divider1"));
 addNCSetting(campaign, ::MSU.Class.SettingsSpacer("Spacer1b", "72rem", "1rem"));
 
-addNCSetting(campaign, ::MSU.Class.RangeSetting("FemaleGenderPercent", 25, 0, 100, 5, "Allied Female Character %", "The higher the value, the more allied female characters will appear in the game. Default at 25%. Some characters are locked as male or female only and are not affected by this setting."));
-addNCSetting(campaign, ::MSU.Class.RangeSetting("EnemyFemaleGenderPercent", 25, 0, 100, 5, "Enemy Female Character %", "The higher the value, the more enemy female characters will appear in the game. Default at 25%. Some characters are locked as male or female only and are not affected by this setting."));
+addNCSetting(campaign, ::MSU.Class.RangeSetting("FemaleGenderPercent", 25, 0, 100, 5, "Player Female Character %", "The higher the value, the more player female characters will appear in the game. Default at 25%. Some characters are locked as male or female only and are not affected by this setting."));
+addNCSetting(campaign, ::MSU.Class.RangeSetting("EnemyFemaleGenderPercent", 25, 0, 100, 5, "NPC Female Character %", "The higher the value, the more female NPCs will appear in the game. Default at 25%. Some characters are locked as male or female only and are not affected by this setting."));
 addNCSetting(campaign, ::MSU.Class.EnumSetting("GenderStatDifference", "Enabled", ["Enabled", "Disabled (Cosmetic)"], "Gender Stat Difference", "When enabled female characters receive +10 fatigue, but -10 hit points.\n\n[u]Enabled[/u]\nBeing female has gameplay effects.\n\n[u]Disabled (Cosmetic)[/u]\nBeing female has no effect on stats."));
 addNCSetting(campaign, ::MSU.Class.EnumSetting("CommanderAvatarGender", "Random", ["Random", "Male", "Female"], "Commander Avatar Gender", "Sets the gender of the commander in scenarios with an avatar present (apart from random scenarios). Leave at random to have it follow the percentage specified in Female Character % setting."));
 
@@ -79,7 +79,7 @@ tooltip.addElement(::MSU.Class.BooleanSetting("ShowItemTradeHistory", true, "Sho
 tooltip.addElement(::MSU.Class.BooleanSetting("ShowItemCrafts", true, "Show Crafting Uses", "Show on an item's tooltip what it can be crafted into."));
 tooltip.addDivider("TooltipDivider2");
 tooltip.addTitle("TooltipCharacter", "Tooltips - Character");
-tooltip.addElement(::MSU.Class.BooleanSetting("ShowFatalityChance", true, "Show fatality on skill tooltip", "Shows the fatality chance for each skill when hovering.\n\nUseful to understand if you can Decapitate or Smash an enemy's head to in example prevent resurrection."));
+tooltip.addElement(::MSU.Class.BooleanSetting("ShowFatalityChance", false, "Show fatality on skill tooltip", "Shows the fatality chance for each skill when hovering.\n\nUseful to understand if you can Decapitate or Smash an enemy's head to in example prevent resurrection."));
 tooltip.addElement(::MSU.Class.BooleanSetting("ShowCharacterBackgroundType", true, "Show Character Background Types", "Show a character's Background Types in Tooltips.\n\nUseful when playing Origins with additional gameplay mechanics based on Background Types"));
 tooltip.addDivider("TooltipDivider3");
 tooltip.addTitle("TooltipWorldMap", "Tooltips - World Map");
@@ -103,6 +103,9 @@ local cpDark = tooltip.addElement(::MSU.Class.ColorPickerSetting("HighlightDarkB
 local cpFade = tooltip.addElement(::MSU.Class.ColorPickerSetting("FadeDarkBackground", "135,114,81,1", "Faded Text (Dark Background)", "Customize the color of faded text occurring in dark backgrounds, such as in events"));
 ::Const.UI.Color.getFadeDarkBackgroundValue <- @()"#" + cpFade.getValueAsHexString().slice(0, 6);
 tooltip.addElement(::MSU.Class.EnumSetting("ContractCategoryIconAlignment", "Middle", ["Left", "Middle", "Right", "Below"], "Contract Category Icon Alignment", "Adjust the position of the Contract Category icon at the bottom of Contracts in the Settlement screen"));
+tooltip.addDivider("TooltipDivider7");
+tooltip.addTitle("TooltipDebug", "Debug");
+tooltip.addElement(::MSU.Class.BooleanSetting("PartyResources", false, "Show resources", "Display exact party resources."));
 
 local betterobituary = ::Legends.Mod.ModSettings.addPage("Obituary");
 betterobituary.addBooleanSetting("SwapPerks", false, "Show Perks", "Swaps the trait/permanent injuries columns for perks.");

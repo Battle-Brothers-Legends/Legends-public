@@ -222,7 +222,7 @@ Enforce your position at the top of the food chain.
 [color=%passive%][u]Passive:[/u][/color]
 • Grants bonuses to Melee Skill, Ranged Skill and maximum damage while fighting Beasts. This bonus increases with every Beast kill made by this character.
 
-• At 15% or more increases the likelihood of receiving extremely difficult legendary contracts to hunt the following legendary Beasts: Redback Spiders, Rock Unholds, Skin Ghouls, Stollwurms and White Direwolfs.
+• At 10% or more increases the likelihood of receiving extremely difficult legendary contracts to hunt the following legendary Beasts: Redback Spiders, Rock Unholds, Skin Ghouls, Stollwurms and White Direwolves.
 ";
 
 ::Const.Strings.ProfessionDescription.LegendFavouredEnemyCivilization <- @"
@@ -251,7 +251,7 @@ A skeptical mind sees through the tricks of the occult, exposing what can be sla
 [color=%passive%][u]Passive:[/u][/color]
 • Grants bonuses to Melee Skill, Ranged Skill, maximum damage and Resolve while fighting the Occult. This bonus increases with every Occult kill made by this character.
 
-• At 15% or more increases the likelihood of receiving extremely difficult legendary contracts to hunt the following Occult leaders: Demon Alps, Greenwood Schrats and Hexe Coven Leaders.
+• At 10% or more increases the likelihood of receiving extremely difficult legendary contracts to hunt the following Occult leaders: Demon Alps, Greenwood Schrats and Hexe Coven Leaders.
 ";
 
 ::Const.Strings.ProfessionDescription.LegendFavouredEnemyOutlaw <- @"
@@ -262,7 +262,7 @@ The uncivilized are a plague to be uprooted.
 
 • Increases the likelihood of encountering Outlaw champions.
 
-• At 15% or more increases the likelihood of receiving extremely difficult legendary contracts to stop a brigand army from taking over a settlement and to escort an important barbarian prisoner.
+• At 10% or more increases the likelihood of receiving extremely difficult legendary contracts to stop a brigand army from taking over a settlement and to escort an important barbarian prisoner.
 ";
 
 ::Const.Strings.ProfessionDescription.LegendFavouredEnemySwordmaster <- @"

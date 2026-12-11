@@ -1,5 +1,6 @@
 ::mods_hookExactClass("entity/world/location", function (o) {
 	o.m.IsContractOnly <- false;
+	o.m.WasAlreadyRumoured <- false;
 
 	o.isShowingDefenders = function () {
 		return this.m.IsShowingDefenders || ::World.Assets.getOrigin().getID() == "scenario.rangers" || ::World.Assets.getOrigin().getID() == "scenario.legends_rangers";
@@ -51,6 +52,14 @@
 					});
 				}
 			}
+		}
+
+		if (::Legends.Mod.ModSettings.getSetting("PartyResources").getValue()) {
+			ret.push({
+				id = 66,
+				type = "hint",
+				text = "Party resources: " + this.calculateResources()
+			});
 		}
 
 		return ret;
@@ -160,7 +169,7 @@
 		}
 	}
 
-	o.createDefenders = function () {
+	o.calculateResources <- function () {
 		local resources = this.m.Resources;
 
 		if (this.m.IsScalingDefenders) {
@@ -174,6 +183,11 @@
 		if (::Time.getVirtualTimeF() - this.m.LastSpawnTime <= 60.0) {
 			resources *= 0.75;
 		}
+		return resources;
+	}
+
+	o.createDefenders = function () {
+		local resources = this.calculateResources();
 
 		local best = {
 			Troops = []

@@ -3040,6 +3040,20 @@
 					}
 				];
 
+			case "tactical-screen.turn-sequence-bar-module.WaitTurnAllButton":
+				return [
+					{
+						id = 1,
+						type = "title",
+						text = "Wait Round"
+					},
+					{
+						id = 2,
+						type = "description",
+						text = "Have all your men who can still wait this round do so, one after another, until the first of them is up again."
+					}
+				];
+
 			case "tactical-screen.turn-sequence-bar-module.OpenInventoryButton":
 				return [
 					{

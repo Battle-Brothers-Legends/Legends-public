@@ -4,14 +4,6 @@
 	o.create = function () {
 		create();
 		this.m.WeaponType = ::Const.Items.WeaponType.Cleaver;
-		this.m.Condition = 66.0;
-		this.m.ConditionMax = 66.0;
-		this.m.StaminaModifier = -16;
-		this.m.RegularDamage = 85;
-		this.m.RegularDamageMax = 105;
-		this.m.DirectDamageMult = 0.35;
-		this.m.DirectDamageAdd = 0.1;
-		this.m.ShieldDamage = 0;
 		this.m.IsAgainstShields = false;
 		this.m.Value = 4100;
 	}
@@ -25,6 +17,7 @@
 		this.m.RegularDamageMax = 105;
 		this.m.DirectDamageMult = 0.35;
 		this.m.DirectDamageAdd = 0.1;
+		this.m.ShieldDamage = 0;
 		this.named_weapon.randomizeValues();
 	}
 

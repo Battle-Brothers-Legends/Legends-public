@@ -91,7 +91,7 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 
 	function onAnySkillExecuted(_skill, _targetTile, _targetEntity, _forFree) {
 		local actor = this.getContainer().getActor();
-		if (actor.getCurrentProperties().IsSpecializedInShields) {
+		if (actor.getCurrentProperties().IsSpecializedInShields || _skill.getID() == ::Legends.Actives.getID(::Legends.Active.Lunge)) {
 			return;
 		}
 
@@ -103,9 +103,6 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 			::Legends.S.delayEvaluationForFollowUp(actor, this);
 			::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, function (_skill) {
 				if (!::Legends.S.isEntityNullOrDead(actor, _targetEntity) && _targetEntity.isPlacedOnMap()) {
-					if (actor.getTile().getDistanceTo(_targetEntity.getTile()) > this.getMaxRange()) {
-						return;
-					}
 					_skill.executeFollowUpAttack({
 						TargetTile = _targetEntity.getTile(),
 						Skill = this
@@ -118,6 +115,10 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 	function executeFollowUpAttack(_info) {
 		if (::Legends.S.isNull(_info.Skill)) {
 			::logWarning("buckler bash is null for follow up attack for some reason");
+			return;
+		}
+
+		if (_info.Skill.getContainer().getActor().getTile().getDistanceTo(_info.TargetTile) > _info.Skill.getMaxRange()) {
 			return;
 		}
 

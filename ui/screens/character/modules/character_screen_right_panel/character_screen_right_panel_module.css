@@ -9,13 +9,17 @@
  *  @Description:	Character Right Panel Module CSS
  */
 
-
 .character-screen-container .right-panel-module
 {
 	width: 100%;
-	height: 60.7rem;
+	height: 51.6rem;
 	position: relative;
 	float: left;
+}
+
+ .character-screen.large .character-screen-container .right-panel-module
+{
+	height: 60.7rem;
 }
 
 .character-screen-container.is-battle-preparation .right-panel-module

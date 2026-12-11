@@ -12,7 +12,7 @@
 .character-screen-container .skills-module
 {
 	width: 97.5%;
-	height: 17.6rem;
+	height: 9.2rem;
     position: relative;
     /*height: 12.5%;*/  /* AUTO HEIGHT */
 
@@ -22,6 +22,11 @@
     /*border-bottom: 1px rgba(130, 130, 130, 1) solid;*/
 
 	margin-left: 1.0rem;
+}
+
+.character-screen.large .character-screen-container .skills-module
+{
+	height: 17.6rem;
 }
 
 .character-screen-container .skills-module .l-list-container

@@ -23,4 +23,18 @@
 			skills_add(_skill, _order);
 		}.bindenv(skills);
 	}
+
+	local onDamageReceived = o.onDamageReceived;
+	o.onDamageReceived = function (_attacker, _skill, _hitInfo) {
+		if (!this.isAlive() || (_hitInfo.DamageRegular == 0 && _hitInfo.DamageArmor == 0)) {
+			return 0;
+		}
+
+		local bodyRacial = ::Legends.Traits.get(this.m.Body, ::Legends.Trait.RacialLindwurm);
+		bodyRacial.m.IsDamageFromTail = true;
+		local ret = onDamageReceived(_attacker, _skill, _hitInfo);
+		bodyRacial.m.IsDamageFromTail = false;
+
+		return ret;
+	}
 });

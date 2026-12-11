@@ -22,7 +22,7 @@ this.legend_swordmaster_fav_enemy_event <- this.inherit("scripts/events/event", 
 		},
 		Flags = null,
 		Profession = ::Legends.Profession.LegendFavouredEnemySwordmaster,
-		Category = ::Legends.FavoriteEnemy.Types.Swordmaster,
+		EnemyCategory = ::Legends.FavoriteEnemy.Types.Swordmaster,
 		WasInReserves = [],
 		isValidForEncounter = false
 	},
@@ -247,7 +247,7 @@ this.legend_swordmaster_fav_enemy_event <- this.inherit("scripts/events/event", 
 
 		local self = this;
 		foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Professions.has(_bro, self.m.Profession) && _bro.getLevel() >= 12))) {
-			local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.Category);
+			local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.EnemyCategory);
 			if (stats.Strength > maxStrength) {
 				maxStrength = stats.Strength;
 			}

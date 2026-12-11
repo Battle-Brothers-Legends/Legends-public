@@ -54,6 +54,18 @@ for(local i = ::Const.Strings.EntityNamePlural.len(); i < ::Const.Strings.Entity
 		0.33,
 		0.1
 	],
+	PassiveRepairMult = [
+		1.0,
+		1.0,
+		1.0,
+		1.0
+	],
+	PassiveStashRepairMult = [
+		1.0,
+		0.66,
+		0.33,
+		0.1
+	],
 	RetreatDefenseBonus = [
 		30,
 		20,

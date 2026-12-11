@@ -70,8 +70,11 @@ this.legend_stollwurm <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/legend_stollwurm_agent");
 		this.m.AIAgent.setActor(this);
 
+		local self = this;
 		this.m.OnDeathLootTable.extend([
-			[90, "scripts/items/loot/lindwurm_hoard_item"]
+			[90, "scripts/items/loot/lindwurm_hoard_item"],
+			[50, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[50, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)]
 		]);
 		local rolls = ::Legends.Items.extraLootChance(2);
 		for (local i = 0; i < rolls; i++) {
@@ -81,21 +84,12 @@ this.legend_stollwurm <- this.inherit("scripts/entity/tactical/actor", {
 				[25, "scripts/items/misc/legend_stollwurm_blood_item"],
 				[25, "scripts/items/misc/legend_stollwurm_scales_item"],
 				[20, "scripts/items/misc/legend_stollwurm_blood_item"],
-				[30, "scripts/items/misc/lindwurm_bones_item"],
-				[50, function () {
-					local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-					local rune = ::new(::Legends.Runes.get(selected).Script);
-					rune.setRuneVariant(selected);
-					rune.setRuneBonus(true);
-					rune.updateRuneSigilToken();
-					return rune;
-				}.bindenv(this)
-				],
+				[30, "scripts/items/misc/lindwurm_bones_item"]
 			]);
 		}
 		foreach (def in this.m.EffectsSharedWithTail) {
 			// you have id:def mapping here
-			this.m.EffectsSharedWithTailLookup[::Legends.Effects.getID(def)] <- def
+			this.m.EffectsSharedWithTailLookup[::Legends.Effects.getID(def)] <- def;
 		}
 	}
 

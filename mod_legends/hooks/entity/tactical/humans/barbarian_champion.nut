@@ -1,5 +1,4 @@
-::mods_hookExactClass("entity/tactical/humans/barbarian_champion", function(o)
-{
+::mods_hookExactClass("entity/tactical/humans/barbarian_champion", function (o) {
 	local create = o.create;
 	o.create = function () {
 		create();
@@ -8,9 +7,7 @@
 			[1.5, "scripts/items/misc/legend_masterwork_metal"],
 			[1.0, "scripts/items/misc/legend_masterwork_tools"]
 		]);
-		if (this.randomizeEnemyGender() == 1) {
-			this.setGender(1);
-		}
+		this.setGender(this.m.Gender, false);
 	}
 
 	local onInit = o.onInit;
@@ -32,8 +29,7 @@
 		::Legends.S.scaleBaseProperties(b);
 	}
 
-	o.assignRandomEquipment = function ()
-	{
+	o.assignRandomEquipment = function () {
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Mainhand)) {
 			local weapons = [
 				"weapons/barbarians/skull_hammer",
@@ -72,8 +68,7 @@
 	}
 
 	o.makeMiniboss = function () {
-		if (!this.actor.makeMiniboss())
-		{
+		if (!this.actor.makeMiniboss()) {
 			return false;
 		}
 
@@ -90,19 +85,16 @@
 		}
 		if (r == 1) {
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
-		}
-		else if (r == 2) {
+		} else if (r == 2) {
 			local weightName = ::Legends.Items.convNameToList(armor);
 			this.m.Items.equip(::Legends.Items.pickArmor(weightName));
-		}
-		else if (r == 3) {
+		} else if (r == 3) {
 			local weapons = [
 				"weapons/named/legend_named_heavy_throwing_axe",
 				"weapons/named/legend_named_heavy_javelin"
 			];
 			this.m.Items.addToBag(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
-		}
-		else {
+		} else {
 			local weightName = ::Legends.Items.convNameToList(helmets);
 			this.m.Items.equip(::Legends.Items.pickHelmet(weightName));
 		}

@@ -23,7 +23,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 800,
+					MinR = 600,
 					Cost = 30
 				}
 			]
@@ -139,7 +139,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 800,
+					MinR = 600,
 					Cost = 30
 				}
 			]
@@ -243,7 +243,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 800,
+					MinR = 600,
 					Cost = 30
 				}
 			]
@@ -377,7 +377,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 800,
+					MinR = 600,
 					Cost = 30
 				}
 			]
@@ -509,7 +509,7 @@
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendGoblinHarrier,
-					MinR = 800,
+					MinR = 600,
 					Cost = 30
 				}
 			]

@@ -935,6 +935,7 @@ if (!("Effects" in ::Legends)) {
 		Overlay = ""
 	},
 	LegendReturnFavor = {
+		Name = "Retaliation",
 		Icon = "ui/perks/perk_31.png",
 		IconMini = "perk_31_mini",
 		Overlay = "perk_31"
@@ -997,26 +998,26 @@ if (!("Effects" in ::Legends)) {
 	// these 3 vala chant effects have a weird system of setting and resetting icons in effects themselves, we should fix that when changing them eventually
 	LegendValaChantDisharmony = {
 		Name = "Disharmony",
-		Icon = "skills/status_effect_65.png", // uses Staggered, may need a new icon
-		IconMini = "status_effect_65_mini",
+		Icon = "ui/perks/legend_vala_chant_disharmony.png",
+		IconMini = "legend_vala_chant_disharmony_effect_mini",
 		Overlay = "status_effect_65"
 	},
 	LegendValaChantFury = {
 		Name = "Fury",
-		Icon = "ui/perks/perk_36.png", // uses Killing Frenzy, may need a new icon
-		IconMini = "perk_36_mini",
+		Icon = "ui/perks/legend_vala_chant_fury.png",
+		IconMini = "legend_vala_chant_fury_effect_mini",
 		Overlay = "perk_36",
 	},
 	LegendValaChantSenses = {
 		Name = "Heightened Senses",
-		Icon = "skills/status_effect_73.png", // uses Inspire, may need a new icon
-		IconMini = "status_effect_73_mini",
+		Icon = "ui/perks/legend_vala_chant_senses.png",
+		IconMini = "legend_vala_chant_senses_effect_mini",
 		Overlay = "status_effect_73"
 	},
 	LegendValaCurrentlyChanting = {
 		Name = "Currently Chanting",
-		Icon = "ui/perks/perk_28.png", // uses Inspiring Presence, may need a new icon
-		IconMini = "perk_28_mini",
+		Icon = "ui/perks/legend_vala_chant_mastery.png",
+		IconMini = "legend_vala_currently_chanting_effect_mini",
 		Overlay = "perk_28"
 	},
 	LegendValaInTrance = {

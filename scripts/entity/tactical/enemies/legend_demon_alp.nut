@@ -34,18 +34,8 @@ this.legend_demon_alp <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Flags.add("demon");
 		this.m.Flags.add("alp");
 
-		this.m.OnDeathLootTable.extend([
-			[50, function () {
-				local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-				local rune = ::new(::Legends.Runes.get(selected).Script);
-				rune.setRuneVariant(selected);
-				rune.setRuneBonus(true);
-				rune.updateRuneSigilToken();
-				return rune;
-			}.bindenv(this)
-			]
-		]);
-
+		local self = this;
+		this.m.OnDeathLootTable.push([50, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)]);
 		local rolls = ::Legends.Items.extraLootChance(1);
 		for (local i = 0; i < rolls; i++) {
 			this.m.OnDeathLootTable.extend([

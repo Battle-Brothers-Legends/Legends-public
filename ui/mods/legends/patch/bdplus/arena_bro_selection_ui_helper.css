@@ -1,0 +1,11 @@
+/* traits and injuries keep their own size: a full row wraps instead of squeezing, and icons are not stretched to the tallest one */
+.l-arena-selection-dialog-container .details-container .bro-container .bro-info-container .bro-info .bro-skills .skills-row
+{
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.l-arena-selection-dialog-container .details-container .bro-container .bro-info-container .bro-info .bro-skills .skills-row img
+{
+    flex: 0 0 auto;
+}

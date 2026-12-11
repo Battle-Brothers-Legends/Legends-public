@@ -29,7 +29,7 @@ this.perk_legend_tumble <- this.inherit("scripts/skills/skill", {
         }
 
 		local actor = this.getContainer().getActor();
-		if (this.m.IsTumbling || this.m.SequenceHit || ::Legends.S.isEntityNullOrDead(actor) || ::Legends.S.isEntityMovementDisabled(actor) || this.findFreeTile() == null) {
+		if (this.m.IsTumbling || this.m.SequenceHit || ::Legends.S.isEntityNullOrDead(actor) || ::Legends.S.isEntityMovementDisabled(actor) || actor.getMoraleState() == ::Const.MoraleState.Fleeing || this.findFreeTile() == null) {
 			this.m.CanTeleport = false;
 			return;
 		}

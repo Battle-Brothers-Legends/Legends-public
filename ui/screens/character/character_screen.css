@@ -29,7 +29,7 @@
 .character-screen .character-screen-statuetes
 {
     width: 142.1rem;
-	height: 99.7rem;
+	height: 90.6rem;
 
 	/*left: -22.0rem;
 	right: 21.5rem;
@@ -46,8 +46,15 @@
 	margin: auto;
 
     background-image: url("coui://gfx/ui/skin/background_inventory.png");
-    background-size: 142.1rem 99.7rem;
+    background-size: 142.1rem 90.6rem;
     background-repeat: no-repeat;
+}
+
+.character-screen.large .character-screen-statuetes
+{
+	background-image: url("coui://gfx/ui/skin/background_inventory_large.png");
+	height: 99.7rem;
+    background-size: 142.1rem 99.7rem;
 }
 
 
@@ -72,6 +79,23 @@
 
     /*background-image: url("coui://gfx/ui/skin/background_inventory.png");
     background-repeat: no-repeat;*/
+}
+
+.character-screen .character-screen-container
+{
+	left: 20.9rem;
+	top: 12.5rem;
+	right: 17.6rem;
+
+	width: 103.9rem;
+	height: 78.2rem;
+
+	position: absolute;
+}
+
+.character-screen.large .character-screen-container
+{
+	height: 87.3rem;
 }
 
 /* 

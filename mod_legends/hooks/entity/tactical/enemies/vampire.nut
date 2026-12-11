@@ -8,8 +8,9 @@
 
 		local rolls = ::Legends.Items.extraLootChance(1);
 		for (local i = 0; i < rolls; i++) {
-			this.m.OnDeathLootTable.push([0.5, "scripts/items/misc/legend_ancient_scroll_item"]);
+			this.m.OnDeathLootTable.push([100, "scripts/items/misc/vampire_dust_item"]);
 		}
+		this.m.OnDeathLootTable.push([0.5, "scripts/items/misc/legend_ancient_scroll_item"]);
 	}
 
 	o.onUpdateInjuryLayer = function () {
@@ -164,6 +165,10 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.Nimble);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
+	}
+
+	o.getLootForTile = function (_killer, _loot) {
+		return this.actor.getLootForTile(_killer, _loot);
 	}
 
 	o.makeMiniboss <- function () {

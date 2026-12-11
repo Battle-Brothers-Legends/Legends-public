@@ -32,21 +32,17 @@ this.legend_greenwood_schrat <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/schrat_agent");
 		this.m.AIAgent.setActor(this);
 
+		local self = this;
+		this.m.OnDeathLootTable.extend([
+			[20, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[20, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)]
+		]);
 		local rolls = ::Legends.Items.extraLootChance(2);
 		for (local i = 0; i < rolls; i++) {
 			this.m.OnDeathLootTable.extend([
 				[50, "scripts/items/misc/legend_ancient_green_wood_item"],
 				[30, "scripts/items/misc/glowing_resin_item"],
 				[20, "scripts/items/misc/heart_of_the_forest_item"],
-				[20, function () {
-					local selected = this.m.DroppableRunes[::Math.rand(0, this.m.DroppableRunes.len() - 1)];
-					local rune = ::new(::Legends.Runes.get(selected).Script);
-					rune.setRuneVariant(selected);
-					rune.setRuneBonus(true);
-					rune.updateRuneSigilToken();
-					return rune;
-				}.bindenv(this)
-				],
 			]);
 		}
 	}

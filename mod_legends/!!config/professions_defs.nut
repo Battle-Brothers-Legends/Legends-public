@@ -355,8 +355,8 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.05
     },
     LegendSizeThemUp = {
-        ScalingArray = [0, 0.5], // attribute range clamping
-        ScalingFactor = 0.05
+        ScalingArray = [0, 0.5, 0.65, 0.75, 0.85, 0.95, 1.0], // attribute range clamping
+        ScalingFactor = 0
     },
     LegendSkinning = {
         ScalingArray = [0, 0.2], // chance of extra loot from beasts
@@ -371,8 +371,8 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.5
     },
     LegendSpotTheTells = {
-        ScalingArray = [0, 0.5, 0.65], // chance to recognize traits
-        ScalingFactor = 0.05
+        ScalingArray = [0, 0.5, 0.65, 0.75, 0.85, 0.95, 1.0], // chance to recognize traits
+        ScalingFactor = 0
     },
     LegendTailoring = {
         ScalingArray = [0, 2], // crafting modifier

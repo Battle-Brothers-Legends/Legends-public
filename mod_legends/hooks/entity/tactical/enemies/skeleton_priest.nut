@@ -2,8 +2,7 @@
 	local create = o.create;
 	o.create = function () {
 		create();
-		local rolls = ::Legends.Items.extraLootChance(1);
-		for (local i = 0; i < rolls; i++) this.m.OnDeathLootTable.push([5, "scripts/items/misc/legend_ancient_scroll_item"]);
+		this.m.OnDeathLootTable.push([5, "scripts/items/misc/legend_ancient_scroll_item"]);
 	}
 
 	local onInit = o.onInit;

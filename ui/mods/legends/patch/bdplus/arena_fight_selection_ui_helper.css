@@ -1,0 +1,10 @@
+/* text + list of entities you are taking battle to */
+.fight-background-container
+{
+    margin-top: 1.0rem;
+    margin-left: 0.2rem;
+    width: 92%;
+
+    line-height: 2.5rem;
+    height: 17.0rem;
+}

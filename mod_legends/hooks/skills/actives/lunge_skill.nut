@@ -42,21 +42,30 @@
 			return;
 		}
 
+		local bucklerBash = ::Legends.Actives.get(_entity, ::Legends.Active.LegendBucklerBash);
+		if (bucklerBash != null && _entity.getCurrentProperties().IsSpecializedInShields) {
+			::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, bucklerBash.executeFollowUpAttack.bindenv(bucklerBash), {
+				TargetTile = originalTargetTile,
+				Skill = bucklerBash
+			});
+			return;
+		}
+
 		local dw = ::Legends.Effects.get(_entity, ::Legends.Effect.LegendDualWielding);
 		if (dw == null) {
 			return;
 		}
 
 		local items = _entity.getItems();
-    	local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
+		local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
 		local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
 		local weaponWhichUsedLunge = this.getItem().getInstanceID();
 		local followUpWeapon = null;
-    	if (weaponWhichUsedLunge == mh.getInstanceID()) {
-        	followUpWeapon = oh;
-    	} else if (weaponWhichUsedLunge == oh.getInstanceID()) {
-        	followUpWeapon = mh;
-    	}
+		if (weaponWhichUsedLunge == mh.getInstanceID()) {
+			followUpWeapon = oh;
+		} else if (weaponWhichUsedLunge == oh.getInstanceID()) {
+			followUpWeapon = mh;
+		}
 		if (followUpWeapon == null || items.hasBlockedSlot(::Const.ItemSlot.Offhand)) {
 			return;
 		}

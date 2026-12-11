@@ -17,19 +17,8 @@
 		this.m.Block = 13;
 		this.m.RegularDamage = 10;
 		this.m.RegularDamageMax = 25;
-		this.randomizeValues();
-	}
-
-	o.resetStats <- function () {
-		this.m.MeleeDefense = 25;
-		this.m.RangedDefense = 25;
-		this.m.StaminaModifier = -14;
-		this.m.Condition = 64;
-		this.m.ConditionMax = 64;
-		this.m.Block = 13;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 25;
 		this.m.Value = 2100;
+		this.randomizeValues();
 	}
 
 	o.getTooltip <- function () {
@@ -44,24 +33,23 @@
 	}
 
 	o.onShieldHit <- function (_attacker, _skill) {
-		if (::Legends.S.isEntityNullOrDead(_attacker)) {
-			if (_attacker.getFlags().has("lindwurm")) {
-				return;
-			}
-
-			if ((_attacker.getFlags().has("body_immune_to_acid") || _attacker.getArmor(::Const.BodyPart.Body) <= 0) && (_attacker.getFlags().has("head_immune_to_acid") || _attacker.getArmor(::Const.BodyPart.Head) <= 0)) {
-				return;
-			}
-
-			local poison = ::Legends.Effects.get(_attacker, ::Legends.Effect.LindwurmAcid);
-
-			if (poison == null) {
-				::Legends.Effects.grant(_attacker, ::Legends.Effect.LindwurmAcid);
-			} else {
-				poison.resetTime();
-			}
-
-			this.spawnIcon("status_effect_78", _attacker.getTile());
+		if (::Legends.S.isEntityNullOrDead(_attacker) || _attacker.getFlags().has("lindwurm") || _attacker.getTile().getDistanceTo(this.getContainer().getActor().getTile()) > 1) {
+			return;
 		}
+
+		if ((_attacker.getFlags().has("body_immune_to_acid") || _attacker.getArmor(::Const.BodyPart.Body) <= 0) && (_attacker.getFlags().has("head_immune_to_acid") || _attacker.getArmor(::Const.BodyPart.Head) <= 0)) {
+			return;
+		}
+
+		local poison = ::Legends.Effects.get(_attacker, ::Legends.Effect.LindwurmAcid);
+
+		if (poison == null) {
+			::Legends.Effects.grant(_attacker, ::Legends.Effect.LindwurmAcid);
+		} else {
+			poison.resetTime();
+		}
+
+		this.spawnIcon("status_effect_78", _attacker.getTile());
+		_attacker.setDirty(true);
 	}
 });

@@ -12,9 +12,7 @@ this.legend_noble_man_at_arms <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Beards = ::Const.Beards.Tidy;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/military_melee_agent");
 		this.m.AIAgent.setActor(this);
-		if (this.randomizeEnemyGender() == 1) {
-			this.setGender(1);
-		}
+		this.setGender(this.m.Gender, false);
 	}
 
 	function onInit() {

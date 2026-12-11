@@ -328,7 +328,7 @@ if (!("Blueprints" in ::Legends)) {
             }
         ],
         Category = ::Legends.Profession.LegendLeatherworking,
-        ProfessionRequired = false
+        ProfessionRequired = true
     },
     LargeQuiverOfArrows = {
         ItemScript = "scripts/items/ammo/large_quiver_of_arrows",
@@ -352,7 +352,7 @@ if (!("Blueprints" in ::Legends)) {
             }
         ],
         Category = ::Legends.Profession.LegendLeatherworking,
-        ProfessionRequired = false
+        ProfessionRequired = true
     },
     LightPaddingUpgrade = {
         ItemScript = "scripts/items/legend_armor/armor_upgrades/legend_light_padding_replacement_upgrade",
@@ -1369,7 +1369,7 @@ if (!("Blueprints" in ::Legends)) {
             }
         ],
         Category = ::Legends.Profession.LegendWoodworking,
-        ProfessionRequired = false
+        ProfessionRequired = true
     },
     LegendHelmetFullMask = {
         ItemScript = "scripts/items/legend_helmets/hood/legend_helmet_full_mask",
@@ -1528,7 +1528,7 @@ if (!("Blueprints" in ::Legends)) {
         Cost = 350,
         Ingredients = [
             {
-                Script = "scripts/items/ammo/large_quiver_of_arrows",
+                Script = "scripts/items/ammo/large_quiver_of_bolts",
                 Num = 1
             },
             {
@@ -1544,7 +1544,7 @@ if (!("Blueprints" in ::Legends)) {
         Cost = 350,
         Ingredients = [
             {
-                Script = "scripts/items/ammo/large_quiver_of_bolts",
+                Script = "scripts/items/ammo/large_quiver_of_arrows",
                 Num = 1
             },
             {

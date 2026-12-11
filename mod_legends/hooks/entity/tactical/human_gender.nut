@@ -4,8 +4,7 @@
 		o.create = function () {
 			create();
 			if (this.m.Gender == -1) {
-				// if not forced before by specific human implementation
-				this.setGender(this.randomizeHumanGender());
+				this.setGender(::isKindOf(this, "player") ? this.randomizeHumanGender() : this.randomizeEnemyGender());
 			}
 		}
 	}

@@ -43,7 +43,7 @@ this.legend_redback_spider_poison_effect <- this.inherit("scripts/skills/skill",
 				id = 12,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = "Wears off in [color=%negative%]%turnsLeft%[/color] turn(s)",
+				text = "Wears off in [color=%negative%]%_turnsLeft%[/color] turn(s)",
 				param = param
 			}
 		]);

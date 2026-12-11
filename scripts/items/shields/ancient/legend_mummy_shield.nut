@@ -66,7 +66,7 @@ this.legend_mummy_shield <- this.inherit("scripts/items/shields/shield", {
 	}
 
 	function getBonus(_actor) {
-		return ::Math.round(this.getContainer().getActor().getInitiative() * 0.01 * this.m.Bonus);
+		return ::Math.round(_actor.getInitiative() * 0.01 * this.m.Bonus);
 	}
 
 	function onUpdateProperties(_properties) {

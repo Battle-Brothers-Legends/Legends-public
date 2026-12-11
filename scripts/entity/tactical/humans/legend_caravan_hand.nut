@@ -13,9 +13,7 @@ this.legend_caravan_hand <- this.inherit("scripts/entity/tactical/legend_randomi
 		this.m.Beards = ::Const.Beards.All;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/caravan_melee_agent");
 		this.m.AIAgent.setActor(this);
-		if (this.randomizeEnemyGender() == 1) {
-			this.setGender(1);
-		}
+		this.setGender(this.m.Gender, false);
 	}
 
 	function onInit()

@@ -1,4 +1,4 @@
-this.perk_legend_summon_cat <- this.inherit("scripts/skills/skill", {
+this.perk_legend_summon_familiar <- this.inherit("scripts/skills/skill", {
 	m = {},
 
 	function create() {
