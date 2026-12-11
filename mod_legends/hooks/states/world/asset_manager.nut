@@ -237,7 +237,7 @@
 	}
 
 	o.addMedicine = function (_f) {
-		this.m.Medicine = ::Math.min(::Math.max(0, this.m.Medicine + _f), this.getMaxMedicine());
+		this.m.Medicine = ::Math.minf(::Math.maxf(0, this.m.Medicine + (_f * 1.0)), this.getMaxMedicine());
 	}
 
 	local addBusinessReputation = o.addBusinessReputation;
