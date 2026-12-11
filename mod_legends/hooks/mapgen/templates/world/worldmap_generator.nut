@@ -278,7 +278,7 @@
 						}
 					}
 					mainland.extend(island); // it could be better not to do it for the contracts' sake - then the bridges will only be added from the mainland which should be where all towns are
-            		mainland.extend(bridgeTiles); 
+            		mainland.extend(bridgeTiles);
 				}
 			}
 		}
@@ -287,7 +287,7 @@
 	o.paintBridges <- function(_tile) {
 		if (_tile.Type == ::Const.World.TerrainType.Ocean) {
     		local targetBiome = ::Const.World.TerrainType.Plains;
-    
+
 			for (local j = 0; j < 6; j++) {
 				if (_tile.hasNextTile(j)) {
 					local neighbourType = _tile.getNextTile(j).Type;
@@ -297,8 +297,8 @@
 			}
 
 			_tile.clear();
-			_tile.Type = 0; 
-		
+			_tile.Type = 0;
+
 			local tileRect = {
 				X = _tile.SquareCoords.X,
 				Y = _tile.SquareCoords.Y,
@@ -461,7 +461,7 @@
 			local part = ::Legends.Mod.ModSettings.getSetting("Settlements").getValue() * list.Ratio;
 			// ensure that there is at least 1 fortification per faction (edge case 19 settlements - 6 factions)
 			local number = list.Types != ::Const.World.Settlements.Legends_fortifications ? part.tointeger() : ::Math.max(::Legends.Mod.ModSettings.getSetting("Factions").getValue(), part.tointeger());
-			
+
 			settlementsToCreate.push(number);
 			weightedFractions.push(((part - number) * 10000).tointeger());
 			settlementsAllocated += number;
@@ -480,7 +480,7 @@
 				}
 
 				if (pick <= score) {
-					settlementsToCreate[i]++;
+					settlementsToCreate[i] += 1;
 					weightedFractions[i] = 0;
 					fractionSum -= score;
 					remainingSettlements--;

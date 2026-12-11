@@ -112,7 +112,7 @@
 		}
 		foreach (type, entity in entities) {
 			local actor = ::new(entity.Script);
-			::logDebug(actor.m.IsGeneratingKillName)
+			::logDebug(actor.m.IsGeneratingKillName);
 			entity.Text += entity.Count + "x " + (!actor.m.IsGeneratingKillName ? ::Legends.DefsHelpers.tokenizeConst(type).reduce(@(p, c)(p + " " + c)) : actor.getName());
 		}
 		return entities;
