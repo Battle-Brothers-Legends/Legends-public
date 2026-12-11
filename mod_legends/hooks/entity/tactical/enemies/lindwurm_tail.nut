@@ -31,9 +31,13 @@
 		}
 
 		local bodyRacial = ::Legends.Traits.get(this.m.Body, ::Legends.Trait.RacialLindwurm);
-		bodyRacial.m.IsDamageFromTail = true;
+		if (bodyRacial != null) {
+			bodyRacial.m.IsDamageFromTail = true;
+		}
 		local ret = onDamageReceived(_attacker, _skill, _hitInfo);
-		bodyRacial.m.IsDamageFromTail = false;
+		if (bodyRacial != null) {
+			bodyRacial.m.IsDamageFromTail = false;
+		}
 
 		return ret;
 	}
