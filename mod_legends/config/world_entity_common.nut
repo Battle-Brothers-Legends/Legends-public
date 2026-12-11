@@ -13,90 +13,27 @@
 	return minibossChanceMap;
 }
 
+local vanillaAssignTroops = ::Const.World.Common.assignTroops;
 ::Const.World.Common.assignTroops = function(_party, _partyList, _resources, _minibossify = 0, _weightMode = 1) {
-	local p;
-	//New Legends Dynamic Spawn lists
 	if (typeof(_partyList) == "table") {
-		p = ::Const.World.Common.buildDynamicTroopList(_partyList, _resources);
-	} else {
-		//Vanilla partlyList spawnlists
+		//New Legends Dynamic Spawn lists
+		local p = ::Legends.DynamicTroops.buildDynamicTroopList(_partyList, _resources);
 
-		if (_partyList[_partyList.len() - 1].Cost < _resources * 0.7) {
-			_resources = _partyList[_partyList.len() - 1].Cost;
-		}
+		_party.setMovementSpeed(p.MovementSpeedMult * ::Const.World.MovementSettings.Speed);
+		_party.setVisibilityMult(p.VisibilityMult);
+		_party.setVisionRadius(::Const.World.Settings.Vision * p.VisionMult);
+		_party.getSprite("body").setBrush(p.Body);
 
-		local total_weight = 0;
-		local best;
-		local bestCost = _weightMode == this.WeightMode.Strongest ? -9000.0 : 9000;
-		local potential = [];
-
-		foreach (party in _partyList) {
-			if (party.Cost < _resources * 0.7) {
-				continue;
-			}
-
-			if (party.Cost > _resources) {
-				break;
-			}
-
-			if (_weightMode == this.WeightMode.Weighted || _weightMode == this.WeightMode.Random) {
-				potential.push(party);
-				total_weight = total_weight + party.Cost;
-			} else if (_weightMode == this.WeightMode.Strongest) {
-				if (party.Cost > bestCost) {
-					best = party;
-					bestCost = party.Cost;
-				}
-			} else if (_weightMode == this.WeightMode.Weakest) {
-				if (party.Cost < bestCost) {
-					best = party;
-					bestCost = party.Cost;
-				}
+		local minibossChanceMap = this.getMinibossChances(p, _minibossify);
+		foreach (t in p.Troops) {
+			for (local i = 0; i != t.Num; i = ++i) {
+				::Const.World.Common.addTroop(_party, t, false, minibossChanceMap[t.Type.ID]);
 			}
 		}
-
-		if (potential.len() == 0 && best == null) {
-			bestCost = 9000;
-
-			foreach (party in _partyList) {
-				best = party;
-				if (::Math.abs(_resources - party.Cost) > bestCost) {
-					break;
-				}
-				bestCost = ::Math.abs(_resources - party.Cost);
-			}
-			p = best;
-		} else if (_weightMode == this.WeightMode.Random) {
-			p = potential[::Math.rand(0, potential.len() - 1)];
-		} else if (_weightMode == this.WeightMode.Strongest || _weightMode == this.WeightMode.Weakest) {
-			p = best;
-		} else if (_weightMode == this.WeightMode.Weighted) {
-			p = best;
-			local pick = ::Math.rand(1, total_weight);
-			foreach (party in potential) {
-				p = party;
-				if (pick <= party.Cost) {
-					break;
-				}
-
-				pick = pick - party.Cost;
-			}
-		}
+		_party.updateStrength();
+		return p;
 	}
-
-	_party.setMovementSpeed(p.MovementSpeedMult * ::Const.World.MovementSettings.Speed);
-	_party.setVisibilityMult(p.VisibilityMult);
-	_party.setVisionRadius(::Const.World.Settings.Vision * p.VisionMult);
-	_party.getSprite("body").setBrush(p.Body);
-
-	local minibossChanceMap = this.getMinibossChances(p, _minibossify);
-	foreach (t in p.Troops) {
-		for (local i = 0; i != t.Num; i = ++i) {
-			::Const.World.Common.addTroop(_party, t, false, minibossChanceMap[t.Type.ID]);
-		}
-	}
-	_party.updateStrength();
-	return p;
+	return vanillaAssignTroops(_party, _partyList, _resources, _minibossify, _weightMode);
 }
 
 ::Const.World.Common.addTroop = function(_party, _troop, _updateStrength = true, _minibossify = 0) {
@@ -104,7 +41,8 @@
 	troop.Party <- this.WeakTableRef(_party);
 	troop.Faction <- _party.getFaction();
 	troop.Name <- "";
-	if (("Credits" in _troop)) troop.Credits <- _troop.Credits;
+	if (("Credits" in _troop))
+		troop.Credits <- _troop.Credits;
 
 	if (troop.Variant > 0) {
 		local upperBound = ("DieRoll" in troop) ? troop.DieRoll : 100;
@@ -180,173 +118,259 @@
 	return troop;
 }
 
+local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 ::Const.World.Common.addUnitsToCombat = function(_into, _partyList, _resources, _faction, _minibossify = 0) {
-	local p;
-
 	if (typeof(_partyList) == "table") {
-		p = ::Const.World.Common.buildDynamicTroopList(_partyList, _resources);
-	} else {
-		local total_weight = 0;
-		local potential = [];
+		local p = ::Legends.DynamicTroops.buildDynamicTroopList(_partyList, _resources);
+		local minibossChanceMap = this.getMinibossChances(p, _minibossify);
+		foreach (t in p.Troops) {
+			for (local i = 0; i != t.Num; i++) {
+				local unit = clone t.Type;
+				unit.Faction <- _faction;
+				unit.Name <- "";
 
-		foreach (party in _partyList) {
-			if (party.Cost < _resources * 0.7) {
-				continue;
-			}
+				if (unit.Variant > 0) {
+					local upperBound = ("DieRoll" in unit) ? unit.DieRoll : 100;
+					if (::Math.rand(1, upperBound) > unit.Variant + minibossChanceMap[t.Type.ID]) {
+						unit.Variant = 0;
+					} else {
+						unit.Strength = ::Math.round(unit.Strength * 1.35);
+						unit.Variant = ::Math.rand(1, 255);
 
-			if (party.Cost > _resources) {
-				break;
-			}
-
-			potential.push(party);
-			total_weight = total_weight + party.Cost;
-		}
-
-		if (potential.len() == 0) {
-			local best;
-			local bestCost = 9000;
-
-			foreach (party in _partyList) {
-				if (::Math.abs(_resources - party.Cost) <= bestCost) {
-					best = party;
-					bestCost = ::Math.abs(_resources - party.Cost);
-				}
-			}
-
-			p = best;
-		} else {
-			local pick = ::Math.rand(1, total_weight);
-
-			foreach (party in potential) {
-				if (pick <= party.Cost) {
-					p = party;
-					break;
-				}
-
-				pick = pick - party.Cost;
-			}
-		}
-	}
-
-	local minibossChanceMap = this.getMinibossChances(p, _minibossify);
-	foreach (t in p.Troops) {
-		for (local i = 0; i != t.Num; i = ++i) {
-			local unit = clone t.Type;
-			unit.Faction <- _faction;
-			unit.Name <- "";
-
-			if (unit.Variant > 0) {
-				local upperBound = ("DieRoll" in unit) ? unit.DieRoll : 100;
-				if (::Math.rand(1, upperBound) > unit.Variant + minibossChanceMap[t.Type.ID]) {
-					unit.Variant = 0;
-				} else {
-					unit.Strength = ::Math.round(unit.Strength * 1.35);
-					unit.Variant = ::Math.rand(1, 255);
-
-					if ("NameList" in unit) {
-						unit.Name = this.generateName(unit.NameList) + (unit.TitleList != null ? " " + unit.TitleList[::Math.rand(0, unit.TitleList.len() - 1)] : "");
+						if ("NameList" in unit) {
+							unit.Name = this.generateName(unit.NameList) + (unit.TitleList != null ? " " + unit.TitleList[::Math.rand(0, unit.TitleList.len() - 1)] : "");
+						}
 					}
 				}
+				_into.push(unit);
 			}
-
-			_into.push(unit);
 		}
+	} else {
+		vanillaAddUnitsToCombat(_into, _partyList, _resources, _faction, _minibossify)
 	}
 }
 
-::Const.World.Common.dynamicSelectTroop <- function(_list, _resources, _scale, _map, _credits, _pickOne = false) {
+::Legends.DynamicTroops <- {
+	// Defines how much party has to spend on units
+	getCredits = function(_template, _resources) {
+		local credits = _resources;
+		if ("MinR" in _template) {
+			credits = ::Math.max(_template.MinR, credits);
+		}
+		return credits;
+	},
+	// Defines scaling of party composition
+	getScale = function(_template, _resources) {
+		if ("MaxR" in _template) {
+			return _resources.tofloat() / _template.MaxR.tofloat();
+		}
+		return 1.0;
+	},
+	// Defines how excess credits should be spent after fixed units are added
+	selectDynamicTroops = function(_template, _resources, _scale, _troopMap, _credits, _limit) {
+		local credits = _credits;
+		if ("Troops" in _template && _template.Troops.len() > 0) {
+			local tries = _limit;
+			while (credits > 0 && tries > 0) {
+				credits = this.spawnDynamic(_template.Troops, _troopMap, _resources, _scale, credits);
+				tries--;
+			}
+		}
+		return credits;
+	},
+	// --- HELPERS ---
 	// grabs raw value or calls function to get value
-	local get_value = @(_f, _arg = null) typeof(_f) != "function" ? _f : (_arg == null ? _f() : _f(_arg));
-	local fails_max_r = @(_t) "MaxR" in _t && _resources > get_value(_t.MaxR);
-	local fails_min_r = @(_t) "MinR" in _t && _resources < get_value(_t.MinR);
-	local fails_roll = function(_t, _number) {
+	get_value = function(_f, _arg = null) {
+		if (typeof(_f) != "function")
+			return _f;
+		if (_arg == null)
+			return _f();
+		return _f(_arg);
+	},
+	fails_max_r = @(_resources, _t) "MaxR" in _t && _resources > get_value(_t.MaxR),
+	fails_min_r = @(_resources, _t) "MinR" in _t && _resources < get_value(_t.MinR),
+	fails_roll = function(_t, _number) {
 		if (typeof(_t.Roll) == "function") {
 			return !_t.Roll(_number);
 		} else {
 			local chance = 100.0 / (1.0 + ::Math.pow(_number, 0.5));
 			return ::Math.rand(1, 100) > chance;
 		}
-	}
+	},
+	/**
+	* Filters troops with MinR, MaxR checks
+	* @param _list list<AnyTroop>
+	* @param _scale float scaling factor
+	* @return filteres list<AnyTroop>, shuffled
+	*/
+	filterTroops = function(_list, _resources, _scale) {
+		local candidates = [];
+		local T = [];
 
-	local candidates = [];
-	local T = [];
-	local totalWeight = 0;
-
-	//Go through each Item in the spawn list (which are structures defining enemies)
-	foreach (t in _list) {
-//		foreach (k,v in t) { ::logInfo("K " + k + ": " +v); }
-		if (fails_max_r(t) || fails_min_r(t)) {
-			continue;
-		}
-		local w = get_value(t.Weight, _scale);
-		if (w == 0) {
-			T.push(t);
-			continue;
-		}
-		totalWeight += w;
-		candidates.push([w, t]);
-	}
-
-	local shuffled = ::Legends.Array.shuffleWeighted(candidates);
-	T.extend(_pickOne ? shuffled.slice(0, ::Math.min(1, shuffled.len())) : shuffled);
-
-	foreach (troop in T) {
-		// this handles Fixed type of arrays
-		if ("Type" in troop) {
-			local key = troop.Type.Script;
-			if (!(key in _map)) {
-				_map[key] <- { Type = troop.Type, Num = 0 }
-			}
-
-			if ("Roll" in troop && fails_roll(troop, _map[key].Num)) {
+		foreach (t in _list) {
+			// foreach (k,v in t) { ::logInfo("K " + k + ": " +v); }
+			if (this.fails_max_r(_resources, t) || this.fails_min_r(_resources, t)) {
 				continue;
 			}
-
-			local count = 1; // if defined in Fixed, implicit MinCount should be 1
-			if ("MinCount" in troop) {
-				count = troop.MinCount;
+			local w = get_value(t.Weight, _scale);
+			if (w == 0) {
+				T.push(t);
+				continue;
 			}
-
-			_credits -= troop.Cost * count;
-			_map[key].Num += count;
-
-			if ("MaxCount" in troop) {
-				for (local i = count; i < troop.MaxCount; i++) {
-					if (_credits < 0) break;
-					local weight = 100;
-					if ("Weight" in troop) {
-						weight = get_value(troop.Weight, _scale)
-					}
-					if (::Math.rand(0, 99) < weight) {
-						_credits -= troop.Cost;
-						_map[key].Num += 1;
-					}
-				}
-			}
+			candidates.push([w, t]);
 		}
 
+		T.extend(::Legends.Array.shuffleWeighted(candidates));
+		return T;
+	}
+	/**
+	* Makes sure troop exists in map
+	* @param _map out map<Script, table<Type, Num>>
+	* @param _key string - script path
+	* @param _type string - troop id
+	* @return _map[_key] - single troop entry
+	*/
+	ensureTroopInMap = function(_map, _key, _type) {
+		if (!(_key in _map)) {
+			_map[_key] <- {
+				Type = _type,
+				Num = 0
+			}
+		}
+		return _map[_key];
+	},
+}
 
-		if ("Guards" in troop) {
-			local maxCount = "MaxGuards" in troop ? troop.MaxGuards : 1;
-			local minCount = "MinGuards" in troop ? troop.MinGuards : 1;
-			for (local i = 0; i < maxCount; i = ++i) {
-				local weight = 100;
-				if ("MaxGuardsWeight" in troop) {
-					weight = troop.MaxGuardsWeight;
-				}
-				local r = ::Math.rand(0, 100);
-				if (weight < r && i >= minCount) {
+/**
+* Spawns troops with `TroopFixed` pattern
+* @param _troops list<TroopFixed>
+* @param _map out map<Script, table<Type, Num>>
+* @param _scale float scaling factor
+* @param _credits int - available credits
+* @return int available credits after spawning
+*/
+::Legends.DynamicTroops.spawnFixed <- function (_troops, _map, _resources, _scale, _credits) {
+	foreach (troop in this.filterTroops(_troops, _resources, _scale)) {
+		local entry = this.ensureTroopInMap(_map, troop.Type.Script, troop.Type);
+
+		local count = ::Math.max(1, "MinCount" in troop ? troop.MinCount : 1);
+		// spawn at least one unit here, regardless the cost
+		for (local i = count; i > 0; i--) {
+			_credits -= troop.Cost;
+			entry.Num += 1;
+			if (_credits < 0)
+				break;
+		}
+
+		if ("MaxCount" in troop) {
+			for (local i = count; i < troop.MaxCount; i++) {
+				if (_credits < 0)
+					break;
+
+				if ("Roll" in troop && this.fails_roll(troop, entry.Num)) {
 					continue;
 				}
 
-				_credits = ::Const.World.Common.dynamicSelectTroop(troop.Guards, _resources, _scale, _map, _credits, true);
-
-				if (_credits < 0) {
-					break;
+				local weight = 100;
+				if ("Weight" in troop) {
+					weight = this.get_value(troop.Weight, _scale)
+				}
+				if (::Math.rand(0, 99) < weight) {
+					_credits -= troop.Cost;
+					entry.Num += 1;
 				}
 			}
 		}
 
+		_credits = this.applyTemplates(troop, _map, _resources, _scale, _credits)
+	}
+	return _credits
+}
+
+/**
+* Spawns troops with `TroopFixed` pattern
+* @param _troop AnyTroop with Guards list
+* @param _map out map<Script, table<Type, Num>>
+* @param _scale float scaling factor
+* @param _credits int - available credits
+* @return int available credits after spawning
+*/
+::Legends.DynamicTroops.spawnGuards <- function (_troop, _map, _resources, _scale, _credits) {
+	if (!("Guards" in _troop) || typeof _troop.Guards != "array") {
+		return _credits;
+	}
+
+	local maxCount = "MaxGuards" in troop ? troop.MaxGuards : 1;
+	local minCount = "MinGuards" in troop ? troop.MinGuards : 1;
+	for (local i = 0; i < maxCount; i = ++i) {
+		local weight = 100;
+		if ("MaxGuardsWeight" in troop) {
+			weight = _troop.MaxGuardsWeight;
+		}
+
+		if (weight < ::Math.rand(0, 100) && i >= minCount) {
+			continue;
+		}
+
+		local troops = this.filterTroops(_troop.Guards, _resources, _scale);
+		if (troops.len() < 1) {
+			break;
+		}
+
+		foreach (troop in [troops[0]]) {
+			local entry = this.ensureTroopInMap(_map, troop.Type.Script, troop.Type);
+
+			local count = ::Math.max(1, "MinCount" in troop ? troop.MinCount : 1);
+			// spawn at least one unit here, regardless the cost
+			for (local i = count; i > 0; i--) {
+				_credits -= troop.Cost;
+				entry.Num += 1;
+				if (_credits < 0)
+					break;
+			}
+
+			if ("MaxCount" in troop) {
+				for (local i = count; i < troop.MaxCount; i++) {
+					if (_credits < 0)
+						break;
+
+					if ("Roll" in troop && this.fails_roll(troop, entry.Num)) {
+						continue;
+					}
+
+					local weight = 100;
+					if ("Weight" in troop) {
+						weight = this.get_value(troop.Weight, _scale)
+					}
+					if (::Math.rand(0, 99) < weight) {
+						_credits -= troop.Cost;
+						entry.Num += 1;
+					}
+				}
+			}
+		}
+
+		if (_credits < 0) {
+			break;
+		}
+	}
+	return _credits
+}
+
+/**
+* Spawns troops with `TroopDynamic` pattern
+* @param _troops list<TroopDynamic>
+* @param _map out map<Script, table<Type, Num>>
+* @param _scale float scaling factor
+* @param _credits int - available credits
+* @return int available credits after spawning
+*/
+::Legends.DynamicTroops.spawnDynamic <- function (_troops, _map, _resources, _scale, _credits) {
+	if (_credits <= 0) {
+		return _credits;
+	}
+
+	foreach (troop in this.filterTroops(_troops, _resources, _scale)) {
 		if (_credits <= 0) {
 			return _credits;
 		}
@@ -370,86 +394,76 @@
 
 			local index = ::Math.rand(0, troop.SortedTypes[i].Types.len() - 1);
 			local troop_type = troop.SortedTypes[i].Types[index];
-			if (fails_max_r(troop_type) || fails_min_r(troop_type)) {
+			if (this.fails_max_r(_resources, troop_type) || this.fails_min_r(_resources, troop_type)) {
 				continue;
 			}
 
-			local key = troop_type.Type.Script;
-			if (!(key in _map)) {
-				_map[key] <- { Type = troop_type.Type, Num = 0 }
-			}
+			local entry = this.ensureTroopInMap(_map, troop_type.Type.Script, troop_type.Type);
 
-			if ("MaxCount" in troop_type && _map[key].Num >= get_value(troop_type.MaxCount)) {
+			if ("MaxCount" in troop_type && entry.Num >= get_value(troop_type.MaxCount)) {
 				continue;
 			}
 
 			if ("Roll" in troop) {
-				if (fails_roll(troop, _map[key].Num)) {
+				if (this.fails_roll(troop, entry.Num)) {
 					continue;
 				}
 			} else if ("Roll" in troop_type) {
-				if (fails_roll(troop_type, _map[key].Num)) {
+				if (this.fails_roll(troop_type, entry.Num)) {
 					continue;
 				}
 			}
 
 			_credits -= troop_type.Cost;
-			_map[key].Num += 1;
+			entry.Num += 1;
 
-			if ("Guards" in troop_type) {
-				_credits = ::Const.World.Common.dynamicSelectTroop(troop_type.Guards, _resources, _scale, _map, _credits, true);
-			}
+			_credits = this.applyTemplates(troop, _map, _resources, _scale, _credits);
+
 			return _credits;
+		}
+	}
+	return _credits
+}
+
+/**
+* Expandable list of fixed field templates,
+* keys are same fields spawnlists can have
+* values are pointers to functions with (_obj, _map, _resources, _scale, _credits) signature, that will handle logic
+*/
+::Legends.DynamicTroops.FixedTemplates <- {
+	Fixed = ::Legends.DynamicTroops.spawnFixed,
+	Guards = ::Legends.DynamicTroops.spawnGuards
+};
+
+/**
+* Applies FixedTemplates where applicable
+*/
+::Legends.DynamicTroops.applyTemplates <- function(_template, _map, _resources, _scale, _credits) {
+	foreach (key, fn in ::Legends.DynamicTroops.FixedTemplates) {
+		if (key in _template) {
+			_credits = fn(_template[key], _map, _resources, _scale, _credits);
 		}
 	}
 	return _credits;
 }
 
-::Const.World.Common.DynamicTroops <- {
-	// Array with 'fixed' templates
-	Templates = ["Fixed"],
-	// Defines how much party has to spend on units
-	getCredits = function(_template, _resources) {
-		local credits = _resources;
-		if ("MinR" in _template) credits = ::Math.max(_template.MinR, credits);
-		return credits;
-	},
-	// Defines scaling of party composition
-	getScale = function(_template, _resources) {
-		return "MaxR" in _template ? (_resources * 1.0) / (_template.MaxR * 1.0) : 1.0;
-	},
-	// Defines how excess credits should be spent after fixed units are added
-	selectDynamicTroops = function(_template, _resources, _scale, _troopMap, _credits, _limit) {
-		local credits = _credits;
-		if ("Troops" in _template && _template.Troops.len() > 0) {
-			local tries = _limit;
-			while (credits > 0 && tries > 0) {
-				credits = ::Const.World.Common.dynamicSelectTroop(_template.Troops, _resources, _scale, _troopMap, credits);
-				tries--;
-			}
-		}
-		return credits;
-	}
-}
-
-::Const.World.Common.buildDynamicTroopList <- function(_template, _resources) {
+/**
+* Creates party from template
+*/
+::Legends.DynamicTroops.buildDynamicTroopList <- function(_template, _resources) {
 //	::logInfo("*DynamicTroopList : template = " + _template.Name + " : resources = " + _resources);
-	local credits = ::Const.World.Common.DynamicTroops.getCredits(_template, _resources);
-	local scale = ::Const.World.Common.DynamicTroops.getScale(_template, _resources);
+	local credits = ::Legends.DynamicTroops.getCredits(_template, _resources);
+	local scale = ::Legends.DynamicTroops.getScale(_template, _resources);
 	local troopMap = {};
 //	::logInfo("*DynamicTroopList : credits = " + credits + " : scale = " + scale);
 
-	foreach (name in ::Const.World.Common.DynamicTroops.Templates) {
-		if (name in _template) {
-			credits = ::Const.World.Common.dynamicSelectTroop(_template[name], _resources, scale, troopMap, credits);
-		}
-	}
+	credits = this.applyTemplates(_template, troopMap, _resources, scale, credits);
 
 	local count = 0;
 	foreach (_, v in troopMap) count += v.Num;
 	local partySizeLimit = 200 - count;
 
-	credits = ::Const.World.Common.DynamicTroops.selectDynamicTroops(_template, _resources, scale, troopMap, credits, partySizeLimit);
+	credits = this.selectDynamicTroops(_template, _resources, scale, troopMap, credits, partySizeLimit);
 	credits = ::Math.max(0, credits);
 
 	local T = [];
@@ -514,7 +528,7 @@
 	}
 }
 
-::Const.World.Common.addHostileUnitsToCombat <- function(_into, _partyList, _resources, _faction, _minibossify = 0) {
+::Legends.DynamicTroops.addHostileUnitsToCombat <- function(_into, _partyList, _resources, _faction, _minibossify = 0) {
 	local fact = _faction;
 	if (::World.FactionManager.isAlliedWithPlayer(_faction)) {
 		fact = ::World.FactionManager.getFactionOfType(::Const.FactionType.DummyFaction).getID();
