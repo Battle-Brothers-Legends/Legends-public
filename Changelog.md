@@ -961,6 +961,9 @@
 - fixed the Large Quiver of Bolts, Large Powder Bag and Heater Shield recipes not needing their profession (Leatherworking for the first two, Woodworking for the shield) like the other quivers and shields do
 - Fixed the game getting stuck on an empty screen when enemies re-engage right after falling back from the combat dialog at high world speed
 - Fixed the Stronghold compatibility patches for constructing a building and repairing an item in the base not being applied
+- Fixed the Redback poison tooltip not showing in how many turns it wears off
+- Fixed a goblin without body armor becoming unkillable when shot dead with an arrow or javelin
+- Fixed an error when a Necromancer dies or leaves right after his possession of an undead ends
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
