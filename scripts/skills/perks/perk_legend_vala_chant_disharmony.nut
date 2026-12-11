@@ -11,4 +11,8 @@ this.perk_legend_vala_chant_disharmony <- this.inherit("scripts/skills/skill", {
 			::Legends.Actives.grant(actor, ::Legends.Active.LegendValaChantDisharmony);
 		}
 	}
+
+	function onRemoved() {
+		::Legends.Actives.remove(this, ::Legends.Active.LegendValaChantDisharmony);
+	}
 });
