@@ -129,10 +129,10 @@
 			if (_fatalityType == ::Const.FatalityType.Disemboweled) {
 				local decal = _tile.spawnDetail("bust_goblin_body_dead_guts", ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = targetScale;
-			} else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Arrow) {
+			} else if (appearance.CorpseArmor != "" && _skill && _skill.getProjectileType() == ::Const.ProjectileType.Arrow) {
 				decal = _tile.spawnDetail(this.getItems().getAppearance().CorpseArmor + "_arrows", ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = targetScale;
-			} else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Javelin) {
+			} else if (appearance.CorpseArmor != "" && _skill && _skill.getProjectileType() == ::Const.ProjectileType.Javelin) {
 				decal = _tile.spawnDetail(this.getItems().getAppearance().CorpseArmor + "_javelin", ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = targetScale;
 			}
