@@ -17,7 +17,7 @@ this.perk_legend_staff_spins <- this.inherit("scripts/skills/skill", {
 
 		local items = actor.getItems();
 		local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
-		if (mh == null || !mh.isWeaponType(::Const.Items.WeaponType.Staff)) {
+		if (mh == null || !mh.isItemType(::Const.Items.ItemType.Weapon) || !mh.isWeaponType(::Const.Items.WeaponType.Staff)) {
 			return;
 		}
 
@@ -36,7 +36,7 @@ this.perk_legend_staff_spins <- this.inherit("scripts/skills/skill", {
 
 			local target = result[::Math.rand(0, result.len() - 1)];
 			::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, function (_skill) {
-				if (!::Legends.S.isEntityNullOrDead(actor, target) && target.isPlacedOnMap()) {
+				if (!::Legends.S.isEntityNullOrDead(actor, target) && actor.isPlacedOnMap() && target.isPlacedOnMap() && !target.isAlliedWith(actor)) {
 					// the range of the attack that follows up, the perk itself has none
 					local skillToUse = this.getContainer().getAttackOfOpportunity();
 					if (skillToUse == null || actor.getTile().getDistanceTo(target.getTile()) > 1) {
