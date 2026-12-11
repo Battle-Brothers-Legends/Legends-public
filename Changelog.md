@@ -964,6 +964,7 @@
 - Fixed the Redback poison tooltip not showing in how many turns it wears off
 - Fixed a goblin without body armor becoming unkillable when shot dead with an arrow or javelin
 - Fixed an error when a Necromancer dies or leaves right after his possession of an undead ends
+- Gut no longer stops the other skills of its weapon, like Stab, from hitting the head
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
