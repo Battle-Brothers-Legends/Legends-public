@@ -42,17 +42,36 @@ this.legend_mark_target_skill <- this.inherit("scripts/skills/skill", {
 			text = "[color=%negative%]-10[/color] Melee Defense"
 		},
 		{
-			id = 10,
+			id = 11,
 			type = "text",
 			icon = "ui/icons/ranged_defense.png",
 			text = "[color=%negative%]-10[/color] Ranged Defense"
 		},
 		{
-			id = 10,
+			id = 12,
 			type = "text",
-			icon = "ui/icons/warning.png",
+			icon = "ui/icons/special.png",
 			text = "Up to [color=%positive%]20%[/color] Damage Received from all sources, scaling on Hitpoints"
 		}]);
+		local actor = this.getContainer().getActor();
+		if (actor.isPlacedOnMap()) {
+			ret.push({
+				id = 13,
+				type = "text",
+				icon = "ui/icons/warning.png",
+				text = "Has [color=%positive%]%_uses%[/color] remaining uses this turn",
+				param = [["_uses", this.m.Uses]]
+			});
+		}
+		else {
+			ret.push({
+				id = 13,
+				type = "text",
+				icon = "ui/icons/warning.png",
+				text = "Has [color=%positive%]%_uses%[/color] per turn in combat",
+				param = [["_uses", (actor.getCurrentProperties().IsSpecializedInBows ? 2 : 1)]]
+			});
+		}
 		return ret;
 	}
 
