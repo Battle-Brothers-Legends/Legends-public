@@ -1,7 +1,6 @@
-::mods_hookExactClass("items/shields/legendary/gilders_embrace_shield", function(o) {
+::mods_hookExactClass("items/shields/legendary/gilders_embrace_shield", function (o) {
 	local create = o.create;
-	o.create = function ()
-	{
+	o.create = function () {
 		create();
 		this.m.Block = 25;
 		this.m.RegularDamage = 15;
@@ -9,18 +8,31 @@
 		this.m.IsIndestructible = true;
 	}
 
-	local getTooltip = o.getTooltip;
-	o.getTooltip = function (){
-		local result = getTooltip();
-		foreach (tooltip in result) {
-			if (!tooltip.rawin("id") || !tooltip.rawin("text") || !tooltip.rawin("icon")) {
+	o.getTooltip = function () {
+		local tooltip = this.shield.getTooltip();
+		foreach (t in tooltip) {
+			if (!t.rawin("id") || !t.rawin("text") || !t.rawin("icon")) {
 				continue;
 			}
 
-			if (tooltip.id == 7 && tooltip.icon == "ui/icons/fatigue.png") {
-				tooltip.text = "Fatigue Weight Penalty [color=%negative%]" + this.m.StaminaModifier + "[/color]"
+			if (t.id == 7 && t.icon == "ui/icons/fatigue.png") {
+				t.text = "Fatigue Weight Penalty [color=%negative%]" + this.m.StaminaModifier + "[/color]";
 			}
 		}
-		return result;
+		tooltip.extend([
+			{
+				id = 8,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Is indestructible"
+			},
+			{
+				id = 8,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Everyone striking this shield receives the \'Dazed\' effect"
+			}
+		]);
+		return tooltip;
 	}
 });
