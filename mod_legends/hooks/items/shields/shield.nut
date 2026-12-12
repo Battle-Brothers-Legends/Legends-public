@@ -124,19 +124,11 @@
 		}
 
 		if (this.m.Condition == 0) {
-			local isPlayer = actor != null && !actor.isNull() && ::isKindOf(actor.get(), "player");
-			if (isPlayer) {
-				this.m.LastEquippedByFaction = ::Const.Faction.Player;
-			}
+			local isPlayer = this.m.LastEquippedByFaction == ::Const.Faction.Player || actor != null && !actor.isNull() && ::isKindOf(actor.get(), "player");
 			local isBlacksmithed = isPlayer && !::Tactical.State.isScenarioMode() && ::World.Assets.m.ProfessionEffect.LegendMaterialist > 0;
 
-			if ((isBlacksmithed || this.isNamed()) && ::Tactical.State.getStrategicProperties().IsArenaMode) {
-				//no longer dropped from vanilla blacksmithed as its based on materialist now
-				local tile = actor.getTile();
-				tile.Items.push(this);
-				tile.IsContainingItems = true;
-				this.m.Tile = tile;
-				this.onDrop(tile);
+			if (!isBlacksmithed && this.isNamed()) { // allow named shields to drop even without isBlacksmithed on destroyed
+				this.drop(actor.getTile());
 			}
 		}
 	}
