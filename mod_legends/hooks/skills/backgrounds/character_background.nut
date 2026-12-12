@@ -1495,7 +1495,7 @@
 
 		if (actor.getTitle() == "" && this.m.LastNames.len() != 0 && ::Math.rand(0, 1) == 1) {
 			local lastName = this.m.LastNames[::Math.rand(0, this.m.LastNames.len() - 1)];
-			if (this.getContainer().getActor().getGender()) {
+			if (this.isBackgroundType(::Const.BackgroundType.Female)) {
 				lastName = ::String.replace(lastName, "Ibn ", "Bint "); // changes southern "son of" to "daughter of"
 			}
 			actor.setTitle(lastName);
