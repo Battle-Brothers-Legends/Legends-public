@@ -2,59 +2,40 @@
 	o.m.ArmorFilter <- null; // used by armor filter
 
 	o.filterArmorFromStashToUIData <- function() // used by armor filter
-    {
-        if (::Stash.isLocked())
-            return null;
+	{
+		if (::Stash.isLocked()) {
+			return null;
+		}
 
-        if (this.m.ArmorFilter == null)
-            return this.convertStashToUIData(false, ::Const.Items.ItemFilter.Armor);
+		if (this.m.ArmorFilter == null) {
+			return this.convertStashToUIData(false, ::Const.Items.ItemFilter.Armor);
+		}
 
-        local items = ::Stash.getItems();
+		local items = ::Stash.getItems();
+		if (items == null) {
+			return null;
+		}
 
-        if (items == null)
-        	return null;
+		local result = array(items.len(), null); // hidden items retain original position
+		foreach (index, item in items) {
+			if (item == null) {
+				continue;
+			}
 
-        if(this.m.ArmorFilter.Armor.len() == 0 && this.m.ArmorFilter.Helmet.len() == 0)
-			return array(items.len(), null); // no filter is checked so there is nothing to see
+			local layers = null;
+			if (item.isItemType(::Const.Items.ItemType.Armor)) {
+				layers = this.m.ArmorFilter.Armor;
+			} else if (item.isItemType(::Const.Items.ItemType.Helmet)) {
+				layers = this.m.ArmorFilter.Helmet;
+			}
 
-        local i, result = [], includedBaseHelmet = false, includedBaseArmor = false;
-        local hasArmor = this.m.ArmorFilter.Armor.len() > 0, hasHelmet = this.m.ArmorFilter.Helmet.len() > 0;
-        if (hasArmor) {
-        	i = this.m.ArmorFilter.Armor.find(-1);
-	        if (i != null)
-	        	includedBaseArmor = this.m.ArmorFilter.Armor.remove(i) != null;
-        }
+			if (layers != null && layers.find(item.getType()) != null) {
+				result[index] = this.convertItemToUIData(item, true, ::Const.UI.ItemOwner.Stash);
+			}
+		}
 
-        if (hasHelmet) {
-        	i = this.m.ArmorFilter.Helmet.find(-1);
-	        if (i != null)
-	        	includedBaseHelmet = this.m.ArmorFilter.Helmet.remove(i) != null;
-        }
-
-        foreach (item in items)
-        {
-        	if (item != null && hasArmor && item.isItemType(::Const.Items.ItemType.Armor)) {
-        		if (::isKindOf(item, "armor") && !includedBaseArmor)
-        			continue;
-        		else if (::isKindOf(item, "legend_armor_upgrade") && this.m.ArmorFilter.Armor.find(item.m.Type) == null)
-        			continue;
-        	}
-        	else if (item != null && hasHelmet && item.isItemType(::Const.Items.ItemType.Helmet)) {
-        		if (::isKindOf(item, "helmet") && !includedBaseHelmet)
-        			continue;
-        		else if (::isKindOf(item, "legend_helmet_upgrade") && this.m.ArmorFilter.Helmet.find(item.m.Type) == null)
-        			continue;
-        	}
-        	else {
-        		result.push(null);
-        		continue;
-        	}
-
-			result.push(this.convertItemToUIData(item, true, ::Const.UI.ItemOwner.Stash));
-        }
-
-        return result;
-    }
+		return result;
+	}
 
 	o.addProfessionsToUIData <- function ( _entity, _professions, _target )	{
 		foreach( p in _professions ) {
