@@ -4,7 +4,9 @@
 
 ::Const.Tactical.Actor.Direwolf.ActionPoints = 10;
 ::Const.Tactical.Actor.Direwolf.MeleeDefense = 5;
-::Const.Tactical.Actor.Direwolf.Initiative = 135;
+::Const.Tactical.Actor.Direwolf.Initiative = 150;
+
+::Const.Tactical.Actor.FrenziedDirewolf = 180;
 
 ::Const.Tactical.Actor.Hyena.ActionPoints = 10;
 ::Const.Tactical.Actor.Hyena.MeleeSkill = 50;

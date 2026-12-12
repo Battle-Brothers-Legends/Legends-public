@@ -12,7 +12,7 @@
 		onInit();
 		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.KillingFrenzy);
-			::Legends.Perks.grant(this, ::Legends.Perk.Nimble);
+			::Legends.Effects.grant(this, ::Legends.Perk.LegendLightningReflexes);
 		}
 	}
 });
