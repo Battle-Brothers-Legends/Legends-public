@@ -26,7 +26,7 @@ local vanillaAssignTroops = ::Const.World.Common.assignTroops;
 
 		local minibossChanceMap = this.getMinibossChances(p, _minibossify);
 		foreach (t in p.Troops) {
-			for (local i = 0; i != t.Num; i = ++i) {
+			for (local i = 0; i != t.Num; i++) {
 				::Const.World.Common.addTroop(_party, t, false, minibossChanceMap[t.Type.ID]);
 			}
 		}
@@ -34,88 +34,6 @@ local vanillaAssignTroops = ::Const.World.Common.assignTroops;
 		return p;
 	}
 	return vanillaAssignTroops(_party, _partyList, _resources, _minibossify, _weightMode);
-}
-
-::Const.World.Common.addTroop = function(_party, _troop, _updateStrength = true, _minibossify = 0) {
-	local troop = clone _troop.Type;
-	troop.Party <- this.WeakTableRef(_party);
-	troop.Faction <- _party.getFaction();
-	troop.Name <- "";
-	if (("Credits" in _troop))
-		troop.Credits <- _troop.Credits;
-
-	if (troop.Variant > 0) {
-		local upperBound = ("DieRoll" in troop) ? troop.DieRoll : 100;
-		if (!::Const.DLC.Wildmen || ::Math.rand(1, upperBound) > troop.Variant + _minibossify) {
-			troop.Variant = 0;
-		} else {
-			troop.Strength = ::Math.round(troop.Strength * 1.35);
-			troop.Variant = ::Math.rand(1, 255);
-
-			if ("NameList" in _troop.Type) {
-				troop.Name = this.generateName(_troop.Type.NameList) + ((_troop.Type.TitleList != null) ? " " + _troop.Type.TitleList[::Math.rand(0, _troop.Type.TitleList.len() - 1)] : "");
-			}
-		}
-	}
-
-	_party.getTroops().push(troop);
-
-	if (_updateStrength) {
-		_party.updateStrength();
-	}
-
-	return troop;
-}
-
-::Const.World.Common.serializeTroop <- function(_out, _troop) {
-	_out.writeU16(_troop.ID);
-	_out.writeU8(_troop.Variant);
-	_out.writeF32(_troop.Strength);
-	_out.writeI8(_troop.Row);
-	_out.writeString(_troop.Name);
-	if ("Outfits" in _troop) {
-		_out.writeBool(true);
-		_out.writeU8(_troop.Outfits.len());
-		foreach (o in _troop.Outfits) {
-			_out.writeU8(o.len());
-			_out.writeU8(o[0]);
-			_out.writeString(o[1]);
-			if (o.len() == 3) _out.writeString(o[2]);
-		}
-	} else {
-		_out.writeBool(false);
-	}
-	_out.writeI32(this.IO.scriptHashByFilename(_troop.Script));
-	_out.writeI16(("Credits" in _troop) ? _troop.Credits : 0);
-	_out.writeI8(("DieRoll" in _troop) ? _troop.DieRoll : 100);
-}
-
-::Const.World.Common.deserializeTroop <- function(_in) {
-	local troop = clone ::Const.World.Spawn.Unit;
-	troop.ID = _in.readU16();
-	troop.Variant = _in.readU8();
-	troop.Strength = _in.readF32();
-	troop.Row = _in.readI8();
-	troop.Name = _in.readString();
-
-	if (_in.readBool()) {
-		local outfits = [];
-		local outfitLength = _in.readU8();
-		for (local i = 0; i < outfitLength; i++) {
-			if (_in.readU8() == 2) {
-				outfits.push([_in.readU8(), _in.readString()]);
-			} else {
-				outfits.push([_in.readU8(), _in.readString(), _in.readString()]);
-			}
-		}
-		troop.Outfits <- clone outfits;
-	}
-
-	local hash = _in.readI32();
-	if (hash != 0) troop.Script = this.IO.scriptFilenameByHash(hash);
-	troop.Credits <- _in.readI16();
-	troop.DieRoll <- _in.readI8();
-	return troop;
 }
 
 local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
@@ -150,7 +68,119 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 	}
 }
 
+::Const.World.Common.addTroop = function(_party, _troop, _updateStrength = true, _minibossify = 0) {
+	local troop = clone _troop.Type;
+	troop.Party <- this.WeakTableRef(_party);
+	troop.Faction <- _party.getFaction();
+	troop.Name <- "";
+	if (("Credits" in _troop))
+		troop.Credits <- _troop.Credits;
+
+	if (troop.Variant > 0) {
+		local upperBound = ("DieRoll" in troop) ? troop.DieRoll : 100;
+		if (!::Const.DLC.Wildmen || ::Math.rand(1, upperBound) > troop.Variant + _minibossify) {
+			troop.Variant = 0;
+		} else {
+			troop.Strength = ::Math.round(troop.Strength * 1.35);
+			troop.Variant = ::Math.rand(1, 255);
+
+			if ("NameList" in _troop.Type) {
+				troop.Name = this.generateName(_troop.Type.NameList) + ((_troop.Type.TitleList != null) ? " " + _troop.Type.TitleList[::Math.rand(0, _troop.Type.TitleList.len() - 1)] : "");
+			}
+		}
+	}
+
+	_party.getTroops().push(troop);
+
+	if (_updateStrength) {
+		_party.updateStrength();
+	}
+
+	return troop;
+}
+
+
+/*
+* Types used in spawnlists
+*
+* <Template> is any template field defined in ::Legends.DynamicTroops.FixedTemplates, or by composition if handler allows
+*
+* @class TroopFixed
+* @field Type  ref to troop definition
+* @field Cost  int
+* @field MinR  Optional<int>
+* @field MaxR  Optional<int>
+* @field MinCount  Optional<int>
+* @field MaxCount  Optional<int>
+* @field Weight  Optional<int>
+* @field Roll  Optional<bool>
+* @field <Template> Optional<Template>
+*
+*
+* @class TroopTypeDynamic
+* @field Type  ref to troop definition
+* @field Cost  int
+* @field MinR  Optional<int>
+* @field MaxR  Optional<int>
+* @field <Template> Optional<Template>
+*
+*
+* @class TroopDynamic
+* @field Types list<TroopTypeDynamic>
+* @field Weight int
+* @field MinR  Optional<int>
+* @field MaxR  Optional<int>
+*/
 ::Legends.DynamicTroops <- {
+	serializeTroop = function(_out, _troop) {
+		_out.writeU16(_troop.ID);
+		_out.writeU8(_troop.Variant);
+		_out.writeF32(_troop.Strength);
+		_out.writeI8(_troop.Row);
+		_out.writeString(_troop.Name);
+		if ("Outfits" in _troop) {
+			_out.writeBool(true);
+			_out.writeU8(_troop.Outfits.len());
+			foreach (o in _troop.Outfits) {
+				_out.writeU8(o.len());
+				_out.writeU8(o[0]);
+				_out.writeString(o[1]);
+				if (o.len() == 3) _out.writeString(o[2]);
+			}
+		} else {
+			_out.writeBool(false);
+		}
+		_out.writeI32(this.IO.scriptHashByFilename(_troop.Script));
+		_out.writeI16(("Credits" in _troop) ? _troop.Credits : 0);
+		_out.writeI8(("DieRoll" in _troop) ? _troop.DieRoll : 100);
+	},
+	deserializeTroop = function(_in) {
+		local troop = clone ::Const.World.Spawn.Unit;
+		troop.ID = _in.readU16();
+		troop.Variant = _in.readU8();
+		troop.Strength = _in.readF32();
+		troop.Row = _in.readI8();
+		troop.Name = _in.readString();
+
+		if (_in.readBool()) {
+			local outfits = [];
+			local outfitLength = _in.readU8();
+			for (local i = 0; i < outfitLength; i++) {
+				if (_in.readU8() == 2) {
+					outfits.push([_in.readU8(), _in.readString()]);
+				} else {
+					outfits.push([_in.readU8(), _in.readString(), _in.readString()]);
+				}
+			}
+			troop.Outfits <- clone outfits;
+		}
+
+		local hash = _in.readI32();
+		if (hash != 0) troop.Script = this.IO.scriptFilenameByHash(hash);
+		troop.Credits <- _in.readI16();
+		troop.DieRoll <- _in.readI8();
+		return troop;
+	},
 	// Defines how much party has to spend on units
 	getCredits = function(_template, _resources) {
 		local credits = _resources;
@@ -201,7 +231,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 	* Filters troops with MinR, MaxR checks
 	* @param _list list<AnyTroop>
 	* @param _scale float scaling factor
-	* @return filteres list<AnyTroop>, shuffled
+	* @return filtered list<AnyTroop>, shuffled
 	*/
 	filterTroops = function(_list, _resources, _scale) {
 		local candidates = [];
@@ -228,7 +258,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 	* @param _map out map<Script, table<Type, Num>>
 	* @param _key string - script path
 	* @param _type string - troop id
-	* @return _map[_key] - single troop entry
+	* @return _map[_key] - single troop entry ref
 	*/
 	ensureTroopInMap = function(_map, _key, _type) {
 		if (!(_key in _map)) {
@@ -249,8 +279,8 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 * @param _credits int - available credits
 * @return int available credits after spawning
 */
-::Legends.DynamicTroops.spawnFixed <- function (_troops, _map, _resources, _scale, _credits) {
-	foreach (troop in this.filterTroops(_troops, _resources, _scale)) {
+::Legends.DynamicTroops.spawnFixed <- function (_troop, _map, _resources, _scale, _credits) {
+	foreach (troop in this.filterTroops(_troop.Fixed, _resources, _scale)) {
 		local entry = this.ensureTroopInMap(_map, troop.Type.Script, troop.Type);
 
 		local count = ::Math.max(1, "MinCount" in troop ? troop.MinCount : 1);
@@ -288,12 +318,18 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 }
 
 /**
-* Spawns troops with `TroopFixed` pattern
+* Spawns guards
 * @param _troop AnyTroop with Guards list
 * @param _map out map<Script, table<Type, Num>>
 * @param _scale float scaling factor
 * @param _credits int - available credits
 * @return int available credits after spawning
+*
+* By composition, supported fields:
+* @field MinGuards Optional<int>
+* @field MaxGuards Optional<int>
+* @field MaxGuardsWeight Optional<int>
+* @field Guards list<TroopTypeDynamic>
 */
 ::Legends.DynamicTroops.spawnGuards <- function (_troop, _map, _resources, _scale, _credits) {
 	if (!("Guards" in _troop) || typeof _troop.Guards != "array") {
@@ -382,7 +418,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 		local points = troop.SortedTypes[0].Cost;
 		if (troop.SortedTypes.len() > 1) {
 			local meanScaled = troop.MinMean + _scale * (troop.MaxMean - troop.MinMean);
-			points = ::Math.max(points, ::Const.LegendMod.BoxMuller.BoxMuller(meanScaled, troop.Deviation));
+			points = ::Math.max(points, ::Legends.BoxMuller.BoxMuller(meanScaled, troop.Deviation));
 			//::logInfo(cat + " Mean " + meanScaled + " : Deviation " + troops.Deviation + " : Points " + points)
 		}
 
@@ -417,7 +453,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 			_credits -= troop_type.Cost;
 			entry.Num += 1;
 
-			_credits = this.applyTemplates(troop, _map, _resources, _scale, _credits);
+			_credits = this.applyTemplates(troop_type, _map, _resources, _scale, _credits);
 
 			return _credits;
 		}
@@ -441,7 +477,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 ::Legends.DynamicTroops.applyTemplates <- function(_template, _map, _resources, _scale, _credits) {
 	foreach (key, fn in ::Legends.DynamicTroops.FixedTemplates) {
 		if (key in _template) {
-			_credits = fn(_template[key], _map, _resources, _scale, _credits);
+			_credits = fn(_template, _map, _resources, _scale, _credits);
 		}
 	}
 	return _credits;
@@ -488,44 +524,6 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 		local item = bro.getItems().getItemAtSlot(::Const.ItemSlot.Accessory);
 		return item != null && item.getID() == "accessory.legend_arena_collar";
 	});
-}
-
-::Const.LegendMod.BoxMuller <- {
-	UseLast = false,
-	NextValue = 0.0,
-	function generate() {
-		if (this.UseLast) {
-			this.UseLast = false;
-			return this.NextValue;
-		}
-		local s = 0.0;
-		local v1 = 0.0;
-		local v2 = 0.0;
-		while (s >= 1.0 || s == 0.0) {
-			v1 = 2.0 * ::Math.rand(0, 1000) / 1000 - 1.0;
-			v2 = 2.0 * ::Math.rand(0, 1000) / 1000 - 1.0;
-			s = v1 * v1 + v2 * v2;
-		}
-
-		s = ::Math.pow(-2.0 * log(s) / s, 0.5);
-		this.NextValue = v2 * s;
-		this.UseLast = true;
-		return v1 * s;
-	}
-
-	function BoxMuller(_mean, _deviation) {
-		local g = this.generate();
-		return _mean + g * _deviation;
-	}
-
-	function Next(_min, _max) {
-		local deviations = 3.5;
-		local r = _max + 1; //so we iterate at least once
-		while (r > _max || r < _min) {
-			r = this.BoxMuller(_min + (_max - _min) / 2.0, (_max - _min) / 2.0 / deviations);
-		}
-		return r;
-	}
 }
 
 ::Legends.DynamicTroops.addHostileUnitsToCombat <- function(_into, _partyList, _resources, _faction, _minibossify = 0) {

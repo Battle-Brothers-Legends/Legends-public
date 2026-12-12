@@ -10,9 +10,10 @@
 - `Banner` - gains the `Withdraw` skill which allows you to move an ally 1 tile back, has a range of 3 tiles when taking `Battlefield Control`
 
 
-## Refactors and breaking changes
+## For modders
 
 ### Spawnlist
+- `::Const.LegendMod.BoxMuller` moved to legends namespace `::Legends.BoxMuller`
 - spawnlist functions were rewritten to make code clearer and easier to mod
 - `::Const.World.Common.dynamicSelectTroop` removed, more granulated approach added with `::Legends.DynamicTroops.spawnFixed`, `::Legends.DynamicTroops.spawnGuards`, `::Legends.DynamicTroops.spawnDynamic` instead.
 - `::Const.World.Common.buildDynamicTroopList` renamed to `::Legends.DynamicTroops.buildDynamicTroopList`
