@@ -968,6 +968,7 @@
 - fixed saves breaking after a background change event (King's Guard, blighted militia captain, Muladi trials, nomad slave conversion, cultist puppet) when the new background was added before its perk tree was built
 - fixed a rare crash in the turn order bar when moving and picking a skill at the same moment
 - Fixed Rusted Mail Patch sprites being stretched, most visibly over the whole corpse
+- Fixed Anticipation not using up a charge when it blocks all of a hit's damage, so a character with 100+ Ranged Defense took no damage at all
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it

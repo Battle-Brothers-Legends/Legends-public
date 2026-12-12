@@ -36,7 +36,7 @@
 		_properties.DamageReceivedTotalMult *= ::Math.minf(1.0, 1.0 - this.getReduction() * 0.01);
 	}
 
-	o.onAfterDamageReceived <- function () {
+	o.onDamageReceived <- function (_attacker, _damageHitpoints, _damageArmor) {
 		this.m.Stacks = ::Math.max(0, this.m.Stacks - 1);
 	}
 
