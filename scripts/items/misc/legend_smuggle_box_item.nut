@@ -7,7 +7,7 @@ this.legend_smuggle_box_item <- ::inherit("scripts/items/item", {
 		this.m.Description = "This chest contains smuggled items. You can open it, but your employer might be not pleased about it.";
 		this.m.Icon = "misc/quest_loot_box.png";
 		this.m.SlotType = ::Const.ItemSlot.None;
-		this.m.ItemType = ::Const.Items.ItemType.Misc;
+		this.m.ItemType = ::Const.Items.ItemType.Misc | ::Const.Items.ItemType.Quest;
 		this.m.IsDroppedAsLoot = false;
 		this.m.IsPrecious = true;
 		this.m.IsSellable = false;
