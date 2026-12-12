@@ -117,7 +117,7 @@
 		// CRITICAL SAVE CORRUPTION BUG: Do not serialize more troops than numTroops !!!!
 		// DONT DO THIS ----> foreach( t in this.m.Troops ) <---- DONT DO THIS
 		for (local i = 0; i < numTroops; i = ++i) {
-			::Const.World.Common.serializeTroop(_out, this.m.Troops[i]);
+			::Legends.DynamicTroops.serializeTroop(_out, this.m.Troops[i]);
 		}
 
 		_out.writeI32(this.m.CombatID);
@@ -158,7 +158,7 @@
 		local numTroops = _in.readU8();
 
 		for (local i = 0; i < numTroops; i = ++i) {
-			local troop = ::Const.World.Common.deserializeTroop(_in);
+			local troop = ::Legends.DynamicTroops.deserializeTroop(_in);
 			troop.Party = this.WeakTableRef(this);
 			troop.Faction = this.getFaction();
 			this.m.Troops.push(troop);

@@ -123,7 +123,7 @@
 
 		if (typeof(_partyList) == "table")
 		{
-			p = ::Const.World.Common.buildDynamicTroopList(_partyList, _resources);
+			p = ::Legends.DynamicTroops.buildDynamicTroopList(_partyList, _resources);
 		}
 		else
 		{

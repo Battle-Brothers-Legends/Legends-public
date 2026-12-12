@@ -96,8 +96,8 @@
 							p.TerrainTemplate = "tactical.desert";
 							p.PlayerDeploymentType = ::Const.Tactical.DeploymentType.Line;
 							p.EnemyDeploymentType = ::Const.Tactical.DeploymentType.Line;
-							::Const.World.Common.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.NomadRaiders, 30 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
-							::Const.World.Common.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.Slaves, 55 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
+							::Legends.DynamicTroops.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.NomadRaiders, 30 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
+							::Legends.DynamicTroops.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.Slaves, 55 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
 							::World.Contracts.startScriptedCombat(p, false, true, true);
 							return 0;
 						}
@@ -156,8 +156,8 @@
 							p.TerrainTemplate = "tactical.desert";
 							p.PlayerDeploymentType = ::Const.Tactical.DeploymentType.Line;
 							p.EnemyDeploymentType = ::Const.Tactical.DeploymentType.Line;
-							::Const.World.Common.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.NomadRaiders, 30 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
-							::Const.World.Common.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.Slaves, 55 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
+							::Legends.DynamicTroops.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.NomadRaiders, 30 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
+							::Legends.DynamicTroops.addHostileUnitsToCombat(p.Entities, ::Const.World.Spawn.Slaves, 55 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.OrientalBandits).getID());
 							::World.Contracts.startScriptedCombat(p, false, true, true);
 							return 0;
 						}
