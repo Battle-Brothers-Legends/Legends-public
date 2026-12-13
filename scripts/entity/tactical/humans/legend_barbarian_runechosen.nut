@@ -135,26 +135,13 @@ this.legend_barbarian_runechosen <- this.inherit("scripts/entity/tactical/human"
 		local r = ::Math.rand(1, 3);
 		local runeSelection = [];
 		if (r == 1 || wepr <= 6) {
-			runeSelection = [
-				::Legends.Rune.LegendRswBleeding,
-				::Legends.Rune.LegendRswPoison,
-				::Legends.Rune.LegendRswAccuracy,
-				::Legends.Rune.LegendRswPower
-			];
+			runeSelection = ::Legends.Runes.Runechosen.Weapon;
 		}
 		else if (r == 2) {
-			runeSelection = [
-				::Legends.Rune.LegendRshBravery,
-				::Legends.Rune.LegendRsaEndurance,
-				::Legends.Rune.LegendRsaSafety
-			];
+			runeSelection = ::Legends.Runes.Runechosen.Body;
 		}
 		else {
-			runeSelection = [
-				::Legends.Rune.LegendRshClarity,
-				::Legends.Rune.LegendRshBravery,
-				::Legends.Rune.LegendRshLuck
-			];
+			runeSelection = ::Legends.Runes.Runechosen.Head;
 		}
 
 		local selected = runeSelection[::Math.rand(0, runeSelection.len() - 1)];
@@ -187,32 +174,19 @@ this.legend_barbarian_runechosen <- this.inherit("scripts/entity/tactical/human"
 		if (r == 1)
 		{
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
-			runeSelection = [
-				::Legends.Rune.LegendRswBleeding,
-				::Legends.Rune.LegendRswPoison,
-				::Legends.Rune.LegendRswAccuracy,
-				::Legends.Rune.LegendRswPower
-			];
+			runeSelection = ::Legends.Runes.Runechosen.Weapon;
 		}
 		else if (r == 2)
 		{
 			local weightName = ::Legends.Items.convNameToList(armor);
 			this.m.Items.equip(::Legends.Items.pickArmor(weightName));
-			runeSelection = [
-				::Legends.Rune.LegendRshBravery,
-				::Legends.Rune.LegendRsaEndurance,
-				::Legends.Rune.LegendRsaSafety
-			];
+			runeSelection = ::Legends.Runes.Runechosen.Body;
 		}
 		else
 		{
 			local weightName = ::Legends.Items.convNameToList(helmets);
 			this.m.Items.equip(::Legends.Items.pickHelmet(weightName));
-			runeSelection = [
-				::Legends.Rune.LegendRshClarity,
-				::Legends.Rune.LegendRshBravery,
-				::Legends.Rune.LegendRshLuck
-			];
+			runeSelection = ::Legends.Runes.Runechosen.Head;
 		}
 
 		local selected = runeSelection[::Math.rand(0, runeSelection.len() - 1)];

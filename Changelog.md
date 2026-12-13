@@ -973,6 +973,7 @@
 - Fixed a soft lock when the poachers offered to join a beast hunt while the company was camping
 
 ### For modders:
+- Barbarian Runechosen pick their runes from `::Legends.Runes.Runechosen` (`Weapon`, `Body`, `Head`), so mods can add their own runes to it
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
 - new character property `AggroMult`, it multiplies how much enemies want to attack a character without the side effects of `TargetAttractionMult` (AI allies protecting the character, enemies always considering it for stuns)
 - you can turn back perk tree rearrangement via setting `::Const.Perks.AllowRearrangement` to true
