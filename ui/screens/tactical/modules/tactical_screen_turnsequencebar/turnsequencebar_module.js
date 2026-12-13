@@ -288,7 +288,7 @@ TacticalScreenTurnSequenceBarModule.prototype.createDIV = function (_parentDiv) 
 	this.mEndTurnAllButtonContainer.append(buttonBackground);
 	layout = $('<div class="l-button"/>');
 	buttonBackground.append(layout);
-	this.mWaitTurnAllButton = layout.createImageButton(Path.GFX + Asset.BUTTON_DELAY_TURN, function () {
+	this.mWaitTurnAllButton = layout.createImageButton(Path.GFX + Asset.BUTTON_WAIT_ALL_TURNS, function () {
 		self.notifyBackendWaitTurnAllButtonPressed();
 	}, '', 6);
 

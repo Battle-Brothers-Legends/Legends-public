@@ -32,6 +32,7 @@ var Asset =
     BUTTON_END_TURN:                        'ui/skin/icon_end_turn.png',
     BUTTON_DELAY_TURN:                      'ui/skin/icon_wait.png',
     BUTTON_END_ALL_TURNS:                   'ui/skin/icon_end_all_turns.png',
+    BUTTON_WAIT_ALL_TURNS:                  'ui/skin/icon_wait_all_turns.png',
     BUTTON_OPEN_EVENTLOG:                   'ui/skin/icon_expand.png',
     BUTTON_CLOSE_EVENTLOG:                  'ui/skin/icon_retract.png',
 	BUTTON_SWITCH_MAP_LEVEL_UP:             'ui/skin/icon_height_up.png',
