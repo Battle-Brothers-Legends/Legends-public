@@ -194,7 +194,7 @@ It is impossible to focus in all that wild clamor and noise.
 If it bleeds, it can die.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Gain [color=%positive%]20%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy.
+• Gain [color=%positive%]15%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy or [color=%status%]Poisoned[/color].
 ";
 
 ::Const.Strings.PerkDescription.LegendChainLightning <- @"

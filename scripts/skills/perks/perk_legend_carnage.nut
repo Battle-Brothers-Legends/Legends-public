@@ -1,5 +1,15 @@
 this.perk_legend_carnage <- this.inherit("scripts/skills/skill", {
-	m = {},
+	m = {
+		ApplicableSkills = [
+			::Legends.Effect.SpiderPoison,
+			::Legends.Effect.LegendRedbackSpiderPoison,
+			::Legends.Effect.LegendGrazed,
+			::Legends.Effect.Bleeding,
+			::Legends.Effect.GoblinPoison,
+			::Legends.Effect.LegendRswPoisonPoison,
+			::Legends.Effect.LegendBasiliskPoison
+		]
+	},
 
 	function create() {
 		::Legends.Perks.onCreate(this, ::Legends.Perk.LegendCarnage);
@@ -9,10 +19,15 @@ this.perk_legend_carnage <- this.inherit("scripts/skills/skill", {
 		if (_targetEntity == null) {
 			return;
 		}
-
-		if (_targetEntity.getSkills().hasEffect(::Legends.Effect.Bleeding) || _targetEntity.getSkills().hasEffect(::Legends.Effect.LegendGrazed) && !_targetEntity.isAlliedWith(this.getContainer().getActor())) {
-			_properties.DamageRegularMin *= 1.2;
-			_properties.DamageRegularMax *= 1.2;
+		local hasEffect = false;
+		foreach (effect in this.m.ApplicableSkills) {
+			if (_targetEntity.getSkills().hasEffect(effect)) {
+				hasEffect = true;
+			}
+		}
+		if (hasEffect && !_targetEntity.isAlliedWith(this.getContainer().getActor())) {
+			_properties.DamageRegularMin *= 1.15;
+			_properties.DamageRegularMax *= 1.15;
 		}
 	}
 });
