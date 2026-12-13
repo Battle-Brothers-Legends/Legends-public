@@ -971,6 +971,7 @@
 - Fixed Anticipation not using up a charge when it blocks all of a hit's damage, so a character with 100+ Ranged Defense took no damage at all
 - Fixed saves made while camping getting cut short, and then failing to load, when the crafting tent had crafted something it could not reload
 - Fixed a soft lock when the poachers offered to join a beast hunt while the company was camping
+- Fixed hostile free companies showing as neutral after loading a save until the game was unpaused
 
 ### For modders:
 - Barbarian Runechosen pick their runes from `::Legends.Runes.Runechosen` (`Weapon`, `Body`, `Head`), so mods can add their own runes to it

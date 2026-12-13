@@ -578,6 +578,7 @@
 			if (merc != null)
 			{
 				this.m.FreeCompanies.push(this.WeakTableRef(merc));
+				merc.updatePlayerRelation();
 			}
 		}
 
