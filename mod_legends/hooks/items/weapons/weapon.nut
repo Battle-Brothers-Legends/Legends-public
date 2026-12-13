@@ -269,5 +269,8 @@
 		if (this.isRuned()) {
 			this.updateRuneSigil();
 		}
+		if (this.isItemType(::Const.Items.ItemType.Ammo) && this.isItemType(::Const.Items.ItemType.Tool)) {
+			this.setAmmo(this.m.Ammo);
+		}
 	}
 });

@@ -114,6 +114,8 @@
 
 	local onSerialize = o.onSerialize;
 	o.onSerialize = function(_out) {
+		if (::MSU.isIn("Ammo", this.m, true) && this.m.Ammo != null)
+			this.getFlags().set("LegendsAmmo", this.m.Ammo);
 		onSerialize(_out);
 		_out.writeBool(this.m.AccessoryVisible);
 	}
@@ -122,6 +124,13 @@
 	o.onDeserialize = function(_in) {
 		onDeserialize(_in);
 		this.m.AccessoryVisible = _in.readBool();
+		if (this.getFlags().has("LegendsAmmo")) {
+			local ammo = this.getFlags().getAsInt("LegendsAmmo");
+			if (::MSU.isIn("setAmmo", this, true))
+				this.setAmmo(ammo);
+			else
+				this.m.Ammo = ammo;
+		}
 	}
 
 });
