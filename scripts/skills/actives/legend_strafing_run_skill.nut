@@ -1,12 +1,13 @@
 this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 	m = {},
+
 	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendStrafingRun);
-		this.m.Description = "Quickly reposition and fire if your crossbow is loaded. Can only fire at a target that is at most 4 tiles away from the reposition location";
+		this.m.Description = "Quickly reposition and fire if your crossbow is loaded.";
 		this.m.SoundOnUse = [];
 		this.m.ShotSounds <- ::Legends.S.setSounds("sounds/combat/bolt_shot", 3);
 		this.m.Type = ::Const.SkillType.Active;
-		this.m.Order = ::Const.SkillOrder.OffensiveTargeted+1;
+		this.m.Order = ::Const.SkillOrder.OffensiveTargeted + 1;
 		this.m.IsSerialized = false;
 		this.m.IsActive = true;
 		this.m.IsTargeted = true;
@@ -24,48 +25,81 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getTooltip() {
-		local ret = [ {
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			},
-			{
-				id = 3,
-				type = "text",
-				text = this.getCostString()
-			}
-		];
+		local tooltip = this.getDefaultTooltip();
 
-		if (this.getContainer().getActor().isEngagedInMelee()) {
-			ret.push({
+		if (this.getItem().isLoaded()) {
+			tooltip.push({
 				id = 7,
 				type = "text",
-				icon = "ui/tooltips/warning.png",
-				text = "[color=%negative%]Can not be used because this character is engaged in melee[/color]"
+				icon = "ui/icons/vision.png",
+				text = "After moving, fires at a target in range of [color=%positive%]4[/color] tiles"
 			});
-		}
-
-		if (!this.getItem().isLoaded()) {
-			ret.push({
-				id = 9,
+		} else {
+			tooltip.push({
+				id = 7,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
 				text = "[color=%negative%]Must be reloaded else an attack won\'t be executed[/color]"
 			});
 		}
 
-		return ret;
+		local ammo = this.getAmmo();
+
+		if (ammo > 0) {
+			tooltip.push({
+				id = 8,
+				type = "text",
+				icon = "ui/icons/ammo.png",
+				text = "Has [color=%positive%]%_ammo%[/color] bolts left",
+				param = [
+					["_ammo", ammo]
+				]
+			});
+		} else {
+			tooltip.push({
+				id = 8,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "[color=%negative%]Needs a non-empty quiver of bolts equipped[/color]"
+			});
+		}
+
+		if (this.getContainer().hasPerk(::Legends.Perk.LegendBallistics)) {
+			tooltip.push({
+				id = 6,
+				type = "text",
+				icon = "ui/icons/direct_damage.png",
+				text = "[color=%positive%]+5%[/color] of any damage ignores armor ([color=%positive%]+20%[/color] when attacking a target at distance of 3 tiles or less)"
+			});
+		}
+
+		if (this.getContainer().getActor().isEngagedInMelee()) {
+			tooltip.push({
+				id = 9,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "[color=%negative%]Can not be used because this character is engaged in melee[/color]"
+			});
+		}
+
+		return tooltip;
+	}
+
+	function getAmmo() {
+		local item = this.getContainer().getActor().getItems().getItemAtSlot(::Const.ItemSlot.Ammo);
+
+		if (item == null) {
+			return 0;
+		}
+
+		if (item.getAmmoType() == ::Const.Items.AmmoType.Bolts) {
+			return item.getAmmo();
+		}
 	}
 
 	function onAfterUpdate(_properties) {
 		this.m.FatigueCostMult = 1.0;
-		if (_properties.IsSpecializedInCrossbows)
-		{
+		if (_properties.IsSpecializedInCrossbows) {
 			this.m.FatigueCostMult = ::Const.Combat.WeaponSpecFatigueMult;
 			this.m.ActionPointCost -= 1;
 		}
@@ -75,7 +109,7 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		return this.skill.isUsable() && !this.getContainer().getActor().isEngagedInMelee();
 	}
 
-	function onVerifyTarget( _originTile, _targetTile ) {
+	function onVerifyTarget(_originTile, _targetTile) {
 		if (!_targetTile.IsEmpty) {
 			return false;
 		}
@@ -90,7 +124,7 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		local Dx = (targetPos.X - myPos.X) / distance;
 		local Dy = (targetPos.Y - myPos.Y) / distance;
 
-		for( local i = 0; i < distance; i = ++i ) {
+		for (local i = 0; i < distance; i = ++i) {
 			local x = myPos.X + Dx * i;
 			local y = myPos.Y + Dy * i;
 			local tileCoords = ::Tactical.worldToTile(this.createVec(x, y));
@@ -112,7 +146,7 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		return true;
 	}
 
-	function onUse( _user, _targetTile ) {
+	function onUse(_user, _targetTile) {
 		local tag = {
 			Skill = this,
 			User = _user,
@@ -128,13 +162,13 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 			local Dx = (targetPos.X - myPos.X) / distance;
 			local Dy = (targetPos.Y - myPos.Y) / distance;
 
-			for( local i = 0; i < distance; i = ++i ) {
+			for (local i = 0; i < distance; i = ++i) {
 				local x = myPos.X + Dx * i;
 				local y = myPos.Y + Dy * i;
 				local tile = ::Tactical.worldToTile(this.createVec(x, y));
 
 				if (::Tactical.isValidTile(tile.X, tile.Y) && ::Const.Tactical.DustParticles.len() != 0) {
-					for( local i = 0; i < ::Const.Tactical.DustParticles.len(); i = ++i ) {
+					for (local i = 0; i < ::Const.Tactical.DustParticles.len(); i = ++i) {
 						::Tactical.spawnParticleEffect(false, ::Const.Tactical.DustParticles[i].Brushes, ::Tactical.getTile(tile), ::Const.Tactical.DustParticles[i].Delay, ::Const.Tactical.DustParticles[i].Quantity * 0.5, ::Const.Tactical.DustParticles[i].LifeTimeQuantity * 0.5, ::Const.Tactical.DustParticles[i].SpawnRate, ::Const.Tactical.DustParticles[i].Stages);
 					}
 				}
@@ -145,11 +179,11 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		return true;
 	}
 
-	function onRepelled( _tag ) {
+	function onRepelled(_tag) {
 		::Tactical.getNavigator().teleport(_tag.User, _tag.TargetTile, null, null, false);
 	}
 
-	function onTeleportDone( _entity, _tag ) {
+	function onTeleportDone(_entity, _tag) {
 		local myTile = _entity.getTile();
 		local potentialVictims = [];
 		local betterThanNothing;
@@ -157,29 +191,27 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		local dirToTarget = _tag.OldTile.getDirectionTo(myTile);
 		_entity.playSound(::Const.Sound.ActorEvent.Move, 2.0);
 
-		for( local i = 0; i != 6; i = ++i ) {
-			if (!myTile.hasNextTile(i)) { }
-			else {
+		for (local i = 0; i != 6; i = ++i) {
+			if (!myTile.hasNextTile(i)) {
+			} else {
 				local tile = myTile.getNextTile(i);
 
-				if (!tile.IsOccupiedByActor) { }
-				else
-				{
+				if (!tile.IsOccupiedByActor) {
+				} else {
 					local actor = tile.getEntity();
 
-					if (actor.isAlliedWith(_entity) || actor.getCurrentProperties().IsStunned) { }
-					else
-					{
+					if (actor.isAlliedWith(_entity) || actor.getCurrentProperties().IsStunned) {
+					} else {
 						ZOC.push(actor);
 
-						if (i != dirToTarget && i + 1 != dirToTarget && i - 1 != dirToTarget) { }
-						else {
+						if (i != dirToTarget && i + 1 != dirToTarget && i - 1 != dirToTarget) {
+						} else {
 							if (betterThanNothing == null) {
 								betterThanNothing = actor;
 							}
 
-							if (actor.getCurrentProperties().IsImmuneToStun) { }
-							else {
+							if (actor.getCurrentProperties().IsImmuneToStun) {
+							} else {
 								potentialVictims.push(actor);
 							}
 						}
@@ -190,8 +222,7 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 
 		local zoc_fail = false;
 
-		foreach( actor in ZOC )
-		{
+		foreach (actor in ZOC) {
 			if (actor.onMovementInZoneOfControl(_entity, true)) {
 				if (actor.onAttackOfOpportunity(_entity, true)) {
 					zoc_fail = true;
@@ -214,10 +245,9 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 						}
 					}
 
-					for( local i = 0; i != 6; i = ++i )
-					{
-						if (!myTile.hasNextTile(i)) { }
-						else {
+					for (local i = 0; i != 6; i = ++i) {
+						if (!myTile.hasNextTile(i)) {
+						} else {
 							local tile = myTile.getNextTile(i);
 
 							if (tile.IsEmpty && ::Math.abs(tile.Level - myTile.Level) <= 1) {
@@ -246,42 +276,46 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_entity) + " sprints");
 		}
 
-		if (!this.getItem().isLoaded())
+		if (!this.getItem().isLoaded()) {
 			return;
+		}
 
 		myTile = _entity.getTile();
 		local actors = ::Tactical.Entities.getAllInstancesAsArray(); //Take all actors instead of ones belonging to the user's faction
 		local skill = ::Legends.Actives.get(this, ::Legends.Active.ShootStake);
-		if (skill == null)
+		if (skill == null) {
 			skill = ::Legends.Actives.get(this, ::Legends.Active.ShootBolt);
+		}
 		potentialVictims = [];
-		foreach( a in actors ) {
-			if (a.getFaction() == _entity.getFaction())
+		foreach (a in actors) {
+			if (a.getFaction() == _entity.getFaction()) {
 				continue;
+			}
 
-			if (a.getFaction() == ::Const.Faction.PlayerAnimals && a.getFaction() == ::Const.Faction.Player)
+			if (a.getFaction() == ::Const.Faction.PlayerAnimals && a.getFaction() == ::Const.Faction.Player) {
 				continue;
+			}
 
-			if (a.isAlliedWithPlayer())
+			if (a.isAlliedWithPlayer()) {
 				continue;
+			}
 
-			if (myTile.getDistanceTo(a.getTile()) > 4)
+			if (myTile.getDistanceTo(a.getTile()) > 4) {
 				continue;
+			}
 
 			potentialVictims.push(a);
 		}
 
-		if (potentialVictims.len() == 0)
+		if (potentialVictims.len() == 0) {
 			return;
+		}
 
 		local closest = null;
 		foreach (victim in potentialVictims) {
-			if (closest == null)
-			{
+			if (closest == null) {
 				closest = victim;
-			}
-			else if (myTile.getDistanceTo(victim.getTile()) < myTile.getDistanceTo(closest.getTile()))
-			{
+			} else if (myTile.getDistanceTo(victim.getTile()) < myTile.getDistanceTo(closest.getTile())) {
 				closest = victim;
 			}
 		}
@@ -298,7 +332,7 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		}
 	}
 
-	function onAfterTeleport(_info)    {
+	function onAfterTeleport(_info) {
 		local ret = _info.Skill.onUse(_info.User, _info.TargetTile);
 		if (_info.User != null && _info.User.isAlive() && !_info.User.isDying()) {
 			_info.User.getSkills().update();
@@ -307,4 +341,3 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		return ret;
 	}
 });
-
