@@ -244,6 +244,7 @@
 ::Legends.Compat.HardIncompat.add("mod_more_save_slots", null, "Use Legends built in save options instead");
 ::Legends.Compat.HardIncompat.add("mod_settlement_prices_msu", null, "Use Legends professions instead");
 ::Legends.Compat.HardIncompat.add("mod_beast_taming", null, "Use Accessory Companions instead: https://github.com/Battle-Brothers-Legends/AC-Legends");
+::Legends.Compat.HardIncompat.add("mod_recruiter_proto", null, "slop");
 //endregion
 
 //region SoftIncompat
