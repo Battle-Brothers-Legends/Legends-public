@@ -487,8 +487,8 @@
 .turnsequencebar-module .buttons-container .l-button-container.is-wait-all {
 	position: absolute;
 	float: none;
-	left: 0;
-	bottom: 4.7rem;
+	left: -4.2rem;
+	bottom: 0;
 }
 
 .turnsequencebar-module .buttons-container .l-button {

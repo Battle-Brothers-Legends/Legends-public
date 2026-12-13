@@ -283,7 +283,7 @@ TacticalScreenTurnSequenceBarModule.prototype.createDIV = function (_parentDiv) 
 	}, '', 6);
 	this.mEndTurnAllButtonContainer = buttonBackground;
 
-	// wait round, sits above the end round button and is shown and hidden with it
+	// wait round, sits left of the end round button and is shown and hidden with it
 	buttonBackground = $('<div class="l-button-container is-wait-all"/>');
 	this.mEndTurnAllButtonContainer.append(buttonBackground);
 	layout = $('<div class="l-button"/>');
@@ -524,7 +524,7 @@ TacticalScreenTurnSequenceBarModule.prototype.updateAnimationSpeed = function (_
 
 TacticalScreenTurnSequenceBarModule.prototype.addSkillToList = function (_entity, _skill, _label) {
 	var bottom = 0.0 + Math.floor((_label - 0) / 8) * 4.7;
-	var left = 11.0 + ((_label - 0) - Math.floor((_label - 0) / 8) * 7) * 4.2;
+	var left = 6.8 + ((_label - 0) - Math.floor((_label - 0) / 8) * 7) * 4.2;
 
 	var skillContainerLayout = $('<div class="l-skill"></div>');
 	skillContainerLayout.css({ 'left': left + 'rem', 'bottom': bottom + 'rem' });
