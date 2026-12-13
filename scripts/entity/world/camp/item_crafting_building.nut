@@ -287,8 +287,9 @@ this.item_crafting_building <- this.inherit("scripts/entity/world/camp/camp_buil
 			_out.writeF32(b.Points);
 			_out.writeBool(b.Forever);
 		}
-		_out.writeU16(this.m.ItemsCrafted.len());
-		foreach (b in this.m.ItemsCrafted) {
+		local crafted = this.m.ItemsCrafted.filter(@(_, _b) _b != null);
+		_out.writeU16(crafted.len());
+		foreach (b in crafted) {
 			_out.writeString(b.getID());
 		}
 	}
@@ -308,7 +309,9 @@ this.item_crafting_building <- this.inherit("scripts/entity/world/camp/camp_buil
 		this.m.ItemsCrafted = [];
 		local num = _in.readU16();
 		for (local i = 0; i < num; i++) {
-			this.m.ItemsCrafted.push(::World.Crafting.getBlueprint(_in.readString()));
+			local blueprint = ::World.Crafting.getBlueprint(_in.readString());
+			if (blueprint != null) // other mods may list items here, which have no blueprint to load
+				this.m.ItemsCrafted.push(blueprint);
 		}
 	}
 });

@@ -969,6 +969,7 @@
 - fixed a rare crash in the turn order bar when moving and picking a skill at the same moment
 - Fixed Rusted Mail Patch sprites being stretched, most visibly over the whole corpse
 - Fixed Anticipation not using up a charge when it blocks all of a hit's damage, so a character with 100+ Ranged Defense took no damage at all
+- Fixed saves made while camping getting cut short, and then failing to load, when the crafting tent had crafted something it could not reload
 
 ### For modders:
 - new character property `IsImmuneToTaunt`, `Taunt` can not target or affect a character that has it
