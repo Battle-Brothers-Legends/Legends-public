@@ -107,7 +107,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 
 			function update()
 			{
-				if ( !this.Flags.get("IsPoachersDialogShown"))
+				if (!this.Flags.get("IsPoachersDialogShown") && !::World.Camp.isCamping())
 				{
 					this.Flags.set("IsPoachersDialogShown", true);
 					this.Contract.setScreen("Poachers1");
