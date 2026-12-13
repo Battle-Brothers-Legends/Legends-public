@@ -92,6 +92,7 @@
 				_event.m.Dude.setStartValuesEx([::Legends.Background.LegendCommanderNoble]);
 				::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.Addict);
 				::Legends.Effects.grant(_event.m.Dude, ::Legends.Effect.Drunk);
+				_event.m.Dude.setVeteranPerks(3);
 				this.Characters.push(_event.m.Dude.getImagePath());
 			}
 		});

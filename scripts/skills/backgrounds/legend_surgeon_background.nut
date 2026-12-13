@@ -106,6 +106,11 @@ this.legend_surgeon_background <- this.inherit("scripts/skills/backgrounds/chara
 		return ::Legends.Backgrounds.getStats(::Legends.Background.LegendSurgeon);
 	}
 
+	function onAdded() {
+		this.character_background.onAdded();
+		this.getContainer().getActor().setVeteranPerks(3);
+	}
+
 	function onAddEquipment() {
 		local items = this.getContainer().getActor().getItems();
 

@@ -66,6 +66,7 @@ this.legend_warden_background <- this.inherit("scripts/skills/backgrounds/charac
 			::Legends.Traits.grant(this, ::Legends.Trait.Loyal);
 		}
 		this.character_background.onAdded();
+		this.getContainer().getActor().setVeteranPerks(3);
 	}
 
 	function onAddEquipment() {
