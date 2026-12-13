@@ -205,10 +205,12 @@
 		::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 		::World.Assets.getStash().makeEmptySlots(1);
 		::World.Assets.getStash().add(item);
+		item.m.UseRandomName = false;
 		_list.push({
 			id = 10,
 			icon = "ui/items/" + item.getIcon(),
-			text = "As champion of the tournament you gain " + ::Const.Strings.getArticle(item.getName()) + item.getName()
+			imageOverlayPath = item.getIconOverlay(),
+			text = "As champion of the tournament you gain " + ::Const.Strings.getArticle(item.getName()) + item.makeName()
 		});
 	}
 
