@@ -748,11 +748,11 @@ Let him who is skilled cast the first stone.
 [color=%passive%][u]Passive:[/u][/color]
 • Fatigue cost for Sling skills is reduced by [color=%negative%]25%[/color].
 
-• Accuracy with slings and slingshots is increased by [color=%positive%]+10%[/color], accuracy with Staff Slings is increased by [color=%positive%]+5%[/color] and maximum firing range with slings and slingshots is increased by [color=%positive%]+1[/color].
+• Accuracy with slings and slingshots is increased by [color=%positive%]+10%[/color], accuracy with Staff Slings is increased by [color=%positive%]+5%[/color] and view range and maximum firing range with slings and slingshots is increased by [color=%positive%]+1[/color].
 
 • When using One Handed slings, waiting during your turn or using [color=%skill%]Wind Up[/color] will add the [color=%skill%]Prepare Bullet[/color] effect, which will increase damage by [color=%positive%]10%[/color] of your Initiative and the Range of attacks by [color=%positive%]+1[/color]
 
-• [color=%skill%]Sling Stone[/color] ignore an additional [color=%positive%]25%[/color] of Block value.
+• [color=%skill%]Sling Stone[/color] ignores an additional [color=%positive%]25%[/color] of Block value.
 
 • Additionally allows you to launch bombs and flasks with a Staff Sling.
 ";
