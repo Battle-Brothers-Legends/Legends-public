@@ -18,7 +18,7 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsUsingActorPitch = true;
 		this.m.ActionPointCost = 6;
-		this.m.FatigueCost = 30;
+		this.m.FatigueCost = 35;
 		this.m.MinRange = 2;
 		this.m.MaxRange = 3;
 		this.m.MaxLevelDifference = 1;

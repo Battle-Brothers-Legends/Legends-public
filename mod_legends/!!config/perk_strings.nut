@@ -418,9 +418,9 @@ Master chaining your attacks for a devastating effect.
 Stand your ground, but be ready to leave if necessary. 
 
 [color=%passive%][u]Passive:[/u][/color]
-• Reduces Fatigue cost of [color=%skill%]Climb[/color], [color=%skill%]Lunge[/color], [color=%skill%]Footwork[/color], [color=%skill%]Rotation[/color], [color=%skill%]Leap[/color], [color=%skill%]Quick Step[/color], [color=%skill%]Evasion[/color] by [color=%negative%]50%[/color].
+• Reduces Fatigue cost of [color=%skill%]Climb[/color], [color=%skill%]Lunge[/color], [color=%skill%]Footwork[/color], [color=%skill%]Rotation[/color], [color=%skill%]Leap[/color], [color=%skill%]Quick Step[/color], [color=%skill%]Strafing Run[/color], [color=%skill%]Into the Fray[/color],  [color=%skill%]Evasion[/color] by [color=%negative%]50%[/color].
 
-• The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].
+• The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color], [color=%skill%]Strafing Run[/color], [color=%skill%]Into the Fray[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].
 
 • Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] to your perk tree.
 
