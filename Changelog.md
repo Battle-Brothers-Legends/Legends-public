@@ -12,7 +12,10 @@
 
 ## For modders
 
+- `starting_scenario` `getRosterTierCombat` and `m.RosterTierCombat` removed
+
 ### Spawnlist
+
 - `::Const.LegendMod.BoxMuller` moved to legends namespace `::Legends.BoxMuller`
 - spawnlist functions were rewritten to make code clearer and easier to mod
 - `::Const.World.Common.dynamicSelectTroop` removed, more granulated approach added with `::Legends.DynamicTroops.spawnFixed`, `::Legends.DynamicTroops.spawnGuards`, `::Legends.DynamicTroops.spawnDynamic` instead.
