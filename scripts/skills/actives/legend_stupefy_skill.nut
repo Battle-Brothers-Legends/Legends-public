@@ -20,6 +20,7 @@ this.legend_stupefy_skill <- this.inherit("scripts/skills/skill", {
 		this.m.FatigueCost = 12;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 4;
+		this.m.MaxLevelDifference = 4;
 	}
 
 	function onAfterUpdate(_properties) {
