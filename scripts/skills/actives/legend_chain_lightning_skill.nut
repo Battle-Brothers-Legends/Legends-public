@@ -104,7 +104,9 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
 		if (_skill == this) {
-			_properties.RangedSkill += (_targetEntity.getTile().Level - this.getContainer().getActor().getTile().Level) * 20;
+			if (_targetEntity != null && _targetEntity.isPlacedOnMap() && this.getContainer().getActor().isPlacedOnMap()) {
+				_properties.RangedSkill += (_targetEntity.getTile().Level - this.getContainer().getActor().getTile().Level) * 20;
+			}
 			_properties.RangedAttackBlockedChanceMult *= 0.0;
 		}
 	}
