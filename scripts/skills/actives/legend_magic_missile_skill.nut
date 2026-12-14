@@ -9,7 +9,7 @@ this.legend_magic_missile_skill <- this.inherit("scripts/skills/legend_magic_ski
 		this.m.DamageInitiativeMin = 15;
 		this.m.DamageInitiativeMax = 35;
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendMagicMissile);
-		this.m.Description = "A burst of force, leaping forward into a foe.";
+		this.m.Description = "A small force bolt made of solid magic, shot straight at your foe.";
 		this.m.KilledString = "Shot";
 		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/combat/magic_missile", 2);
 		this.m.SoundOnHit = ::Legends.S.setSounds("sounds/combat/arrow_hit", 3);
