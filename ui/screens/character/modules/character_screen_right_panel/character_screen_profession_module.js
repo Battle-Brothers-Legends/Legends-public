@@ -344,9 +344,10 @@ CharacterScreenProfessionModule.prototype.updateProfessionPlanVisuals = function
             } else {
                 profession.PlanImage.removeClass('display-none').addClass('display-block');
                 
-                if (state === 1) profession.PlanImage.attr('src', Path.GFX + Asset.PLAN_PLANNED);
-                else if (state === 2) profession.PlanImage.attr('src', Path.GFX + Asset.PLAN_TENTATIVE);
-                else if (state === 3) profession.PlanImage.attr('src', Path.GFX + Asset.PLAN_EXCLUDED);
+				var contrastMode = this.mDataSource.mPlannerContrastMode;
+				if (state === 1) profession.PlanImage.attr('src', Path.GFX + (contrastMode ? Asset.PLAN_PLANNED_CONTRAST : Asset.PLAN_PLANNED));
+				else if (state === 2) profession.PlanImage.attr('src', Path.GFX + (contrastMode ? Asset.PLAN_TENTATIVE_CONTRAST : Asset.PLAN_TENTATIVE));
+				else if (state === 3) profession.PlanImage.attr('src', Path.GFX + (contrastMode ? Asset.PLAN_EXCLUDED_CONTRAST : Asset.PLAN_EXCLUDED));
             }
         }
     }

@@ -173,10 +173,14 @@
 			this.m.PerkTreesLoaded = true;
 			result.perkTrees <- this.onQueryPerkTrees();
 		}
+
 		if (this.m.ProfessionTreesLoaded == false) {
 			this.m.ProfessionTreesLoaded = true;
 			result.professionTrees <- this.onQueryProfessionTrees();
 		}
+
+		result.plannerContrastMode <- ::Legends.Mod.ModSettings.getSetting("PlannerContrastMode").getValue();
+
 		if ("stashSpaceUsed" in result) {
 			this.logDebug("Generating stash list info :" + result.stashSpaceUsed + " : " + result.stashSpaceMax);
 		}

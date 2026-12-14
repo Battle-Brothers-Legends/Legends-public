@@ -64,6 +64,7 @@ general.addElement(::MSU.Class.BooleanSetting("ShowPotentialOnItems", true, "Sho
 general.addElement(::MSU.Class.BooleanSetting("ShowPotentialOnRecruits", true, "Show Stat Potential On Recruits", "Show brother stat potential (ranges) on recruits. Defaults to active when Size Them Up profession is picked."));
 general.addElement(::MSU.Class.BooleanSetting("ClickPresetToSwitch", false, "Faster Camping Preset Switch", "Clicking on the camping preset slot immediately applies the preset"));
 general.addElement(::MSU.Class.BooleanSetting("SellDialogNamed", true, "Sell Famed Dialog", "Should confirmation dialog appear when selling famed items?"));
+general.addElement(::MSU.Class.BooleanSetting("PlannerContrastMode", false, "Planner Contrast Mode", "Display perk and profession planners in high contrast colors."));
 general.addTitle("Saves", "Saves");
 general.addElement(::MSU.Class.RangeSetting("AutosaveSlots", 5, 1, 9, 1, "Autosave Slots", "Number of autosave slots the game cycles through."));
 general.addElement(::MSU.Class.RangeSetting("QuicksaveSlots", 5, 1, 9, 1, "Quicksave Slots", "Number of quicksave slots the game cycles through."));

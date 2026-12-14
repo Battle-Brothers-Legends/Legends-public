@@ -96,6 +96,8 @@ var CharacterScreenDatasource = function(_isTacticalMode)
 	this.mFiltersList = ['onFilterAll', 'onFilterWeapons', 'onFilterArmor', 'onFilterMisc', 'onFilterUsable'];
 	this.mSelectedFilterIndex = 0;
 
+	this.mPlannerContrastMode = false;
+
 	// init the datasource
 	this.init();
 };
@@ -330,6 +332,10 @@ CharacterScreenDatasource.prototype.loadFromData = function(_data)
 	{
 		this.mFormationName = _data.formationName;
 		this.notifyEventListener(CharacterScreenDatasourceIdentifier.Inventory.FormationName, _data.formationName);
+	}
+
+	if('plannerContrastMode' in _data) {
+		this.mPlannerContrastMode = _data.plannerContrastMode;
 	}
 };
 
