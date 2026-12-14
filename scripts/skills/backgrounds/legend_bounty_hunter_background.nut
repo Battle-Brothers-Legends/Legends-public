@@ -44,7 +44,7 @@ this.legend_bounty_hunter_background <- this.inherit("scripts/skills/backgrounds
 		this.m.Ethnicity = 1;
 		this.m.Names = ::Const.Strings.SouthernNames;
 		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
-		this.m.BackgroundType = ::Const.BackgroundType.Outlaw;
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw;
 
 		this.m.Level = ::Math.rand(3, 6);
 	}

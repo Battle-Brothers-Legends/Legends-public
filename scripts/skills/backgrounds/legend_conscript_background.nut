@@ -50,7 +50,7 @@ this.legend_conscript_background <- this.inherit("scripts/skills/backgrounds/cha
 		this.m.Names = ::Const.Strings.SouthernNames;
 		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		this.m.Level = ::Math.rand(2, 4);
-		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Lowborn;
 	}
 
 	function onBuildDescription() {

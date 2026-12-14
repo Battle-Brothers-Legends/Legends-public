@@ -38,7 +38,7 @@
 		];
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Notorious;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Saintly;
-		this.m.BackgroundType = ::Const.BackgroundType.Crusader | ::Const.BackgroundType.Performing;
+		this.m.BackgroundType = ::Const.BackgroundType.Performing;
 	}
 
 	o.getTooltip = function() {

@@ -31,7 +31,7 @@
 		this.m.HairColors = ::Const.HairColors.All;
 		this.m.Beards = ::Const.Beards.Tidy;
 
-		this.m.BackgroundType = ::Const.BackgroundType.Outlaw;
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Outlaw;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Notorious;
 		this.m.Bodies = ::Const.Bodies.Thick;

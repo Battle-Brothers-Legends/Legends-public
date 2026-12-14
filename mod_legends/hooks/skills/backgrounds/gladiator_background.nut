@@ -34,7 +34,7 @@
 		this.m.Names = ::Const.Strings.SouthernNames;
 		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		this.m.Level = ::Math.rand(2, 5);
-		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Performing;
 	}
 
 	o.getTooltip = function() {

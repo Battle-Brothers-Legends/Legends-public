@@ -21,7 +21,6 @@ this.legend_blacksmith_background <- this.inherit("scripts/skills/backgrounds/ch
 			"the Smith",
 			"the Metalsmith"
 		];
-		this.m.BackgroundType = ::Const.BackgroundType.Crusader | ::Const.BackgroundType.Noble;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Merciless;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Saintly;
 	}

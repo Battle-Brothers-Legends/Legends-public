@@ -20,7 +20,7 @@
 		this.m.Hairs = ::Const.Hair.UntidyMale;
 		this.m.HairColors = ::Const.HairColors.All;
 		this.m.Beards = ::Const.Beards.Untidy;
-		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence;
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Crusader;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Kind;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Saintly;
 	}

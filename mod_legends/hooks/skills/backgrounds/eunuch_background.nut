@@ -24,7 +24,7 @@
 		this.m.HairColors = ::Const.HairColors.Young;
 		this.m.Beards = null;
 		this.m.Bodies = ::Const.Bodies.Muscular;
-		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Crusader | ::Const.BackgroundType.Educated | ::Const.BackgroundType.Performing;
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Educated | ::Const.BackgroundType.Performing;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Merciless;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Good;
 	}

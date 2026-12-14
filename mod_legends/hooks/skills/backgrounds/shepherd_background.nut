@@ -32,7 +32,7 @@
 			"Hoofmind",
 			"the Sheep"
 		];
-		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Crusader;
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Ranger;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Notorious;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Saintly;
 	}
