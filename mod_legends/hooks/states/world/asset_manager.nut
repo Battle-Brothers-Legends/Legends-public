@@ -64,7 +64,7 @@
 	}
 
 	o.getBrothersMaxInCombat = function () {
-		return ::Const.Roster.getInCombatSizeForTier(::World.Assets.getOrigin().getRosterTierCombat());
+		return ::Const.Roster.getInCombatSizeForTier(::World.Assets.getOrigin().getRosterTier());
 	}
 
 	o.getBrothersScaleMax = function () {

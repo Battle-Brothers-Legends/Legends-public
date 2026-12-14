@@ -6,7 +6,6 @@
 	o.m.StartingBusinessReputation <- 0;
 	o.m.StartingRosterTier <- ::Const.Roster.DefaultTier;
 	o.m.RosterTierMax <- ::Const.Roster.DefaultTierMax;
-	o.m.RosterTierMaxCombat <- null;
 	o.m.RosterReputationTiers <- ::Const.Roster.DefaultReputationTiers;
 	o.m.StaticRelationsToFaction <- array(::Const.FactionType.len(), false);
 	//Something defined here won't have relations normalized over time in faction_manager
@@ -66,11 +65,6 @@
 
 	o.getRosterTier <- function () {
 		return ::Math.min(this.getRosterTierMax(), this.getRosterTierFromReputation() + this.getStartingRosterTier());
-	}
-
-	o.getRosterTierCombat <- function () {
-		local tierMax = this.m.RosterTierMaxCombat == null ? ::Math.min(this.getRosterTierMax(), this.m.RosterTierMaxCombat) : this.m.RosterTierMaxCombat;
-		return ::Math.min(tierMax, this.getRosterTierFromReputation() + this.getStartingRosterTier());
 	}
 
 	o.getRosterTierMax <- function () {
