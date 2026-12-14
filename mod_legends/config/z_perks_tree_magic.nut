@@ -415,7 +415,7 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.EvocationMagicTree,
 		::Const.Perks.AssassinMagicTree,
 		::Const.Perks.BardMagicTree,
-		::Const.Perks.StavesMagicTree
+		// ::Const.Perks.StavesMagicTree
 
 	],
 	function getRandom(_exclude) {
