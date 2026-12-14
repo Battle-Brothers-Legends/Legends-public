@@ -477,8 +477,9 @@ this.legend_hunting_white_direwolf_contract <- this.inherit("scripts/contracts/c
 		local party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).spawnEntity(tile, "White Wolf Pack", false, ::Const.World.Spawn.LegendWhiteDirewolf, 200 * this.getDifficultyMult() * this.getScaledDifficultyMult(), this.getMinibossModifier());
 		party.setDescription("The wolf pack of the legendary White Wolf.");
 		party.setAttackableByAI(false);
+		party.setFootprintType(::Const.World.FootprintsType.Direwolves);
 		party.setFootprintSizeOverride(0.75);
-		::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, 0.75);
+		::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, ::Const.World.FootprintsType.Direwolves, 0.75);
 		this.m.Target = this.WeakTableRef(party);
 		party.getSprite("banner").setBrush("banner_beasts_01");
 		local c = party.getController();

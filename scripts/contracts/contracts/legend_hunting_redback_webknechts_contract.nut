@@ -459,12 +459,13 @@ this.legend_hunting_redback_webknechts_contract <- this.inherit("scripts/contrac
 		local party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).spawnEntity(tile, "Redback Webknechts", false, ::Const.World.Spawn.LegendRedbackSpider, 200 * this.getDifficultyMult() * this.getScaledDifficultyMult(), this.getMinibossModifier());
 		party.setDescription("A swarm of redback webknechts skittering about.");
 		party.setAttackableByAI(false);
+		party.setFootprintType(::Const.World.FootprintsType.Spiders);
 		party.setFootprintSizeOverride(0.75);
 
 		for( local i = 0; i < 2; i++ ) {
 			local nearTile = this.getTileToSpawnLocation(playerTile, 4, 5);
 			if (nearTile != null)
-				::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, 0.75);
+				::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, ::Const.World.FootprintsType.Spiders, 0.75);
 		}
 
 		this.m.Target = this.WeakTableRef(party);

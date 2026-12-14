@@ -303,8 +303,10 @@ this.legend_camp_unhold_bondage_contract <- this.inherit("scripts/contracts/lege
 		party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).spawnEntity(tile, "Unholds", false, ::Const.World.Spawn.Unhold, ::Math.rand(95, 115) * this.getDifficultyMult() * this.getScaledDifficultyMult(), this.getMinibossModifier());
 		party.setDescription("One or more lumbering giants.");
 		party.setAttackableByAI(false);
+		party.setFootprintType(::Const.World.FootprintsType.Unholds);
+		party.setFootprintSizeOverride(0.85);
 		party.getFlags().set("IsUnholds", true);
-		::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, 0.85);
+		::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, ::Const.World.FootprintsType.Unholds, 0.85);
 		this.m.Target = this.WeakTableRef(party);
 		party.getSprite("banner").setBrush("banner_beasts_01");
 		local c = party.getController();

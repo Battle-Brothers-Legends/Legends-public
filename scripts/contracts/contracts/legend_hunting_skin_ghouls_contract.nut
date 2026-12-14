@@ -277,12 +277,13 @@ this.legend_hunting_skin_ghouls_contract <- this.inherit("scripts/contracts/cont
 		local party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).spawnEntity(tile, "Skin Ghouls", false, ::Const.World.Spawn.LegendSkinGhouls, 200 * this.getDifficultyMult() * this.getScaledDifficultyMult(), this.getMinibossModifier());
 		party.setDescription("A horde of terrorizing skin ghouls.");
 		party.setAttackableByAI(false);
+		party.setFootprintType(::Const.World.FootprintsType.Ghouls);
 		party.setFootprintSizeOverride(0.75);
 
 		for( local i = 0; i < 2; i++ ) {
 			local nearTile = this.getTileToSpawnLocation(playerTile, 4, 5);
 			if (nearTile != null)
-				::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, 0.75);
+				::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, ::Const.World.FootprintsType.Ghouls, 0.75);
 		}
 
 		this.m.Target = this.WeakTableRef(party);

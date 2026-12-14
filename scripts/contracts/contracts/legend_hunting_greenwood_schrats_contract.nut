@@ -462,12 +462,13 @@ this.legend_hunting_greenwood_schrats_contract <- this.inherit("scripts/contract
 		local party= ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).spawnEntity(tile, "Heartwood Schrats", false, ::Const.World.Spawn.LegendGreenwoodSchrat, 200 * this.getDifficultyMult() * this.getScaledDifficultyMult(), this.getMinibossModifier());
 		party.setDescription("A creature of bark and wood, blending between trees and shambling slowly, its roots digging through the soil.");
 		party.setAttackableByAI(false);
+		party.setFootprintType(::Const.World.FootprintsType.Schrats);
 		party.setFootprintSizeOverride(0.85);
 
 		for( local i = 0; i < 2; i++ ) {
 			local nearTile = this.getTileToSpawnLocation(playerTile, 4, 7, disallowedTerrain);
 			if (nearTile != null)
-				::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, 0.85);
+				::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, ::Const.World.FootprintsType.Schrats, 0.85);
 		}
 
 		this.m.Target = this.WeakTableRef(party);
