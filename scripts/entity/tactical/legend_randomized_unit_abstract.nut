@@ -259,27 +259,8 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 
 	}
 
-	// Assigns ammo if we have a bow or xbow or gun
-	// Will not give any ammo if it's not a ranged weapon (this is primarily for the spear-gun thing that's a firearm but not a rangedweapon, but helps for modded items maybe)
-	function assignAmmo()
-	{
-		local weapon = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
-		if (weapon == null) { return; }
-		if ( !(weapon.isItemType(::Const.Items.ItemType.RangedWeapon)) ) { return; }
-
-
-		if (weapon.isWeaponType(::Const.Items.WeaponType.Bow))
-		{
-			this.m.Items.equip(this.new("scripts/items/ammo/quiver_of_arrows"));
-		}
-		else if (weapon.isWeaponType(::Const.Items.WeaponType.Crossbow))
-		{
-			this.m.Items.equip(this.new("scripts/items/ammo/quiver_of_bolts"));
-		}
-		else if (weapon.isWeaponType(::Const.Items.WeaponType.Firearm))
-		{
-			this.m.Items.equip(this.new("scripts/items/ammo/powder_bag"));
-		}
+	function assignAmmo() {
+		this.m.Items.equip(::Legends.Items.pickBasicAmmo(this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand)));
 	}
 
 	// Function generally doesn't need to be overridden in child files
@@ -288,8 +269,7 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 	// assignShield() gives us a shield based on the array (assuming it rolls it), and won't try if we have duelist or a 2hander
 	// assignOutfit() does not assign any armor related perks
 	// assignPerks() finishes spending the units PerkPower
-	function assignRandomEquipment()
-	{
+	function assignRandomEquipment() {
 		this.assignWeapon();
 		this.assignOutfit();
 		this.assignPerks();
@@ -300,13 +280,11 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 
 	// Can override setfemale/male if we want southern units etc. Enemy defaults are setMale anyways
 	// Defaulting to 1 in 4 chance of female
-    function setFemale()
-    {
+    function setFemale() {
         this.setGender(1);
     }
 
-    function setMale()
-    {
+    function setMale() {
 		this.setGender(0);
     }
 });
