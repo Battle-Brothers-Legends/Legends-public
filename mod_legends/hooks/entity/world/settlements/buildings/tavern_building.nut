@@ -347,6 +347,10 @@
 				}
 			}
 
+			if (candidates.len() == 0) {
+				candidates.extend(this.getGeneralRumors());
+			}
+
 			rumor += "\n\n[color=#bcad8c]\"" + candidates[::Math.rand(0, candidates.len() - 1)] + "\"[/color]\n\n";
 
 			if (::World.Assets.m.ProfessionEffect.LegendCutToTheChase > 0 && this.m.Location != null && !this.m.Location.isNull() && this.m.ShowingPinpointText) {
