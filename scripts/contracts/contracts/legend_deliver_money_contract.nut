@@ -4,8 +4,8 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		Location = null,
 		RecipientID = 0
 	},
-	function create()
-	{
+
+	function create() {
 		this.contract.create();
 		this.m.DifficultyMult = ::Math.rand(90, 110) * 0.01;
 		this.m.Type = "contract.deliver_money";
@@ -22,15 +22,12 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		];
 	}
 
-	function onImportIntro()
-	{
+	function onImportIntro() {
 		this.importSettlementIntro();
 	}
 
-	function start()
-	{
-		if (this.m.Home == null)
-		{
+	function start() {
+		if (this.m.Home == null) {
 			this.setHome(::World.State.getCurrentTown());
 		}
 
@@ -40,52 +37,38 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		this.contract.start();
 	}
 
-	function setup()
-	{
+	function setup() {
 		local settlements = ::World.EntityManager.getSettlements();
 		local candidates = [];
 
-		foreach( s in settlements )
-		{
-			if (s.getID() == this.m.Home.getID())
-			{
+		foreach (s in settlements) {
+			if (s.getID() == this.m.Home.getID()) {
 				continue;
 			}
 
-			if (!s.isDiscovered() || s.isMilitary())
-			{
+			if (!s.isDiscovered() || s.isMilitary() || !s.isAlliedWithPlayer()) {
 				continue;
 			}
 
-			if (!s.isAlliedWithPlayer())
-			{
-				continue;
-			}
-
-			if (this.m.Home.isIsolated() || s.isIsolated() || !this.m.Home.isConnectedToByRoads(s) || this.m.Home.isCoastal() && s.isCoastal())
-			{
+			if (this.m.Home.isIsolated() || s.isIsolated() || !this.m.Home.isConnectedToByRoads(s) || this.m.Home.isCoastal() && s.isCoastal()) {
 				continue;
 			}
 
 			local d = this.m.Home.getTile().getDistanceTo(s.getTile());
 
-			if (d < 15 || d > 100)
-			{
+			if (d < 15 || d > 100) {
 				continue;
 			}
 
-			if (::World.getTime().Days <= 10)
-			{
+			if (::World.getTime().Days <= 10) {
 				local distance = this.getDistanceOnRoads(this.m.Home.getTile(), s.getTile());
 				local days = this.getDaysRequiredToTravel(distance, ::Const.World.MovementSettings.Speed, false);
 
-				if (::World.getTime().Days <= 5 && days >= 2)
-				{
+				if (::World.getTime().Days <= 5 && days >= 2) {
 					continue;
 				}
 
-				if (::World.getTime().Days <= 10 && days >= 3)
-				{
+				if (::World.getTime().Days <= 10 && days >= 3) {
 					continue;
 				}
 			}
@@ -93,8 +76,7 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			candidates.push(s);
 		}
 
-		if (candidates.len() == 0)
-		{
+		if (candidates.len() == 0) {
 			this.m.IsValid = false;
 			return;
 		}
@@ -102,71 +84,54 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		this.m.Destination = this.WeakTableRef(candidates[::Math.rand(0, candidates.len() - 1)]);
 		local distance = this.getDistanceOnRoads(this.m.Home.getTile(), this.m.Destination.getTile());
 		local days = this.getDaysRequiredToTravel(distance, ::Const.World.MovementSettings.Speed, false);
-		local modrate = ::World.State.getPlayer().getHaggleMult();
 
-		if (days >= 2 || distance >= 40)
-		{
+		if (days >= 2 || distance >= 40) {
 			this.m.DifficultyMult = ::Math.rand(95, 105) * 0.01;
-		}
-		else
-		{
+		} else {
 			this.m.DifficultyMult = ::Math.rand(70, 85) * 0.01;
 		}
 
-		this.m.Payment.Pool = ::Math.max(75, distance * (1.5 + modrate) * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentLightMult());
+		this.m.Payment.Pool = ::Math.round(::Math.maxf(75.0, distance * 2.25 * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentLightMult()));
 
-		if (::Math.rand(1, 100) <= 33)
-		{
+		if (::Math.rand(1, 100) <= 33) {
 			this.m.Payment.Completion = 0.75;
 			this.m.Payment.Advance = 0.25;
-		}
-		else
-		{
+		} else {
 			this.m.Payment.Completion = 1.0;
 		}
 
 		this.m.Flags.set("Distance", distance);
 	}
 
-	function createStates()
-	{
+	function createStates() {
 		this.m.States.push({
 			ID = "Offer",
-			function start()
-			{
+
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Deliver coins to %recipient% in %objective% about %days% to the %direction% by road. Do not spend it on the way."
 				];
 
-				if (::Math.rand(1, 100) <= ::Const.Contracts.Settings.IntroChance)
-				{
+				if (::Math.rand(1, 100) <= ::Const.Contracts.Settings.IntroChance) {
 					this.Contract.setScreen("Intro");
-				}
-				else
-				{
+				} else {
 					this.Contract.setScreen("Task");
 				}
 			}
 
-			function end()
-			{
+			function end() {
 				local contractValue = (this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getInAdvance()) * 2;
 				::World.Assets.addMoney(contractValue);
 				this.Contract.m.Destination.setDiscovered(true);
 				::World.uncoverFogOfWar(this.Contract.m.Destination.getTile().Pos, 500.0);
 				local r = ::Math.rand(1, 100);
 
-				if (r <= 10)
-				{
-					if (this.Contract.getDifficultyMult() >= 0.95 && ::World.Assets.getBusinessReputation() > 750 && (!::World.Ambitions.hasActiveAmbition() || ::World.Ambitions.getActiveAmbition().getID() != "ambition.defeat_mercenaries"))
-					{
+				if (r <= 10) {
+					if (this.Contract.getDifficultyMult() >= 0.95 && ::World.Assets.getBusinessReputation() > 750 && (!::World.Ambitions.hasActiveAmbition() || ::World.Ambitions.getActiveAmbition().getID() != "ambition.defeat_mercenaries")) {
 						this.Flags.set("IsMercenaries", true);
 					}
-				}
-				else if (r <= 25)
-				{
-					if (::World.Assets.getBusinessReputation() > 500)
-					{
+				} else if (r <= 25) {
+					if (::World.Assets.getBusinessReputation() > 500) {
 						this.Flags.set("IsThieves", true);
 					}
 				}
@@ -178,73 +143,54 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		});
 		this.m.States.push({
 			ID = "Running",
-			function start()
-			{
+
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Deliver cargo to %recipient% in %objective% about %days% to the %direction% by road"
 				];
 
-				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull())
-				{
+				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull()) {
 					this.Contract.m.Destination.getSprite("selection").Visible = true;
 				}
 			}
 
-			function update()
-			{
-				if (this.Contract.isPlayerAt(this.Contract.m.Destination) && !this.Flags.get("IsStolenByThieves"))
-				{
+			function update() {
+				if (this.Contract.isPlayerAt(this.Contract.m.Destination) && !this.Flags.get("IsStolenByThieves")) {
 					local contractValue = (this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getInAdvance()) * 2;
 
-					if (::World.Assets.m.Money < this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getInAdvance())
-					{
+					if (::World.Assets.m.Money < this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getInAdvance()) {
 						this.Contract.setScreen("EnragingMessage1");
-					}
-					else
-					{
+					} else {
 						this.Contract.setScreen("Success1");
 					}
 
 					::World.Contracts.showActiveContract();
-				}
-				else
-				{
+				} else {
 					local parties = ::World.getAllEntitiesAtPos(::World.State.getPlayer().getPos(), 400.0);
 
-					foreach( party in parties )
-					{
-						if (!party.isAlliedWithPlayer)
-						{
+					foreach (party in parties) {
+						if (!party.isAlliedWithPlayer) {
 							return;
 						}
 					}
 
-					if (this.Flags.get("IsMercenaries") && ::World.State.getPlayer().getTile().HasRoad)
-					{
-						if (!this.TempFlags.get("IsMercenariesDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1)
-						{
+					if (this.Flags.get("IsMercenaries") && ::World.State.getPlayer().getTile().HasRoad) {
+						if (!this.TempFlags.get("IsMercenariesDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1) {
 							this.Contract.setScreen("Mercenaries1");
 							::World.Contracts.showActiveContract();
 							this.TempFlags.set("IsMercenariesDialogTriggered", true);
 						}
-					}
-					else if (this.Flags.get("IsEvilArtifact") && !this.Flags.get("IsEvilArtifactDone"))
-					{
-						if (!this.TempFlags.get("IsEvilArtifactDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1)
-						{
+					} else if (this.Flags.get("IsEvilArtifact") && !this.Flags.get("IsEvilArtifactDone")) {
+						if (!this.TempFlags.get("IsEvilArtifactDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1) {
 							this.Contract.setScreen("EvilArtifact1");
 							::World.Contracts.showActiveContract();
 							this.TempFlags.set("IsEvilArtifactDialogTriggered", true);
 						}
-					}
-					else if (this.Flags.get("IsEvilArtifact") && this.Flags.get("IsEvilArtifactDone"))
-					{
+					} else if (this.Flags.get("IsEvilArtifact") && this.Flags.get("IsEvilArtifactDone")) {
 						this.Contract.setScreen("EvilArtifact3");
 						::World.Contracts.showActiveContract();
 						this.Flags.set("IsEvilArtifact", false);
-					}
-					else if (this.Flags.get("IsThieves") && !this.Flags.get("IsStolenByThieves") && (::World.Assets.isCamping() || !::World.getTime().IsDaytime) && ::Math.rand(1, 100) <= 3)
-					{
+					} else if (this.Flags.get("IsThieves") && !this.Flags.get("IsStolenByThieves") && (::World.Assets.isCamping() || !::World.getTime().IsDaytime) && ::Math.rand(1, 100) <= 3) {
 						local tile = this.Contract.getTileToSpawnLocation(::World.State.getPlayer().getTile(), 5, 10, [
 							::Const.World.TerrainType.Shore,
 							::Const.World.TerrainType.Ocean,
@@ -256,7 +202,7 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 						::World.FactionManager.getFactionOfType(::Const.FactionType.Bandits).addSettlement(this.Contract.m.Location.get(), false);
 						this.Contract.m.Location.onSpawned();
 						this.Contract.addUnitsToEntity(this.Contract.m.Location, ::Const.World.Spawn.BanditDefenders, 90 * this.Contract.getDifficultyMult() * this.Contract.getScaledDifficultyMult());
-						::Const.World.Common.addFootprintsFromTo(::World.State.getPlayer().getTile(), tile, ::Const.GenericFootprints, 0.75);
+						::Const.World.Common.addFootprintsFromTo(::World.State.getPlayer().getTile(), tile, ::Const.GenericFootprints, ::Const.World.FootprintsType.Brigands, 0.75);
 						this.Flags.set("IsStolenByThieves", true);
 						this.Contract.setScreen("Thieves1");
 						::World.Contracts.showActiveContract();
@@ -264,27 +210,19 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 				}
 			}
 
-			function onCombatVictory( _combatID )
-			{
-				if (_combatID == "EvilArtifact")
-				{
+			function onCombatVictory(_combatID) {
+				if (_combatID == "EvilArtifact") {
 					this.Flags.set("IsEvilArtifactDone", true);
-				}
-				else if (_combatID == "Mercs")
-				{
+				} else if (_combatID == "Mercs") {
 					this.Flags.set("IsMercenaries", false);
 				}
 			}
 
-			function onRetreatedFromCombat( _combatID )
-			{
-				if (_combatID == "EvilArtifact")
-				{
+			function onRetreatedFromCombat(_combatID) {
+				if (_combatID == "EvilArtifact") {
 					::World.FactionManager.getFaction(this.Contract.m.Destination.getFactions()[0]).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail, "Failed to deliver cargo");
 					::World.Contracts.removeContract(this.Contract);
-				}
-				else if (_combatID == "Mercs")
-				{
+				} else if (_combatID == "Mercs") {
 					::World.FactionManager.getFaction(this.Contract.m.Destination.getFactions()[0]).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail, "Failed to deliver cargo");
 					::World.Contracts.removeContract(this.Contract);
 				}
@@ -293,15 +231,13 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		});
 		this.m.States.push({
 			ID = "Running_Thieves",
-			function start()
-			{
-				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull())
-				{
+
+			function start() {
+				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull()) {
 					this.Contract.m.Destination.getSprite("selection").Visible = false;
 				}
 
-				if (this.Contract.m.Location != null && !this.Contract.m.Location.isNull())
-				{
+				if (this.Contract.m.Location != null && !this.Contract.m.Location.isNull()) {
 					this.Contract.m.Location.getSprite("selection").Visible = true;
 				}
 
@@ -311,10 +247,8 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 				];
 			}
 
-			function update()
-			{
-				if (this.Contract.m.Location == null || this.Contract.m.Location.isNull())
-				{
+			function update() {
+				if (this.Contract.m.Location == null || this.Contract.m.Location.isNull()) {
 					this.Contract.setScreen("Thieves2");
 					::World.Contracts.showActiveContract();
 				}
@@ -323,8 +257,7 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		});
 	}
 
-	function createScreens()
-	{
+	function createScreens() {
 		this.importScreens(::Const.Contracts.NegotiationDefault);
 		this.importScreens(::Const.Contracts.Overview);
 		this.m.Screens.push({
@@ -338,25 +271,20 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "{Let\'s talk recompense. | What is the pay?}",
-					function getResult()
-					{
+					function getResult() {
 						return "Negotiation";
 					}
-
 				},
 				{
 					Text = "{Not interested. | Our travels will not take us there for a while. | This is not the kind of work we\'re looking for.}",
-					function getResult()
-					{
+					function getResult() {
 						::World.Contracts.removeContract(this.Contract);
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
-			}
+
+			function start() {}
 
 		});
 		this.m.Screens.push({
@@ -368,8 +296,7 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "If you want it, come and take it!",
-					function getResult()
-					{
+					function getResult() {
 						local p = ::World.State.getLocalCombatProperties(::World.State.getPlayer().getPos());
 						p.CombatID = "Mercs";
 						p.Music = ::Const.Music.NobleTracks;
@@ -379,15 +306,12 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 						::World.Contracts.startScriptedCombat(p, false, true, true);
 						return 0;
 					}
-
 				},
 				{
 					Text = "It\'s not worth dying over. Take that damn cargo and be gone.",
-					function getResult()
-					{
+					function getResult() {
 						return "Mercenaries2";
 					}
-
 				}
 			]
 		});
@@ -400,22 +324,17 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "Hrm...",
-					function getResult()
-					{
+					function getResult() {
 						this.Flags.set("IsMercenaries", false);
 						this.Flags.set("IsMercenariesDialogTriggered", true);
 						::World.FactionManager.getFaction(this.Contract.m.Destination.getFactions()[0]).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail, "Failed to deliver cargo");
 						local recipientFaction = this.Contract.m.Destination.getFactionOfType(::Const.FactionType.Settlement);
-
-						if (recipientFaction != null)
-						{
+						if (recipientFaction != null) {
 							recipientFaction.addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail);
 						}
-
 						::World.Contracts.finishActiveContract(true);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -428,24 +347,19 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "This isn\'t any of our business.",
-					function getResult()
-					{
+					function getResult() {
 						return 0;
 					}
-
 				},
 				{
 					Text = "Perhaps we can buy the prisoner?",
-					function getResult()
-					{
+					function getResult() {
 						return ::Math.rand(1, 100) <= 50 ? "BountyHunters1" : "BountyHunters1";
 					}
-
 				},
 				{
 					Text = "If you want it, come and take it!",
-					function getResult()
-					{
+					function getResult() {
 						local p = ::World.State.getLocalCombatProperties(::World.State.getPlayer().getPos());
 						p.CombatID = "Mercs";
 						p.Music = ::Const.Music.NobleTracks;
@@ -455,7 +369,6 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 						::World.Contracts.startScriptedCombat(p, false, true, true);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -468,12 +381,10 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "We follow their tracks!",
-					function getResult()
-					{
+					function getResult() {
 						this.Contract.setState("Running_Thieves");
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -486,14 +397,12 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "Back where it belongs.",
-					function getResult()
-					{
+					function getResult() {
 						this.Flags.set("IsThieves", false);
 						this.Flags.set("IsStolenByThieves", false);
 						this.Contract.setState("Running");
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -506,20 +415,16 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "I want to know what\'s going on.",
-					function getResult()
-					{
+					function getResult() {
 						return "EvilArtifact2";
 					}
-
 				},
 				{
 					Text = "Leave that thing alone.",
-					function getResult()
-					{
+					function getResult() {
 						this.Flags.set("IsEvilArtifact", false);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -532,27 +437,22 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "To arms!",
-					function getResult()
-					{
+					function getResult() {
 						local p = ::World.State.getLocalCombatProperties(::World.State.getPlayer().getPos());
 						p.CombatID = "EvilArtifact";
 						p.Music = ::Const.Music.UndeadTracks;
 						p.PlayerDeploymentType = ::Const.Tactical.DeploymentType.Center;
 						p.EnemyDeploymentType = ::Const.Tactical.DeploymentType.Circle;
-
-						if (this.Flags.get("IsCursedCrystalSkull"))
-						{
+						if (this.Flags.get("IsCursedCrystalSkull")) {
 							::World.Flags.set("IsCursedCrystalSkull", true);
 							p.Loot = [
 								"scripts/items/accessory/legendary/cursed_crystal_skull"
 							];
 						}
-
 						::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.UndeadArmy, 130 * this.Contract.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Undead).getID());
 						::World.Contracts.startScriptedCombat(p, false, false, false);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -565,20 +465,16 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "We have to destroy it.",
-					function getResult()
-					{
+					function getResult() {
 						return "EvilArtifact4";
 					}
-
 				},
 				{
 					Text = "We\'re paid to deliver this, so that\'s what we\'ll do.",
-					function getResult()
-					{
+					function getResult() {
 						this.Flags.set("IsEvilArtifact", false);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -591,21 +487,16 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "It\'s done.",
-					function getResult()
-					{
+					function getResult() {
 						this.Flags.set("IsEvilArtifact", false);
 						::World.FactionManager.getFaction(this.Contract.m.Destination.getFactions()[0]).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail, "Failed to deliver cargo");
 						local recipientFaction = this.Contract.m.Destination.getFactionOfType(::Const.FactionType.Settlement);
-
-						if (recipientFaction != null)
-						{
+						if (recipientFaction != null) {
 							recipientFaction.addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail * 0.5);
 						}
-
 						::World.Contracts.finishActiveContract(true);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -618,11 +509,9 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "We should move on.",
-					function getResult()
-					{
+					function getResult() {
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -635,19 +524,14 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "Maybe we shouldn\'t have spent their money.",
-					function getResult()
-					{
+					function getResult() {
 						local recipientFaction = this.Contract.m.Destination.getFactionOfType(::Const.FactionType.Settlement);
-
-						if (recipientFaction != null)
-						{
+						if (recipientFaction != null) {
 							recipientFaction.addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail * 4, "spent all their money instead of delivering it");
 						}
-
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -662,36 +546,28 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 			Options = [
 				{
 					Text = "Crowns well deserved.",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						local contractValue = this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getInAdvance();
 						::World.Assets.addMoney(contractValue * -1);
 						local playerRoster = ::World.getPlayerRoster().getAll();
 						local xp = ::Math.round(this.Contract.m.Payment.getOnCompletion() * 0.25 * ::Const.Combat.GlobalXPMult);
-
-						foreach( bro in playerRoster )
-						{
+						foreach (bro in playerRoster) {
 							bro.addXP(xp);
 							bro.updateLevel();
 						}
-
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess, "Delivered some cargo");
 						local recipientFaction = this.Contract.m.Destination.getFactionOfType(::Const.FactionType.Settlement);
-
-						if (recipientFaction != null)
-						{
+						if (recipientFaction != null) {
 							recipientFaction.addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess * 0.5, "Delivered the crowns");
 						}
-
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+
+			function start() {
 				local xpGained = ::Math.round(this.Contract.m.Payment.getOnCompletion() * 0.25 * ::Const.Combat.GlobalXPMult);
 				this.Characters.push(::Tactical.getEntityByID(this.Contract.m.RecipientID).getImagePath());
 				this.List.push({
@@ -704,8 +580,7 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		});
 	}
 
-	function onPrepareVariables( _vars )
-	{
+	function onPrepareVariables(_vars) {
 		local days = this.getDaysRequiredToTravel(this.m.Flags.get("Distance"), ::Const.World.MovementSettings.Speed, true);
 		_vars.push([
 			"objective",
@@ -729,17 +604,13 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		]);
 	}
 
-	function onClear()
-	{
-		if (this.m.IsActive)
-		{
-			if (this.m.Destination != null && !this.m.Destination.isNull())
-			{
+	function onClear() {
+		if (this.m.IsActive) {
+			if (this.m.Destination != null && !this.m.Destination.isNull()) {
 				this.m.Destination.getSprite("selection").Visible = false;
 			}
 
-			if (this.m.Location != null && !this.m.Location.isNull())
-			{
+			if (this.m.Location != null && !this.m.Location.isNull()) {
 				this.m.Location.getSprite("selection").Visible = false;
 			}
 
@@ -747,43 +618,32 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		}
 	}
 
-	function onIsValid()
-	{
-		if (this.m.Destination == null || this.m.Destination.isNull() || !this.m.Destination.isAlive() || !this.m.Destination.isAlliedWithPlayer())
-		{
+	function onIsValid() {
+		if (this.m.Destination == null || this.m.Destination.isNull() || !this.m.Destination.isAlive() || !this.m.Destination.isAlliedWithPlayer()) {
 			return false;
 		}
 
 		return true;
 	}
 
-	function onIsTileUsed( _tile )
-	{
-		if (this.m.Destination != null && !this.m.Destination.isNull() && _tile.ID == this.m.Destination.getTile().ID)
-		{
+	function onIsTileUsed(_tile) {
+		if (this.m.Destination != null && !this.m.Destination.isNull() && _tile.ID == this.m.Destination.getTile().ID) {
 			return true;
 		}
 
 		return false;
 	}
 
-	function onSerialize( _out )
-	{
-		if (this.m.Destination != null && !this.m.Destination.isNull())
-		{
+	function onSerialize(_out) {
+		if (this.m.Destination != null && !this.m.Destination.isNull()) {
 			_out.writeU32(this.m.Destination.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 
-		if (this.m.Location != null && !this.m.Location.isNull())
-		{
+		if (this.m.Location != null && !this.m.Location.isNull()) {
 			_out.writeU32(this.m.Location.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 
@@ -791,26 +651,22 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 		this.contract.onSerialize(_out);
 	}
 
-	function onDeserialize( _in )
-	{
+	function onDeserialize(_in) {
 		local destination = _in.readU32();
 
-		if (destination != 0)
-		{
+		if (destination != 0) {
 			this.m.Destination = this.WeakTableRef(::World.getEntityByID(destination));
 		}
 
 		local location = _in.readU32();
 
-		if (location != 0)
-		{
+		if (location != 0) {
 			this.m.Location = this.WeakTableRef(::World.getEntityByID(location));
 		}
 
 		this.m.RecipientID = _in.readU32();
 
-		if (!this.m.Flags.has("Distance"))
-		{
+		if (!this.m.Flags.has("Distance")) {
 			this.m.Flags.set("Distance", 0);
 		}
 
@@ -818,4 +674,3 @@ this.legend_deliver_money_contract <- this.inherit("scripts/contracts/contract",
 	}
 
 });
-
