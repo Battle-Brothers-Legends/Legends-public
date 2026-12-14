@@ -43,7 +43,7 @@
 	o.onBeingAttacked = function (_attacker, _skill, _properties) {}
 
 	o.onCombatStarted <- function () {
-		this.m.Stacks = ::Math.max(1, ::Math.floor(this.getContainer().getActor().getCurrentProperties().Initiative / 100));
+		this.m.Stacks = ::Math.max(1, ::Math.floor(this.getContainer().getActor().getCurrentProperties().Initiative / 100.0));
 	}
 
 	o.onCombatFinished <- function () {
