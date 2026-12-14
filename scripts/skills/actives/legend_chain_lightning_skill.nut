@@ -45,6 +45,7 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 		this.m.MaxLevelDifference = 8;
 		this.m.HeightReversed <- true;
+		this.m.BlockBypass = 1.0;
 	}
 
 	function getTooltip() {
