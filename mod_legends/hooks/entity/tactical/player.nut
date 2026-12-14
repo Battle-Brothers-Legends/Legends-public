@@ -695,15 +695,14 @@
 			}
 		}
 
-		local originalAddFallen = ::World.Statistics.addFallen;
-		::World.Statistics.addFallen = function (_fallen) {
-			originalAddFallen(bro.finalizeFallen(_fallen));
-		}
-
 		local appearance = this.getItems().getAppearance();
 		appearance.HelmetCorpse = "";
 		onDeath(_killer, _skill, _tile, _fatalityType);
-		::World.Statistics.addFallen = originalAddFallen;
+	}
+
+	local getObituaryInfo = o.getObituaryInfo;
+	o.getObituaryInfo = function (_skill, _killer, _fatalityType) {
+		return this.finalizeFallen(getObituaryInfo(_skill, _killer, _fatalityType));
 	}
 
 	local onActorKilled = o.onActorKilled;
