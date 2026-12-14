@@ -564,6 +564,14 @@ this.legend_camp_smuggle_contract <- ::inherit("scripts/contracts/legend_camp_co
 		}
 	}
 
+	function onCancel() {
+		// walking off with the package doesn't end the deal for the employer, their army still comes for it
+		local state = this.m.ActiveState != null ? this.m.ActiveState.ID : "";
+		if (state == "Delivery" || state == "Ambush" || state == "Revenge") {
+			this.m.Flags.set("RevengeOnCancel", true);
+		}
+	}
+
 	function onClear() {
 		if (!this.m.IsActive)
 			return;
@@ -576,11 +584,21 @@ this.legend_camp_smuggle_contract <- ::inherit("scripts/contracts/legend_camp_co
 			this.m.Camp.getFlags().remove("isContractLocation");
 			this.m.Camp.setOnCombatWithPlayerCallback(null);
 		}
+		local revenge = null;
 		if (this.m.PursuitParty != null && !this.m.PursuitParty.isNull() && this.m.PursuitParty.isAlive()) {
-			if (this.m.PursuitParty.getFaction() != ::Const.Faction.Bandits)
+			if (this.m.PursuitParty.getFaction() != ::Const.Faction.Bandits) {
 				this.m.PursuitParty.die();
+			} else {
+				revenge = this.m.PursuitParty;
+				// the contract is gone, so the fight is an ordinary one
+				revenge.setOnCombatWithPlayerCallback(null);
+			}
 		}
 		this.m.PursuitParty = null;
+
+		if (revenge == null && this.m.Flags.get("RevengeOnCancel")) {
+			this.spawnRevengeParty();
+		}
 		local stash = ::World.Assets.getStash().getItems();
 		foreach( i, item in stash ) {
 			if (item != null && item.getID() == "misc.legend_smuggle_box") {
