@@ -33,19 +33,25 @@ this.legend_cull_skill <- this.inherit("scripts/skills/skill", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/damage_dealt.png",
-			text = "[color=%positive%]20%[/color] extra damage done against enemies that are [color=%status%]Wavering[/color] and [color=%positive%]30%[/color] extra damage done against enemies that are [color=%status%]Fleeing[/color]"
+			text = "[color=%positive%]20%[/color] extra damage done against enemies that are [color=%status%]Wavering[/color] and [color=%positive%]30%[/color] against enemies that are [color=%status%]Fleeing[/color]"
 		},
 		{
 			id = 8,
 			type = "text",
 			icon = "ui/icons/direct_damage.png",
-			text = "[color=%positive%]+10%[/color] of any damage ignores armor against enemies that are [color=%status%]Wavering[/color] and [color=%positive%]20%[/color] of any damage ignores armor against enemies that are [color=%status%]Fleeing[/color]"
+			text = "[color=%positive%]+10%[/color] of any damage ignores armor against enemies that are [color=%status%]Wavering[/color],  and [color=%positive%]20%[/color] enemies that are [color=%status%]Fleeing[/color]"
 		},
 		{
 			id = 9,
 			type = "text",
 			icon = "ui/icons/hitchance.png",
-			text = "Has [color=%positive%]+10%[/color] chance to hit against enemies that are [color=%status%]Wavering[/color] and [color=%positive%]20%[/color] chance to hit against enemies that are [color=%status%]Fleeing[/color]"
+			text = "Has [color=%positive%]+10%[/color] chance to hit against enemies that are [color=%status%]Wavering[/color] and [color=%positive%]20%[/color] against enemies that are [color=%status%]Fleeing[/color]"
+		},
+		{
+			id = 10,
+			type = "text",
+			icon = "ui/icons/block.png",
+			text = "Reduce the damage mitigated from block by [color=%negative%]50%[/color] against enemies that are [color=%status%]Wavering[/color] and [color=%positive%]100%[/color] against enemies that are [color=%status%]Fleeing[/color]"
 		}]);
 		return ret;
 	}
@@ -66,17 +72,20 @@ this.legend_cull_skill <- this.inherit("scripts/skills/skill", {
 		if (_targetEntity == null) {
 			return;
 		}
+		this.m.BlockBypass = 0;
 		if (_targetEntity.getMoraleState() == ::Const.MoraleState.Wavering) {
 			_properties.DamageTotalMult *= 1.2;
 			_properties.DamageDirectAdd += 0.1;
 			this.m.HitChanceBonus += 10;
 			_properties.MeleeSkill += 10;
+			this.m.BlockBypass = 0.5;
 		}
 		if (_targetEntity.getMoraleState() == ::Const.MoraleState.Fleeing) {
 			_properties.DamageTotalMult *= 1.3;
 			_properties.DamageDirectAdd += 0.2;
 			this.m.HitChanceBonus += 20;
 			_properties.MeleeSkill += 20;
+			this.m.BlockBypass = 1.0;
 		}
 	}
 
