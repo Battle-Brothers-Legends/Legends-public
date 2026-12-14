@@ -19,7 +19,9 @@ this.legends_random_solo_scenario <- this.inherit("scripts/scenarios/world/start
 			local bro;
 			bro = roster.create("scripts/entity/tactical/player");
 			bro.m.HireTime = ::Time.getVirtualTimeF();
-			bro.setStartValuesEx(::Const.CharacterBackgroundsRandom);
+			local setting = ::Legends.Mod.ModSettings.getSetting("CommanderAvatarGender").getValue();
+			local gender = setting == "Female" ? 1 : (setting == "Male" ? 0 : -1);
+			bro.setStartValuesEx(::Const.CharacterBackgroundsRandom, true, gender);
 			i = ++i;
 		}
 
