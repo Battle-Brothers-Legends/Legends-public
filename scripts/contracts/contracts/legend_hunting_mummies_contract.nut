@@ -4,8 +4,8 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 		Dude = null,
 		IsPlayerAttacking = false
 	},
-	function create()
-	{
+
+	function create() {
 		this.contract.create();
 		this.m.Type = "contract.hunting_mummies";
 		this.m.Name = "The Ancient Dead";
@@ -21,45 +21,36 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 		];
 	}
 
-	function onImportIntro()
-	{
+	function onImportIntro() {
 		this.importSettlementIntro();
 	}
 
-	function start()
-	{
+	function start() {
 		this.m.Payment.Pool = 600 * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentMult();
 
-		if (::Math.rand(1, 100) <= 33)
-		{
+		if (::Math.rand(1, 100) <= 33) {
 			this.m.Payment.Completion = 0.75;
 			this.m.Payment.Advance = 0.25;
-		}
-		else
-		{
+		} else {
 			this.m.Payment.Completion = 1.0;
 		}
 
 		this.contract.start();
 	}
 
-	function createStates()
-	{
+	function createStates() {
 		this.m.States.push({
 			ID = "Offer",
-			function start()
-			{
+
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Hunt down the dead that roam the desert around " + this.Contract.m.Home.getName()
 				];
 				this.Contract.setScreen("Task");
 			}
 
-			function end()
-			{
+			function end() {
 				::World.Assets.addMoney(this.Contract.m.Payment.getInAdvance());
-				local r = ::Math.rand(1, 100);
-
 				this.Flags.set("StartTime", ::Time.getVirtualTimeF());
 				this.Contract.spawnEnemies();
 				this.Contract.m.Home.setLastSpawnTimeToNow();
@@ -70,29 +61,23 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 		});
 		this.m.States.push({
 			ID = "Running",
-			function start()
-			{
-				if (this.Contract.m.Target != null && !this.Contract.m.Target.isNull())
-				{
+
+			function start() {
+				if (this.Contract.m.Target != null && !this.Contract.m.Target.isNull()) {
 					this.Contract.m.Target.getSprite("selection").Visible = true;
 					this.Contract.m.Target.setOnCombatWithPlayerCallback(this.onTargetAttacked.bindenv(this));
 				}
 			}
 
-			function update()
-			{
-				if (this.Contract.m.Target == null || this.Contract.m.Target.isNull() || !this.Contract.m.Target.isAlive())
-				{
+			function update() {
+				if (this.Contract.m.Target == null || this.Contract.m.Target.isNull() || !this.Contract.m.Target.isAlive()) {
 					this.Contract.setScreen("Victory");
 					::World.Contracts.showActiveContract();
 					this.Contract.setState("Return");
-				}
-				else if (!this.Flags.get("IsBanterShown") && this.Contract.m.Target.isHiddenToPlayer() && ::Math.rand(1, 1000) <= 1 && this.Flags.get("StartTime") + 10.0 <= ::Time.getVirtualTimeF())
-				{
+				} else if (!this.Flags.get("IsBanterShown") && this.Contract.m.Target.isHiddenToPlayer() && ::Math.rand(1, 1000) <= 1 && this.Flags.get("StartTime") + 10.0 <= ::Time.getVirtualTimeF()) {
 					local tileType = ::World.State.getPlayer().getTile().Type;
 
-					if (tileType == ::Const.World.TerrainType.Desert)
-					{
+					if (tileType == ::Const.World.TerrainType.Desert) {
 						this.Flags.set("IsBanterShown", true);
 						this.Contract.setScreen("Banter");
 						::World.Contracts.showActiveContract();
@@ -100,17 +85,13 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 				}
 			}
 
-			function onTargetAttacked( _dest, _isPlayerAttacking )
-			{
+			function onTargetAttacked(_dest, _isPlayerAttacking) {
 
-				if (!this.Flags.get("IsEncounterShown"))
-				{
+				if (!this.Flags.get("IsEncounterShown")) {
 					this.Flags.set("IsEncounterShown", true);
 					this.Contract.setScreen("Encounter");
 					::World.Contracts.showActiveContract();
-				}
-				else
-				{
+				} else {
 					::World.Contracts.showCombatDialog(_isPlayerAttacking);
 				}
 			}
@@ -118,18 +99,16 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 		});
 		this.m.States.push({
 			ID = "Return",
-			function start()
-			{
+
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Return to " + this.Contract.m.Home.getName()
 				];
 				this.Contract.m.Home.getSprite("selection").Visible = true;
 			}
 
-			function update()
-			{
-				if (this.Contract.isPlayerAt(this.Contract.m.Home))
-				{
+			function update() {
+				if (this.Contract.isPlayerAt(this.Contract.m.Home)) {
 					this.Contract.setScreen("Success");
 					::World.Contracts.showActiveContract();
 				}
@@ -138,8 +117,7 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 		});
 	}
 
-	function createScreens()
-	{
+	function createScreens() {
 		this.importScreens(::Const.Contracts.NegotiationDefault);
 		this.importScreens(::Const.Contracts.Overview);
 		this.m.Screens.push({
@@ -153,25 +131,20 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 			Options = [
 				{
 					Text = "{I\'m interested, go on. | Hunting down an enemy like this doesn\'t come cheap. | This is going to cost you. | Hunting the dead in the desert. What is there not to like. | The %companyname% can help, for the right price.}",
-					function getResult()
-					{
+					function getResult() {
 						return "Negotiation";
 					}
-
 				},
 				{
 					Text = "{This doesn\'t sound like our kind of work. | I won\'t lead the men on a wild goose chase through the desert. | I don\'t think so. | I say no. The men prefer known enemies of flesh and blood.}",
-					function getResult()
-					{
+					function getResult() {
 						::World.Contracts.removeContract(this.Contract);
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
-			}
+
+			function start() {}
 
 		});
 		this.m.Screens.push({
@@ -183,11 +156,9 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 			Options = [
 				{
 					Text = "Watch where you step.",
-					function getResult()
-					{
+					function getResult() {
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -200,12 +171,10 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 			Options = [
 				{
 					Text = "Charge!",
-					function getResult()
-					{
+					function getResult() {
 						this.Contract.getActiveState().onTargetAttacked(this.Contract.m.Target, this.Contract.m.IsPlayerAttacking);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -218,11 +187,9 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 			Options = [
 				{
 					Text = "It\'s done.",
-					function getResult()
-					{
+					function getResult() {
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -237,19 +204,17 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 			Options = [
 				{
 					Text = "A successful hunt.",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(this.Contract.m.Payment.getOnCompletion());
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationNobleContractSuccess, "Rid the city of the dead");
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+
+			function start() {
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/asset_money.png",
@@ -261,44 +226,39 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 		});
 	}
 
-	function onPrepareVariables( _vars )
-	{
+	function onPrepareVariables(_vars) {
 		_vars.push([
 			"direction",
 			this.m.Target == null || this.m.Target.isNull() ? "" : ::Const.Strings.Direction8[this.m.Home.getTile().getDirection8To(this.m.Target.getTile())]
 		]);
 	}
 
-	function onHomeSet()
-	{
-		if (this.m.SituationID == 0)
-		{
+	function onHomeSet() {
+		if (this.m.SituationID == 0) {
 			this.m.SituationID = this.m.Home.addSituation(this.new("scripts/entity/world/settlements/situations/terrified_villagers_situation"));
 		}
 	}
 
 	function spawnEnemies() {
 		local disallowedTerrain = [];
-		for( local i = 0; i < ::Const.World.TerrainType.COUNT; i = ++i ) {
-			if (i == ::Const.World.TerrainType.Desert)
+		for (local i = 0; i < ::Const.World.TerrainType.COUNT; i = ++i) {
+			if (i == ::Const.World.TerrainType.Desert) {
 				continue;
+			}
 			disallowedTerrain.push(i);
 		}
 
 		local playerTile = ::World.State.getPlayer().getTile();
-		local mapSize = ::World.getMapSize();
-		local tile = this.getTileToSpawnLocation(playerTile, 8, 12, disallowedTerrain);
+		local tile = this.getTileToSpawnLocation(playerTile, 6, 10, disallowedTerrain);
 		local party;
 		party = ::World.FactionManager.getFactionOfType(::Const.FactionType.Zombies).spawnEntity(tile, "Embalmed", false, ::Const.World.Spawn.MummiesPatrol, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), this.getMinibossModifier());
 		party.setDescription("Glints of gold and heavy steps serve as a warning to all.");
 		party.setFootprintType(::Const.World.FootprintsType.Undead);
 		party.setAttackableByAI(false);
 		party.setFootprintSizeOverride(0.75);
-
-		for( local i = 0; i < 1; i = ++i ) {
-			local nearTile = this.getTileToSpawnLocation(playerTile, 5, 10, disallowedTerrain);
-			if (nearTile != null)
-				::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.UndeadFootprints, ::Const.World.FootprintsType.Undead, 0.75);
+		local nearTile = this.getTileToSpawnLocation(playerTile, 4, 7, disallowedTerrain);
+		if (nearTile != null) {
+			::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.UndeadFootprints, ::Const.World.FootprintsType.Undead, 0.75);
 		}
 
 		this.m.Target = this.WeakTableRef(party);
@@ -316,12 +276,9 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 		return party;
 	}
 
-	function onClear()
-	{
-		if (this.m.IsActive)
-		{
-			if (this.m.Target != null && !this.m.Target.isNull())
-			{
+	function onClear() {
+		if (this.m.IsActive) {
+			if (this.m.Target != null && !this.m.Target.isNull()) {
 				this.m.Target.setAttackableByAI(true);
 				this.m.Target.getSprite("selection").Visible = false;
 				this.m.Target.setOnCombatWithPlayerCallback(null);
@@ -330,42 +287,33 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 			this.m.Home.getSprite("selection").Visible = false;
 		}
 
-		if (this.m.Home != null && !this.m.Home.isNull() && this.m.SituationID != 0)
-		{
+		if (this.m.Home != null && !this.m.Home.isNull() && this.m.SituationID != 0) {
 			local s = this.m.Home.getSituationByInstance(this.m.SituationID);
 
-			if (s != null)
-			{
+			if (s != null) {
 				s.setValidForDays(3);
 			}
 		}
 	}
 
-	function onIsValid()
-	{
+	function onIsValid() {
 		return true;
 	}
 
-	function onSerialize( _out )
-	{
-		if (this.m.Target != null && !this.m.Target.isNull())
-		{
+	function onSerialize(_out) {
+		if (this.m.Target != null && !this.m.Target.isNull()) {
 			_out.writeU32(this.m.Target.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 
 		this.contract.onSerialize(_out);
 	}
 
-	function onDeserialize( _in )
-	{
+	function onDeserialize(_in) {
 		local target = _in.readU32();
 
-		if (target != 0)
-		{
+		if (target != 0) {
 			this.m.Target = this.WeakTableRef(::World.getEntityByID(target));
 		}
 
@@ -373,4 +321,3 @@ this.legend_hunting_mummies_contract <- this.inherit("scripts/contracts/contract
 	}
 
 });
-
