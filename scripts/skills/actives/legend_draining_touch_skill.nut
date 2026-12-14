@@ -23,6 +23,7 @@ this.legend_draining_touch_skill <- this.inherit("scripts/skills/skill", {
 		this.m.MinRange = 1;
 		this.m.MaxRange = 5;
 		this.m.MaxLevelDifference = 5;
+		this.m.BlockBypass = 1.0;
 	}
 
 	function onAfterUpdate(_properties) {

@@ -22,6 +22,7 @@ this.legend_nightmare_touch_skill <- this.inherit("scripts/skills/skill", {
 		this.m.FatigueCost = 10;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
+		this.m.BlockBypass = 1.0;
 	}
 
 	function getDamage( _actor )

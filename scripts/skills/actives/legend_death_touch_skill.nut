@@ -23,6 +23,7 @@ this.legend_death_touch_skill <- this.inherit("scripts/skills/legend_magic_skill
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 		this.m.HitChanceBonus = 10;
+		this.m.BlockBypass = 1.0;
 	}
 
 	function getTooltip() {

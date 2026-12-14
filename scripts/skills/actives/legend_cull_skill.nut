@@ -72,7 +72,6 @@ this.legend_cull_skill <- this.inherit("scripts/skills/skill", {
 		if (_targetEntity == null) {
 			return;
 		}
-		this.m.BlockBypass = 0;
 		if (_targetEntity.getMoraleState() == ::Const.MoraleState.Wavering) {
 			_properties.DamageTotalMult *= 1.2;
 			_properties.DamageDirectAdd += 0.1;
