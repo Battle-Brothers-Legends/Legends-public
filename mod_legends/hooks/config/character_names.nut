@@ -6,11 +6,9 @@
 ::Const.Strings.SouthernNames = ["Jamil","Uthman","Sayid","Radwan","Thepla","Yazid","Sahir","Wahib","Amira","Aslam","Atiq","Sadan","Ayman","Hakan","Hafas","Sawar","Shuyab","Husan","Hamdun","Ayshun","Jabir","Zuhri","Jifri","Galib","Tamim","Jaquba","Zawahir","Shurayd","Walid","Musa","Ubaid","Harad","Tariq","Wasi","Fariss","Abani","Mutar","Tawid","Zahiri","Milad","Nuh","Abdari","Junaid","Malik","Naser","Jahaf","Yazir","Talha","Sabti","Harun","Firi","Rashid","Hamdin","Rasil","Hayan","Askari","Barkud","Husni","Omar","Aarôn","Abdul-Hazeem","Anisse","Mufawwiz","Ugwistan","Zaia","Relip","Wilen","Abarran","Zorion","Abu-Bakr","Aarif","Abdul-Gafur","Abdul-Jaleel","Abdul-Qadir","Abdul-Wahab","Abdul","Abdullah","Aghlab","Akin","Ali","Alim","Aram","Azam","Bahir","Burhanaddin","Fadil","Fadl","Faruk","Ghalib","Hafiz","Halil","Hasan","Husam","Hussayn","Ibrahim","Idris","Isa","Jalil","Jibril","Khaireddin","Khalil","Mahdi","Mahmud","Mansur","Mirza","Mubarak","Muhammad","Mukhtar","Murad","Muslihiddin","Muzaffaraddin","Najib","Nasr","Nizam","Qawurd","Ramadan","Sadiq","Sami","Samir","Shaiban","Shamir","Shujah","Sulayman","Talib","Ubayd","Uways","Yahya","Youkhanna","Yusuf","Zeyd","Abdul-Azeem","Abdul-Hamid","Abdul-Lateef","Abdul-Razzaq","Abdul-Wahad","Adhid","Adil","Akab","Amir","Ashraf","Aziz","Bashar","Boutros","Faisal","Fayiz","Ghazi","Hakam","Hamdan","Hashmaddin","Imamaddin","Ismat","Jahan","Kamran","Khalid","Khudayar","Majid","Muaddam","Muhsin","Muzaffar","Nasraddin","Nuraddin","Nuri","Radhi","Rasul","Salahaddin","Seyfullah","Sharaf","Sirhan","Taimur","Tawfiq","Umaya","Wahid","Yasar","Zahir","Aaron","Abanoub","Abderahman","Abdul-Aziz","Abdul-Haq","Abdul-Madjid","Abdul-Salaam","Abianos","Abisalom","Ablarion","Abraam","Adnan","Agathon","Agathonikos","Agathos","Ahmad","Akbar","Alam","Amr","Androus","Anthinos","Arsenios","Asim","Athanasios","Badr","Bashir","Biktor","Binyamin","Bishoi","Danyal","Dawlat","Ezra","Farhan","Firuz","Georgios","Ghiyasaddin","Habil","Hammud","Hanri","Haroun","Hisham","Ilyas","Izzaddin","Jalaaladdin","Jawdat","Jerjer","Kemaladdin","Krystafer","Latif","Lot","Matta","Mehtar","Mikail","Mikhael","Mina","Muammar","Murshid","Nabil","Nasir","Nassib","Pamin","Qadir","Rafiq","Ridwan","Sabah","Salim","Sharif","Suhail","Tadros","Tajaddin","Tayyib","Touma","Usama","Yared","Yassir","Youssef","Zakariyah","Abbad","Abbas","Abdallah","Abdul-Hakam","Abdul-Hasan","Abdul-Hazm","Abdul-Rahman","Abu","Adfuns","Ayyub","Balashk","Bilal","Fath","Galind","Garsiya","Hilal","Jyad","Lubb","Mubashir","Mundir","Muyahid","Raf","Rasiq","Sanyo","Siddray","Suleyman","Tifilwit","Umar","Utman","Wannaqo","Yahaff","Aden","Zainuddin","Zulfiqar",];
 
 ::Const.Strings.SouthernNamesLast.extend([
-	"Eld-Taro",
 	"Tel-Contar",
 ]);
 ::Const.Strings.NomadChampionTitles.extend([
-	"the Midas Lord",
 	"the Gilded",
 ]);
 ::Const.Strings.ExecutionerChampionTitles.extend([
@@ -198,7 +196,6 @@
 	"Sir Farrow",
 	"Sir Effingham",
 	"Sir Crane",
-	"Sir Darxo",
 	"Sir Rue",
 	"Sir Luke",
 	"Sir Freykin",
@@ -207,9 +204,9 @@
 	"Sir James",
 	"Sir Percy",
 	"Sir Satow",
-	"dan Brock",
-	"dan Gorst",
-	"dan Glokta"
+	"Dan Brock",
+	"Dan Gorst",
+	"Dan Glokta"
 ]);
 
 ::Const.Strings.OrcWarlordNames.extend([
@@ -322,16 +319,11 @@
 	"Brutus",
 	"Cicero",
 	"Gracchus",
-	//Gender Neutral names:
-	"Fabia",
 	"Marcellus",
 	"Junius",
 	"Terentius",
-	"Valerius",
 	"Minervius",
-	"Flaviana",
-	"Tiberia",
-	"Severa"
+	"Flavian",
 ]);
 
 ::Const.Strings.AncientDeadNamesFemale <- [
@@ -361,13 +353,12 @@
 	"Fortuna",
 	"Juno",
 	"Minerva",
-	//Gender Neutral names:
 	"Fabia",
-	"Marcellus",
-	"Junius",
-	"Terentius",
-	"Valerius",
-	"Minervius",
+	"Marcella",
+	"Junia",
+	"Terentia",
+	"Valeria",
+	"Minerva",
 	"Flaviana",
 	"Tiberia",
 	"Severa"
