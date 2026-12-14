@@ -75,17 +75,21 @@ this.legend_magic_missile_skill <- this.inherit("scripts/skills/legend_magic_ski
 	function onAfterUpdate(_properties) {
 		this.m.FatigueCost = this.m.BaseFatigueCost;
 		this.m.MaxRange = this.m.Range - 1 + (_properties.IsSpecializedInStaves ? 1 : 0);
+		this.m.BlockBypass = 0;
 		if (_properties.IsSpecializedInStaves) {
 			this.m.FatigueCostMult = ::Const.Combat.WeaponSpecFatigueMult;
 			this.m.ActionPointCost -= 1;
+			this.m.BlockBypass += 0.25;
 		}
 
 		if (this.m.Container.hasPerk(::Legends.Perk.LegendMagicMissileFocus)) {
 			this.m.ActionPointCost -= 1;
+			this.m.BlockBypass += 0.25;
 		}
 		if (this.m.Container.hasPerk(::Legends.Perk.LegendMasteryMagicMissile)) {
 			this.m.ActionPointCost -= 1;
 			this.m.FatigueCost -= 6;
+			this.m.BlockBypass += 0.25;
 		}
 	}
 });
