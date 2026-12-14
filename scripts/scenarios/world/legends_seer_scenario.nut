@@ -22,7 +22,6 @@ this.legends_seer_scenario <- this.inherit("scripts/scenarios/world/starting_sce
 		this.addScenarioPerk(bro.getBackground(), ::Const.Perks.PerkDefs.LegendStupefy);
 		this.addScenarioPerk(bro.getBackground(), ::Const.Perks.PerkDefs.Student);
 		this.addScenarioPerk(bro.getBackground(), ::Const.Perks.PerkDefs.LegendMagicMissile);
-		bro.m.PerkPointsSpent += 3;
 
 		bro.setPlaceInFormation(4);
 		bro.setVeteranPerks(2);
