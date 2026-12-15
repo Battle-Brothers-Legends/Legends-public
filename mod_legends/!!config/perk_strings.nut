@@ -201,11 +201,15 @@ If it bleeds, it can die.
 Maybe lightning strikes thrice.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks [color=%skill%]Chain Lightning[/color] skill which inflicts damage to up to 3 enemies, dealing [color=%damage%]15-40[/color] damage which ignores armor.
+• Unlocks the [color=%skill%]Chain Lightning[/color] skill which strikes a target [color=%positive%]2[/color] to [color=%positive%]5[/color] tiles away, then chains to up to [color=%positive%]3[/color] more enemies next to it on a hit.
 
-• Requires a staff.
+• Every strike inflicts the same [color=%damage%]15[/color] - [color=%damage%]40[/color] damage that ignores armor and block, increased by [color=%positive%]1[/color] for every point of Resolve above [color=%positive%]100[/color].
 
-• Costs [color=%negative%]8[/color] AP and [color=%negative%]50[/color] Fatigue.
+• Chance to hit is based on Resolve, with [color=%positive%]+20%[/color] for every level of height the target is above you and [color=%negative%]-20%[/color] for every level below.
+
+• Requires a magic staff, and cannot be used while engaged in melee.
+
+• Costs [color=%negative%]6[/color] AP and [color=%negative%]50[/color] Fatigue.
 ";
 
 ::Const.Strings.PerkDescription.LegendChanneledPower <- @"
@@ -389,11 +393,13 @@ It takes patience to win the grand prize.
 Burn them out.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Firefield[/color] skill which inflicts [color=%damage%]10[/color] - [color=%damage%]20[/color] damage twice and set the area ablaze.
+• Unlocks the [color=%skill%]Firefield[/color] skill which sets a target tile up to [color=%positive%]6[/color] tiles away and the [color=%positive%]6[/color] tiles around it ablaze, burning anyone inside twice for [color=%damage%]15[/color] - [color=%damage%]30[/color] damage each.
 
-• Anyone ending their turn inside the burning area will catch fire for two turns and take damage - friend and foe alike. Requires a staff.
+• The fire lasts [color=%positive%]3[/color] rounds, and anyone who ends their turn inside it is burned again, friend and foe alike.
 
-• Costs [color=%negative%]5[/color] AP and [color=%negative%]50[/color] Fatigue.
+• Requires a magic staff, and cannot be used while engaged in melee.
+
+• Costs [color=%negative%]6[/color] AP and [color=%negative%]50[/color] Fatigue.
 ";
 
 ::Const.Strings.PerkDescription.LegendFirstBlood <- @"
@@ -660,9 +666,11 @@ Darkness shields as much as it threatens.
 The mind is a weapon. Make sure you are armed.
 
 [color=%active%][u]Active:[/u][/color]
-• Release a controlled forceful bolt, leaping towards a foe.
+• Unlocks the [color=%skill%]Magic Missile[/color] skill which fires a bolt of solid force at a target up to [color=%positive%]5[/color] tiles away, with [color=%positive%]+20%[/color] chance to hit.
 
-• Damage based on current Initiative. Chance to hit based on Ranged Skill.
+• Inflicts [color=%damage%]15[/color] - [color=%damage%]35[/color] damage, increased by [color=%positive%]1[/color] for every point of Initiative above [color=%positive%]100[/color]. Chance to hit is based on Ranged Skill.
+
+• Requires a magic staff, and cannot be used while engaged in melee.
 
 • Costs [color=%negative%]6[/color] AP and [color=%negative%]20[/color] Fatigue.
 ";
@@ -671,7 +679,9 @@ The mind is a weapon. Make sure you are armed.
 Hone your mind the same way you'd sharpen a trusted weapon.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Reduce AP cost of Magic Missile by 1.
+• Reduces the Action Point cost of [color=%skill%]Magic Missile[/color] by [color=%negative%]1[/color].
+
+• [color=%skill%]Magic Missile[/color] reduces the damage mitigated from block by an additional [color=%positive%]25%[/color].
 ";
 
 //tbd should be consistent with skills or the other way around
@@ -697,7 +707,9 @@ Show an ankle, flash some teeth to entice your enemies or show something so repu
 Playing one note enough times is what makes one a master.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Reduce AP and cost of Magic Missile by 1. Reduce the base Fatigue cost of Magic Missile by 6.
+• Reduces the Action Point cost of [color=%skill%]Magic Missile[/color] by [color=%negative%]1[/color] and its Fatigue cost by [color=%negative%]6[/color].
+
+• [color=%skill%]Magic Missile[/color] reduces the damage mitigated from block by an additional [color=%positive%]25%[/color].
 ";
 
 ::Const.Strings.PerkDescription.LegendMasteryMagicStaff <- @"

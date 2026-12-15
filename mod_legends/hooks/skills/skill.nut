@@ -204,7 +204,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=%positive]%_maxRange%[/color] tiles",
+				text = "Has a range of [color=%positive%]%_maxRange%[/color] tiles",
 				param = [
 					["_maxRange", this.getMaxRange()]
 				]

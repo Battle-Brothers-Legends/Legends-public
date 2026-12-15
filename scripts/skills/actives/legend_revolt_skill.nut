@@ -102,8 +102,15 @@ this.legend_revolt_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse(_user, _targetTile) {
 		local target = _targetTile.getEntity();
+		local isVisible = !_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer;
+		local chance = this.getHitchance(target);
+		local rolled = ::Math.rand(1, 100);
 
-		if (::Math.rand(1, 100) > this.getHitchance(target)) {
+		if (isVisible) {
+			::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + (rolled > chance ? " and misses " : " and hits ") + ::Const.UI.getColorizedEntityName(target) + " (Chance: " + chance + ", Rolled: " + rolled + ")");
+		}
+
+		if (rolled > chance) {
 			if (this.m.SoundOnMiss.len() != 0) {
 				::Sound.play(this.m.SoundOnMiss[::Math.rand(0, this.m.SoundOnMiss.len() - 1)], ::Const.Sound.Volume.Skill, _user.getPos());
 			}
@@ -115,6 +122,10 @@ this.legend_revolt_skill <- this.inherit("scripts/skills/skill", {
 		local knockToTile = this.findTileToKnockBackTo(_user.getTile(), _targetTile);
 
 		if (knockToTile == null) {
+			if (isVisible) {
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " has nowhere to be knocked back to");
+			}
+
 			if (this.m.SoundOnMiss.len() != 0) {
 				::Sound.play(this.m.SoundOnMiss[::Math.rand(0, this.m.SoundOnMiss.len() - 1)], ::Const.Sound.Volume.Skill, _user.getPos());
 			}
@@ -125,6 +136,10 @@ this.legend_revolt_skill <- this.inherit("scripts/skills/skill", {
 		this.applyFatigueDamage(target, 10);
 
 		if (target.getCurrentProperties().IsImmuneToKnockBackAndGrab) {
+			if (isVisible) {
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " cannot be moved");
+			}
+
 			if (this.m.SoundOnHit.len() != 0) {
 				::Sound.play(this.m.SoundOnHit[::Math.rand(0, this.m.SoundOnHit.len() - 1)], ::Const.Sound.Volume.Skill, _user.getPos());
 			}
