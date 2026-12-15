@@ -16,8 +16,6 @@
 			::Legends.Traits.getID(::Legends.Trait.HateGreenskins),
 			::Legends.Traits.getID(::Legends.Trait.LegendHateNobles),
 		];
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 	}
 
 	o.onBuildDescription <- function() {

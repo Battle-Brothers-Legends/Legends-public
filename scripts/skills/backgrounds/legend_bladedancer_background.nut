@@ -35,8 +35,6 @@ this.legend_bladedancer_background <- this.inherit("scripts/skills/backgrounds/c
 			"the Chosen One" //if someone gets this ref. i'll be surprised.
 		];
 		this.m.Ethnicity = ::Math.rand(1, 2);
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		this.m.Level = ::Math.rand(2, 4);
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw | ::Const.BackgroundType.Ranger;
 	}

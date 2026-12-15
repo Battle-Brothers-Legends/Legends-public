@@ -2,8 +2,6 @@
 	o.create = function() {
 		this.juggler_background.create();
 		this.m.Ethnicity = 1;
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 	}
 
 	o.setGender <- function(_gender = -1) {

@@ -5,8 +5,6 @@
 		this.m.Excluded = [
 			::Legends.Traits.getID(::Legends.Trait.Superstitious)
 		];
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 	}
 
 	o.setGender <- function (_gender = -1) {

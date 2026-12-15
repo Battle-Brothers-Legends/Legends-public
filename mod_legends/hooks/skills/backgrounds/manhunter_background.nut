@@ -38,8 +38,6 @@
 		];
 		this.m.Level = ::Math.rand(2, 4);
 		this.m.Ethnicity = 1;
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Lowborn;
 	}
 

@@ -12,7 +12,7 @@
 		this.m.GoodEnding = "%name% the indemnifier eventually left the company, claiming the Gilder\'s will obligated her presence elsewhere. Last you heard, the knightly slave had returned to the south and remains there to this day, serving as a general for one of the city-state armies. Supposedly her authority on martial matters rivals that of the viziers, and on religious matters, that of the high priests.";
 		this.m.BadEnding = "%name% the indemnifier eventually left the company, claiming the Gilder\'s will obligated her presence elsewhere. Not long after, she ran afoul a group of manhunters who mistook her for an escaped slave. She willingly gave herself up, believing the courts of the south would clear up the misunderstanding, but she was sent to labor camp with other indebted without ever setting foot in the city. Last you heard, she was lynched by her fellow slaves when she tried to dissuade them from uprising.";
 
-		this.m.Names = ::Const.Strings.SouthernFemaleNames;
+		this.m.Names = ::Const.Strings.SouthernNamesFemale;
 	}
 
 	local onAddEquipment = o.onAddEquipment;

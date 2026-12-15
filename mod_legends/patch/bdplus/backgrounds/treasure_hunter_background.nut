@@ -10,7 +10,7 @@
 		this.setBodyCharacteristics(_gender, {Bodies = ::Const.Bodies.SouthernFemale, Faces = ::Const.Faces.SouthernFemale, Hairs = ::Const.Hair.SouthernFemale, HairColors = ::Const.HairColors.SouthernYoung});
 		this.m.GoodEnding = "You weren\'t sure how a woman like %name% would fare as a mercenary, with her head more full of fantasies about lost riches than aptitude for combat. The treasure hunter surprised you, though, seeming to have found a different sort of wealth in claiming glory alongside the %companyname%. From what you hear she\'s decided to forge a name for herself such that her own equipment will be regarded the sort of legendary treasure she once sought.";
 		this.m.BadEnding = "For all the romanticism of delving into the ruins of old and coming out with ancient riches, the fact of the matter is that most expeditions for lost wealth turn up nothing at all, and most treasure hunters are one bad haul away from becoming brigands. Unfortunately, %name% was no exception. With the %companyname% falling on hard times and the treasure hunter having failed to secure riches now in two professions, the wpman left the company and turned to raiding merchants on the road. Last you heard, she\'s on the run after a caravan guard cut off her hand.";
-		this.m.Names = ::Const.Strings.SouthernFemaleNames;
+		this.m.Names = ::Const.Strings.SouthernNamesFemale;
 	}
 
 	local onAddEquipment = o.onAddEquipment;

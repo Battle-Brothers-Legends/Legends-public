@@ -31,8 +31,6 @@
 			::Legends.Traits.getID(::Legends.Trait.Insecure)
 		];
 		this.m.Ethnicity = ::Math.rand(1, 2);
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		this.m.Level = ::Math.rand(2, 5);
 		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Performing;
 	}

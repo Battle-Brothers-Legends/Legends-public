@@ -18,7 +18,6 @@
 
 		local bro = roster.create("scripts/entity/tactical/player");
 		bro.m.HireTime = ::Time.getVirtualTimeF();
-		bro.setName(::Const.Strings.CharacterNames[::Math.rand(0, ::Const.Strings.CharacterNames.len() - 1)]);
 
 		local bros = roster.getAll(); //starting party
 		bros[0].setStartValuesEx([::Legends.Background.LegendLoneWolf]);

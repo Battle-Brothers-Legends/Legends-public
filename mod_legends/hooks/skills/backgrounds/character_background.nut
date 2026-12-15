@@ -1489,7 +1489,7 @@
 
 		this.m.IsNew = false;
 
-		if (this.m.LastNames.len() == 0 && this.m.Ethnicity == 1) {
+		if (this.m.LastNames.len() == 0 && (this.m.Ethnicity == 1 || this.m.Ethnicity == 2)) {
 			this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		}
 
@@ -1510,18 +1510,14 @@
 
 			if (names == null || this.m.Names.len() == 0) {
 				names = ::Const.Strings.CharacterNames;
-				if (this.m.Ethnicity == 1) {
+				if (this.m.Ethnicity == 1 || this.m.Ethnicity == 2) {
 					names = ::Const.Strings.SouthernNames;
-				} else if (this.m.Ethnicity == 2) {
-					names = ::Const.Strings.BarbarianNames;
 				}
 
 				if (this.isBackgroundType(::Const.BackgroundType.Female)) {
 					names = ::Const.Strings.CharacterNamesFemale;
-					if (this.m.Ethnicity == 1) {
-						names = ::Const.Strings.SouthernFemaleNames;
-					} else if (this.m.Ethnicity == 2) {
-						names = ::Const.Strings.CharacterNamesFemaleNorse;
+					if (this.m.Ethnicity == 1 || this.m.Ethnicity == 2) {
+						names = ::Const.Strings.SouthernNamesFemale;
 					}
 				}
 			}

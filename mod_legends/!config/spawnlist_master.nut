@@ -640,7 +640,7 @@
 	Strength = 90,
 	Cost = 90,
 	Row = 2,
-	NameList = ::Const.Strings.SouthernFemaleNames,
+	NameList = ::Const.Strings.SouthernNamesFemale,
 	TitleList = ::Const.Strings.FallenHeroTitles,
 	Script = "scripts/entity/tactical/enemies/legend_mummy_queen"
 };
