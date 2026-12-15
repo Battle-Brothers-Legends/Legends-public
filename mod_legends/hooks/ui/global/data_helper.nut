@@ -23,13 +23,20 @@
 			}
 
 			local layers = null;
+			local layer = -1;
 			if (item.isItemType(::Const.Items.ItemType.Armor)) {
 				layers = this.m.ArmorFilter.Armor;
+				if (::isKindOf(item, "legend_armor_upgrade")) {
+					layer = item.getType();
+				}
 			} else if (item.isItemType(::Const.Items.ItemType.Helmet)) {
 				layers = this.m.ArmorFilter.Helmet;
+				if (::isKindOf(item, "legend_helmet_upgrade")) {
+					layer = item.getType();
+				}
 			}
 
-			if (layers != null && layers.find(item.getType()) != null) {
+			if (layers != null && layers.find(layer) != null) {
 				result[index] = this.convertItemToUIData(item, true, ::Const.UI.ItemOwner.Stash);
 			}
 		}
