@@ -35,7 +35,7 @@ if (!("Professions" in ::Legends))
  *
  * Returns newly added profession
  */
-::Legends.Professions.grant <- function (_target, _def, _applyFn = null) {
+::Legends.Professions.grant <- function (_target, _def, _applyFn = null, _isRefundable = true) {
 	local container = ::Legends.Professions.getContainer(_target, "on grant");
 	local effectDef = ::Legends.Professions.ProfessionDefObjects[_def];
 
@@ -44,6 +44,10 @@ if (!("Professions" in ::Legends))
 		skill = container.getSkillByID(effectDef.ID);
 	} else {
 		skill = ::new(effectDef.Script);
+	}
+	skill.isRefundable <- _isRefundable;
+	if(!_isRefundable) { //tbd serialize this on skill on dev
+		container.getActor().getFlags().set("Legends_" + skill.getID() + "_notRefundable", true);
 	}
 	if (_applyFn != null)
 		_applyFn(skill);

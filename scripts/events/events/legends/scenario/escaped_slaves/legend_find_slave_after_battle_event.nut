@@ -3,6 +3,7 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 		LastCombatID = 0,
 		Dude = null
 	},
+
 	function create() {
 		this.m.ID = "event.legend_find_slave_after_battle";
 		this.m.Title = "After the battle...";
@@ -28,7 +29,6 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				},
 				{
 					Text = "Be free, friend.",
@@ -37,9 +37,9 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				}
 			],
+
 			function start(_event) {
 				local roster = ::World.getTemporaryRoster();
 				_event.m.Dude = roster.create("scripts/entity/tactical/player");
@@ -74,25 +74,29 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "Join us!",
-				function getResult(_event) {
-					::World.getPlayerRoster().add(_event.m.Dude);
-					::World.getTemporaryRoster().clear();
-					_event.m.Dude.onHired();
-					_event.m.Dude.m.MoodChanges = [];
-					_event.m.Dude.improveMood(2.0, "Was rescued from captivity");
-					_event.m.Dude = null;
-					return 0;
+			Options = [
+				{
+					Text = "Join us!",
+					function getResult(_event) {
+						::World.getPlayerRoster().add(_event.m.Dude);
+						::World.getTemporaryRoster().clear();
+						_event.m.Dude.onHired();
+						_event.m.Dude.m.MoodChanges = [];
+						_event.m.Dude.improveMood(2.0, "Was rescued from captivity");
+						_event.m.Dude = null;
+						return 0;
+					}
+				},
+				{
+					Text = "Be free, friend.",
+					function getResult(_event) {
+						::World.getTemporaryRoster().clear();
+						_event.m.Dude = null;
+						return 0;
+					}
 				}
-			}, {
-				Text = "Be free, friend.",
-				function getResult(_event) {
-					::World.getTemporaryRoster().clear();
-					_event.m.Dude = null;
-					return 0;
-				}
-			}],
+			],
+
 			function start(_event) {
 				local roster = ::World.getTemporaryRoster();
 				_event.m.Dude = roster.create("scripts/entity/tactical/player");
@@ -139,7 +143,6 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				},
 				{
 					Text = "Be free, friend.",
@@ -148,9 +151,9 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				}
 			],
+
 			function start(_event) {
 				local roster = ::World.getTemporaryRoster();
 				_event.m.Dude = roster.create("scripts/entity/tactical/player");
@@ -196,7 +199,6 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				},
 				{
 					Text = "Be free, friend.",
@@ -205,9 +207,9 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				}
 			],
+
 			function start(_event) {
 				local roster = ::World.getTemporaryRoster();
 				_event.m.Dude = roster.create("scripts/entity/tactical/player");
@@ -254,7 +256,6 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				},
 				{
 					Text = "Be free, friend.",
@@ -263,9 +264,9 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				}
 			],
+
 			function start(_event) {
 				local roster = ::World.getTemporaryRoster();
 				_event.m.Dude = roster.create("scripts/entity/tactical/player");
@@ -314,7 +315,6 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				},
 				{
 					Text = "Be free, friend.",
@@ -323,9 +323,9 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				}
 			],
+
 			function start(_event) {
 				local roster = ::World.getTemporaryRoster();
 				_event.m.Dude = roster.create("scripts/entity/tactical/player");
@@ -351,12 +351,9 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 			}
 
 		});
-		local UndeadSlaveText1 = "A person steps into open practically wearing the surrounding graveyard. All of manner of dirt, grime, and gore cling to the figure - a forearm gripped ankle, a nachzehrer horn held loosely in hands dripping with blackened blood, and you swear you can see a faint blue shimmer. The freed one slowly approaches and politely greets you, calmly explaining they were held captive for some time. Hours ago, captors decided usefulness was outlived and left their slave here to die. The captive held out against the graveyard\'s inhabitants as best as possible, then you showed up.\n\nYou\'re not sure you buy that story, but the clinging viscera does give a hint of credibility, and if nothing else points to remarkable resilience. Maybe this survivor would be a useful addition to the %companyname%?";
-		local UndeadSlaveText2 = "Seemingly from nowhere, a person with bound hands approaches you. The slave makes a pathetic whimpering sound and holds hands out towards you begging you to cut them free. You do so. The captive must surely have quite the story to tell, but it\'s evident from the scars that dot the naked body and the lack of fat on those bones that captivity has taken quite some time. Perhaps in exchange for freedom and a reliable meal, this survivor would be willing to join the %companyname%?";
-		local UndeadSlaveText3 = "A figure runs out from behind a gravestone yelling and raving madly. You almost cut it down in surprise, but the person gets near and throws themself at your feet and starts sobbing out thanks. It takes several minutes for the pitiful moans to calm down enough to form coherent sentences. The words speak of dark things, of profane experiments performed on both the living and the dead by a man in black. The captive before you is the sole survivor, escaping the fate of the others by hiding under a pile of corpses deemed too rotten to be of use. That part of the tale, at least, is lent credence by appearance.\n\nWhile the survivor is thoroughly wretched and obviously abused, they clearly have resourcefulness and tenacity that would serve well in a mercenary outfit. Perhaps there is a place in the %companyname%?";
 		this.m.Screens.push({
 			ID = "Undead",
-			Text = "[img]gfx/ui/events/legend_slave_undead.png[/img]{" + UndeadSlaveText1 + " | " + UndeadSlaveText2 + " | " + UndeadSlaveText3 + "}",
+			Text = "[img]gfx/ui/events/legend_slave_undead.png[/img]{A %person_dude% steps into the open, practically wearing the surrounding graveyard. All manner of dirt, grime, and gore clings to the figure - a forearm grips the ankle, a nachzehrer horn is held loosely in hands dripping with blackened blood, and you swear you can see a faint blue shimmer too. %They_dude% slowly approaches and politely greets you, calmly explaining %they_dude% was held captive for some time. Only hours ago, the captors decided %they_dude% has outlived %their_dude% usefulness and as such, %they_dude% was left their slave here to die. Then, %they_dude% held out against the graveyard\'s inhabitants as best as possible, and then you showed up.\n\nYou\'re not sure you buy that story, but the clinging viscera does give a hint of credibility, and this in turn points to remarkable resilience. Maybe this survivor would be a useful addition to the %companyname%? | Seemingly from nowhere, a person with hands bound approaches you. %They_dude% makes a pathetic whimpering sound and holds hands out towards you begging to be cut free. You do so without further hesitation. The captive must surely have quite a story to tell, but it\'s evident from the scars that mark the naked body and the lack of fat on those bones that captivity has taken quite a toll on the %person_dude%. Perhaps in exchange for freedom and a reliable meal, this survivor would be willing to join the %companyname%? | A figure runs out from behind a gravestone yelling and raving madly. You almost cut %them_dude% down in surprise, but the %person_dude% throws %themselves_dude% at your feet and starts sobbing out thanks. It takes several minutes for the pitiful moans to finally calm down enough to form some coherent sentences. The %person_dude% speaks of dark things, of profane experiments performed on both the living and the dead by a man in a black attire. The captive before you is supposedly the sole survivor, escaping the fate of the others by hiding under a pile of corpses deemed too rotten to be of use. That part of the tale, at least, is lent credence by %their_dude% appearance.\n\nWhile the survivor is thoroughly wretched and obviously abused, they clearly have the resourcefulness and the tenacity that would serve well in a mercenary outfit. Perhaps there is a place for %them_dude% in the %companyname%? }",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -368,65 +365,47 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						::World.getTemporaryRoster().clear();
 						_event.m.Dude.onHired();
 						_event.m.Dude.m.MoodChanges = [];
-						local r = ::Math.rand(0, 99);
-
+						local r = ::Math.rand(1, 100);
 						if (r == 1) {
 							::Legends.Perks.grant(_event.m.Dude, ::Legends.Perk.LegendGruesomeFeast);
 						}
-
-						/*if (r == 2) { // can be perhaps converted to profession? unsure
-							::Legends.Perks.grant(_event.m.Dude, ::Legends.Perk.LegendInventorAnatomy);
-						}*/
-
+						if (r == 2) {
+							::Legends.Professions.grant(_event.m.Dude, ::Legends.Profession.LegendProsthetics, null, false);
+						}
 						if (r == 3) {
 							_event.m.Dude.getSkills().add(this.new("scripts/skills/injury_permanent/traumatized_injury"));
 						}
-
 						if (r == 4) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.FearUndead);
 						}
-
 						if (r == 6) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.HateUndead);
 						}
-
 						if (r == 7) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.CultistFanatic);
 						}
-
 						if (r == 8) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.Paranoid);
 						}
-
 						if (r == 9) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.LegendUndeadKiller);
 						}
-
 						if (r == 10) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.Fearless);
 						}
-
 						if (r == 11) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.Deathwish);
 						}
-
 						if (r == 12) {
 							::Legends.Traits.grant(_event.m.Dude, ::Legends.Trait.Mad);
 						}
-
-						/*if (r == 13) {
-							::Legends.Perks.grant(_event.m.Dude, ::Legends.Perk.LegendSpecBandage);
-						}*/
-
-						if (r == 14) {
-							//::Legends.Perks.grant(_event.m.Dude, ::Legends.Perk.LegendFavouredEnemyUndead);
+						if (r == 13) {
+							::Legends.Professions.grant(_event.m.Dude, ::Legends.Profession.LegendFavouredEnemyUndead, null, false);
 						}
-
 						_event.m.Dude.improveMood(2.0, "Was rescued from captivity");
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				},
 				{
 					Text = "Be free, friend.",
@@ -435,9 +414,9 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 						_event.m.Dude = null;
 						return 0;
 					}
-
 				}
 			],
+
 			function start(_event) {
 				local roster = ::World.getTemporaryRoster();
 				_event.m.Dude = roster.create("scripts/entity/tactical/player");
@@ -528,16 +507,19 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 		local f = ::World.FactionManager.getFaction(::World.Statistics.getFlags().getAsInt("LastCombatFaction"));
 
 		if (f.getType() == ::Const.FactionType.Bandits) {
-			if (::Math.rand(1, 100) <= 40)
+			if (::Math.rand(1, 100) <= 40) {
 				return "Bandits";
+			}
 			return "BanditsSoutherner";
 		} else if (f.getType() == ::Const.FactionType.Barbarians) {
-			if (::Math.rand(1, 100) <= 50)
+			if (::Math.rand(1, 100) <= 50) {
 				return "Barbarians";
+			}
 			return "BarbariansNortherner";
 		} else if (f.getType() == ::Const.FactionType.OrientalBandits) {
-			if (::Math.rand(1, 100) <= 60)
+			if (::Math.rand(1, 100) <= 60) {
 				return "Nomads";
+			}
 			return "NomadsNortherner";
 		} else if (f.getType() == ::Const.FactionType.Zombies) {
 			return "Undead";
@@ -559,4 +541,3 @@ this.legend_find_slave_after_battle_event <- this.inherit("scripts/events/event"
 	}
 
 });
-
