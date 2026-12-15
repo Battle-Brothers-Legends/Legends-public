@@ -296,14 +296,15 @@
 			});
 		}
 
-		if (p.HitChance[::Const.BodyPart.Head] > 0) {
+		local headHit = p.getHitchance(::Const.BodyPart.Head);
+		if (headHit > 0) {
 			ret.push({
 				id = 7,
 				type = "text",
 				icon = "ui/icons/chance_to_hit_head.png",
 				text = "Has a combined total [color=%positive%]%hitchance_head%%[/color] chance to hit the head",
 				param = [
-					["hitchance_head", ::Math.min(100, p.HitChance[::Const.BodyPart.Head])]
+					["hitchance_head", ::Math.min(100, headHit)]
 				]
 			});
 		}
