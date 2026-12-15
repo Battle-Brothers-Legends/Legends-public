@@ -8,7 +8,7 @@ this.legend_scythe_debilitate_skill <- this.inherit("scripts/skills/actives/lege
 		this.m.FatigueCost = 25;
 	}
 
-	o.onAfterUpdate = function (_properties) {
+	function onAfterUpdate (_properties) {
 		if (::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem())) {
 			this.m.ActionPointCost -= 1;
 			this.m.FatigueCostMult = ::Const.Combat.WeaponSpecFatigueMult;
