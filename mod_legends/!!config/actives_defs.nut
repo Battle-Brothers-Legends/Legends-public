@@ -1406,6 +1406,12 @@ if (!("Actives" in ::Legends)) {
 	},
 	LegendRust = {},
 	LegendSafeguard = {},
+	LegendScytheDebilitate = {
+		Name = "Debilitate",
+		Icon = "ui/perks/perk_34_active.png",
+		IconDisabled = "ui/perks/perk_34_active_sw.png",
+		Overlay = "perk_34_active"
+	},
 	LegendScry = {},
 	LegendSecondWind = {
 		Overlay = "perk_54_active"

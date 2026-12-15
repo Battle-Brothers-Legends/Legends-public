@@ -33,9 +33,7 @@
 	local onEquip = o.onEquip;
 	o.onEquip = function () {
 		onEquip();
-		::Legends.Actives.grant(this, ::Legends.Active.Decapitate, function (_skill) {
-			_skill.m.IsScytheDecapitate = true;
-		}.bindenv(this));
+		::Legends.Actives.grant(this, ::Legends.Active.LegendScytheDebilitate);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendExsanguinate, function (_skill) {
 			_skill.m.IsScytheExsanguinate = true;
 		}.bindenv(this));

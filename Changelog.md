@@ -7,7 +7,11 @@
 ## Items
 
 ### Weapons
-- `Banner` - gains the `Withdraw` skill which allows you to move an ally 1 tile back, has a range of 3 tiles when taking `Battlefield Control`
+**Banner** 
+- gains the `Withdraw` skill which allows you to move an ally 1 tile back, has a range of 3 tiles when taking `Battlefield Control`
+
+**Scythes**
+- loses `Decapitate` and gains `Debilitate`
 
 
 ## For modders

@@ -38,9 +38,7 @@ this.legend_militia_glaive <- this.inherit("scripts/items/weapons/weapon", {
 			_skill.m.IsScytheCleave = true;
 		}.bindenv(this));
 		::Legends.Actives.grant(this, ::Legends.Active.Reap);
-		::Legends.Actives.grant(this, ::Legends.Active.Decapitate, function (_skill) {
-			_skill.m.IsScytheDecapitate = true;
-		}.bindenv(this));
+		::Legends.Actives.grant(this, ::Legends.Active.LegendScytheDebilitate);
 	}
 
 	function onUpdateProperties( _properties )
