@@ -91,7 +91,7 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 
 	function onAnySkillExecuted(_skill, _targetTile, _targetEntity, _forFree) {
 		local actor = this.getContainer().getActor();
-		if (actor.getCurrentProperties().IsSpecializedInShields || _skill.getID() == ::Legends.Actives.getID(::Legends.Active.Lunge)) {
+		if (!actor.getCurrentProperties().IsSpecializedInShields || _skill.getID() == ::Legends.Actives.getID(::Legends.Active.Lunge)) {
 			return;
 		}
 
