@@ -15,6 +15,8 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.DirectDamageMult = 0.5;
 		this.m.IsTargetingActor = false;
 		this.m.BlockBypass = 0.5;
+		this.m.MinRange = 1;
+		this.m.MaxRange = 99; // as far as this character can see, the target tile still has to be visible to him
 	}
 
 	function getTooltip() {
@@ -152,7 +154,7 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		if (this.m.Prepared && actor.getCurrentProperties().IsSpecializedInBows) {
 			this.onResumeUse();
 			if (actor.isPlayerControlled()) {
-				actor.m.IsTurnDone = true;
+				// actor.m.IsTurnDone = true;
 				::Tactical.State.updateCurrentEntity();
 			} else {
 				actor.setActionPoints(0);
