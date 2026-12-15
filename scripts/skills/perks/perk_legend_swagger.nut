@@ -66,24 +66,21 @@ this.perk_legend_swagger <- this.inherit("scripts/skills/skill", {
 
 	function getBonus(_actor = null) {
 		local actor = _actor != null ? _actor : this.getContainer().getActor();
-		local body = actor.getItems().getItemAtSlot(::Const.ItemSlot.Body);
-		local head = actor.getItems().getItemAtSlot(::Const.ItemSlot.Head);
-		local gearValue = 0;
-
-		if (body != null) {
-			gearValue += body.getValue();
+		local bonus = ::Math.max(actor.getCurrentProperties().getBravery() / 2, 1);
+		local mood = actor.getMood();
+		if (mood == ::Const.MoodState.Concerned || mood == ::Const.MoodState.Disgruntled || mood == ::Const.MoodState.Angry) {
+			return 0;
 		}
-
-		if (head != null) {
-			gearValue += head.getValue();
+		else if (mood == ::Const.MoodState.InGoodSpirit) {
+			bonus *= 1.1;
 		}
-
-		local fat = ::Math.abs(actor.getItems().getStaminaModifier([
-			::Const.ItemSlot.Body,
-			::Const.ItemSlot.Head,
-		]));
-
-		return gearValue * 0.002 * (1.0 + 0.01 * fat);
+		else if (mood == ::Const.MoodState.Eager) {
+			bonus *= 1.2;
+		}
+		else if (mood == ::Const.MoodState.Euphoric) {
+			bonus *= 1.3;
+		}
+		return ::Math.floor(bonus);
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {

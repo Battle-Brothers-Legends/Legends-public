@@ -5,6 +5,7 @@
 - `Faith Tree` moved from class to magic
 - `Overwhelm` has been removed from trees
 - `Relentless` - now reduces initiative build up from fatigue by 50% and grants `Overwhelm` on hit or miss
+- `Swagger` - now increases armor with your resolve increasing by up to 30% depending on mood
 
 ## Items
 

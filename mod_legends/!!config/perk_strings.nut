@@ -1606,12 +1606,12 @@ Distracted. Drooling. Still, an improvement for some.
 ";
 
 ::Const.Strings.PerkDescription.LegendSwagger <- @"
-Having an expensive, well-polished armor seems to deflect blows and turn away arrows. Or at least that's what most nobles think.
+Fortune favors the bold!
 
 [color=%passive%][u]Passive:[/u][/color]
-• At the start of combat gain [color=%positive%]0.2%[/color] of your helmet and armor's value as armor condition and half that to the helmet. Will be removed at the end of combat.
+• At the start of combat gain [color=%positive%]50%[/color] of your Resolve as armor condition and [color=%positive%]50%[/color] of your Resolve to the helmet. Will be removed at the end of combat.
 
-• The final armor bonus value will be increased by [color=%positive%]1%[/color] for every point of armor weight (if you have 50 armor weight then you'll receive 50% more armor).
+• The final armor bonus value will be increased by up to [color=%positive%]30%[/color] depending on your mood, but you will not gain anything if you start combat [color=%status%]Concerned[/color] or in worse mood.
 ";
 
 ::Const.Strings.PerkDescription.LegendTacticalManeuvers <- @"
