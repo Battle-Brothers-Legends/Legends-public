@@ -1,6 +1,6 @@
 ::Legends <- {
 	ID = "mod_legends",
-	Version = "20.0.7",
+	Version = "20.0.8",
 	Name = "Legends Mod",
 	BuildName = "Professions & Protectors",
 	IsStartingNewCampaign = false
