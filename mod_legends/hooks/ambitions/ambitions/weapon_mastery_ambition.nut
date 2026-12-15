@@ -25,6 +25,9 @@
 				case p.IsSpecializedInPolearms:
 				case p.IsSpecializedInDaggers:
 				case p.IsSpecializedInFists:
+				case p.IsSpecializedInNets:
+				case p.IsSpecializedInShields:
+				case p.IsSpecializedInStaves:
 					count += 1;
 					continue;
 			}
