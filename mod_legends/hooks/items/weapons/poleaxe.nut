@@ -15,18 +15,9 @@
 		this.m.ArmamentIcon = "icon_pollaxe_0" + this.m.Variant;
 	}
 
-	// o.onEquip = function () {
-	// 	this.weapon.onEquip();
-	// 	::Legends.Actives.grant(this, ::Legends.Active.Assault);
-	// 	::Legends.Actives.grant(this, ::Legends.Active.Smite, function (_skill){
-	// 		_skill.m.Icon = "skills/active_241.png";
-	// 		_skill.m.IconDisabled = "skills/active_241_sw.png";
-	// 		_skill.m.Overlay = "active_241";
-	// 		_skill.m.IsPolearm = true;
-	// 		_skill.m.DirectDamageMult = 0.4;
-	// 	});
-	// 	::Legends.Actives.grant(this, ::Legends.Active.SplitShield, function (_skill) {
-	// 		_skill.setFatigueCost(_skill.getFatigueCostRaw() + 5);
-	// 	}.bindenv(this));
-	// }
+	local onEquip = o.onEquip;
+	o.onEquip = function () {
+		onEquip();
+		::Legends.Actives.grant(this, ::Legends.Active.LegendHaftstrike);
+	}
 });
