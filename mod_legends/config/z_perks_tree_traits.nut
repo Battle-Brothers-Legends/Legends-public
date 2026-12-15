@@ -210,7 +210,7 @@ if (!("Perks" in ::Const)) {
 	Tree = [
 		[::Legends.Perk.FastAdaption, ::Legends.Perk.Adrenaline],
 		[::Legends.Perk.LegendTacticalManeuvers],
-		[::Legends.Perk.Overwhelm],
+		[::Legends.Perk.Relentless],
 		[],
 		[],
 		[],
@@ -281,7 +281,7 @@ if (!("Perks" in ::Const)) {
 	Tree = [
 		[::Legends.Perk.Recover],
 		[],
-		[::Legends.Perk.LegendAthlete, ::Legends.Perk.Overwhelm],
+		[::Legends.Perk.LegendAthlete, ::Legends.Perk.Relentless],
 		[],
 		[],
 		[::Legends.Perk.LegendRebound],

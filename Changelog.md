@@ -3,6 +3,8 @@
 ## Perks
 - `Bard Tree` moved from magic to class
 - `Faith Tree` moved from class to magic
+- `Overwhelm` has been removed from trees
+- `Relentless` - now reduces initiative build up from fatigue by 50% and grants `Overwhelm` on hit or miss
 
 ## Items
 

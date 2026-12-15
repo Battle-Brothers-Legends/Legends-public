@@ -389,9 +389,11 @@ Don't slow down!
 
 • Using the [color=%skill%]Wait[/color] command will no longer give you a penalty to Initiative in the next round.
 
-• If you also have [color=%perk%]Nimble[/color], damage done to armor is reduced by [color=%negative%]33%[/color] of your Nimble damage reduction.
+• With every attack, hit or miss, against an opponent that acts after you in the current round, inflict the [color=%status%]Overwhelmed[/color] status effect.
 
-• The threshold to sustain injuries on getting hit is increased by [color=%positive%]25%[/color].
+• Each stack of [color=%status%]Overwhelmed[/color] reduces both Melee Skill and Ranged Skill by [color=%negative%]5%[/color] for one turn.
+
+• The effect stacks with each attack, and can be applied to multiple targets at once with a single attack.
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Relentless].Tooltip = ::Const.Strings.PerkDescription.Relentless;
 

@@ -1,6 +1,6 @@
 ::mods_hookExactClass("skills/perks/perk_nimble", function (o) {
 	o.m.NimbleThreshold <- 15;
-	o.m.SteepnessFactor <- 1.5;
+	o.m.SteepnessFactor <- 1.23;
 
 	o.getTooltip = function () {
 		local tooltip = this.skill.getTooltip();
@@ -18,7 +18,8 @@
 				id = 6,
 				type = "text",
 				icon = "ui/icons/damage_received.png",
-				text = "Only receive [color=%positive%]" + fm + "%[/color] of any damage to hitpoints from attacks"
+				text = "Only receive [color=%positive%]%_fm%%[/color] of any damage to hitpoints from attacks",
+				param = [["_fm", fm]]
 			});
 		} else {
 			tooltip.push({
@@ -29,15 +30,6 @@
 			});
 		}
 
-		fm = ::Math.ceil(this.getArmorReductionMult(actor) * 100);
-		if (fm < 100 && ::Legends.Perks.has(actor, ::Legends.Perk.Relentless)) {
-			tooltip.push({
-				id = 7,
-				type = "text",
-				icon = "ui/icons/armor_damage_received.png",
-				text = "Only receive [color=%positive%]" + fm + "%[/color] of any damage to armor from attacks"
-			});
-		}
 		return tooltip;
 	}
 
@@ -61,29 +53,8 @@
 		return ret;
 	}
 
-	o.getArmorReductionMult <- @(_actor = null)(1 - (1 - this.getChance(_actor)) / 3);
-
-	local onBeforeDamageReceived = o.onBeforeDamageReceived;
-	o.onBeforeDamageReceived = function (_attacker, _skill, _hitInfo, _properties) {
-		onBeforeDamageReceived(_attacker, _skill, _hitInfo, _properties);
-		if (this.getContainer().hasPerk(::Legends.Perk.Relentless)) {
-			_properties.DamageReceivedArmorMult *= this.getArmorReductionMult();
-		}
-	}
-
-	// local onBeforeDamageReceived = o.onBeforeDamageReceived;
-	// o.onBeforeDamageReceived = @( __original ) function( _attacker, _skill, _hitInfo, _properties )
-	// {
-	// 	onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties );
-
-	// 	_properties.DamageReceivedArmorMult *= (1 - (1 - this.getChance()) / 6);
-	// }
-
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
 		local tooltip = "[color=%negative%]-" + (1.0 - this.getChance()) * 100 + "%[/color] " + ::Legends.Text.inlineIcons("damage_received");
-		if (::Legends.Perks.has(this, ::Legends.Perk.Relentless)) {
-			tooltip += ", [color=%negative%]-" + (1.0 - this.getArmorReductionMult()) * 100 + "%[/color] " + ::Legends.Text.inlineIcons("armor_damage_received");
-		}
 		return tooltip;
 	}
 });

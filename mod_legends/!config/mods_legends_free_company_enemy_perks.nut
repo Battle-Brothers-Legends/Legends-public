@@ -53,7 +53,7 @@ if (!("EnemyPerks" in ::Const))
 ];
 
 ::Const.EnemyPerks.FreeCompanySlayer <- [
-	[2, [::Legends.Perk.LegendAlert, ::Legends.Perk.Relentless, ::Legends.Perk.Overwhelm], 5],
+	[2, [::Legends.Perk.LegendAlert, ::Legends.Perk.Relentless], 5],
 	[4, ::Legends.Perk.Berserk, 3],
 	[2, ::Legends.Perk.CoupDeGrace, 3],
 	[3, ::Legends.Perk.BattleForged, 3],
