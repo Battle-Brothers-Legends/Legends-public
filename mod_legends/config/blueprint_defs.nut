@@ -1081,7 +1081,7 @@ if (!("Blueprints" in ::Legends)) {
         Ingredients = [
             {
                 Script = "scripts/items/misc/werewolf_pelt_item",
-                Num = 2
+                Num = 3
             }
         ],
         Category = ::Legends.Profession.LegendLeatherworking,
@@ -1093,7 +1093,7 @@ if (!("Blueprints" in ::Legends)) {
         Ingredients = [
             {
                 Script = "scripts/items/misc/hyena_fur_item",
-                Num = 2
+                Num = 3
             }
         ],
         Category = ::Legends.Profession.LegendLeatherworking,
@@ -1105,11 +1105,27 @@ if (!("Blueprints" in ::Legends)) {
         Ingredients = [
             {
                 Script = "scripts/items/misc/werewolf_pelt_item",
-                Num = 1
+                Num = 2
             },
             {
                 Script = "scripts/items/misc/hyena_fur_item",
                 Num = 1
+            }
+        ],
+        Category = ::Legends.Profession.LegendLeatherworking,
+        ProfessionRequired = true
+    },
+    LegendFurs04 = {
+        ItemScript = "scripts/items/trade/furs_item",
+        Cost = 150,
+        Ingredients = [
+            {
+                Script = "scripts/items/misc/werewolf_pelt_item",
+                Num = 1
+            },
+            {
+                Script = "scripts/items/misc/hyena_fur_item",
+                Num = 2
             }
         ],
         Category = ::Legends.Profession.LegendLeatherworking,
