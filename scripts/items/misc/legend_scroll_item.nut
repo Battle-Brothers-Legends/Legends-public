@@ -8,7 +8,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 		this.m.ID = "misc.legend_scroll";
 		this.m.Name = "Scroll";
 		this.m.Description = "A freshly minted scroll. Could be a masterpiece used to train your mercenaries or gibberish that will be of interest to local scribes.";
-		this.m.Icon = "trade/scroll.png";
+		this.m.Icon = "consumables/legend_clean_scrolls.png";
 		this.m.SlotType = ::Const.ItemSlot.None;
 		this.m.ItemType = ::Const.Items.ItemType.Usable;
 		this.m.IsDroppedAsLoot = true;
