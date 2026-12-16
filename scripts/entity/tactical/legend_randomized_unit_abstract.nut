@@ -8,6 +8,7 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 	// Shields          | Chance to roll a shield, assuming no 2hander and assuming no duelist
 	// GuaranteedPerks 	| Guaranteed perks for units
 	// LegendaryPerks  	| Guaranteed perks on legendary difficulty
+	// ExcludedPerks  	| Perks the unit never buys from a tree, even if it buys the rest of that row
 	// LevelRange  		| Possible level range
 	// EnemyLevel  		| "Level" of the unit, unrelated to the PerkPower, but marks how far up the tree the unit can purchase | this is SET during creation
 	// PerkPower  		| How many perks the unit gets to purchase with
@@ -20,6 +21,7 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 		Shields = [],
 		GuaranteedPerks = [],
 		LegendaryPerks = [],
+		ExcludedPerks = [],
 		LegendaryTraits = [],
 		LevelRange = [1, 1],
 		EnemyLevel = 1,
@@ -121,6 +123,9 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 			if ( row.len() != 0 && _purchaseLimit >= row.len() && this.m.PerkPower >= row.len() ) {
 				foreach (perkDefNum in row) //Purchases every perk in the row, if there are multiple
 				{
+					if (this.m.ExcludedPerks.find(perkDefNum) != null)
+						continue;
+
 					local fullDef = clone ::Const.Perks.PerkDefObjects[perkDefNum];
 					local toAdd = this.new(fullDef.Script);
 					if (!this.m.Skills.hasSkill(toAdd.getID()))

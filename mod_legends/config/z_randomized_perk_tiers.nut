@@ -204,6 +204,9 @@
 	LegendaryTraits = [
 		::Legends.Trait.Fearless
 	],
+    ExcludedPerks = [
+		::Legends.Perk.LegendStaffSpins
+    ],
     LevelRange = [1, 3],
     PerkPower = ::Const.PerkPurchasePower.VeryLow
 }
