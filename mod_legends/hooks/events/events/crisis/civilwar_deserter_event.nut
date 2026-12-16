@@ -15,7 +15,7 @@
 			}
 			if (s.ID == "D") {
 				s.Text = "[img]gfx/ui/events/event_02.png[/img]{Though you can\'t necessarily fault the prisoner for ignoring those orders, the decision was the prisoner\'s, and not yours, just as the punishment will be the prisoner\'s, and not yours. You order the %companyname% to keep marching. | You\'ve no reason to involve the %companyname% in the politics of the quarreling nobles. The prisoner nods, understandingly.  Head high before being hung him straight. | The executioners glance at you, perhaps sensing that you might step in to absolutely ruin their day. Instead, you tell the prisoner that it was a choice that ended here. The prisoner nods solemnly. The executioners rush to finish the hanging, lest this dangerous stranger crossing their path have a sudden change of heart.}";
-				s.Options[0].Text = "Their war was not ours."
+				s.Options[0].Text = "Their war was not ours.";
 			}
 		}
 	}
