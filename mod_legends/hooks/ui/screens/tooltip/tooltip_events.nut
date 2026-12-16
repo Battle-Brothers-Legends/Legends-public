@@ -3808,7 +3808,7 @@
 					{
 						id = 2,
 						type = "description",
-						text = "Profession level and the progress to the next one. Each level grants a profession point. Experience is earned every hour by working at a camp station and grows with the working speed of everyone assigned to it. Only a small part of it is earned while the station is not at work, and the injured earn 80% less."
+						text = "Profession level and the % progress to the next one. Levels grant profession points. Experience is earned every hour working at camp, at a rate equal to average speed of all brothers working at that camping station. Reduced by 90% while not actively working, and by 80% when working while injured."
 					}
 				];
 
