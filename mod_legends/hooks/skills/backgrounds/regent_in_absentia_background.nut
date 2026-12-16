@@ -26,7 +26,7 @@
 		this.m.IsNoble = true;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Merciless;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Saintly;
-		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Noble | ::Const.BackgroundType.Crusader;
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Noble;
 	}
 
 	o.getTooltip = function() {

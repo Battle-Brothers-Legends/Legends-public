@@ -63,7 +63,9 @@
 					});
 				}
 			} else {
-				ret.extend(::new(profession.Script).getDynamicTooltip(profession, true));
+				local skill = ::new(profession.Script);
+				skill.setContainer(player.getSkills());
+				ret.extend(skill.getDynamicTooltip(profession, true));
 				ret.extend(branch);
 			}
 

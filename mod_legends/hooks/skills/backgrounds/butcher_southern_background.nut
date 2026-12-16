@@ -8,8 +8,6 @@
 		this.m.Beards = ::Const.Beards.Southern;
 		this.m.Ethnicity = 1;
 		this.m.BeardChance = 60;
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 	}
 
 	o.onBuildDescription <- function() {

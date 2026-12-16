@@ -1,6 +1,6 @@
-::mods_hookExactClass("events/events/combat_drill_event", function(o) {
+::mods_hookExactClass("events/events/combat_drill_event", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		foreach (s in this.m.Screens) {
 			if (s.ID == "A") {
@@ -11,7 +11,7 @@
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%oldguard% tells the recruits to take up weapons. When every single one of them picks up a sword, the old guard yells at them, stating that not every foe hankering for you being graveyard dead is gonna be wielding the exact same blade. A few nod before hurriedly exchanging their swords for axes and spears. With the crew equipped, the training begins. Mostly, %oldguard% teaches basics like how a formation makes it easier to defend not only one another, but also yourself.%SPEECH_ON%Ye need not watch corner-to-corner if ya know a brother is by yer side. But if yer separated, if yer all out there by yer lonesome, then ye might be proper farked lest ye got a heretofore unknown way with a blade which I\'ll go ahead and assume ye don\'t.%SPEECH_OFF%The training moves to offense where %oldguard% shows a few tricks with various weapons.%SPEECH_ON%With swords ye can slash, cut, stab, and riposte. Proper-hard to miss with a sword, given every side of it is a killin\' side. If I see any of you trying to cut down an arrow with a sword like the fairy tales told ya I\'mma beat ya down myself. It ain\'t true, so stop fancying it!\n\nSpears are good for keeping distance. They won\'t do much to armor, but they\'ll keep ya safe. Just point this sharp-end away from ya. If an armored brute gets past this pointy end here then yer probably proper farked so don\'t let that happen.\n\nFinally, there\'s the axe. Just pretend the enemy is a tree and cleave it so. Now let\'s practice!%SPEECH_OFF%";
 			}
 			if (s.ID == "B2") {
-				s.Text = "[img]gfx/ui/events/event_50.png[/img]The training goes fairly well from there, though the mercenaries do come out the other side with a few bumps and bruises."
+				s.Text = "[img]gfx/ui/events/event_50.png[/img]The training goes fairly well from there, though the mercenaries do come out the other side with a few bumps and bruises.";
 			}
 			if (s.ID == "C2") {
 				s.Text = "[img]gfx/ui/events/event_10.png[/img]The mercenaries take practiced shots downrange, the arrows peppering all around their targets, a scant few lucky ones going where they should. %oldguard% spends the rest of the day exhaustingly having the mercenaries shoot and shoot and shoot until luck is squeezed out of the equation altogether.";

@@ -1,7 +1,5 @@
-::mods_hookExactClass("skills/actives/smite_skill", function(o)
-{
-	o.getTooltip = function ()
-	{
+::mods_hookExactClass("skills/actives/smite_skill", function(o) {
+	o.getTooltip = function () {
 		local tooltip = this.getDefaultTooltip();
 		tooltip.push({
 			id = 7,
@@ -12,8 +10,14 @@
 		return tooltip;
 	}
 
-	o.onUse = function ( _user, _targetTile )
-	{
+	o.onAfterUpdate = function (_properties) {
+		if (::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) && this.getItem().isWeaponType(::Const.Items.WeaponType.Polearm)) {
+			this.m.ActionPointCost -= 1;
+		}
+		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
+	}
+
+	o.onUse = function (_user, _targetTile) {
 		local target = _targetTile.getEntity();
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectBash);
 		local success = this.attackEntity(_user, _targetTile.getEntity());

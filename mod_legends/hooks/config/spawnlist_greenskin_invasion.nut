@@ -9,6 +9,7 @@
 	MaxR = 1115,
 	Fixed = [
 		{
+			MinR = 500,
 			Weight = 100 //percentage chance after min count is met
 			Type = ::Const.World.Spawn.Troops.OrcWarlord,
 			Cost = 50,
@@ -134,6 +135,7 @@
 			]
 		},
 		{
+			MinR = 500,
 			Weight = 30,
 			Types = [
 				{

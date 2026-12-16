@@ -40,8 +40,6 @@ this.legend_puppet_master_background <- this.inherit("scripts/skills/backgrounds
 		}
 		this.m.Beards = ::Const.Beards.Southern;
 		this.m.BeardChance = 90;
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		//---
 		this.m.BackgroundType = ::Const.BackgroundType.Untalented | ::Const.BackgroundType.Outlaw;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;

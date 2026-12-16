@@ -3,8 +3,8 @@
 		local create = o.create;
 		o.create = function () {
 			create();
-			if (this.m.Gender == -1) {
-				this.setGender(::isKindOf(this, "player") ? this.randomizeHumanGender() : this.randomizeEnemyGender());
+			if (this.m.Gender == -1 && !::isKindOf(this, "player")) {
+				this.setGender(this.randomizeEnemyGender());
 			}
 		}
 	}

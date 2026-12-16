@@ -379,8 +379,8 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.5
     },
     LegendThrifty = {
-        ScalingArray = [0, 0.2], // chance to save ingredients while crafting
-        ScalingFactor = 0.05
+        ScalingArray = [0, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5], // chance to save ingredients while crafting
+        ScalingFactor = 0
     },
     LegendToolsDrawers = {
         ScalingArray = [0, 40], // tool space

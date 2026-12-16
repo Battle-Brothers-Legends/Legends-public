@@ -243,6 +243,8 @@
 ::Legends.Compat.HardIncompat.add("mod_bbforge", null, "The ai slop equivalent of Breditor, if you are using bbforge do not report bug reports to the Legends Mod Team"); // ai slop
 ::Legends.Compat.HardIncompat.add("mod_more_save_slots", null, "Use Legends built in save options instead");
 ::Legends.Compat.HardIncompat.add("mod_settlement_prices_msu", null, "Use Legends professions instead");
+::Legends.Compat.HardIncompat.add("mod_beast_taming", null, "Use Accessory Companions instead: https://github.com/Battle-Brothers-Legends/AC-Legends");
+::Legends.Compat.HardIncompat.add("mod_recruiter_proto", null, "slop");
 //endregion
 
 //region SoftIncompat
@@ -261,6 +263,7 @@
 ::Legends.Compat.SoftIncompat.add("mod_streamlined_ui", "1.0.3");
 ::Legends.Compat.SoftIncompat.add("mod_URUI", "1.2.0"); // Unrecognized UI
 ::Legends.Compat.SoftIncompat.add("mod_persistent_characters", "0.1.8", "Bro wages keep growing on reload");
+::Legends.Compat.SoftIncompat.add("mod_more_flags", null, "does not have tower shields and also ai slop");
 //endregion
 
 //region IncompatButPatched

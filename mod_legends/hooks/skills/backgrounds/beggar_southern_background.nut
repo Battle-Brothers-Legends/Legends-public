@@ -2,7 +2,6 @@
 	o.create = function() {
 		this.beggar_background.create();
 		this.m.Ethnicity = 1;
-		this.m.Names = ::Const.Strings.SouthernNames;
 	}
 
 	o.setGender <- function(_gender = -1) {

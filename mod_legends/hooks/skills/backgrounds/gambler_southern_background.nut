@@ -26,8 +26,6 @@
 			::Legends.Traits.getID(::Legends.Trait.Bloodthirsty),
 			::Legends.Traits.getID(::Legends.Trait.LegendPragmatic)
 		];
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 	}
 
 	o.setGender <- function(_gender = -1) {

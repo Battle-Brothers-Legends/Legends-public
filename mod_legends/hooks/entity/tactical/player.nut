@@ -688,22 +688,21 @@
 		}
 		local bro = this;
 
-		if(this.getItems() != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.player_banner") {
-			foreach(ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(_ally.getID() != bro.getID() && _ally.isPlacedOnMap()))) {
+		if (this.getItems() != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.player_banner") {
+			foreach (ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(_ally.getID() != bro.getID() && _ally.isPlacedOnMap()))) {
 				ally.getSkills().update(); // clear banner buff overlay on banner bearer's death
 				ally.setDirty(true);
 			}
 		}
 
-		local originalAddFallen = ::World.Statistics.addFallen;
-		::World.Statistics.addFallen = function (_fallen) {
-			originalAddFallen(bro.finalizeFallen(_fallen));
-		}
-
 		local appearance = this.getItems().getAppearance();
 		appearance.HelmetCorpse = "";
 		onDeath(_killer, _skill, _tile, _fatalityType);
-		::World.Statistics.addFallen = originalAddFallen;
+	}
+
+	local getObituaryInfo = o.getObituaryInfo;
+	o.getObituaryInfo = function (_skill, _killer, _fatalityType) {
+		return this.finalizeFallen(getObituaryInfo(_skill, _killer, _fatalityType));
 	}
 
 	local onActorKilled = o.onActorKilled;
@@ -865,7 +864,7 @@
 				continue;
 			}
 
-			if (keepScholar && skill.getID() == ::Legends.Professions.getID(::Legends.Profession.LegendScholar)) {
+			if (keepScholar && skill.getID() == ::Legends.Professions.getID(::Legends.Profession.LegendScholar) || this.getFlags().get("Legends_" + skill.getID() + "_notRefundable") /*(::MSU.isIn("isRefundable", skill, true) && !skill.isRefundable) tbd serialize this on skill*/) {
 				continue;
 			}
 

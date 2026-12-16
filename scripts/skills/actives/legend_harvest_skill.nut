@@ -1,5 +1,6 @@
 this.legend_harvest_skill <- this.inherit("scripts/skills/skill", {
 	m = {},
+
 	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendHarvest);
 		this.m.Description = "A seemingly weak attack meant to finish off a wounded enemy.";
@@ -44,31 +45,31 @@ this.legend_harvest_skill <- this.inherit("scripts/skills/skill", {
 		return ret;
 	}
 
-	function onAfterUpdate( _properties ) {
+	function onAfterUpdate(_properties) {
 		this.m.FatigueCostMult = _properties.IsSpecializedInCleavers ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 	}
 
-	function onUse( _user, _targetTile ) {
+	function onUse(_user, _targetTile) {
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectSlash);
 		return this.attackEntity(_user, _targetTile.getEntity());
 	}
 
-	function onTargetKilled( _targetEntity, _skill ) {
+	function onTargetKilled(_targetEntity, _skill) {
 		if (_skill == this) {
 			local actor = this.getContainer().getActor();
 			actor.setActionPoints(actor.getActionPoints() + 6);
 		}
 	}
 
-	function onAnySkillUsed( _skill, _targetEntity, _properties ) {
-		if (_skill != this)
+	function onAnySkillUsed(_skill, _targetEntity, _properties) {
+		if (_skill != this) {
 			return;
+		}
 
 		local damage = 0.2;
 		if (_targetEntity != null) {
 			damage += _targetEntity.getSkills().getAllSkillsOfType(::Const.SkillType.TemporaryInjury).len() * 0.2;
 		}
-		_properties.DamageTotalMult *= damage
+		_properties.DamageTotalMult *= damage;
 	}
 });
-

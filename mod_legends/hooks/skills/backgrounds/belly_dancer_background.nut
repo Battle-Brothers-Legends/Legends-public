@@ -1,4 +1,4 @@
-::mods_hookExactClass("skills/backgrounds/belly_dancer_background", function(o) {
+::mods_hookExactClass("skills/backgrounds/belly_dancer_background", function (o) {
 	o.create = function () {
 		this.character_background.create();
 		::Legends.Backgrounds.onCreate(this, ::Legends.Background.BellyDancer);
@@ -36,13 +36,13 @@
 		this.m.BackgroundType = ::Const.BackgroundType.Female | ::Const.BackgroundType.Performing;
 	}
 
-	function onBuildDescription() {
+	o.onBuildDescription <- function () {
 		return "%name% caught your eye during a festival held on a street corner, her singing voice was the most serene thing you had ever heard, {yet the chains of slavemasters rattled and clattered, masking her falsettos. | yet her owners keep her at a distance, despite her delicate demeanour.} After verifying her claims that she stabbed a man twice her size to death in the street only a few weeks ago, you may think that she has what it takes to work in more gainful employment. %name% talks at length about her routine as a slave girl. { She always wore as little clothing as she could get away with and her dances enthralled men and women alike | She would dance for hours in public or private, normally for the wealthiest men in the land } and then she killed them with mundane objects like incense sticks, candles and even her own clothes. This would explain why %name% wears broken shackles and is currently on the run from her employers. {%name% used to be a slave girl, she is very particular on using the past tense when describing her past involving \'the rice and that stupid noble boy\'. | When asked why she dances, she laughs and motions to the flowers and herbs adorning her hair. While you are no expert, you do recognise at least two types that could kill a donkey in just a few bites. } {She is a mysterious character, under whose clothing you can hear the occasional rattle of chains and the flash of a knife. | While having all the hallmarks of a slave and an assassin, she prefers to recite political treatise and poetry, almost word for word, to anyone who will listen. | Either a political captive or perhaps a recently learned woman, she can sit down with anyone and explain how to effectively, silently and efficiently kill any man with nothing but a scrap of metal and the element of surprise. Almost word for word.}";
 	}
 
 	o.getTooltip = function () {
 		local ret = this.character_background.getTooltip();
-		ret.push( {
+		ret.push({
 			id = 11,
 			type = "text",
 			icon = "ui/icons/chance_to_hit_head.png",
@@ -55,7 +55,7 @@
 		return ::Legends.Backgrounds.getStats(::Legends.Background.BellyDancer);
 	}
 
-	o.onUpdate <- function ( _properties ) {
+	o.onUpdate <- function (_properties) {
 		this.character_background.onUpdate(_properties);
 		_properties.HitChance[::Const.BodyPart.Head] += 10;
 	}

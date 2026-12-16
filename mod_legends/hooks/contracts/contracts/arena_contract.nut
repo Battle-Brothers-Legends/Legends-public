@@ -258,6 +258,6 @@
 	o.onPrepareVariables = function ( _vars )
 	{
 		onPrepareVariables(_vars);
-		this.prepareBroVariables(3, _vars)
+		this.prepareBroVariables(3, _vars);
 	}
 });

@@ -23,7 +23,7 @@ this.legend_firefield_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsUsingHitchance = false;
 		this.m.IsDoingForwardMove = false;
 		this.m.IsVisibleTileNeeded = false;
-		this.m.ActionPointCost = 5;
+		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 50;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 6;
@@ -40,12 +40,42 @@ this.legend_firefield_skill <- this.inherit("scripts/skills/skill", {
 				text = "Has a range of [color=%positive%]" + this.getMaxRange() + "[/color] tiles on even ground"
 			},
 			{
-				id = 6,
+				id = 7,
+				type = "text",
+				icon = "ui/icons/regular_damage.png",
+				text = "Sets the target tile and the [color=%positive%]6[/color] tiles around it ablaze, burning anyone inside twice for [color=%damage%]15[/color] - [color=%damage%]30[/color] damage each"
+			},
+			{
+				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts an additional [color=%damage%]15[/color] - [color=%damage%]30[/color] damage per turn for three turns across six tiles. Burns allies. Requires a staff"
+				text = "The fire burns for [color=%positive%]" + this.m.FireDuration + "[/color] rounds, burning anyone who ends their turn inside it again"
+			},
+			{
+				id = 9,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "Burns allies as well as enemies"
 			}
 		]);
+
+		local actor = this.getContainer().getActor();
+		if (!actor.isArmedWithMagicStaff()) {
+			ret.push({
+				id = 10,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "[color=%negative%]Can only be used while wielding a magic staff[/color]"
+			});
+		} else if (actor.isEngagedInMelee()) {
+			ret.push({
+				id = 10,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "[color=%negative%]Cannot be used while engaged in melee[/color]"
+			});
+		}
+
 		return ret;
 	}
 

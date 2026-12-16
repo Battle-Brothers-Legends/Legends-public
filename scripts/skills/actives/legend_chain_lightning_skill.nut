@@ -3,6 +3,9 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 		ChainingTimes = 3, // this doesn't include the first initial hit
 		MinBaseDamage = 15,
 		MaxBaseDamage = 40,
+		DamageResolveCutoff = 100,
+		HeightHitChance = 20,
+		RolledDamage = null,
 		SoundOnLightning = [
 			"sounds/combat/dlc2/legendary_lightning_01.wav",
 			"sounds/combat/dlc2/legendary_lightning_02.wav",
@@ -35,7 +38,7 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = ::Const.Injury.CuttingBody;
 		this.m.InjuriesOnHead = ::Const.Injury.CuttingHead;
 		this.m.HitChanceBonus = 10;
-		this.m.DirectDamageMult = 0.8;
+		this.m.DirectDamageMult = 1.0;
 		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 50;
 		this.m.MinRange = 2;
@@ -45,29 +48,24 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 		this.m.MaxLevelDifference = 8;
 		this.m.HeightReversed <- true;
+		this.m.BlockBypass = 1.0;
 	}
 
 	function getTooltip() {
-		local ret = this.getDefaultUtilityTooltip();
+		local ret = this.getDefaultTooltip();
 
 		ret.extend([
 			{
-				id = 4,
+				id = 8,
 				type = "text",
-				icon = "ui/icons/regular_damage.png",
-				text = "Inflicts [color=%damage%]" + this.m.MinBaseDamage + "[/color] - [color=%damage%]" + this.m.MaxBaseDamage + "[/color] damage that ignores armor"
+				icon = "ui/icons/bravery.png",
+				text = "Chance to hit is based on Resolve, and damage is increased by [color=%positive%]1[/color] for every point of Resolve above [color=%positive%]" + this.m.DamageResolveCutoff + "[/color]"
 			},
 			{
-				id = 6,
-				type = "text",
-				icon = "ui/icons/vision.png",
-				text = "Chance to hit is inversely affected by height"
-			},
-			{
-				id = 6,
+				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Chains to up to 3 more additional targets"
+				text = "Chains to up to [color=%positive%]" + this.m.ChainingTimes + "[/color] more enemies next to the target on a hit, each taking the same damage"
 			}
 		]);
 
@@ -103,10 +101,34 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
-		if (_skill == this) {
-			_properties.RangedSkill += (_targetEntity.getTile().Level - this.getContainer().getActor().getTile().Level) * 20;
-			_properties.RangedAttackBlockedChanceMult *= 0.0;
+		if (_skill != this) {
+			return;
 		}
+
+		local resolve = _properties.getBravery();
+		local bonus = ::Math.max(0, resolve - this.m.DamageResolveCutoff);
+		_properties.DamageRegularMin = this.m.RolledDamage != null ? this.m.RolledDamage : this.m.MinBaseDamage + bonus;
+		_properties.DamageRegularMax = this.m.RolledDamage != null ? this.m.RolledDamage : this.m.MaxBaseDamage + bonus;
+		_properties.DamageArmorMult = 0.0;
+
+		// the hit chance rolls off Resolve instead of Ranged Skill
+		local skill = resolve;
+		if (_targetEntity != null && _targetEntity.isPlacedOnMap() && this.getContainer().getActor().isPlacedOnMap()) {
+			skill += (_targetEntity.getTile().Level - this.getContainer().getActor().getTile().Level) * this.m.HeightHitChance;
+		}
+		_properties.RangedSkill = _properties.RangedSkillMult > 0 ? skill / _properties.RangedSkillMult : skill;
+		_properties.RangedAttackBlockedChanceMult *= 0.0;
+	}
+
+	function rollCastDamage() {
+		this.m.RolledDamage = null;
+		local p = this.getContainer().buildPropertiesForUse(this, null);
+		this.m.RolledDamage = ::Math.rand(p.DamageRegularMin, p.DamageRegularMax);
+	}
+
+	function rollDamage() {
+		local p = this.getContainer().buildPropertiesForUse(this, null);
+		return ::Math.rand(p.DamageRegularMin, p.DamageRegularMax) * p.DamageRegularMult * p.DamageTotalMult * p.RangedDamageMult;
 	}
 
 	function onAfterUpdate(_properties) {
@@ -127,6 +149,7 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 			::Tactical.spawnParticleEffect(true, ::Const.Tactical.LightningParticlesCaster[i].Brushes, _user.getTile(), ::Const.Tactical.LightningParticlesCaster[i].Delay, ::Const.Tactical.LightningParticlesCaster[i].Quantity, ::Const.Tactical.LightningParticlesCaster[i].LifeTimeQuantity, ::Const.Tactical.LightningParticlesCaster[i].SpawnRate, ::Const.Tactical.LightningParticlesCaster[i].Stages);
 		}
 		this.m.TargetTile = _targetTile;
+		this.rollCastDamage();
 		if (!_user.isHiddenToPlayer() || _targetTile.IsVisibleForPlayer) {
 			getContainer().setBusy(true);
 			::Time.scheduleEvent(::TimeUnit.Virtual, this.m.Delay, onPerformAttack, {
@@ -157,7 +180,6 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 	function onBeforeTargetHit(_skill, _targetEntity, _hitInfo) {
 		if (_skill == this) {
 			_hitInfo.FatalityChanceMult = 0.0;
-			_hitInfo.DamageRegular = ::Math.rand(m.MinBaseDamage, m.MaxBaseDamage);
 			_hitInfo.DamageDirect = 1.0;
 			_hitInfo.DamageArmor = 0.0;
 		}
@@ -165,24 +187,31 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 
 	function onTargetHit(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {
 		if (_skill == this) {
-			this.summonChainLighting(this.getContainer().getActor(), this.m.TargetTile);
+			if (this.m.TargetTile != null) {
+				this.summonChainLighting(this.getContainer().getActor(), this.m.TargetTile, this.rollDamage());
+			}
+			this.m.RolledDamage = null;
 		}
 		this.m.TargetTile = null;
 	}
 
 	function onTargetMissed(_skill, _targetEntity) {
 		this.m.TargetTile = null;
+		if (_skill == this) {
+			this.m.RolledDamage = null;
+		}
 	}
 
 	function onShieldHit(_info) {
 		this.skill.onShieldHit(_info);
 
 		if (_info.Skill.getID() == ::Legends.Actives.getID(::Legends.Active.LegendChainLightning)) {
-			_info.Skill.summonChainLighting(_info.User, _info.TargetEntity.getTile());
+			_info.Skill.summonChainLighting(_info.User, _info.TargetEntity.getTile(), _info.Skill.rollDamage());
+			_info.Skill.m.RolledDamage = null;
 		}
 	}
 
-	function summonChainLighting(_user, _targetTile) {
+	function summonChainLighting(_user, _targetTile, _damage) {
 		local target = null;
 		local selectedTargets = [];
 		local currentTargetTile = _targetTile;
@@ -210,7 +239,8 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 				Skill = this,
 				User = _user,
 				TargetTile = currentTargetTile,
-				Target = target
+				Target = target,
+				Damage = _damage
 			}, i * 150);
 		}
 	}
@@ -228,7 +258,7 @@ this.legend_chain_lightning_skill <- this.inherit("scripts/skills/skill", {
 
 		::Time.scheduleEvent(::TimeUnit.Virtual, _delay, function (_data) {
 			local hitInfo = clone ::Const.Tactical.HitInfo;
-			hitInfo.DamageRegular = ::Math.rand(m.MinBaseDamage, m.MaxBaseDamage);
+			hitInfo.DamageRegular = _data.Damage;
 			hitInfo.DamageDirect = 1.0;
 			hitInfo.BodyPart = ::Const.BodyPart.Body;
 			hitInfo.BodyDamageMult = 1.0;

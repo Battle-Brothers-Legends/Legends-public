@@ -22,6 +22,9 @@ local function addChampionType(_type, _troop, _icon) {
 
 local troops = ::Const.World.Spawn.Troops;
 
+::BDP.Arena.EntityTypes.NomadExecutioner.DisplayIcon = "ui/arena/nomad_executioner.png";
+::BDP.Arena.EntityTypes.ChampionNomadExecutioner.DisplayIcon = "ui/arena/nomad_executioner.png";
+
 addEntityType("BarbarianThrall", troops.BarbarianThrall, "barbarian_low", 6);
 addEntityType("BarbarianReaver", troops.BarbarianMarauder, "barbarian_medium", 5);
 addEntityType("BarbarianChosen", troops.BarbarianChampion, "barbarian_high", 4);

@@ -678,11 +678,14 @@
 			local basePerkDefObject = ::Const.Perks.findById(_perk);
 			perkDef = ::Legends.Perk[basePerkDefObject.Const];
 		} else {
+			if (!(_perk in ::Const.Perks.PerkDefObjects)) {
+				return null;
+			}
 			id = ::Const.Perks.PerkDefObjects[_perk].ID;
 			perkDef = _perk;
 		}
 
-		if (!(id in this.m.PerkTreeMap)) {
+		if (this.m.PerkTreeMap == null || !(id in this.m.PerkTreeMap)) {
 			return null;
 		}
 
@@ -1208,6 +1211,13 @@
 	}
 
 	o.rebuildPerkTree <- function (_tree) {
+		if (_tree == null) {
+			this.m.CustomPerkTree = null;
+			this.m.PerkTree = null;
+			this.buildPerkTree();
+			return;
+		}
+
 		this.m.CustomPerkTree = _tree;
 		this.m.CustomPerkTree = ::Const.Perks.MergeDynamicPerkTree(_tree, this.m.PerkTreeDynamic);
 		local pT = ::Const.Perks.BuildCustomPerkTree(this.m.CustomPerkTree);
@@ -1479,13 +1489,13 @@
 
 		this.m.IsNew = false;
 
-		if (this.m.LastNames.len() == 0 && this.m.Ethnicity == 1) {
+		if (this.m.LastNames.len() == 0 && (this.m.Ethnicity == 1 || this.m.Ethnicity == 2)) {
 			this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		}
 
 		if (actor.getTitle() == "" && this.m.LastNames.len() != 0 && ::Math.rand(0, 1) == 1) {
 			local lastName = this.m.LastNames[::Math.rand(0, this.m.LastNames.len() - 1)];
-			if (this.getContainer().getActor().getGender()) {
+			if (this.isBackgroundType(::Const.BackgroundType.Female)) {
 				lastName = ::String.replace(lastName, "Ibn ", "Bint "); // changes southern "son of" to "daughter of"
 			}
 			actor.setTitle(lastName);
@@ -1500,18 +1510,14 @@
 
 			if (names == null || this.m.Names.len() == 0) {
 				names = ::Const.Strings.CharacterNames;
-				if (this.m.Ethnicity == 1) {
+				if (this.m.Ethnicity == 1 || this.m.Ethnicity == 2) {
 					names = ::Const.Strings.SouthernNames;
-				} else if (this.m.Ethnicity == 2) {
-					names = ::Const.Strings.BarbarianNames;
 				}
 
 				if (this.isBackgroundType(::Const.BackgroundType.Female)) {
 					names = ::Const.Strings.CharacterNamesFemale;
-					if (this.m.Ethnicity == 1) {
-						names = ::Const.Strings.SouthernFemaleNames;
-					} else if (this.m.Ethnicity == 2) {
-						names = ::Const.Strings.CharacterNamesFemaleNorse;
+					if (this.m.Ethnicity == 1 || this.m.Ethnicity == 2) {
+						names = ::Const.Strings.SouthernNamesFemale;
 					}
 				}
 			}
@@ -1641,7 +1647,7 @@
 		}
 
 		local nonRefundablePerks = [];
-		foreach (row in this.m.PerkTree) {
+		foreach (row in (this.m.PerkTree == null ? [] : this.m.PerkTree)) {
 			foreach (perk in row) {
 				if (!perk.IsRefundable) {
 					nonRefundablePerks.push(::Legends.Perk[perk.Const]);
@@ -1703,7 +1709,10 @@
 
 		local num = _in.readU8();
 		for (local i = 0; i < num; i++) {
-			this.getPerk(_in.readU32()).IsRefundable <- false;
+			local perk = this.getPerk(_in.readU32());
+			if (perk != null) {
+				perk.IsRefundable <- false;
+			}
 		}
 
 		this.m.CustomProfessionTree = [];

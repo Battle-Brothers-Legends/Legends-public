@@ -4,8 +4,8 @@ if (!("Weapons" in ::Legends)) {
 
 // Block that a sword gives in the main hand instead of a bonus to hit, without and with its mastery
 ::Legends.Weapons.SwordBlock <- {
-	OneHanded = [5, 10],
-	TwoHanded = [5, 15]
+    OneHanded = [5, 10],
+    TwoHanded = [5, 15]
 };
 
 ::Legends.Weapons.findPrimaryAttackSkill <- function (_actor, _weapon) {
@@ -85,42 +85,31 @@ if (!("Weapons" in ::Legends)) {
     return mh.isWeaponType(_weaponType) && oh.isWeaponType(_weaponType);
 }
 
+::Legends.Weapons.MasteriesByWeaponType <- {
+    [::Const.Items.WeaponType.Axe] = "IsSpecializedInAxes",
+    [::Const.Items.WeaponType.Bow] = "IsSpecializedInBows",
+    [::Const.Items.WeaponType.Cleaver] = "IsSpecializedInCleavers",
+    [::Const.Items.WeaponType.Crossbow] = "IsSpecializedInCrossbows",
+    [::Const.Items.WeaponType.Firearm] = "IsSpecializedInCrossbows",
+    [::Const.Items.WeaponType.Dagger] = "IsSpecializedInDaggers",
+    [::Const.Items.WeaponType.Flail] = "IsSpecializedInFlails",
+    [::Const.Items.WeaponType.Hammer] = "IsSpecializedInHammers",
+    [::Const.Items.WeaponType.Mace] = "IsSpecializedInMaces",
+    [::Const.Items.WeaponType.Musical] = "IsSpecializedInMusic",
+    [::Const.Items.WeaponType.Polearm] = "IsSpecializedInPolearms",
+    [::Const.Items.WeaponType.Staff] = "IsSpecializedInPolearms",
+    [::Const.Items.WeaponType.Sling] = "IsSpecializedInSlings",
+    [::Const.Items.WeaponType.Spear] = "IsSpecializedInSpears",
+    [::Const.Items.WeaponType.Sword] = "IsSpecializedInSwords",
+    [::Const.Items.WeaponType.Throwing] = "IsSpecializedInThrowing",
+
+}
+
 ::Legends.Weapons.isCharacterWeaponSpecialized <- function (_properties, _weapon) {
-	switch (true) {
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Axe) && _properties.IsSpecializedInAxes:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Bow) && _properties.IsSpecializedInBows:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Cleaver) && _properties.IsSpecializedInCleavers:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Crossbow) && _properties.IsSpecializedInCrossbows:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Firearm) && _properties.IsSpecializedInCrossbows:
-			// handgonne
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Dagger) && _properties.IsSpecializedInDaggers:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Flail) && _properties.IsSpecializedInFlails:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Hammer) && _properties.IsSpecializedInHammers:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Mace) && _properties.IsSpecializedInMaces:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Sling) && _properties.IsSpecializedInSlings:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Spear) && _properties.IsSpecializedInSpears:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Sword) && _properties.IsSpecializedInSwords:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Throwing) && _properties.IsSpecializedInThrowing:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Staff) && _properties.IsSpecializedInPolearms:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Polearm) && _properties.IsSpecializedInPolearms:
-			return true;
-		case _weapon.isWeaponType(::Const.Items.WeaponType.Musical) && _properties.IsSpecializedInMusic:
-			return true;
-		default:
-			return false;
-	}
+    foreach (weaponType, propertyName in ::Legends.Weapons.MasteriesByWeaponType) {
+        if (_weapon.isWeaponType(weaponType) && _properties[propertyName]) {
+            return true;
+        }
+    }
+    return false;
 }

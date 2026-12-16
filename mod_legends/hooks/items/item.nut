@@ -220,20 +220,21 @@
 		if (this.m.Container != null && "getActor" in this.m.Container && ("getSkills" in this.getContainer().getActor())) this.getContainer().getActor().getSkills().update();
 	}
 
-	o.onEquip = function ()
-	{
-		if (this.m.Container != null && "getActor" in this.m.Container) {
+	o.onEquip = function () {
+		if (this.m.Container != null && this.m.Container.getActor() != null) {
 			local actor = this.m.Container.getActor();
-			if (actor != null) this.m.LastEquippedByFaction = actor.getFaction();
-			if ("getSkills" in actor) actor.getSkills().update();
+			if (!actor.isNull()) {
+				this.m.LastEquippedByFaction = actor.getFaction();
+				if (this.m.Container.getActor().getSkills() != null) {
+					actor.getSkills().update();
+				}
+			}
 		}
-		if (this.isRuned())
-		{
+		if (this.isRuned()) {
 			this.onEquipRuneSigil();
 		}
 
-		if (this.isToBeSalvaged())
-		{
+		if (this.isToBeSalvaged()) {
 			this.setToBeSalvaged(false, 0);
 		}
 	}

@@ -66,8 +66,6 @@
 				HairColors = ::Const.HairColors.Southern,
 				Beards = ::Const.Beards.Untidy
 			});
-			this.m.Names = ::Const.Strings.SouthernNames;
-			this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		} else if (this.m.Ethnicity == 2) {
 			this.setBodyCharacteristics(_gender, _gender ? {
 				Bodies = ::Const.Bodies.AfricanFemaleSkinny,
@@ -81,8 +79,6 @@
 				HairColors = ::Const.HairColors.African,
 				Beards = ::Const.Beards.Untidy
 			});
-			this.m.Names = ::Const.Strings.SouthernNames;
-			this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		}
 	}
 

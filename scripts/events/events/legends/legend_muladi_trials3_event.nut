@@ -74,11 +74,11 @@ this.legend_muladi_trials3_event <- this.inherit("scripts/events/event", {
 				local bg = ::Legends.Backgrounds.new(::Legends.Background.LegendCompanionRanged);
 				bg.m.IsNew = false;
 				local oldPerkTree = _event.m.Muladi.getBackground().m.CustomPerkTree;
+				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Muladi.getSkills().removeByID(::Legends.Backgrounds.getID(::Legends.Background.LegendMuladi));
 				_event.m.Muladi.getSkills().add(bg);
 				_event.m.Muladi.getBackground().m.RawDescription = "Having suffered at the hands of the fearful and ignorant for too long, %name% has left their life as a wayfaring muladi behind, instead fully dedicating their spirit to the company and its continued success. No longer just an extra warm body to fill the ranks, this bro considers the company family, and will use their skills - both new and old - to protect it, or die trying.";
 				_event.m.Muladi.getBackground().buildDescription(true);
-				_event.m.Muladi.getBackground().rebuildPerkTree(oldPerkTree);
 				_event.m.Muladi.resetPerks();
 
 				local entry = ::Legends.EventList.changeMood(_event.m.Muladi, 3.0, "Excited to carve out a new life with the company!");

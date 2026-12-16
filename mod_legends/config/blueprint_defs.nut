@@ -2552,23 +2552,7 @@ if (!("Blueprints" in ::Legends)) {
         Ingredients = [
             {
                 Script = "scripts/items/misc/legend_white_wolf_pelt_item",
-                Num = 3
-            },
-            {
-                Script = "scripts/items/misc/legend_masterwork_fabric",
-                Num = 1
-            }
-        ],
-        Category = ::Legends.Profession.LegendLeatherworking,
-        ProfessionRequired = true
-    },
-    LegendWhiteWolfPeltCloak = {
-        ItemScript = "scripts/items/legend_helmets/vanity/legend_helmet_white_wolf_helm",
-        Cost = 2500,
-        Ingredients = [
-            {
-                Script = "scripts/items/misc/legend_white_wolf_pelt_item",
-                Num = 3
+                Num = 2
             },
             {
                 Script = "scripts/items/misc/legend_masterwork_fabric",

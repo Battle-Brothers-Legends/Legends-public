@@ -5,7 +5,7 @@ this.legend_named_infantry_axe <- this.inherit("scripts/items/weapons/named/name
 		this.named_weapon.create();
 		this.m.ID = "weapon.legend_named_infantry_axe";
 		this.m.NameList = ::Const.Strings.LongaxeNames;
-		this.m.Description = "A long, exceptionally well crafted two-handed axe used by footmen in the noble wars";
+		this.m.Description = "A long, exceptionally well crafted two-handed axe used by footmen in the noble wars.";
 		this.m.Variants = [2,3,4];
 		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() -1)];
 		this.updateVariant();

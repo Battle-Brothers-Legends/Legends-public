@@ -24,6 +24,7 @@ this.legend_vala_warden_wail_skill <- this.inherit("scripts/skills/skill", {
 		this.m.FatigueCost = 10;
 		this.m.MinRange = 2;
 		this.m.MaxRange = 3;
+		this.m.BlockBypass = 1.0;
 	}
 
 	function isUsable() {

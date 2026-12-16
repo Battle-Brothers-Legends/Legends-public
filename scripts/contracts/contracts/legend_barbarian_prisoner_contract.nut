@@ -13,8 +13,8 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		LevelSumRequiredForRandomSpawn = 50,
 		IsRandomlyAdded = null,
 	},
-	function create()
-	{
+
+	function create() {
 		this.contract.create();
 		this.m.Type = "contract.legend_barbarian_prisoner";
 		this.m.Name = "Facing Justice (Legendary)";
@@ -28,20 +28,16 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		this.m.IsRandomlyAdded = ::Math.rand(1, 100) <= ::Math.floor(::World.Assets.m.ProfessionEffect.LegendBigGameHunter);
 	}
 
-	function getBanner()
-	{
+	function getBanner() {
 		return "ui/banners/factions/banner_legend_s";
 	}
 
-	function onImportIntro()
-	{
+	function onImportIntro() {
 		this.importSettlementIntro();
 	}
 
-	function start()
-	{
-		if (this.m.BarbCampTile == null || this.m.BarbCampTile.IsOccupied)
-		{
+	function start() {
+		if (this.m.BarbCampTile == null || this.m.BarbCampTile.IsOccupied) {
 			local playerTile = ::World.State.getPlayer().getTile();
 			this.m.BarbCampTile = this.getTileToSpawnLocation(playerTile, 6, 12, [
 				::Const.World.TerrainType.Shore,
@@ -55,58 +51,48 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		this.contract.start();
 	}
 
-	function setup()
-	{
+	function setup() {
 		local settlements = ::World.EntityManager.getSettlements();
 		local candidates = [];
 
-		foreach( s in settlements )
-		{
-			if (s.getID() == this.m.Origin.getID())
-			{
+		foreach (s in settlements) {
+			if (s.getID() == this.m.Origin.getID()) {
 				continue;
 			}
 
-			if (!s.isDiscovered())
-			{
+			if (!s.isDiscovered()) {
 				continue;
 			}
 
-			if (!s.isAlliedWith(this.getFaction()))
-			{
+			if (!s.isAlliedWith(this.getFaction())) {
 				continue;
 			}
 
-			if (s.getSize() <= 2)
-			{
+			if (s.getSize() <= 2) {
 				continue;
 			}
 
-			if (this.m.Origin.isIsolated() || s.isIsolated() || !this.m.Origin.isConnectedToByRoads(s) || this.m.Origin.isCoastal() && s.isCoastal())
-			{
+			if (this.m.Origin.isIsolated() || s.isIsolated() || !this.m.Origin.isConnectedToByRoads(s) || this.m.Origin.isCoastal() && s.isCoastal()) {
 				continue;
 			}
 
 			local d = this.m.Origin.getTile().getDistanceTo(s.getTile());
 
-			if (d <= 15 || d > 100)
-			{
+			if (d <= 15 || d > 100) {
 				continue;
 			}
 
 			local distance = this.getDistanceOnRoads(this.m.Origin.getTile(), s.getTile());
 			local days = this.getDaysRequiredToTravel(distance, ::Const.World.MovementSettings.Speed * 0.6, true);
 
-			if (days > 7 || distance < 15)
-			{
+			if (days > 7 || distance < 15) {
 				continue;
 			}
 
 			candidates.push(s);
 		}
 
-		if (candidates.len() == 0)
-		{
+		if (candidates.len() == 0) {
 			this.m.IsValid = false;
 			return;
 		}
@@ -114,45 +100,38 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		this.m.Destination = this.WeakTableRef(candidates[::Math.rand(0, candidates.len() - 1)]);
 		local distance = this.getDistanceOnRoads(this.m.Origin.getTile(), this.m.Destination.getTile());
 		local days = this.getDaysRequiredToTravel(distance, ::Const.World.MovementSettings.Speed * 0.6, true);
-		local modrate = ::World.State.getPlayer().getHaggleMult();
 		this.m.DifficultyMult = ::Math.rand(145, 175) * 0.01;
-		this.m.Payment.Pool = ::Math.max(100, 3 * distance * (4 + modrate) * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentMult());
+		this.m.Payment.Pool = ::Math.round(::Math.maxf(150.0, 3 * distance * 4.5 * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentMult()));
 		this.m.Payment.Completion = 0.75;
 		this.m.Payment.Advance = 0.25;
 		this.m.Flags.set("Distance", distance);
 	}
 
-	function createStates()
-	{
+	function createStates() {
 		this.m.States.push({
 			ID = "Offer",
-			function start()
-			{
+
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Escort prisoner to %objective% about %days% to the %direction%",
 					"Provisions for the way are provided to your men"
 				];
 
-				if (::Math.rand(1, 100) <= ::Const.Contracts.Settings.IntroChance)
-				{
+				if (::Math.rand(1, 100) <= ::Const.Contracts.Settings.IntroChance) {
 					this.Contract.setScreen("Intro");
-				}
-				else
-				{
+				} else {
 					this.Contract.setScreen("Task");
 				}
 			}
 
-			function end()
-			{
+			function end() {
 				::World.Assets.addMoney(this.Contract.m.Payment.getInAdvance());
 				this.Contract.spawnCaravan();
 				this.Contract.setScreen("Overview");
 				::World.Contracts.setActiveContract(this.Contract);
 				::World.State.setCampingAllowed(true);
 
-				if (this.Contract.m.BarbCampTile == null || this.Contract.m.BarbCampTile.IsOccupied)
-				{
+				if (this.Contract.m.BarbCampTile == null || this.Contract.m.BarbCampTile.IsOccupied) {
 					local playerTile = ::World.State.getPlayer().getTile();
 					this.Contract.m.BarbCampTile = this.Contract.getTileToSpawnLocation(playerTile, 6, 12, [
 						::Const.World.TerrainType.Shore,
@@ -183,40 +162,35 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		});
 		this.m.States.push({
 			ID = "Running",
-			function start()
-			{
+
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Escort prisoner to %objective% about %days% to the %direction%",
 					"Provisions for the journey are provided to your mercenaries"
 				];
 
-				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull())
-				{
+				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull()) {
 					this.Contract.m.Destination.getSprite("selection").Visible = true;
 				}
 
 				::World.State.setEscortedEntity(this.Contract.m.Caravan);
 				::World.Camp.onEscort(true);
 
-				if (!::World.State.isPaused())
-				{
+				if (!::World.State.isPaused()) {
 					::World.setSpeedMult(::Const.World.SpeedSettings.EscortMult);
 				}
 
 				::World.State.m.LastWorldSpeedMult = ::Const.World.SpeedSettings.EscortMult;
 			}
 
-			function update()
-			{
-				if (this.Contract.m.Caravan == null || this.Contract.m.Caravan.isNull() || !this.Contract.m.Caravan.isAlive() || this.Contract.m.Caravan.getTroops().len() == 0)
-				{
+			function update() {
+				if (this.Contract.m.Caravan == null || this.Contract.m.Caravan.isNull() || !this.Contract.m.Caravan.isAlive() || this.Contract.m.Caravan.getTroops().len() == 0) {
 					this.Contract.setScreen("Failure1");
 					::World.Contracts.showActiveContract();
 					return;
 				}
 
-				if (!this.Contract.m.IsEscortUpdated)
-				{
+				if (!this.Contract.m.IsEscortUpdated) {
 					::World.State.setEscortedEntity(this.Contract.m.Caravan);
 					this.Contract.m.IsEscortUpdated = true;
 				}
@@ -227,41 +201,32 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 				::World.Assets.setUseProvisions(false);
 				::World.getCamera().moveTo(::World.State.getPlayer());
 
-				if (this.Flags.get("IsFleeing"))
-				{
+				if (this.Flags.get("IsFleeing")) {
 					this.Contract.setScreen("Failure1");
 					::World.Contracts.showActiveContract();
 					return;
-				}
-				else if (this.Contract.isPlayerAt(this.Contract.m.Destination))
-				{
+				} else if (this.Contract.isPlayerAt(this.Contract.m.Destination)) {
 					this.Contract.setScreen("Success1");
 					::World.Contracts.showActiveContract();
 				}
 
 				local r = ::Math.rand(1, 100);
 
-				if (this.Contract.m.BarbRetal == null || this.Contract.m.BarbRetal.isNull() || !this.Contract.m.BarbRetal.isAlive())
-				{
-					if (!this.Flags.get("Intercepted") && r <= 60)
-					{
+				if (this.Contract.m.BarbRetal == null || this.Contract.m.BarbRetal.isNull() || !this.Contract.m.BarbRetal.isAlive()) {
+					if (!this.Flags.get("Intercepted") && r <= 60) {
 						this.Contract.setScreen("TheBattle");
 						::World.Contracts.showActiveContract();
 						this.Flags.set("Intercepted", true);
-					}
-					else
-					{
+					} else {
 						return 0;
 					}
 				}
 			}
 
-			function onRetreatedFromCombat( _combatID )
-			{
+			function onRetreatedFromCombat(_combatID) {
 				this.Flags.set("IsFleeing", true);
 
-				if (this.Contract.m.Caravan != null && !this.Contract.m.Caravan.isNull())
-				{
+				if (this.Contract.m.Caravan != null && !this.Contract.m.Caravan.isNull()) {
 					this.Contract.m.Caravan.die();
 					this.Contract.m.Caravan = null;
 				}
@@ -270,23 +235,20 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 				::World.State.getWorldScreen().updateContract(this.Contract);
 			}
 
-			function end()
-			{
+			function end() {
 				::World.State.setCampingAllowed(true);
 				::World.State.setEscortedEntity(null);
 				::World.State.getPlayer().setVisible(true);
 				::World.Assets.setUseProvisions(true);
 				::World.Camp.onEscort(false);
 
-				if (!::World.State.isPaused())
-				{
+				if (!::World.State.isPaused()) {
 					::World.setSpeedMult(1.0);
 				}
 
 				::World.State.m.LastWorldSpeedMult = 1.0;
 
-				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull())
-				{
+				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull()) {
 					this.Contract.m.Destination.getSprite("selection").Visible = false;
 				}
 			}
@@ -294,15 +256,13 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		});
 		this.m.States.push({
 			ID = "RealRetal",
-			function start()
-			{
-				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull())
-				{
+
+			function start() {
+				if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull()) {
 					this.Contract.m.Destination.getSprite("selection").Visible = false;
 				}
 
-				if (this.Contract.m.BarbCamp != null && !this.Contract.m.BarbCamp.isNull())
-				{
+				if (this.Contract.m.BarbCamp != null && !this.Contract.m.BarbCamp.isNull()) {
 					this.Contract.m.BarbCamp.getSprite("selection").Visible = true;
 					this.Contract.m.BarbCamp.setDiscovered(true);
 					::World.uncoverFogOfWar(this.Contract.m.BarbCamp.getTile().Pos, 500.0);
@@ -317,24 +277,20 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 				::World.Assets.setUseProvisions(true);
 				::World.Camp.onEscort(false);
 
-				if (this.Contract.m.Caravan != null && !this.Contract.m.Caravan.isNull() && this.Contract.m.Caravan.isAlive())
-				{
+				if (this.Contract.m.Caravan != null && !this.Contract.m.Caravan.isNull() && this.Contract.m.Caravan.isAlive()) {
 					this.Contract.m.Caravan.die();
 					this.Contract.m.Caravan = null;
 				}
 
-				if (!::World.State.isPaused())
-				{
+				if (!::World.State.isPaused()) {
 					::World.setSpeedMult(1.0);
 				}
 
 				::World.State.m.LastWorldSpeedMult = 1.0;
 			}
 
-			function update()
-			{
-				if (this.Contract.m.BarbCamp == null || this.Contract.m.BarbCamp.isNull())
-				{
+			function update() {
+				if (this.Contract.m.BarbCamp == null || this.Contract.m.BarbCamp.isNull()) {
 					this.Contract.setScreen("Success2");
 					::World.Contracts.showActiveContract();
 				}
@@ -343,8 +299,7 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		});
 	}
 
-	function createScreens()
-	{
+	function createScreens() {
 		this.importScreens(::Const.Contracts.NegotiationDefault);
 		this.importScreens(::Const.Contracts.Overview);
 		this.m.Screens.push({
@@ -358,25 +313,20 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 			Options = [
 				{
 					Text = "{Let\'s talk money. | How many crowns are we talking about? | What does it pay?}",
-					function getResult()
-					{
+					function getResult() {
 						return "Negotiation";
 					}
-
 				},
 				{
 					Text = "{Not interested. | This is not the kind of work we\'re looking for.}",
-					function getResult()
-					{
+					function getResult() {
 						::World.Contracts.removeContract(this.Contract);
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
-			}
+
+			function start() {}
 
 		});
 		this.m.Screens.push({
@@ -390,29 +340,24 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 			Options = [
 				{
 					Text = "Crowns well deserved.",
-					function getResult()
-					{
+					function getResult() {
 						local money = this.Contract.m.Payment.getOnCompletion();
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(money);
 						local xp = ::Math.round(money * 0.1 * ::Const.Combat.GlobalXPMult);
 						local playerRoster = ::World.getPlayerRoster().getAll();
-
-						foreach( bro in playerRoster )
-						{
+						foreach (bro in playerRoster) {
 							bro.addXP(xp);
 							bro.updateLevel();
 						}
-
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess, "Protected a prisoner wagon as promised");
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+
+			function start() {
 				local money = this.Contract.m.Payment.getOnCompletion();
 				local xpGained = ::Math.round(money * 0.1 * ::Const.Combat.GlobalXPMult);
 				this.List.push({
@@ -435,21 +380,17 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 			Options = [
 				{
 					Text = "No. Execution is only solution to the crimes of this savage! (Increase Moral Reputation)",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addMoralReputation(5);
 						return 0;
 					}
-
 				},
 				{
 					Text = "Good idea. Let\'s speak with the prisoner. (Decrease Moral Reputation)",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addMoralReputation(-3);
 						return "ThePrisoner";
 					}
-
 				}
 			]
 		});
@@ -463,24 +404,20 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 			Options = [
 				{
 					Text = "Back to the cage! (Increase Moral Reputation)",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addMoralReputation(2);
 						return 0;
 					}
-
 				},
 				{
 					Text = "Very well, you have a deal. (Decrease Moral Reputation)",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractFail);
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail, "Failed to protect a prisoner wagon");
 						::World.Assets.addMoralReputation(-5);
 						this.Contract.setState("RealRetal");
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -495,14 +432,12 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 			Options = [
 				{
 					Text = "Darn it!",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractFail);
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractFail, "Failed to protect a prisoner wagon");
 						::World.Contracts.finishActiveContract(true);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -513,41 +448,35 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 			Image = "",
 			List = [],
 			Options = [],
-			function start()
-			{
+
+			function start() {
 				this.Options.push({
 					Text = "We can\'t hire you.",
-					function getResult()
-					{
+
+					function getResult() {
 						::World.Contracts.finishActiveContract(true);
 						return 0;
 					}
 
 				});
 
-				if (::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax())
-				{
+				if (::World.getPlayerRoster().getSize() < ::World.Assets.getBrothersMax()) {
 					this.Options.push({
 						Text = "You better be worth it.",
-						function getResult()
-						{
+
+						function getResult() {
 							local bros = ::World.getPlayerRoster().getAll();
 							local candidates = [];
 
-							foreach( bro in bros )
-							{
-								if (bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.LegendBerserker) || bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBerserker))
-								{
+							foreach (bro in bros) {
+								if (bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.LegendBerserker) || bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBerserker)) {
 									candidates.push(bro);
 								}
 							}
 
-							if (candidates.len() == 0)
-							{
+							if (candidates.len() == 0) {
 								this.Flags.set("BerkFree", true);
-							}
-							else
-							{
+							} else {
 								this.Flags.set("BerkFree", false);
 							}
 
@@ -569,8 +498,7 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 			Options = [
 				{
 					Text = "Welcome to the company.",
-					function getResult()
-					{
+					function getResult() {
 						::World.getPlayerRoster().add(this.Contract.m.Dude);
 						::World.getTemporaryRoster().clear();
 						this.Contract.m.Dude.onHired();
@@ -578,41 +506,34 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 						::World.Contracts.finishActiveContract(true);
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+
+			function start() {
 				local roster = ::World.getTemporaryRoster();
 				this.Contract.m.Dude = roster.create("scripts/entity/tactical/player");
 
-				if (this.Flags.get("BerkFree"))
-				{
+				if (this.Flags.get("BerkFree")) {
 					this.Contract.m.Dude.setStartValuesEx([::Legends.Background.LegendBerserker]);
 					this.Contract.m.Dude.setTitle("the Beast");
 					this.Contract.m.Dude.getBackground().m.RawDescription = "%name% was \'saved\' by you from execution. You decided that this killing machine is a worthy acquisition, ignoring the fact it is also the most wanted criminal in the north.";
 					this.Contract.m.Dude.getBackground().buildDescription(true);
-				}
-				else
-				{
+				} else {
 					this.Contract.m.Dude.setStartValuesEx([::Legends.Background.Barbarian]);
 					this.Contract.m.Dude.setTitle("the Barbarian");
 					this.Contract.m.Dude.getBackground().m.RawDescription = "%name% was \'saved\' by you from a death sentence. Recruiting this savage barbarian has put you in bad terms with the nobles of the north.";
 					this.Contract.m.Dude.getBackground().buildDescription(true);
 				}
 
-				if (this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null)
-				{
+				if (this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null) {
 					this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).removeSelf();
 				}
 
-				if (this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Offhand) != null)
-				{
+				if (this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Offhand) != null) {
 					this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Offhand).removeSelf();
 				}
 
-				if (this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Head) != null)
-				{
+				if (this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Head) != null) {
 					this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Head).removeSelf();
 				}
 
@@ -642,8 +563,7 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		return party;
 	}
 
-	function spawnCaravan()
-	{
+	function spawnCaravan() {
 		local faction = ::World.FactionManager.getFaction(this.getFaction());
 		local party = faction.spawnEntity(this.m.Home.getTile(), "Escort Caravan", false, ::Const.World.Spawn.Caravan, this.m.Home.getResources() * 0.8, this.getMinibossModifier());
 		party.getSprite("banner").Visible = false;
@@ -671,8 +591,7 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		return party;
 	}
 
-	function onPrepareVariables( _vars )
-	{
+	function onPrepareVariables(_vars) {
 		local days = this.getDaysRequiredToTravel(this.m.Flags.get("Distance"), ::Const.World.MovementSettings.Speed * 0.6, true);
 		_vars.push([
 			"objective",
@@ -688,58 +607,48 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		]);
 	}
 
-	function onClear()
-	{
-		if (this.m.IsActive)
-		{
+	function onClear() {
+		if (this.m.IsActive) {
 			::World.State.setCampingAllowed(true);
 			::World.State.setEscortedEntity(null);
 			::World.State.getPlayer().setVisible(true);
 			::World.Assets.setUseProvisions(true);
 			::World.Camp.onEscort(false);
 
-			if (!::World.State.isPaused())
-			{
+			if (!::World.State.isPaused()) {
 				::World.setSpeedMult(1.0);
 			}
 
 			::World.State.m.LastWorldSpeedMult = 1.0;
 
-			if (this.m.Destination != null && !this.m.Destination.isNull())
-			{
+			if (this.m.Destination != null && !this.m.Destination.isNull()) {
 				this.m.Destination.getSprite("selection").Visible = false;
 			}
 		}
 
-		if (this.m.Caravan != null && !this.m.Caravan.isNull() && this.m.Caravan.isAlive())
-		{
+		if (this.m.Caravan != null && !this.m.Caravan.isNull() && this.m.Caravan.isAlive()) {
 			this.m.Caravan.die();
 			this.m.Caravan = null;
 		}
 
-		if (this.m.BarbRetal != null && !this.m.BarbRetal.isNull() && this.m.BarbRetal.isAlive())
-		{
+		if (this.m.BarbRetal != null && !this.m.BarbRetal.isNull() && this.m.BarbRetal.isAlive()) {
 			this.m.BarbRetal.die();
 			this.m.BarbRetal = null;
 		}
 
-		if (this.m.BarbCamp != null && !this.m.BarbCamp.isNull() && this.m.BarbCamp.isAlive())
-		{
+		if (this.m.BarbCamp != null && !this.m.BarbCamp.isNull() && this.m.BarbCamp.isAlive()) {
 			this.m.BarbCamp.die();
 			this.m.BarbCamp = null;
 		}
 	}
 
-	function onIsValid()
-	{
-		if (this.m.Destination == null || this.m.Destination.isNull() || !this.m.Destination.isAlive() || !this.m.Destination.isAlliedWith(this.getFaction()))
-		{
+	function onIsValid() {
+		if (this.m.Destination == null || this.m.Destination.isNull() || !this.m.Destination.isAlive() || !this.m.Destination.isAlliedWith(this.getFaction())) {
 			return false;
 		}
 
 		local sumLevels = 0;
-		foreach( bro in ::World.getPlayerRoster().getAll() )
-		{
+		foreach (bro in ::World.getPlayerRoster().getAll()) {
 			sumLevels += bro.getLevel();
 			if (::Legends.Professions.has(bro, this.m.Profession)) {
 				local stats = ::Legends.FavoriteEnemy.getFavoriteEnemyStats(bro, this.m.EnemyCategory);
@@ -752,89 +661,68 @@ this.legend_barbarian_prisoner_contract <- this.inherit("scripts/contracts/contr
 		return this.m.IsRandomlyAdded && sumLevels > this.m.LevelSumRequiredForRandomSpawn;
 	}
 
-	function onIsTileUsed( _tile )
-	{
-		if (this.m.Destination != null && !this.m.Destination.isNull() && _tile.ID == this.m.Destination.getTile().ID)
-		{
+	function onIsTileUsed(_tile) {
+		if (this.m.Destination != null && !this.m.Destination.isNull() && _tile.ID == this.m.Destination.getTile().ID) {
 			return true;
 		}
 
 		return false;
 	}
 
-	function onSerialize( _out )
-	{
-		if (this.m.Destination != null && !this.m.Destination.isNull())
-		{
+	function onSerialize(_out) {
+		if (this.m.Destination != null && !this.m.Destination.isNull()) {
 			_out.writeU32(this.m.Destination.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 
-		if (this.m.BarbCamp != null && !this.m.BarbCamp.isNull())
-		{
+		if (this.m.BarbCamp != null && !this.m.BarbCamp.isNull()) {
 			_out.writeU32(this.m.BarbCamp.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 
-		if (this.m.BarbRetal != null && !this.m.BarbRetal.isNull())
-		{
+		if (this.m.BarbRetal != null && !this.m.BarbRetal.isNull()) {
 			_out.writeU32(this.m.BarbRetal.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 
-		if (this.m.Caravan != null && !this.m.Caravan.isNull())
-		{
+		if (this.m.Caravan != null && !this.m.Caravan.isNull()) {
 			_out.writeU32(this.m.Caravan.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 		_out.writeBool(this.m.IsRandomlyAdded);
 		this.contract.onSerialize(_out);
 	}
 
-	function onDeserialize( _in )
-	{
+	function onDeserialize(_in) {
 		local destination = _in.readU32();
 
-		if (destination != 0)
-		{
+		if (destination != 0) {
 			this.m.Destination = this.WeakTableRef(::World.getEntityByID(destination));
 		}
 
 		local camp = _in.readU32();
 
-		if (camp != 0)
-		{
+		if (camp != 0) {
 			this.m.BarbCamp = this.WeakTableRef(::World.getEntityByID(camp));
 		}
 
 		local party = _in.readU32();
 
-		if (party != 0)
-		{
+		if (party != 0) {
 			this.m.BarbRetal = this.WeakTableRef(::World.getEntityByID(party));
 		}
 
 		local caravan = _in.readU32();
 
-		if (caravan != 0)
-		{
+		if (caravan != 0) {
 			this.m.Caravan = this.WeakTableRef(::World.getEntityByID(caravan));
 		}
 
-		if (!this.m.Flags.has("Distance"))
-		{
+		if (!this.m.Flags.has("Distance")) {
 			this.m.Flags.set("Distance", 0);
 		}
 

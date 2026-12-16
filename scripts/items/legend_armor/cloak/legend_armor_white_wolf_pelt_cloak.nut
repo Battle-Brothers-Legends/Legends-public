@@ -6,7 +6,7 @@ this.legend_armor_white_wolf_pelt_cloak <- this.inherit("scripts/items/legend_ar
 		this.m.ID = "legend_armor.body.legend_armor_white_wolf_pelt_cloak";
 		this.m.Type = this.Const.Items.ArmorUpgrades.Cloak;
 		this.m.Name = "White Wolf Pelt Mantle";
-		this.m.Description = "A cloak swen from the cured pelts taken from white wolves, worn as a beast hunter\'s trophy. It looks terrifying when donned.";
+		this.m.Description = "A cloak sewn from the cured pelts taken from white wolves, worn as a beast hunter\'s trophy. It looks terrifying when donned.";
 		this.m.ArmorDescription = "Includes a cloak sewn from the cured white wolf pelts.";
 		this.m.Variants = [1];
 		this.m.Variant = this.m.Variants[this.Math.rand(0, this.m.Variants.len() - 1)];

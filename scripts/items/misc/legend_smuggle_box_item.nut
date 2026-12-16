@@ -5,15 +5,20 @@ this.legend_smuggle_box_item <- ::inherit("scripts/items/item", {
 		this.m.ID = "misc.legend_smuggle_box";
 		this.m.Name = "Smuggled items";
 		this.m.Description = "This chest contains smuggled items. You can open it, but your employer might be not pleased about it.";
-		this.m.Icon = "misc/quest_loot_box.png";
 		this.m.SlotType = ::Const.ItemSlot.None;
-		this.m.ItemType = ::Const.Items.ItemType.Misc;
+		this.m.ItemType = ::Const.Items.ItemType.Misc | ::Const.Items.ItemType.Quest;
 		this.m.IsDroppedAsLoot = false;
 		this.m.IsPrecious = true;
 		this.m.IsSellable = false;
 		this.m.IsAllowedInBag = false;
 		this.m.IsUsable = true;
 		this.m.Value = 0;
+		this.setVariant(::Legends.Array.rand([1, 2, 3]));
+	}
+
+	function updateVariant() {
+		local v = this.getVariant();
+		this.m.Icon = "misc/legend_smuggle_box_item_0" + v + ".png";
 	}
 
 	function onUse( _actor, _item = null ) {

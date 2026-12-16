@@ -8,6 +8,7 @@ this.perk_legend_mastery_slings <- this.inherit("scripts/skills/skill", {
 	function onUpdate( _properties )
 	{
 		_properties.IsSpecializedInSlings = true;
+		_properties.Vision += 1;
 	}
 
 	function onWaitTurn()

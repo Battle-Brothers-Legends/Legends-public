@@ -30,14 +30,14 @@
 			::Tooltip.reloadDataIfEqual(_entityId);
 			::Time.scheduleEvent(::TimeUnit.Real, 10, function (_tag) {
 
-				if (_tag.bar == null || _tag.bar.m.CurrentEntities.len() == 0) {
+				if (_tag.bar == null || _tag.bar.m.JSHandle == null || _tag.bar.m.CurrentEntities.len() == 0) {
 					return;
 				}
 
 				local resultUpdated = _tag.bar.findEntityByID(_tag.bar.m.CurrentEntities, _tag.EntityID);
 
 				if (resultUpdated != null && !::Legends.S.isEntityNullOrDead(resultUpdated.entity) && resultUpdated.index < this.m.MaxVisibleEntities) {
-					_tag.bar.m.JSHandle.call("updateEntity", _tag.bar.convertEntityToUIData(resultUpdated.entity));
+					_tag.bar.m.JSHandle.asyncCall("updateEntity", _tag.bar.convertEntityToUIData(resultUpdated.entity));
 				}
 
 			}.bindenv(this), { bar = this, EntityID = _entityId });

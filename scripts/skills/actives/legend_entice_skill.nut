@@ -108,18 +108,31 @@ this.legend_entice_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse(_user, _targetTile) {
 		local target = _targetTile.getEntity();
+		local isVisible = !_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer;
+		local chance = _user.getBravery();
+		local rolled = ::Math.rand(1, 100);
 
-		if (::Math.rand(1, 100) > _user.getBravery()) {
+		if (isVisible) {
+			::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + " on " + ::Const.UI.getColorizedEntityName(target) + (rolled > chance ? " and fails" : " and succeeds") + " (Chance: " + chance + ", Rolled: " + rolled + ")");
+		}
+
+		if (rolled > chance) {
 			return false;
 		}
 
 		local pullToTile = this.getPulledToTile(_user.getTile(), _targetTile);
 
 		if (pullToTile == null) {
+			if (isVisible) {
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " has nowhere to be pulled to");
+			}
 			return false;
 		}
 
 		if (target.getCurrentProperties().IsImmuneToKnockBackAndGrab) {
+			if (isVisible) {
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " cannot be moved");
+			}
 			return false;
 		}
 

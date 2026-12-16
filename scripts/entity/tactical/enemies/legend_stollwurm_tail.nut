@@ -200,10 +200,14 @@ this.legend_stollwurm_tail <- this.inherit("scripts/entity/tactical/actor", {
 		damage = damage * _hitInfo.BodyDamageMult;
 		damage = ::Math.max(0, ::Math.max(damage, ::Math.min(_hitInfo.DamageMinimum, _hitInfo.DamageMinimum * p.DamageReceivedTotalMult)));
 		_hitInfo.DamageInflictedHitpoints = damage;
-		local bodyRacial = ::Legends.Traits.get(this.m.Body, ::Legends.Effect.RacialLindwurm);
-		bodyRacial.m.IsDamageFromTail = true;
+		local bodyRacial = ::Legends.Traits.get(this.m.Body, ::Legends.Trait.RacialLindwurm);
+		if (bodyRacial != null) {
+			bodyRacial.m.IsDamageFromTail = true;
+		}
 		this.m.Body.m.Skills.onDamageReceived(_attacker, _hitInfo.DamageInflictedHitpoints, _hitInfo.DamageInflictedArmor);
-		bodyRacial.m.IsDamageFromTail = false;
+		if (bodyRacial != null) {
+			bodyRacial.m.IsDamageFromTail = false;
+		}
 		this.m.Racial.onDamageReceived(_attacker, _hitInfo.DamageInflictedHitpoints, _hitInfo.DamageInflictedArmor);
 
 		if (armorDamage > 0 && !this.isHiddenToPlayer()) {

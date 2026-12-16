@@ -25,7 +25,7 @@ addNCSetting(campaign, ::MSU.Class.SettingsSpacer("Spacer1b", "72rem", "1rem"));
 addNCSetting(campaign, ::MSU.Class.RangeSetting("FemaleGenderPercent", 25, 0, 100, 5, "Player Female Character %", "The higher the value, the more player female characters will appear in the game. Default at 25%. Some characters are locked as male or female only and are not affected by this setting."));
 addNCSetting(campaign, ::MSU.Class.RangeSetting("EnemyFemaleGenderPercent", 25, 0, 100, 5, "NPC Female Character %", "The higher the value, the more female NPCs will appear in the game. Default at 25%. Some characters are locked as male or female only and are not affected by this setting."));
 addNCSetting(campaign, ::MSU.Class.EnumSetting("GenderStatDifference", "Enabled", ["Enabled", "Disabled (Cosmetic)"], "Gender Stat Difference", "When enabled female characters receive +10 fatigue, but -10 hit points.\n\n[u]Enabled[/u]\nBeing female has gameplay effects.\n\n[u]Disabled (Cosmetic)[/u]\nBeing female has no effect on stats."));
-addNCSetting(campaign, ::MSU.Class.EnumSetting("CommanderAvatarGender", "Random", ["Random", "Male", "Female"], "Commander Avatar Gender", "Sets the gender of the commander in scenarios with an avatar present (apart from random scenarios). Leave at random to have it follow the percentage specified in Female Character % setting."));
+addNCSetting(campaign, ::MSU.Class.EnumSetting("CommanderAvatarGender", "Random", ["Random", "Male", "Female"], "Commander Avatar Gender", "Sets the gender of the commander in scenarios with an avatar present (Random Solo included, but not the other random scenarios). Leave at random to have it follow the percentage specified in Female Character % setting."));
 
 addNCSetting(campaign, ::MSU.Class.SettingsSpacer("Spacer2t", "72rem", "1rem"));
 addNCSetting(campaign, ::MSU.Class.SettingsDivider("Divider2"));
@@ -64,6 +64,7 @@ general.addElement(::MSU.Class.BooleanSetting("ShowPotentialOnItems", true, "Sho
 general.addElement(::MSU.Class.BooleanSetting("ShowPotentialOnRecruits", true, "Show Stat Potential On Recruits", "Show brother stat potential (ranges) on recruits. Defaults to active when Size Them Up profession is picked."));
 general.addElement(::MSU.Class.BooleanSetting("ClickPresetToSwitch", false, "Faster Camping Preset Switch", "Clicking on the camping preset slot immediately applies the preset"));
 general.addElement(::MSU.Class.BooleanSetting("SellDialogNamed", true, "Sell Famed Dialog", "Should confirmation dialog appear when selling famed items?"));
+general.addElement(::MSU.Class.BooleanSetting("PlannerContrastMode", false, "Planner Contrast Mode", "Display perk and profession planners in high contrast colors."));
 general.addTitle("Saves", "Saves");
 general.addElement(::MSU.Class.RangeSetting("AutosaveSlots", 5, 1, 9, 1, "Autosave Slots", "Number of autosave slots the game cycles through."));
 general.addElement(::MSU.Class.RangeSetting("QuicksaveSlots", 5, 1, 9, 1, "Quicksave Slots", "Number of quicksave slots the game cycles through."));

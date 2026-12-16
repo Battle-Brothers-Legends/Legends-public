@@ -204,7 +204,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/vision.png",
-				text = "Has a range of [color=%positive]%_maxRange%[/color] tiles",
+				text = "Has a range of [color=%positive%]%_maxRange%[/color] tiles",
 				param = [
 					["_maxRange", this.getMaxRange()]
 				]
@@ -296,14 +296,15 @@
 			});
 		}
 
-		if (p.HitChance[::Const.BodyPart.Head] > 0) {
+		local headHit = p.getHitchance(::Const.BodyPart.Head);
+		if (headHit > 0) {
 			ret.push({
 				id = 7,
 				type = "text",
 				icon = "ui/icons/chance_to_hit_head.png",
 				text = "Has a combined total [color=%positive%]%hitchance_head%%[/color] chance to hit the head",
 				param = [
-					["hitchance_head", ::Math.min(100, p.HitChance[::Const.BodyPart.Head])]
+					["hitchance_head", ::Math.min(100, headHit)]
 				]
 			});
 		}
@@ -1641,6 +1642,8 @@
 		hitInfo.Injuries = injuries;
 		hitInfo.InjuryThresholdMult = _info.Properties.ThresholdToInflictInjuryMult;
 		hitInfo.Tile = _info.TargetEntity.getTile();
+		hitInfo.DamageRegular = damageRegular;
+		hitInfo.DamageArmor = damageArmor;
 		_info.Container.onBeforeTargetHit(_info.Skill, _info.TargetEntity, hitInfo);
 		local defenderProperties = _info.TargetEntity.getSkills().buildPropertiesForDefense(_info.User, this); // allows to easily affect this in skills using #onBeingAttacked
 		local blockValue = ::Math.floor(defenderProperties.getBlock() * (1.0 - this.m.BlockBypass));
@@ -1656,8 +1659,8 @@
 				}
 			}
 		}
-		hitInfo.DamageRegular = ::Math.max(::Math.round(damageRegular) - blockValue, 0);
-		hitInfo.DamageArmor = ::Math.max(::Math.round(damageArmor) - blockValue, 0);
+		hitInfo.DamageRegular = ::Math.max(::Math.round(hitInfo.DamageRegular) - blockValue, 0);
+		hitInfo.DamageArmor = ::Math.max(::Math.round(hitInfo.DamageArmor) - blockValue, 0);
 
 		if (blockValue > 0 && !_info.User.isHiddenToPlayer() && !_info.TargetEntity.isHiddenToPlayer() && !("Shield" in _info)) {
 			local message = format("%s blocked %u", ::Const.UI.getColorizedEntityName(_info.TargetEntity), blockValue);

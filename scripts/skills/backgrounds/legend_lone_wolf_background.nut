@@ -59,9 +59,6 @@ this.legend_lone_wolf_background <- this.inherit("scripts/skills/backgrounds/cha
 				Bodies = ::Const.Bodies.Muscular,
 				Hairs = ::Const.Hair.CommonMale
 			}, 60);
-			if (_gender) {
-				this.m.Names = ::Const.Strings.CharacterNamesFemale;
-			}
 		} else if (this.m.Ethnicity == 1) {
 			this.setBodyCharacteristics(_gender, _gender ? {
 				Bodies = ::Const.Bodies.SouthernFemaleMuscular,
@@ -75,8 +72,6 @@ this.legend_lone_wolf_background <- this.inherit("scripts/skills/backgrounds/cha
 				HairColors = ::Const.HairColors.Southern,
 				Beards = ::Const.Beards.Southern
 			}, 60);
-			this.m.Names = ::Const.Strings.SouthernNames;
-			this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		} else if (this.m.Ethnicity == 2) {
 			this.setBodyCharacteristics(_gender, _gender ? {
 				Bodies = ::Const.Bodies.AfricanFemaleMuscular,
@@ -90,8 +85,6 @@ this.legend_lone_wolf_background <- this.inherit("scripts/skills/backgrounds/cha
 				HairColors = ::Const.HairColors.African,
 				Beards = ::Const.Beards.Southern
 			}, 60);
-			this.m.Names = ::Const.Strings.SouthernNames;
-			this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		}
 	}
 

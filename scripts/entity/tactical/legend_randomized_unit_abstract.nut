@@ -8,6 +8,7 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 	// Shields          | Chance to roll a shield, assuming no 2hander and assuming no duelist
 	// GuaranteedPerks 	| Guaranteed perks for units
 	// LegendaryPerks  	| Guaranteed perks on legendary difficulty
+	// ExcludedPerks  	| Perks the unit never buys from a tree, even if it buys the rest of that row
 	// LevelRange  		| Possible level range
 	// EnemyLevel  		| "Level" of the unit, unrelated to the PerkPower, but marks how far up the tree the unit can purchase | this is SET during creation
 	// PerkPower  		| How many perks the unit gets to purchase with
@@ -20,6 +21,7 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 		Shields = [],
 		GuaranteedPerks = [],
 		LegendaryPerks = [],
+		ExcludedPerks = [],
 		LegendaryTraits = [],
 		LevelRange = [1, 1],
 		EnemyLevel = 1,
@@ -121,6 +123,9 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 			if ( row.len() != 0 && _purchaseLimit >= row.len() && this.m.PerkPower >= row.len() ) {
 				foreach (perkDefNum in row) //Purchases every perk in the row, if there are multiple
 				{
+					if (this.m.ExcludedPerks.find(perkDefNum) != null)
+						continue;
+
 					local fullDef = clone ::Const.Perks.PerkDefObjects[perkDefNum];
 					local toAdd = this.new(fullDef.Script);
 					if (!this.m.Skills.hasSkill(toAdd.getID()))
@@ -259,27 +264,8 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 
 	}
 
-	// Assigns ammo if we have a bow or xbow or gun
-	// Will not give any ammo if it's not a ranged weapon (this is primarily for the spear-gun thing that's a firearm but not a rangedweapon, but helps for modded items maybe)
-	function assignAmmo()
-	{
-		local weapon = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
-		if (weapon == null) { return; }
-		if ( !(weapon.isItemType(::Const.Items.ItemType.RangedWeapon)) ) { return; }
-
-
-		if (weapon.isWeaponType(::Const.Items.WeaponType.Bow))
-		{
-			this.m.Items.equip(this.new("scripts/items/ammo/quiver_of_arrows"));
-		}
-		else if (weapon.isWeaponType(::Const.Items.WeaponType.Crossbow))
-		{
-			this.m.Items.equip(this.new("scripts/items/ammo/quiver_of_bolts"));
-		}
-		else if (weapon.isWeaponType(::Const.Items.WeaponType.Firearm))
-		{
-			this.m.Items.equip(this.new("scripts/items/ammo/powder_bag"));
-		}
+	function assignAmmo() {
+		this.m.Items.equip(::Legends.Items.pickBasicAmmo(this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand)));
 	}
 
 	// Function generally doesn't need to be overridden in child files
@@ -288,8 +274,7 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 	// assignShield() gives us a shield based on the array (assuming it rolls it), and won't try if we have duelist or a 2hander
 	// assignOutfit() does not assign any armor related perks
 	// assignPerks() finishes spending the units PerkPower
-	function assignRandomEquipment()
-	{
+	function assignRandomEquipment() {
 		this.assignWeapon();
 		this.assignOutfit();
 		this.assignPerks();
@@ -300,13 +285,11 @@ this.legend_randomized_unit_abstract <- this.inherit("scripts/entity/tactical/hu
 
 	// Can override setfemale/male if we want southern units etc. Enemy defaults are setMale anyways
 	// Defaulting to 1 in 4 chance of female
-    function setFemale()
-    {
+    function setFemale() {
         this.setGender(1);
     }
 
-    function setMale()
-    {
+    function setMale() {
 		this.setGender(0);
     }
 });

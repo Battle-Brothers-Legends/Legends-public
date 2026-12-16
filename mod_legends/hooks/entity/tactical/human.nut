@@ -524,6 +524,9 @@
 
 		this.m.Ethnicity = _in.readU8();
 		this.m.Gender = _in.readU8();
+		if (this.m.Gender == 255) {
+			this.m.Gender = -1;
+		}
 		this.m.VoiceSet = _in.readU8();
 		this.m.Body = _in.readU8();
 		this.setGender(this.m.Gender, false);

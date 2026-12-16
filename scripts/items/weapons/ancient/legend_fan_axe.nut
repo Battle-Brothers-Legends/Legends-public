@@ -8,7 +8,7 @@ this.legend_fan_axe <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.Description = "A long, two-handed axe that doubles as a very heavy fan";
 		this.m.IconLarge = "weapons/melee/legend_fan_axe_01.png";
 		this.m.Icon = "weapons/melee/legend_fan_axe_01_70x70.png";
-		this.m.WeaponType = ::Const.Items.WeaponType.Axe;
+		this.m.WeaponType = ::Const.Items.WeaponType.Axe | ::Const.Items.WeaponType.Polearm;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.MeleeWeapon | ::Const.Items.ItemType.TwoHanded;

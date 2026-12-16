@@ -1,4 +1,4 @@
-::Const.Tactical.Actor.Executioner <- {
+::Const.Tactical.Actor.LegendExecutionerHigh <- {
 	XP = 500,
 	ActionPoints = 9,
 	Hitpoints = 180,

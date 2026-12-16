@@ -84,6 +84,10 @@ this.legend_gut_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
+		if (_skill != this) {
+			return;
+		}
+
 		_properties.HitChanceMult[::Const.BodyPart.Head] = 0.0;
 		_properties.HitChanceMult[::Const.BodyPart.Body] = 1.0;
 	}

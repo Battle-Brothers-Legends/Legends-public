@@ -15,6 +15,8 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.DirectDamageMult = 0.5;
 		this.m.IsTargetingActor = false;
 		this.m.BlockBypass = 0.5;
+		this.m.MinRange = 1;
+		this.m.MaxRange = 99; // as far as this character can see, the target tile still has to be visible to him
 	}
 
 	function getTooltip() {
@@ -80,29 +82,31 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.Prepared = false;
 		local actor = this.getContainer().getActor();
 		::Sound.play(this.m.SoundResumeOnUse[::Math.rand(0, this.m.SoundResumeOnUse.len() - 1)], 1.0, actor.getPos());
-		this.m.TargetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
+		local targetTile = this.m.TargetTile;
+		this.m.TargetTile = null;
+		targetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
 		this.consumeAmmo();
 
-		if (!this.m.TargetTile.IsOccupiedByActor) {
+		if (!targetTile.IsOccupiedByActor) {
 			return false;
 		}
 
-		if (!actor.isHiddenToPlayer() || this.m.TargetTile.IsVisibleForPlayer) {
+		if (!actor.isHiddenToPlayer() || targetTile.IsVisibleForPlayer) {
 			this.getContainer().setBusy(true);
 			local tag = {
 				Skill = this,
 				User = actor,
-				TargetTile = this.m.TargetTile
+				TargetTile = targetTile
 			};
 			::Time.scheduleEvent(::TimeUnit.Virtual, this.m.Delay, this.onPerformAttack, tag);
 
-			if (!actor.isPlayerControlled() && this.m.TargetTile.getEntity().isPlayerControlled()) {
+			if (!actor.isPlayerControlled() && targetTile.getEntity().isPlayerControlled()) {
 				actor.getTile().addVisibilityForFaction(::Const.Faction.Player);
 			}
 
 			return true;
 		} else {
-			return this.attackEntity(actor, this.m.TargetTile.getEntity());
+			return this.attackEntity(actor, targetTile.getEntity());
 		}
 	}
 
@@ -150,7 +154,7 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		if (this.m.Prepared && actor.getCurrentProperties().IsSpecializedInBows) {
 			this.onResumeUse();
 			if (actor.isPlayerControlled()) {
-				actor.m.IsTurnDone = true;
+				// actor.m.IsTurnDone = true;
 				::Tactical.State.updateCurrentEntity();
 			} else {
 				actor.setActionPoints(0);
@@ -190,6 +194,20 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 	function onDeath(_fatalityType) {
 		if (this.m.TargetTile != null) {
 			this.m.TargetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
+			this.m.TargetTile = null;
 		}
+		this.m.Prepared = false;
+	}
+
+	function onCombatStarted() {
+		this.aimed_shot.onCombatStarted();
+		this.m.TargetTile = null;
+		this.m.Prepared = false;
+	}
+
+	function onCombatFinished() {
+		this.aimed_shot.onCombatFinished();
+		this.m.TargetTile = null;
+		this.m.Prepared = false;
 	}
 });

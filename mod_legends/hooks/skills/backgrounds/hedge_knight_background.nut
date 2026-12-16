@@ -53,7 +53,7 @@
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Cruel;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Chivalrous;
 		this.m.Level = ::Math.rand(2, 5);
-		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Crusader;
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Crusader | ::Const.BackgroundType.Noble;
 	}
 
 	o.getTooltip = function() {

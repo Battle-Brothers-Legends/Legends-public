@@ -147,7 +147,7 @@ if (!("Perks" in ::Const)) {
 
 ::Const.Perks.ArcherCommandTree <- {
 	ID = "ArcherCommandTree",
-	Name = "ArcherCommand",
+	Name = "Archer Command",
 	Icon = "ui/perks/legend_coordinated_volleys.png",
 	Descriptions = [
 		"archer command"
@@ -416,6 +416,7 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.AssassinMagicTree,
 		::Const.Perks.StavesMagicTree,
 		::Const.Perks.FaithMagicTree
+		::Const.Perks.BardMagicTree
 
 	],
 	function getRandom(_exclude) {

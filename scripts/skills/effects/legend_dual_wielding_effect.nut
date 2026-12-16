@@ -206,7 +206,7 @@ this.legend_dual_wielding_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function executeFollowUpAttack(_info) {
-		if (::Legends.S.isNull(_info.Skill)) {
+		if (::Legends.S.isNull(_info.Skill) || _info.Skill.isGarbage() || _info.Skill.getContainer() == null || ::Legends.S.isEntityNullOrDead(_info.Skill.getContainer().getActor())) {
 			return;
 		}
 

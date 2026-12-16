@@ -43,8 +43,6 @@ this.legend_surgeon_background <- this.inherit("scripts/skills/backgrounds/chara
 			"the Bright"
 		];
 		this.m.Ethnicity = ::Math.rand(1, 2);
-		this.m.Names = ::Const.Strings.SouthernNames;
-		this.m.LastNames = ::Const.Strings.SouthernNamesLast;
 		this.m.Level = ::Math.rand(2, 4);
 
 		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Educated;
@@ -104,6 +102,11 @@ this.legend_surgeon_background <- this.inherit("scripts/skills/backgrounds/chara
 
 	function onChangeAttributes() {
 		return ::Legends.Backgrounds.getStats(::Legends.Background.LegendSurgeon);
+	}
+
+	function onAdded() {
+		this.character_background.onAdded();
+		this.getContainer().getActor().setVeteranPerks(3);
 	}
 
 	function onAddEquipment() {

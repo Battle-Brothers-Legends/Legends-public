@@ -1,6 +1,5 @@
-::mods_hookBaseClass("contracts/contract", function ( o )
-{
-	while(!("ID" in o.m)) o=o[o.SuperName];
+::mods_hookBaseClass("contracts/contract", function (o) {
+	while (!("ID" in o.m)) o = o[o.SuperName];
 
 	o.m.Category <- "";
 	o.m.Description <- "";
@@ -11,37 +10,24 @@
 	o.m.Payment.IsSingleItem <- false; // option used to roll just single item from the list, normally money pool is used to buy items
 	o.m.RecipientID <- 0;
 
-	o.create = function()
-	{
+	o.create = function () {
 		local r;
 
-		if (::World.getTime().Days < 5)
-		{
+		if (::World.getTime().Days < 5) {
 			r = ::Math.rand(1, 30);
-		}
-		else if (::World.getTime().Days < 10)
-		{
+		} else if (::World.getTime().Days < 10) {
 			r = ::Math.rand(1, 75);
-		}
-		else
-		{
+		} else {
 			r = ::Math.rand(1, 100);
 		}
 
-		if (r <= 30)
-		{
+		if (r <= 30) {
 			this.m.DifficultyMult = ::Math.rand(70, 85) * 0.01;
-		}
-		else if (r <= 75)
-		{
+		} else if (r <= 75) {
 			this.m.DifficultyMult = ::Math.rand(95, 105) * 0.01;
-		}
-		else if (r <= 95)
-		{
+		} else if (r <= 95) {
 			this.m.DifficultyMult = ::Math.rand(115, 135) * 0.01;
-		}
-		else
-		{
+		} else {
 			this.m.DifficultyMult = ::Math.rand(145, 165) * 0.01;
 		}
 
@@ -52,48 +38,43 @@
 		this.createScreens();
 	}
 
-	o.getDescription <- function()
-	{
+	o.getDescription <- function () {
 		return this.m.Description;
 	}
 
-	o.formatDescription <- function()
-	{
-		if (this.m.DescriptionTemplates.len() == 0)
+	o.formatDescription <- function () {
+		if (this.m.DescriptionTemplates.len() == 0) {
 			return;
+		}
 
 		this.m.Description = ::Legends.Array.rand(this.m.DescriptionTemplates);
 	}
 
 	local getOnCompletion = o.m.Payment.getOnCompletion;
-	o.m.Payment.getOnCompletion = function ()
-	{
+	o.m.Payment.getOnCompletion = function () {
 		local val = getOnCompletion();
 		return ::Math.max(::Const.Difficulty.MinPayments[::World.Assets.getEconomicDifficulty()], val);
 	}
 
 	local getPerCount = o.m.Payment.getPerCount;
-	o.m.Payment.getPerCount = function ()
-	{
+	o.m.Payment.getPerCount = function () {
 		local val = getPerCount();
 		return ::Math.max(::Const.Difficulty.MinHeadPayments[::World.Assets.getEconomicDifficulty()], val);
 	}
 
-	o.getScaledDifficultyMult = function()
-	{
+	o.getScaledDifficultyMult = function () {
 		local s = ::Math.maxf(0.75, 0.94 * ::Math.pow(0.01 * ::World.State.getPlayer().getStrength(), 0.89));
 		local d = ::Math.minf(5.0, s);
 		return d * ::Const.Difficulty.EnemyMult[::World.Assets.getCombatDifficulty()];
 	}
 
-	o.getPaymentMult = function()
-	{
+	o.getPaymentMult = function () {
 		local repDiffMult = ::Math.pow(this.getScaledDifficultyMult(), 0.5);
 		local broMult = ::World.State.getPlayer().getHaggleMult();
 		return (this.m.PaymentMult + broMult) * (this.m.DifficultyMult * repDiffMult) * ::World.Assets.m.ContractPaymentMult;
 	}
 
-	o.getPaymentItems <- function() {
+	o.getPaymentItems <- function () {
 		local grouped = {};
 		foreach (item in this.m.Payment.Items) {
 			if (item.getID() in grouped) {
@@ -117,9 +98,9 @@
 		return list;
 	}
 
-	o.addUnitsToEntity = function ( _entity, _partyList, _resources )
-	{
+	o.addUnitsToEntity = function (_entity, _partyList, _resources) {
 		local p;
+
 
 		if (typeof(_partyList) == "table")
 		{
@@ -130,15 +111,12 @@
 			local total_weight = 0;
 			local potential = [];
 
-			foreach( party in _partyList )
-			{
-				if (party.Cost < _resources * 0.7)
-				{
+			foreach (party in _partyList) {
+				if (party.Cost < _resources * 0.7) {
 					continue;
 				}
 
-				if (party.Cost > _resources)
-				{
+				if (party.Cost > _resources) {
 					break;
 				}
 
@@ -146,30 +124,23 @@
 				total_weight = total_weight + party.Cost;
 			}
 
-			if (potential.len() == 0)
-			{
+			if (potential.len() == 0) {
 				local best;
 				local bestCost = 9000;
 
-				foreach( party in _partyList )
-				{
-					if (::Math.abs(_resources - party.Cost) <= bestCost)
-					{
+				foreach (party in _partyList) {
+					if (::Math.abs(_resources - party.Cost) <= bestCost) {
 						best = party;
 						bestCost = ::Math.abs(_resources - party.Cost);
 					}
 				}
 
 				p = best;
-			}
-			else
-			{
+			} else {
 				local pick = ::Math.rand(1, total_weight);
 
-				foreach( party in potential )
-				{
-					if (pick <= party.Cost)
-					{
+				foreach (party in potential) {
+					if (pick <= party.Cost) {
 						p = party;
 						break;
 					}
@@ -181,53 +152,39 @@
 
 		local troopMbMap = {};
 
-		foreach( t in p.Troops )
-		{
+		foreach (t in p.Troops) {
 			local key = "Enemy" + t.Type.ID;
-			if (!(key in troopMbMap))
-			{
+			if (!(key in troopMbMap)) {
 				troopMbMap[key] <- ::Legends.FavoriteEnemy.getFavEnemyBossChance(t.Type.ID);
 			}
 
 			local mb = troopMbMap[key];
 
-			if (this.getDifficultyMult() >= 1.45)
-			{
+			if (this.getDifficultyMult() >= 1.45) {
 				mb += 15;
-			}
-			else if (this.getDifficultyMult() >= 1.15)
-			{
+			} else if (this.getDifficultyMult() >= 1.15) {
 				mb += 5;
-			}
-			else if (this.getDifficultyMult() >= 0.85)
-			{
+			} else if (this.getDifficultyMult() >= 0.85) {
 				mb += 0;
-			}
-			else
-			{
+			} else {
 				mb += -99;
 			}
 
-			for( local i = 0; i != t.Num; i = ++i )
-			{
+			for (local i = 0; i != t.Num; i = ++i) {
 				::Const.World.Common.addTroop(_entity, t, false, mb);
 			}
 		}
 
-		if (_entity.isLocation())
-		{
+		if (_entity.isLocation()) {
 			_entity.resetDefenderSpawnDay();
 		}
 
 		_entity.updateStrength();
 	}
 
-	o.getUIMiddleOverlay = function()
-	{
-		if (("ShowDifficulty" in this.m.ActiveScreen) && this.m.ActiveScreen.ShowDifficulty)
-		{
-			switch ((this.getDifficulty()))
-			{
+	o.getUIMiddleOverlay = function () {
+		if (("ShowDifficulty" in this.m.ActiveScreen) && this.m.ActiveScreen.ShowDifficulty) {
+			switch ((this.getDifficulty())) {
 				case 1:
 					return {
 						Image = "ui/images/difficulty_easy.png",
@@ -248,17 +205,13 @@
 				Image = "ui/images/difficulty_legend.png",
 				IsProcedural = false
 			};
-		}
-		else
-		{
+		} else {
 			return null;
 		}
 	}
 
-	o.getUIDifficultySmall = function()
-	{
-		switch (this.getDifficulty())
-		{
+	o.getUIDifficultySmall = function () {
+		switch (this.getDifficulty()) {
 			case 1:
 				return "ui/icons/difficulty_easy";
 			case 2:
@@ -266,25 +219,27 @@
 			case 3:
 				return "ui/icons/difficulty_hard";
 			default:
-				return  "ui/icons/difficulty_legend";
+				return "ui/icons/difficulty_legend";
 		}
 	}
 
-	o.getDifficulty <- function ()
-	{
-		if (this.m.DifficultyMult < 0.9)
+	o.getDifficulty <- function () {
+		if (this.m.DifficultyMult < 0.9) {
 			return 1;
-		if (this.m.DifficultyMult < 1.1)
+		}
+		if (this.m.DifficultyMult < 1.1) {
 			return 2;
-		if (this.m.DifficultyMult < 1.4)
+		}
+		if (this.m.DifficultyMult < 1.4) {
 			return 3;
+		}
 		return 4;
 	}
 
-	o.resolveSituation = function ( _situationInstance, _settlement, _list = null)
-	{
-		if (_situationInstance == 0 || _settlement == null || typeof _settlement == "instance" && _settlement.isNull())
+	o.resolveSituation = function (_situationInstance, _settlement, _list = null) {
+		if (_situationInstance == 0 || _settlement == null || typeof _settlement == "instance" && _settlement.isNull()) {
 			return 0;
+		}
 
 		local s = _settlement.getSituationByInstance(_situationInstance);
 		local ret = _situationInstance;
@@ -293,8 +248,7 @@
 			ret = _settlement.resolveSituationByInstance(_situationInstance);
 		}
 
-		if (_list != null && s != null && !_settlement.hasSituation(s.getID()))
-		{
+		if (_list != null && s != null && !_settlement.hasSituation(s.getID())) {
 			_list.push({
 				id = 10,
 				icon = s.getIcon(),
@@ -305,16 +259,13 @@
 		return ret;
 	}
 
-	o.buildText <- function(_text)
-	{
+	o.buildText <- function (_text) {
 		local brothers = ::Legends.Roster.getHumans(true);
 		local brother1 = ::Math.rand(0, brothers.len() - 1);
 		local brother2 = ::Math.rand(0, brothers.len() - 1);
 
-		if (brothers.len() >= 2)
-		{
-			while (brother1 == brother2)
-			{
+		if (brothers.len() >= 2) {
+			while (brother1 == brother2) {
 				brother2 = ::Math.rand(0, brothers.len() - 1);
 			}
 		}
@@ -322,11 +273,9 @@
 		local villages = ::World.EntityManager.getSettlements();
 		local randomTown;
 
-		do
-		{
+		do {
 			randomTown = villages[::Math.rand(0, villages.len() - 1)].getNameOnly();
-		}
-		while (randomTown == null || randomTown == this.m.Home.getNameOnly());
+		} while (randomTown == null || randomTown == this.m.Home.getNameOnly());
 
 		local vars = [
 			[
@@ -407,7 +356,7 @@
 				"townname",
 				this.m.Home.getName()
 			]);
-			vars.push(			[
+			vars.push([
 				"produce",
 				this.m.Home.getProduceAsString()
 			]);
@@ -418,7 +367,7 @@
 			"reward",
 			this.m.Payment.getOnCompletion() + this.m.Payment.getInAdvance()
 		]);
-		if (this.m.EmployerID != 0)	{
+		if (this.m.EmployerID != 0) {
 			::Const.LegendMod.extendVarsWithPronouns(vars, this.getEmployer(), "employer");
 		}
 		if (this.m.RecipientID != 0) {
@@ -428,39 +377,34 @@
 		::Const.LegendMod.extendVarsWithPronouns(vars, brothers[brother2], "randombrother2");
 
 		// Dynamically handle pronouns for any additional actors in a contract
-        // For this to work, any contract text using the placeholder pronoun must refer to the actor in the lowercase form of the actor's variable name
-        // For example, the placeholder "%they_somebody%" will get the pronoun for this.m.Somebody
-        foreach (key, value in this.m) {
-            if (::MSU.isKindOf(value, "actor")) {
-                ::Const.LegendMod.extendVarsWithPronouns(vars, value, key.tolower());
-            }
-        }
+		// For this to work, any contract text using the placeholder pronoun must refer to the actor in the lowercase form of the actor's variable name
+		// For example, the placeholder "%they_somebody%" will get the pronoun for this.m.Somebody
+		foreach (key, value in this.m) {
+			if (::MSU.isKindOf(value, "actor")) {
+				::Const.LegendMod.extendVarsWithPronouns(vars, value, key.tolower());
+			}
+		}
 		return this.buildTextFromTemplate(_text, vars);
 	}
 
-	o.getUICategoryIcon <- function()
-	{
+	o.getUICategoryIcon <- function () {
 		local c = this.getCategory();
 		return c == "" ? "" : ::Const.Contracts.ContractCategoryIconMap[c];
 	}
 
-	o.getCategory <- function()
-	{
-		if (this.getFaction() > 0 && ::World.FactionManager.getFaction(this.getFaction()).getType() == ::Const.FactionType.Settlement && (this.m.Category == "" || this.m.Category == null))
-		{
+	o.getCategory <- function () {
+		if (this.getFaction() > 0 && ::World.FactionManager.getFaction(this.getFaction()).getType() == ::Const.FactionType.Settlement && (this.m.Category == "" || this.m.Category == null)) {
 			// At the current phase, all Settlement contracts should have assigned categories
-			::Legends.Mod.Debug.printWarning("Contract Overhaul: Missing Category for settlement contract: " + this.getName(),::Const.LegendMod.Debug.Flags.ContractCategories);
+			::Legends.Mod.Debug.printWarning("Contract Overhaul: Missing Category for settlement contract: " + this.getName(), ::Const.LegendMod.Debug.Flags.ContractCategories);
 		}
 		return this.m.Category;
 	}
 
-	o.setCategory <- function( _c )
-	{
+	o.setCategory <- function (_c) {
 		this.m.Category = _c;
 	}
 
-	o.getRecipient <- function ()
-	{
+	o.getRecipient <- function () {
 		return ::Tactical.getEntityByID(this.m.RecipientID);
 	}
 
@@ -469,12 +413,15 @@
 		local ret = getUIBulletpoints(_objectives, _payment);
 		if (_payment) {
 			foreach (entry in ret) {
-				if (!("title" in entry))
+				if (!("title" in entry)) {
 					continue;
-				if (entry.title != "Payment")
+				}
+				if (entry.title != "Payment") {
 					continue;
-				if (this.m.Payment.Pool == 0)
+				}
+				if (this.m.Payment.Pool == 0) {
 					entry.items = []; // this will fix dummy 100 coins minimum if there's no money in the pool
+				}
 				if (this.m.Payment.Items.len() > 0) {
 					entry.items.extend(::Legends.EventList.addItems(this.m.Payment.Items).map(@(_item) {
 						icon = _item.icon,
@@ -508,9 +455,8 @@
 	}
 
 	local onDeserialize = o.onDeserialize;
-	o.onDeserialize = function(_in)
-	{
-		onDeserialize( _in );
+	o.onDeserialize = function (_in) {
+		onDeserialize(_in);
 
 		this.m.Payment.Items = [];
 		while (_in.readBool()) {
@@ -519,19 +465,16 @@
 			this.m.Payment.Items.push(item);
 		}
 
-		if (this.m.Flags.get("UpdatedBulletpoints"))
-		{
+		if (this.m.Flags.get("UpdatedBulletpoints")) {
 			local contract_faction = ::World.FactionManager.getFaction(this.getFaction());
 			local towns = contract_faction.getSettlements();
 			this.m.BulletpointsObjectives.pop();
-			if (this.m.Type == "contract.big_game_hunt"){
+			if (this.m.Type == "contract.big_game_hunt") {
 				this.m.BulletpointsObjectives.push("Return to any town of " + contract_faction.getName() + " to get paid");
-			}
-			else{
+			} else {
 				this.m.BulletpointsObjectives.push("Return to any town of " + contract_faction.getName());
 			}
-			foreach (town in towns)
-			{
+			foreach (town in towns) {
 				town.getSprite("selection").Visible = true;
 			}
 			::World.State.getWorldScreen().updateContract(this);

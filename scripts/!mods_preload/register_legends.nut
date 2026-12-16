@@ -1,6 +1,6 @@
 ::Legends <- {
 	ID = "mod_legends",
-	Version = "20.0.6",
+	Version = "20.0.9",
 	Name = "Legends Mod",
 	BuildName = "Professions & Protectors",
 	IsStartingNewCampaign = false
@@ -8,7 +8,7 @@
 
 ::mods_registerMod(::Legends.ID, ::Legends.Version, ::Legends.Name);
 ::mods_queue(::Legends.ID, [
-	"mod_legends_assets(>=20.0.6)",
+	"mod_legends_assets(>=20.0.7)",
 	"mod_msu(>=1.9.0)",
 	"vanilla(>=1.5.2-3)",
 	"vanilla(<1.5.3)",

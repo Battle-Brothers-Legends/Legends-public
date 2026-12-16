@@ -59,6 +59,12 @@
 				type = "text",
 				icon = "ui/icons/initiative.png",
 				text = "[color=%negative%]-50%[/color] Initiative"
+			},
+			{
+				id = 14,
+				type = "text",
+				icon = "ui/icons/block.png",
+				text = "[color=%negative%]-50%[/color] Block"
 			}
 		];
 		if (this.getContainer().getActor().isEngagedInMelee())	{

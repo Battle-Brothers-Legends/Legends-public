@@ -106,8 +106,11 @@ if (!("Items" in ::Legends)) {
 
 		local applyUpgradeIfExists = function(_slot) {
 			local item = ::Legends.Items.pickLegendHelmet(_slot);
-			if (item != null)
+			if (item != null) {
+				if (variant != null && item.getID() == "armor.head.legend_helmet_faction_helmet")
+					item.setVariant(variant);
 				helmet.setUpgrade(item);
+			}
 		};
 
 		applyUpgradeIfExists(set.Helms);

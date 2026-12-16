@@ -121,7 +121,7 @@ if (!("LegendMod" in ::Const))
 		_vars.push([
 			placeholder.slice(0,1).toupper() + placeholder.slice(1) + suffix,
 			value.slice(0,1).toupper() + value.slice(1),
-		])
+		]);
 	}
 }
 

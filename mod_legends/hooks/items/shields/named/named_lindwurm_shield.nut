@@ -32,8 +32,17 @@
 		return result;
 	}
 
+	o.spawnIcon <- function (_brush, _tile) {
+		if (!_tile.IsVisibleForPlayer) {
+			return;
+		}
+
+		::Tactical.spawnIconEffect(_brush, _tile, ::Const.Tactical.Settings.SkillIconOffsetX, ::Const.Tactical.Settings.SkillIconOffsetY, ::Const.Tactical.Settings.SkillIconScale, ::Const.Tactical.Settings.SkillIconFadeInDuration, ::Const.Tactical.Settings.SkillIconStayDuration, ::Const.Tactical.Settings.SkillIconFadeOutDuration, ::Const.Tactical.Settings.SkillIconMovement);
+	}
+
 	o.onShieldHit <- function (_attacker, _skill) {
-		if (::Legends.S.isEntityNullOrDead(_attacker) || _attacker.getFlags().has("lindwurm") || _attacker.getTile().getDistanceTo(this.getContainer().getActor().getTile()) > 1) {
+		local actor = this.getContainer().getActor();
+		if (::Legends.S.isEntityNullOrDead(_attacker) || _attacker.getFlags().has("lindwurm") || _attacker.getTile().getDistanceTo(actor.getTile()) > 1) {
 			return;
 		}
 

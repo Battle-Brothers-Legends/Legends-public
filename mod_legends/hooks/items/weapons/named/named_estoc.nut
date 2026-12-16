@@ -20,5 +20,8 @@
 		::Legends.Actives.grant(this, ::Legends.Active.EstocStab);
 		::Legends.Actives.grant(this, ::Legends.Active.Perforate);
 		::Legends.Actives.grant(this, ::Legends.Active.Skewer);
+		::Legends.Actives.grant(this, ::Legends.Active.Lunge, function (_skill) {
+			_skill.m.IsGreatLunge = true;
+		}.bindenv(this));
 	}
 });

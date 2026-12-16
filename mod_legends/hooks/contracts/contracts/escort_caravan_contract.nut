@@ -1,9 +1,6 @@
-::mods_hookExactClass("contracts/contracts/escort_caravan_contract", function(o)
-{
-	o.onHomeSet <- function ()
-	{
-		if (this.m.Home.isSouthern())
-		{
+::mods_hookExactClass("contracts/contracts/escort_caravan_contract", function (o) {
+	o.onHomeSet <- function () {
+		if (this.m.Home.isSouthern()) {
 			this.m.DescriptionTemplates = [
 				"Among the desert caravans, fortunes rise and fall just like the shifting sands.",
 				"Among the desert caravans, diversity thrives as cultures blend along the trade routes.",
@@ -43,58 +40,44 @@
 		];
 	}
 
-	o.setup = function ()
-	{
+	o.setup = function () {
 		local settlements = ::World.EntityManager.getSettlements();
 		local candidates = [];
 
-		foreach( s in settlements )
-		{
-			if (s.getID() == this.m.Origin.getID())
-			{
+		foreach (s in settlements) {
+			if (s.getID() == this.m.Origin.getID() || !s.isAlliedWith(this.getFaction())) {
 				continue;
 			}
 
-			if (!s.isAlliedWith(this.getFaction()))
-			{
-				continue;
-			}
-
-			if (this.m.Origin.isIsolated() || s.isIsolated() || !this.m.Origin.isConnectedToByRoads(s) || this.m.Origin.isCoastal() && s.isCoastal())
-			{
+			if (this.m.Origin.isIsolated() || s.isIsolated() || !this.m.Origin.isConnectedToByRoads(s) || this.m.Origin.isCoastal() && s.isCoastal()) {
 				continue;
 			}
 
 			local d = this.m.Origin.getTile().getDistanceTo(s.getTile());
 
-			if (d <= 12 || d > 100)
-			{
+			if (d <= 12 || d > 100) {
 				continue;
 			}
 
 			local distance = this.getDistanceOnRoads(this.m.Origin.getTile(), s.getTile());
 			local days = this.getDaysRequiredToTravel(distance, ::Const.World.MovementSettings.Speed * 0.6, true);
 
-			if (days > 7 || distance < 15)
-			{
+			if (days > 7 || distance < 15) {
 				continue;
 			}
 
-			if (::World.getTime().Days <= 10 && days > 4)
-			{
+			if (::World.getTime().Days <= 10 && days > 4) {
 				continue;
 			}
 
-			if (::World.getTime().Days <= 5 && days > 2)
-			{
+			if (::World.getTime().Days <= 5 && days > 2) {
 				continue;
 			}
 
 			candidates.push(s);
 		}
 
-		if (candidates.len() == 0)
-		{
+		if (candidates.len() == 0) {
 			this.m.IsValid = false;
 			return;
 		}
@@ -102,41 +85,28 @@
 		this.m.Destination = this.WeakTableRef(candidates[::Math.rand(0, candidates.len() - 1)]);
 		local distance = this.getDistanceOnRoads(this.m.Origin.getTile(), this.m.Destination.getTile());
 		local days = this.getDaysRequiredToTravel(distance, ::Const.World.MovementSettings.Speed * 0.6, true);
-		local modrate = 10 * ::World.State.getPlayer().getHaggleMult();
 
-
-		if (days >= 5)
-		{
+		if (days >= 5) {
 			this.m.DifficultyMult = ::Math.rand(115, 135) * 0.01;
-		}
-		else if (days >= 2)
-		{
+		} else if (days >= 2) {
 			this.m.DifficultyMult = ::Math.rand(95, 105) * 0.01;
-		}
-		else
-		{
+		} else {
 			this.m.DifficultyMult = ::Math.rand(70, 85) * 0.01;
 		}
 
-		this.m.Payment.Pool = ::Math.max(150, distance * (4 + modrate) * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentMult());
+		this.m.Payment.Pool = ::Math.round(::Math.maxf(150.0, distance * 4.5 * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentMult()));
 		local r = ::Math.rand(1, 3);
 
 		//	local modBonus = distance * modrate * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentMult();
 		//	this.Contract.m.BulletpointsObjectives.push("You gain + " modBonus " crowns due to your bartering skills");
 
-
-		if (r == 1)
-		{
+		if (r == 1) {
 			this.m.Payment.Completion = 0.75;
 			this.m.Payment.Advance = 0.25;
-		}
-		else if (r == 2)
-		{
+		} else if (r == 2) {
 			this.m.Payment.Count = 0.25;
 			this.m.Payment.Completion = 0.75;
-		}
-		else
-		{
+		} else {
 			this.m.Payment.Completion = 1.0;
 		}
 
@@ -152,47 +122,37 @@
 	}
 
 	local createStates = o.createStates;
-	o.createStates = function()
-	{
+	o.createStates = function () {
 		createStates();
-		foreach (s in this.m.States)
-		{
-			if (s.ID == "Offer")
-			{
+		foreach (s in this.m.States) {
+			if (s.ID == "Offer") {
 				local end = s.end;
-				s.end <- function ()
-				{
+				s.end <- function () {
 					end();
 					::World.State.setCampingAllowed(true);
 				}
 			}
-			if (s.ID == "Running")
-			{
+			if (s.ID == "Running") {
 				local start = s.start;
-				s.start <- function ()
-				{
+				s.start <- function () {
 					start();
 					::World.Camp.onEscort(true);
 
-					if (!::World.State.isPaused())
-					{
+					if (!::World.State.isPaused()) {
 						::World.setSpeedMult(::Const.World.SpeedSettings.EscortMult);
 					}
 
 					::World.State.m.LastWorldSpeedMult = ::Const.World.SpeedSettings.EscortMult;
 				}
 
-				s.update <- function ()
-				{
-					if (this.Contract.m.Caravan == null || this.Contract.m.Caravan.isNull() || !this.Contract.m.Caravan.isAlive() || this.Contract.m.Caravan.getTroops().len() == 0)
-					{
+				s.update <- function () {
+					if (this.Contract.m.Caravan == null || this.Contract.m.Caravan.isNull() || !this.Contract.m.Caravan.isAlive() || this.Contract.m.Caravan.getTroops().len() == 0) {
 						this.Contract.setScreen("Failure1");
 						::World.Contracts.showActiveContract();
 						return;
 					}
 
-					if (!this.Contract.m.IsEscortUpdated)
-					{
+					if (!this.Contract.m.IsEscortUpdated) {
 						::World.State.setEscortedEntity(this.Contract.m.Caravan);
 						this.Contract.m.IsEscortUpdated = true;
 					}
@@ -204,77 +164,54 @@
 					::World.getCamera().moveTo(::World.State.getPlayer());
 					//::World.Camp.update(null);
 
-					if (this.Flags.get("IsFleeing"))
-					{
+					if (this.Flags.get("IsFleeing")) {
 						this.Contract.setScreen("Failure1");
 						::World.Contracts.showActiveContract();
 						return;
-					}
-					else if (this.Contract.isPlayerAt(this.Contract.m.Destination))
-					{
-						if (this.Flags.get("IsCaravanHalfDestroyed"))
-						{
+					} else if (this.Contract.isPlayerAt(this.Contract.m.Destination)) {
+						if (this.Flags.get("IsCaravanHalfDestroyed")) {
 							this.Contract.setScreen("Success2");
-						}
-						else
-						{
+						} else {
 							this.Contract.setScreen("Success1");
 						}
 
 						::World.Contracts.showActiveContract();
-					}
-					else if (!this.Flags.get("IsEnoughCombat"))
-					{
-						if (this.Contract.spawnEnemies())
-						{
+					} else if (!this.Flags.get("IsEnoughCombat")) {
+						if (this.Contract.spawnEnemies()) {
 							this.Flags.set("IsEnoughCombat", true);
 						}
-					}
-					else
-					{
+					} else {
 						local parties = ::World.getAllEntitiesAtPos(::World.State.getPlayer().getPos(), 400.0);
 						local numParties = 0;
 
-						foreach( _ in parties )	{
+						foreach (_ in parties) {
 							numParties = ++numParties;
 						}
 
-						if (numParties > 2)
-						{
+						if (numParties > 2) {
 							return;
 						}
 
-						if (this.Flags.get("IsStolenGoods") && ::World.State.getPlayer().getTile().HasRoad)
-						{
-							if (!this.TempFlags.get("IsStolenGoodsDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1)
-							{
+						if (this.Flags.get("IsStolenGoods") && ::World.State.getPlayer().getTile().HasRoad) {
+							if (!this.TempFlags.get("IsStolenGoodsDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1) {
 								this.TempFlags.set("IsStolenGoodsDialogTriggered", true);
 								this.Contract.setScreen("StolenGoods1");
 								::World.Contracts.showActiveContract();
 							}
-						}
-						else if (this.Flags.get("IsVampires") && !::World.getTime().IsDaytime)
-						{
-							if (!this.TempFlags.get("IsVampiresDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 2)
-							{
+						} else if (this.Flags.get("IsVampires") && !::World.getTime().IsDaytime) {
+							if (!this.TempFlags.get("IsVampiresDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 2) {
 								this.TempFlags.set("IsVampiresDialogTriggered", true);
 								this.Contract.setScreen("Vampires1");
 								::World.Contracts.showActiveContract();
 							}
-						}
-						else if (this.Flags.get("IsValuableCargo"))
-						{
-							if (!this.TempFlags.get("IsValuableCargoDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1)
-							{
+						} else if (this.Flags.get("IsValuableCargo")) {
+							if (!this.TempFlags.get("IsValuableCargoDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1) {
 								this.TempFlags.set("IsValuableCargoDialogTriggered", true);
 								this.Contract.setScreen("ValuableCargo1");
 								::World.Contracts.showActiveContract();
 							}
-						}
-						else if (this.Flags.get("IsPrisoner"))
-						{
-							if (!this.TempFlags.get("IsPrisonerDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1)
-							{
+						} else if (this.Flags.get("IsPrisoner")) {
+							if (!this.TempFlags.get("IsPrisonerDialogTriggered") && this.Contract.getDistanceToNearestSettlement() >= 6 && ::Math.rand(1, 1000) <= 1) {
 								this.TempFlags.set("IsPrisonerDialogTriggered", true);
 								this.Contract.setScreen("Prisoner1");
 								::World.Contracts.showActiveContract();
@@ -283,8 +220,7 @@
 					}
 				}
 
-				s.end <- function ()
-				{
+				s.end <- function () {
 					{
 						::World.State.setCampingAllowed(true);
 						::World.State.setEscortedEntity(null);
@@ -292,15 +228,13 @@
 						::World.Assets.setUseProvisions(true);
 						::World.Camp.onEscort(false);
 
-						if (!::World.State.isPaused())
-						{
+						if (!::World.State.isPaused()) {
 							::World.setSpeedMult(1.0);
 						}
 
 						::World.State.m.LastWorldSpeedMult = 1.0;
 
-						if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull())
-						{
+						if (this.Contract.m.Destination != null && !this.Contract.m.Destination.isNull()) {
 							this.Contract.m.Destination.getSprite("selection").Visible = false;
 						}
 
@@ -312,33 +246,24 @@
 	}
 
 	local createScreens = o.createScreens;
-	o.createScreens = function()
-	{
+	o.createScreens = function () {
 		createScreens();
-		foreach (s in this.m.Screens)
-		{
-			if (s.ID == "TaskSouthern")
-			{
+		foreach (s in this.m.Screens) {
+			if (s.ID == "TaskSouthern") {
 				s.Text = "[img]gfx/ui/events/event_98.png[/img]{Nested in towers and aviaries, bells and birds alike echo in the air like the rattled voluntaries of a caged city. Beneath the noise, in the dull marbled halls of a palace, you find %employer% ordering the death of a servant. The offense is unknown to you, not that it bothers the Vizier in the slightest as he approaches you with a smile and clean hands.%SPEECH_ON%A number of councilmen are sending goods to %objective%, a good %days% to the %direction%. These goods must arrive in a shape that is passable to the awaiting merchants. I believe a Crownling such as yourself can see to this task, yes?%SPEECH_OFF% | You find a few of the councilmen and aldermen of %employer%, the resident Vizier. They approach you with a document stamped with his emblem.%SPEECH_ON%We shall soon be off to %objective% with a caravan of goods. The city guard refuse to aide us in defending our wares, however we are still bright beneath the Gilder\'s eye, and our pockets full of shine. We\'ll pay you, Crownling, to help us to our destination for the next %days%.%SPEECH_OFF% | A servant boy carries a leash of slaves in one hand and a note in the other. He presents the latter which carries written instruction to meet with a set of merchants. They announce that they are traveling to %objective%, around %days% to the %direction%, under orders of the Gilder and Vizier alike, and need protection. For this, your services are needed and will be paid for quite handsomely. | The town\'s merchant square is rife with business and, apparently, you are wanted to be a part of it. A few of the Vizier\'s \'finest\' peddlers are wanting to take a caravan of goods to %objective%, a good %days% of travel. One explains tersely.%SPEECH_ON%If the Gilder might look the other way, I pray the so-called \'soldiers\' of this town find the world of shade. You, Crownling, I suspect you\'d be willing to help us where others are not? For coin, of course.%SPEECH_OFF% | You watch as slaves bundle goods and load them into a series of wagons. The caravan\'s owners spot you and seek you out, pushing their workforce out of the way or smacking them for apparently no reason at all other than it brings some unknown pleasure to do so. One beams with delight as he greets you. He puts one hand out, but you do not shake it.%SPEECH_ON%Ah, Crownling, it is true that this hand has profaned itself with the flesh of an indebted, but you shouldn\'t be so shy. We are all bright beneath the Gilder\'s eye, are we not? We\'ve a task for you, one of some import given the governance of our suzerain %employer%. The caravan is heading to %objective%, a good %days%\'s travel, and requires a fair bit of guard so that it may arrive in good health. Is this task amenable to your coin-seeking interests?%SPEECH_OFF%}";
 			}
-			if (s.ID == "ValuableCargo2")
-			{
-				foreach (option in s.Options)
-				{
+			if (s.ID == "ValuableCargo2") {
+				foreach (option in s.Options) {
 					option.Text = "Those should be worth a pretty crown. (Decrease Moral Reputation)";
 				}
 			}
-			if (s.ID == "Prisoner2")
-			{
-				foreach (option in s.Options)
-				{
+			if (s.ID == "Prisoner2") {
+				foreach (option in s.Options) {
 					option.Text = "I see my pocket filled with crowns already! (Decrease Moral Reputation)";
 				}
 			}
-			if (s.ID == "Success1")
-			{
-				s.start <- function ()
-				{
+			if (s.ID == "Success1") {
+				s.start <- function () {
 					local money = this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getPerCount() * this.Flags.get("HeadsCollected");
 					local xpGained = ::Math.round(money * 0.50 * ::Const.Combat.GlobalXPMult);
 					this.List.push({
@@ -348,32 +273,24 @@
 					});
 					this.Contract.addSituation(this.new("scripts/entity/world/settlements/situations/well_supplied_situation"), 3, this.Contract.m.Destination, this.List);
 				}
-				foreach (option in s.Options)
-				{
-					option.getResult <- function()
-					{
+				foreach (option in s.Options) {
+					option.getResult <- function () {
 						local money = this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getPerCount() * this.Flags.get("HeadsCollected");
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(money);
 
 						local xp = ::Math.round(money * 0.5 * ::Const.Combat.GlobalXPMult);
 						local playerRoster = ::World.getPlayerRoster().getAll();
-						foreach( bro in playerRoster )
-						{
+						foreach (bro in playerRoster) {
 							bro.addXP(xp);
 							bro.updateLevel();
 						}
 
-						if (::World.FactionManager.getFaction(this.Contract.getFaction()).getType() == ::Const.FactionType.OrientalCityState)
-						{
+						if (::World.FactionManager.getFaction(this.Contract.getFaction()).getType() == ::Const.FactionType.OrientalCityState) {
 							::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationNobleContractSuccess, "Protected a caravan as promised");
-						}
-						else if (this.Flags.get("IsStolenGoods"))
-						{
+						} else if (this.Flags.get("IsStolenGoods")) {
 							::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess * 2.0, "Protected a caravan of stolen goods");
-						}
-						else
-						{
+						} else {
 							::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess, "Protected a caravan as promised");
 						}
 
@@ -389,27 +306,19 @@
 					}
 				}
 			}
-			if (s.ID == "Success2")
-			{
-				foreach (option in s.Options)
-				{
-					option.getResult <- function()
-					{
+			if (s.ID == "Success2") {
+				foreach (option in s.Options) {
+					option.getResult <- function () {
 						local money = this.Contract.m.Payment.getOnCompletion() + this.Contract.m.Payment.getPerCount() * this.Flags.get("HeadsCollected");
 						money = ::Math.floor(money / 2);
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(money);
 
-						if (::World.FactionManager.getFaction(this.Contract.getFaction()).getType() == ::Const.FactionType.OrientalCityState)
-						{
+						if (::World.FactionManager.getFaction(this.Contract.getFaction()).getType() == ::Const.FactionType.OrientalCityState) {
 							::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationNobleContractPoor, "Protected a caravan, albeit poorly");
-						}
-						else if (this.Flags.get("IsStolenGoods"))
-						{
+						} else if (this.Flags.get("IsStolenGoods")) {
 							::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractPoor * 2.0, "Protected a caravan of stolen goods, albeit poorly");
-						}
-						else
-						{
+						} else {
 							::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractPoor, "Protected a caravan, albeit poorly");
 						}
 
@@ -426,8 +335,7 @@
 						//Using this as a economy rewward for taking deliver contract missions - it'll increase the orgin resources by 10% if contract successfull
 						//Think of it as establishing a trade route?
 						local origin = this.Contract.getOrigin();
-						if (origin != null)
-						{
+						if (origin != null) {
 							local v = this.Contract.m.Caravan.getResources() + this.Contract.m.Caravan.getResources() * 0.10;
 							origin.setResources(origin.getResources() + v);
 						}
@@ -439,17 +347,13 @@
 		}
 	}
 
-	o.spawnCaravan = function ()
-	{
+	o.spawnCaravan = function () {
 		local faction = ::World.FactionManager.getFaction(this.getFaction());
 		local party;
 
-		if (faction.hasTrait(::Const.FactionTrait.OrientalCityState))
-		{
+		if (faction.hasTrait(::Const.FactionTrait.OrientalCityState)) {
 			party = faction.spawnEntity(this.m.Home.getTile(), "Trading Caravan", false, ::Const.World.Spawn.CaravanSouthernEscort, this.m.Home.getResources() * ::Math.rand(10, 25) * 0.01, this.getMinibossModifier());
-		}
-		else
-		{
+		} else {
 			party = faction.spawnEntity(this.m.Home.getTile(), "Trading Caravan", false, ::Const.World.Spawn.CaravanEscort, this.m.Home.getResources() * 0.4, this.getMinibossModifier());
 		}
 

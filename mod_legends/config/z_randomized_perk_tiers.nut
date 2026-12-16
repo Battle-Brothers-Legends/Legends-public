@@ -182,7 +182,7 @@
         [1, ["legend_wooden_pitchfork", 35], [::Legends.Perk.CoupDeGrace, ::Legends.Perk.LegendSpecialistFarmhand]],
         [1, ["legend_wooden_spear", 35], [::Legends.Perk.LegendSpecialistMilitia]],
         [1, ["legend_sickle", 35], [::Legends.Perk.LegendSpecialistHerbalist]],
-        [1, ["legend_staff", 35], [::Legends.Perk.LegendDeflection, ::Legends.Perk.LegendStaffSpins, ::Legends.Perk.FortifiedMind]],
+        [1, ["legend_staff", 35], [::Legends.Perk.LegendDeflection, ::Legends.Perk.FortifiedMind]],
         [1, ["legend_shovel", 35], [::Legends.Perk.LegendSpecialistGravedigger]],
         [1, ["wooden_stick", 35], [::Legends.Perk.LegendOnslaught, ::Legends.Perk.Overwhelm, ::Legends.Perk.Colossus, ::Legends.Perk.Recover, ::Legends.Perk.LegendRebound]],
         [1, ["legend_hammer", 35], [::Legends.Perk.LegendSpecialistBlacksmith, ::Legends.Perk.Colossus]],
@@ -204,6 +204,9 @@
 	LegendaryTraits = [
 		::Legends.Trait.Fearless
 	],
+    ExcludedPerks = [
+		::Legends.Perk.LegendStaffSpins
+    ],
     LevelRange = [1, 3],
     PerkPower = ::Const.PerkPurchasePower.VeryLow
 }

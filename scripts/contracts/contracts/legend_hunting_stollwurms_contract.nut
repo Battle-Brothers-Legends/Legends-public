@@ -619,8 +619,9 @@ this.legend_hunting_stollwurms_contract <- this.inherit("scripts/contracts/contr
 		party.getSprite("banner").setBrush("banner_beasts_01");
 		party.setDescription("A Stollwurm - a burrowing bipedal dragon resembling a giant snake.");
 		party.setAttackableByAI(false);
+		party.setFootprintType(::Const.World.FootprintsType.Lindwurms);
 		party.setFootprintSizeOverride(0.75);
-		::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, 0.75);
+		::Const.World.Common.addFootprintsFromTo(nearTile, party.getTile(), ::Const.BeastFootprints, ::Const.World.FootprintsType.Lindwurms, 0.75);
 		this.m.Target = this.WeakTableRef(party);
 		party.getSprite("banner").setBrush("banner_beasts_01");
 		local c = party.getController();

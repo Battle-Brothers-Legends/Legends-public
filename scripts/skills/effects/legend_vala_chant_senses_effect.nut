@@ -50,6 +50,7 @@ this.legend_vala_chant_senses_effect <- this.inherit("scripts/skills/skill", {
 
 		if (!actor.isPlacedOnMap() || !this.m.Vala.isPlacedOnMap()) {
 			this.m.Bonus = 0;
+			return;
 		}
 
 		local masteryMult = ::Legends.Perks.has(this.m.Vala, ::Legends.Perk.LegendValaChantMastery) ? 1.1 : 1.0;

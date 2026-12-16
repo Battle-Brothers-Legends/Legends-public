@@ -1,4 +1,20 @@
 ::mods_hookExactClass("states/world/asset_manager", function (o) {
+	local getGameFinishData = o.getGameFinishData;
+	o.getGameFinishData = function (_gameWon) {
+		if (this.isIronman()) {
+			local name = this.getName() + "_" + this.getCampaignID();
+			local allowed = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_,-+# ";
+			local fileName = "";
+			foreach (c in name) {
+				local character = c.tochar();
+				fileName += allowed.find(character) != null ? character : " ";
+			}
+			::PersistenceManager.deleteStorage(fileName);
+			this.m.IsIronman = false;
+		}
+		return getGameFinishData(_gameWon);
+	}
+
 	o.m.FounderNames <- [];
 	o.m.Look = "01"; // looks are brush suffixes now, origins that set none keep the vanilla default
 	o.m.BusinessReputationMax <- 0;
@@ -237,7 +253,7 @@
 	}
 
 	o.addMedicine = function (_f) {
-		this.m.Medicine = ::Math.min(::Math.max(0, this.m.Medicine + _f), this.getMaxMedicine());
+		this.m.Medicine = ::Math.minf(::Math.maxf(0, this.m.Medicine + (_f * 1.0)), this.getMaxMedicine());
 	}
 
 	local addBusinessReputation = o.addBusinessReputation;

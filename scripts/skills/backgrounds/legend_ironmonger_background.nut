@@ -20,7 +20,7 @@ this.legend_ironmonger_background <- this.inherit("scripts/skills/backgrounds/ch
 			"the Iron-shaper",
 			"the Scrounger"
 		];
-		this.m.BackgroundType = ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Crusader;
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Saintly;
 	}

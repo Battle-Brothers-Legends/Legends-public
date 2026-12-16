@@ -234,6 +234,9 @@
 
 	o.onPrepareVariables = function ( _vars ) {
 		local brothers = ::World.getPlayerRoster().getAll();
+		if (brothers.len() == 0) {
+			return;
+		}
 		local candidates_helpful = brothers.filter(@(_, _bro) _bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn) && !_bro.getBackground().isBackgroundType(::Const.BackgroundType.OffendedByViolence) && !_bro.getSkills().hasTrait(::Legends.Trait.Bright) && !::Legends.Backgrounds.has(_bro, ::Legends.Background.Hunter));
 		this.m.Helpful = candidates_helpful.len() != 0 ? candidates_helpful[::Math.rand(0, candidates_helpful.len() - 1)] : brothers[::Math.rand(0, brothers.len() - 1)];
 		local candidates_bro1 = brothers.filter(@(_, _bro) (!_bro.getSkills().hasTrait(::Legends.Trait.Player)));

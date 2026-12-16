@@ -12,7 +12,7 @@
 		this.m.GoodEnding = "%name% the crownling eventually left the %companyname% and started her own mercenary company. Last you heard, they\'re so highly regarded that the viziers keep them on retainer just to ensure no northern lord gains control of their services.";
 		this.m.BadEnding = "%name% the crownling left the %companyname% and started her own competing company. The venture was cut short when a vizier decided the woman had a poor attitude and ordered them slain on the spot. She made it palace gates before a conscript ran her through.";
 
-		this.m.Names = ::Const.Strings.SouthernFemaleNames;
+		this.m.Names = ::Const.Strings.SouthernNamesFemale;
 		this.addBackgroundType(::Const.BackgroundType.Female);
 	}
 
