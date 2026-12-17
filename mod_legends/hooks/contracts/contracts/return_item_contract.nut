@@ -86,7 +86,7 @@
 		"Knight Tournament Spurs",
 		"Velvet Hat of Twenty Feathers",
 		"Gold-Plated Duck Decoy",
-		"Marble Bust of Himself (twice life-size)", 
+		"Marble Bust of Himself (twice life-size)",
 		"Silver-Filigree Wig Stand",
 		"Golden Tournament Goblet",
 		"Engraved Whalebone Snuffbox",
@@ -98,13 +98,13 @@
 		"Lady Tilda\'s Perfume Chest",
 		"Lady Helgwyn\'s Collection of Rare Imported Soaps",
 		"Personal Portrait of the Late Duchess",
-		"A Nobleman/'s Guide to Writing Romantic Poetry",
+		"A Nobleman\'s Guide to Writing Romantic Poetry",
 		"Ornamental Boar Spear",
 		"Silver-Gilt Chamberstick",
 		"Antique Rosewood Pipe",
 		"Treaty of Shimmerlake",
 		"Folded Letters of Blackmail",
-		"Crest of Nobility", 
+		"Crest of Nobility",
 		"Last Will and Testament of Dame Hennel",
 		"Leather-Bound Book of Forgotten Tithes",
 		"Whispering Locket",
@@ -123,7 +123,7 @@
 		"Heirloom Blade",
 		"Gilded Wedding Invitation"
 	];
-	
+
 	local create = o.create;
 	o.create = function()
 	{

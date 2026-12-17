@@ -87,7 +87,7 @@ this.legend_lonewolf_companion_melee_event <- this.inherit("scripts/events/event
 		});
 		this.m.Screens.push({
 			ID = "D",
-			Text = "[img]gfx/ui/events/event_76.png[/img]%recruit% shrugs. %SPEECH_ON%Truth be told, I\'m new to all of this. My old master died a few months ago and {he | she} left everything to me — I\'ve been lookin\' to fill their boots but so far i/'m struggling to keep up with all the tournaments and areas.%SPEECH_OFF%",
+			Text = "[img]gfx/ui/events/event_76.png[/img]%recruit% shrugs. %SPEECH_ON%Truth be told, I\'m new to all of this. My old master died a few months ago and {he | she} left everything to me — I\'ve been lookin\' to fill their boots but so far i\'m struggling to keep up with all the tournaments and areas.%SPEECH_OFF%",
 			Image = "",
 			List = [],
 			Characters = [],

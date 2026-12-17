@@ -12,7 +12,7 @@
 				"They say dark magic seeps from ancient tombs buried in the desert, making the roads unsafe.",
 				"Ancient ruins dot the desert landscape, ideal ambush locations for unwary caravans.",
 				"Life among the desert merchants is a dance of trade and negotiation, where every stop is a chance for profit and danger.",
-				"Accompanied by a formidable escort, this wealthy merchant/'s travels will be safeguarded.",
+				"Accompanied by a formidable escort, this wealthy merchant\'s travels will be safeguarded.",
 			];
 			return;
 		}
