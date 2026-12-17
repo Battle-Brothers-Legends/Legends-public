@@ -256,7 +256,7 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 	}
 
 	function onUpdateScore() {
-		if (!::World.Assets.getOrigin().getID() == "scenario.legends_nomad") {
+		if (::World.Assets.getOrigin().getID() != "scenario.legends_nomad") {
 			return;
 		}
 
