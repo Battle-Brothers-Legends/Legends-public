@@ -83,7 +83,7 @@
 	RangedSkill = 0,
 	MeleeDefense = 0, //inbuilt dodge compensates for this
 	RangedDefense = 40,
-	Initiative = 200,
+	Initiative = 125,
 	FatigueEffectMult = 1.0,
 	MoraleEffectMult = 1.0,
 	FatigueRecoveryRate = 5,
