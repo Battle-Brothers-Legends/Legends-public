@@ -666,6 +666,7 @@
 		_fallen.level <- this.getLevel();
 		_fallen.traits <- this.getDeadTraits();
 		_fallen.perks <- this.getDeadPerks();
+		_fallen.professions <- this.getDeadProfessions();
 		_fallen.perminjuries <- this.getDeadPermanentInjury();
 		_fallen.talents <- this.getTalents();
 		_fallen.stats <- [
@@ -1628,6 +1629,10 @@
 	});
 
 	o.getDeadPerks <- @() this.getSkills().query(::Const.SkillType.Perk, true, true).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	});
+
+	o.getDeadProfessions <- @() this.getSkills().query(::Const.SkillType.Profession, true, true).map(@(_skill) {
 		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
 	});
 

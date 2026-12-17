@@ -19,6 +19,7 @@ var WorldObituaryScreen = function (_parent) {
 	this.mSelectedEntry = null;
 
 	// dynamic checkboxes
+	this.mSkillDisplayRadios = [];
 	this.mCreatedCheckboxes = [];
 };
 
@@ -76,15 +77,7 @@ WorldObituaryScreen.prototype.reloadList = function () {
 
 	this.CreateStatHeader();
 	this.updateStatPositions();
-
-	if (MSU.getSettingValue("mod_legends", "SwapPerks")) {
-		$('.trait-group, .perminjury-group, .table-header-traits, .table-header-perminjuries').hide();
-		$('.perk-group, .table-header-perks').show();
-	}
-	else {
-		$('.perk-group, .table-header-perks').hide();
-		$('.trait-group, .perminjury-group, .table-header-traits, .table-header-perminjuries').show();
-	}
+	this.updateSkillDisplay();
 };
 
 WorldObituaryScreen.prototype.createToggleCheckbox = function (settingKey, labelText, onToggleCallback) {
@@ -158,25 +151,50 @@ WorldObituaryScreen.prototype.createDIV = function (_parentDiv) {
 	var checkboxBar = $('<div class="obituary-checkbox-bar" />');
 	this.mDialogContainer.findDialogHeaderContainer().append(checkboxBar);
 
-	// Swap Perks / Traits
-	this.mTogglePerksCheckbox = this.createToggleCheckbox(
-		'SwapPerks',
-		'Show Perks',
-		function (newValue) {
-			var $perkElements = $('.perk-group, .table-header-perks');
-			var $traitElements = $('.trait-group, .perminjury-group, .table-header-traits, .table-header-perminjuries');
+	// Skill Type Radios
+	var skillDisplayControls = $('<div class="obituary-skill-display-controls"/>');
+	this.mDialogContainer.findDialogHeaderContainer().append(skillDisplayControls);
 
-			if (newValue) {
-				$traitElements.hide();
-				$perkElements.show();
-			}
-			else {
-				$perkElements.hide();
-				$traitElements.show();
-			}
-		}
-	);
-	checkboxBar.append(this.mTogglePerksCheckbox);
+	var currentSkillDisplay = MSU.getSettingValue("mod_legends", "ObituarySkills") || 'Perks';
+
+	var skillDisplayOptions = [
+		{ value: 'Perks', id: 'cb-obituary-perks', label: 'Perks' },
+		{ value: 'Professions', id: 'cb-obituary-professions', label: 'Professions' },
+		{ value: 'Traits', id: 'cb-obituary-traits', label: 'Traits' }
+	];
+
+	for (var i = 0; i < skillDisplayOptions.length; i++) {
+		var option = skillDisplayOptions[i];
+
+		var control = $('<div class="control"/>');
+		skillDisplayControls.append(control);
+
+		var radio = $('<input type="radio" name="obituary-skill-display"/>').attr('id', option.id).val(option.value).prop('checked', currentSkillDisplay === option.value);
+
+		control.append(radio);
+
+		var label = $('<label class="title-font-small font-color-title obituary-checkbox-label"/>').attr('for', option.id).text(option.label);
+
+		control.append(label);
+
+		label.bindTooltip({
+			contentType: 'ui-element',
+			elementId: "world-screen.obituary.obituaryskills"
+		});
+
+		radio.iCheck({
+			checkboxClass: 'icheckbox_flat-orange',
+			radioClass: 'iradio_flat-orange',
+			increaseArea: '30%'
+		});
+
+		radio.on('ifChecked', null, { screen: this, value: option.value }, function (_event) {
+			MSU.setSettingValue("mod_legends", "ObituarySkills", _event.data.value);
+			_event.data.screen.updateSkillDisplay(_event.data.value);
+		});
+
+		this.mSkillDisplayRadios.push(radio);
+	}
 
 	// Swap Stat Display
 	this.mToggleStatsCheckbox = this.createToggleCheckbox(
@@ -188,16 +206,6 @@ WorldObituaryScreen.prototype.createDIV = function (_parentDiv) {
 		}
 	);
 	checkboxBar.append(this.mToggleStatsCheckbox);
-
-	// Swap Stacked Stars
-	this.mToggleStarsCheckbox = this.createToggleCheckbox(
-		'StackedStars',
-		'Stacked Stars',
-		function () {
-			this.reloadList();
-		}
-	);
-	checkboxBar.append(this.mToggleStarsCheckbox);
 
 	// create content
 	var content = this.mDialogContainer.findDialogContentContainer();
@@ -236,6 +244,9 @@ WorldObituaryScreen.prototype.createDIV = function (_parentDiv) {
 
 	this.mPerks = $('<div class="table-header-perks title title-font-big font-bold font-color-title">Perks</div>');
 	headers.append(this.mPerks);
+
+	this.mProfessions = $('<div class="table-header-professions title title-font-big font-bold font-color-title">Professions</div>');
+	headers.append(this.mProfessions);
 
 	this.mHP = $('<div class="table-header-hp">\
 		<img class="header-icon" src="' + Path.GFX + Asset.ICON_HEALTH + '"></div>');
@@ -289,29 +300,6 @@ WorldObituaryScreen.prototype.createDIV = function (_parentDiv) {
 	}, '', 1);
 
 	this.mIsVisible = false;
-
-	$(document).off('keyup.mod_legends');
-
-	$(document).on('keyup.mod_legends', function (event) {
-		// Toggle Perks Keybind
-		if (MSU.Keybinds.isKeybindPressed("mod_legends", "toggle_perks", event)) {
-			self.mTogglePerksCheckbox.find('input').iCheck('toggle');
-			return false;
-		}
-
-		// Toggle Stacked Stars Keybind
-		else if (MSU.Keybinds.isKeybindPressed("mod_legends", "stacked_talent_stars", event)) {
-			self.mToggleStarsCheckbox.find('input').iCheck('toggle');
-			return false;
-		}
-
-		// Toggle Stat Order Keybind
-		else if (MSU.Keybinds.isKeybindPressed("mod_legends", "toggle_stat_order", event)) {
-			self.mToggleStatsCheckbox.find('input').iCheck('toggle');
-			return false;
-		}
-	});
-
 };
 
 WorldObituaryScreen.prototype.destroyCheckboxes = function () {
@@ -350,9 +338,8 @@ WorldObituaryScreen.prototype.destroyDIV = function () {
 
 	this.destroyCheckboxes();
 
-	this.mTogglePerksCheckbox = null;
+	this.mSkillDisplaySelect = null;
 	this.mToggleStatsCheckbox = null;
-	this.mToggleStarsCheckbox = null;
 
 	$(document).off('keyup.mod_legends');
 };
@@ -436,23 +423,25 @@ WorldObituaryScreen.prototype.addListEntry = function (_data) {
 			result.append(perksGroup);
 		}
 
+		// Professions
+		if (_data.professions && _data.professions.length > 0) {
+			var show_num_perks = MSU.getSettingValue("mod_legends", "show_num_perks");
+			var professionsGroup = this.createIconGroup(_data.professions, 'professions-group', show_num_perks);
+			professionsGroup.hide();
+			result.append(professionsGroup);
+		}
+
 		// Stats
 		if (_data.stats && _data.talents && _data.stats.length > 0) {
 			var statsLabels = ['hptext', 'brtext', 'fttext', 'ittext', 'matext', 'ratext', 'mdtext', 'rdtext'];
-			var TalentStackedStars = MSU.getSettingValue("mod_legends", "StackedStars");
 			var statOrder = this.getStatOrder();
-
-			var statWidth = !TalentStackedStars ? '6.5rem' : '5.5rem';
-			var iconWidth = !TalentStackedStars ? '3.6rem' : '';
 
 			for (var i = 0; i < statOrder.length; i++) {
 				var index = statOrder[i];
 				var statClass = statsLabels[index];
 				var statValue = _data.stats[index];
 				var talentIndex = _data.talents[index];
-
-				// Use stacked 3 star icon instad if setting enabled
-				var talentPrefix = (TalentStackedStars && talentIndex === 3) ? 'stacked_talent_' : 'talent_';
+				var talentPrefix = (talentIndex === 3) ? 'stacked_talent_' : 'talent_';
 
 				var statDiv = $('<div class="' + statClass + ' text-font-normal font-color-description">').append(statValue);
 				var talentstar = $('<img/>').attr('src', Path.GFX + 'ui/icons/' + talentPrefix + talentIndex + '.png');
@@ -479,6 +468,7 @@ WorldObituaryScreen.prototype.bindTooltips = function () {
 	this.mTraits.bindTooltip({ contentType: 'ui-element', elementId: 'world-screen.obituary.Traits' });
 	this.mPermInjuries.bindTooltip({ contentType: 'ui-element', elementId: 'world-screen.obituary.PermInjuries' });
 	this.mPerks.bindTooltip({ contentType: 'ui-element', elementId: 'world-screen.obituary.Perks' });
+	this.mProfessions.bindTooltip({ contentType: 'ui-element', elementId: 'world-screen.obituary.Professions' });
 	this.mHP.bindTooltip({ contentType: 'ui-element', elementId: 'world-screen.obituary.HP' });
 	this.mFT.bindTooltip({ contentType: 'ui-element', elementId: 'world-screen.obituary.FT' });
 	this.mBR.bindTooltip({ contentType: 'ui-element', elementId: 'world-screen.obituary.BR' });
@@ -499,6 +489,7 @@ WorldObituaryScreen.prototype.unbindTooltips = function () {
 	this.mTraits.unbindTooltip();
 	this.mPermInjuries.unbindTooltip();
 	this.mPerks.unbindTooltip();
+	this.mProfessions.unbindTooltip();
 	this.mHP.unbindTooltip();
 	this.mFT.unbindTooltip();
 	this.mBR.unbindTooltip();
@@ -507,7 +498,6 @@ WorldObituaryScreen.prototype.unbindTooltips = function () {
 	this.mRA.unbindTooltip();
 	this.mMD.unbindTooltip();
 	this.mRD.unbindTooltip();
-
 };
 
 
@@ -554,19 +544,27 @@ WorldObituaryScreen.prototype.isRegistered = function () {
 	return false;
 };
 
-WorldObituaryScreen.prototype.syncCheckboxStates = function () {
-	var settings = [
-		{ key: 'SwapPerks', checkbox: this.mTogglePerksCheckbox },
-		{ key: 'SwapStats', checkbox: this.mToggleStatsCheckbox },
-		{ key: 'StackedStars', checkbox: this.mToggleStarsCheckbox }
-	];
+WorldObituaryScreen.prototype.updateSkillDisplay = function () {
+	var display = MSU.getSettingValue("mod_legends", "ObituarySkills");
 
-	for (var i = 0; i < settings.length; i++) {
-		var setting = settings[i];
-		var input = setting.checkbox.find('input[type="checkbox"]');
-		var value = MSU.getSettingValue("mod_legends", setting.key);
-		input.iCheck(value ? 'check' : 'uncheck');
-	}
+	var selectors = {
+		Perks: '.perk-group, .table-header-perks',
+		Professions: '.professions-group, .table-header-professions',
+		Traits: '.trait-group, .perminjury-group, .table-header-traits, .table-header-perminjuries'
+	};
+
+	this.mContainer.find([
+		'.trait-group',
+		'.perminjury-group',
+		'.perk-group',
+		'.professions-group',
+		'.table-header-traits',
+		'.table-header-perminjuries',
+		'.table-header-perks',
+		'.table-header-professions'
+	].join(',')).hide();
+
+	this.mContainer.find(selectors[display] || selectors.Traits).show();
 };
 
 WorldObituaryScreen.prototype.show = function (_data) {
@@ -609,18 +607,11 @@ WorldObituaryScreen.prototype.show = function (_data) {
 		}
 	}
 
-	this.syncCheckboxStates();
-
 	this.updateStatPositions();
 
 	this.mContainer.removeClass('display-none').addClass('display-block');
 
-	// Check MSU setting to hide/show the checkboxes
-	var shouldHide = MSU.getSettingValue("mod_legends", "HideObituarySetting");
-
-	if (this.mTogglePerksCheckbox) this.mTogglePerksCheckbox.css('display', shouldHide ? 'none' : 'block');
-	if (this.mToggleStatsCheckbox) this.mToggleStatsCheckbox.css('display', shouldHide ? 'none' : 'block');
-	if (this.mToggleStarsCheckbox) this.mToggleStarsCheckbox.css('display', shouldHide ? 'none' : 'block');
+	if (this.mToggleStatsCheckbox) this.mToggleStatsCheckbox.css('display', 'block');
 
 	this.notifyBackendOnShown();
 };
@@ -693,17 +684,7 @@ WorldObituaryScreen.prototype.loadFromData = function (_data) {
 
 	// Stat header
 	this.CreateStatHeader();
-
-	var $traitElements = $('.trait-group, .perminjury-group, .table-header-traits, .table-header-perminjuries');
-	var $perkElements = $('.perk-group, .table-header-perks');
-
-	if (MSU.getSettingValue("mod_legends", "SwapPerks")) {
-		$traitElements.hide();
-		$perkElements.show();
-	} else {
-		$perkElements.hide();
-		$traitElements.show();
-	}
+	this.updateSkillDisplay();
 };
 
 WorldObituaryScreen.prototype.notifyBackendOnConnected = function () {

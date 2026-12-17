@@ -37,6 +37,10 @@
 	"Perks",
 	"The perks the character had upon meeting their fate."
 ];
+::Legends.Obituary.Tooltip["world-screen.obituary.Professions"] <- [
+	"Professions",
+	"The professions the character had upon meeting their fate."
+];
 ::Legends.Obituary.Tooltip["world-screen.obituary.HP"] <- [
 	"Hitpoints",
 	"The base hitpoints the character had upon meeting their fate."
@@ -69,17 +73,13 @@
 	"Ranged Defense",
 	"The base ranged defense the character had upon meeting their fate."
 ];
-::Legends.Obituary.Tooltip["world-screen.obituary.swapperks"] <- [
-	"Show Perks",
-	@() "Swap the trait/permanent injuries columns for perks.\nHotkey: " + ::Legends.Obituary.getColoredKeybindText("toggle_perks")
+::Legends.Obituary.Tooltip["world-screen.obituary.obituaryskills"] <- [
+	"Switch Displayed Skill Type",
+	@() "Change the skills shown next to a brother entry."
 ];
 ::Legends.Obituary.Tooltip["world-screen.obituary.swapstats"] <- [
 	"Swap Stat Order",
-	@() "Swaps the position of first 4 stats (hp, fatigue, initiative, bravery) with the last 4 (attack / defense).\nHotkey: " + ::Legends.Obituary.getColoredKeybindText("toggle_stat_order")
-];
-::Legends.Obituary.Tooltip["world-screen.obituary.stackedstars"] <- [
-	"Stacked Talent Stars",
-	@() "Replace the 3 star talent icon (row of 3) with a triangle of stars.\nHotkey: " + ::Legends.Obituary.getColoredKeybindText("stacked_talent_stars")
+	@() "Swaps the position of first 4 stats (hp, resolve, fatigue, initiative) with the last 4 (attack / defense)."
 ];
 ::Legends.Obituary.Tooltip["AddToObituary"] <- [
 	"Record their fate in the ledger",
