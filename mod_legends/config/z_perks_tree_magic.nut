@@ -416,8 +416,6 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.AssassinMagicTree,
 		::Const.Perks.StavesMagicTree,
 		::Const.Perks.FaithMagicTree
-		::Const.Perks.BardMagicTree
-
 	],
 	function getRandom(_exclude) {
 		local L = [];
