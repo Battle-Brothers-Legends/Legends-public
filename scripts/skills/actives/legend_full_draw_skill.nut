@@ -86,29 +86,6 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		return tooltip;
 	}
 
-	function onTargetSelected( _targetTile )
-	{
-		local affectedTiles = [];
-		affectedTiles.push(_targetTile);
-
-		for( local i = 0; i != 6; i = ++i )
-		{
-			if (!_targetTile.hasNextTile(i))
-			{
-			}
-			else
-			{
-				local tile = _targetTile.getNextTile(i);
-				affectedTiles.push(tile);
-			}
-		}
-
-		foreach( t in affectedTiles )
-		{
-			this.Tactical.getHighlighter().addOverlayIcon(this.Const.Tactical.Settings.AreaOfEffectIcon, t, t.Pos.X, t.Pos.Y);
-		}
-	}
-
 	function onResumeUse() {
 		this.m.Prepared = false;
 		local actor = this.getContainer().getActor();
@@ -117,9 +94,6 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.TargetTile = null;
 		targetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
 		this.consumeAmmo();
-		foreach (tile in this.m.SecondTargetTiles) {
-			tile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
-		}
 
 		if (!targetTile.IsOccupiedByActor) {
 			local filteredTiles = [];
@@ -175,13 +149,9 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.TargetTile = _targetTile;
 		this.m.SecondTargetTiles = []
 
-		for( local i = 0; i != 6; i = ++i ) {
-			if (_targetTile.hasNextTile(i)) {
-				this.m.SecondTargetTiles.push(_targetTile.getNextTile(i));
-				_targetTile.getNextTile(i).spawnDetail("mortar_target_02", ::Const.Tactical.DetailFlag.SpecialOverlay, false, true);
-			}
-		}
+		_targetTile.spawnDetail("mortar_target_02", ::Const.Tactical.DetailFlag.SpecialOverlay, false, true);
 		::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " draws the bow to it's maximum and prepares a shot");
+
 		local actor = this.getContainer().getActor();
 		if (actor.isPlayerControlled()) {
 			if (actor.getCurrentProperties().IsSpecializedInBows && ::Tactical.TurnSequenceBar.canEntityWait(actor)) {
