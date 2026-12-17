@@ -644,7 +644,6 @@ if (!("Effects" in ::Legends)) {
 	LegendBasiliskDronePotion = {
 		Name = "Headhunter's Focus"
 		IconMini = "",
-		Overlay = "status_effect_139" // NEEDS CHANGING (the entire line can be removed then when named accordingly) 
 	},
 	LegendBasiliskPoison = {
 		Name = "Poisoned (basilisk)",
@@ -655,7 +654,6 @@ if (!("Effects" in ::Legends)) {
 	LegendBasiliskSentryPotion = {
 		Name = "Grand Resilience"
 		IconMini = "",
-		Overlay = "status_effect_139" // NEEDS CHANGING (the entire line can be removed then when named accordingly) 
 	},
 	LegendBeerBuzz = {
 		// to be remade?
@@ -684,9 +682,7 @@ if (!("Effects" in ::Legends)) {
 	LegendCompromisedArmor = {},
 	LegendConquerorPotion = {
 		Name = "Thick Skin",
-		Icon = "skills/status_effect_132.png",
 		IconMini = "",
-		Overlay = "status_effect_132"
 	},
 	LegendConsecrated = {},
 	LegendConstrained = {
@@ -698,9 +694,7 @@ if (!("Effects" in ::Legends)) {
 	LegendCurseOfTheMummy = {},
 	LegendDemonAlpPotion = {
 		Name = "The Third Eye",
-		Icon = "skills/status_effect_147.png",
 		IconMini = "",
-		Overlay = "status_effect_147"
 	},
 	LegendDemonHoundAura = {
 		Name = "Sluggish"
@@ -715,9 +709,7 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendDemonHoundPotion = {
 		Name = "Death Inducement",
-		Icon = "skills/status_effect_137.png",
 		IconMini = "",
-		Overlay = "status_effect_137"
 	},
 	LegendDisintegrating = {
 		Icon = "skills/status_effect_01.png",
@@ -755,9 +747,7 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendFallenBetrayerPotion = {
 		Name = "Serum of Resentment",
-		Icon = "skills/status_effect_136.png",
 		IconMini = "",
-		Overlay = "status_effect_136"
 	},
 	LegendFlourish = {
 		Icon = "ui/perks/perk_41.png",
@@ -774,16 +764,12 @@ if (!("Effects" in ::Legends)) {
 	LegendHeartwoodFocus = {},
 	LegendGreenwoodSchratPotion = {
 		Name = "Mutated Muscles",
-		Icon = "skills/status_effect_146.png",
 		IconMini = "",
-		Overlay = "status_effect_146"
 	}
 	LegendHexeIchor = {},
 	LegendHexeLeaderPotion = {
 		Name = "Uplifting Touch",
-		Icon = "skills/status_effect_148.png",
 		IconMini = "",
-		Overlay = "status_effect_148"
 	},
 	LegendHiddenKobold = {
 		// purposefully left because kobolds are dead but the effect is cool
@@ -889,21 +875,15 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendNecrosavantLordPotion = {
 		Name = "Dustmourn Coating",
-		Icon = "skills/status_effect_133.png",
 		IconMini = "",
-		Overlay = "status_effect_133"
 	},
 	LegendOrcBehemothPotion = {
 		Name = "Unchained Fury",
-		Icon = "skills/status_effect_129.png",
 		IconMini = "status_effect_129_mini",
-		Overlay = "status_effect_129"
 	},
 	LegendOrcElitePotion = {
 		Name = "Brutal Savage",
-		Icon = "skills/status_effect_130.png",
 		IconMini = "",
-		Overlay = "status_effect_130"
 	},
 	LegendParried = {},
 	LegendPatientHunter = {},
@@ -925,7 +905,6 @@ if (!("Effects" in ::Legends)) {
 	LegendRagingHyenaPotion = {
 		Name = "Predator's Agility"
 		IconMini = "",
-		Overlay = "status_effect_139" // NEEDS CHANGING (the entire line can be removed then when named accordingly) 
 	},
 	LegendRamHammer = {
 		// is this used? if so, needs icons
@@ -939,9 +918,7 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendRedbackPotion = {
 		Name = "Hyper-Mutated Circulatory System",
-		Icon = "skills/status_effect_144.png",
 		IconMini = "",
-		Overlay = "status_effect_144"
 	},
 	LegendRedbackSpiderPoison = {
 		Name = "Poisoned (redback)",
@@ -957,9 +934,7 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendRockUnholdPotion = {
 		Name = "Titan's Power",
-		Icon = "skills/status_effect_145.png",
 		IconMini = "",
-		Overlay = "status_effect_145"
 	},
 	LegendSafeguarded = {
 		Overlay = ""
@@ -978,18 +953,14 @@ if (!("Effects" in ::Legends)) {
 	LegendSkinGhoulBlood = {},
 	LegendSkinGhoulPotion = {
 		Name = "Malice Unguis",
-		Icon = "skills/status_effect_149.png",
 		IconMini = "",
-		Overlay = "status_effect_149"
 	},
 	LegendSongOfLife = {
 		IconMini = ""
 	},
 	LegendStollwurmPotion = {
 		Name = "Thorny Dragonhide",
-		Icon = "skills/status_effect_140.png",
 		IconMini = "",
-		Overlay = "status_effect_140"
 	},
 	LegendStollwurmVigor = {},
 	LegendStupefied = {},
@@ -1070,9 +1041,7 @@ if (!("Effects" in ::Legends)) {
 	LegendWarChant = {},
 	LegendWhiteDirewolfPotion = {
 		Name = "Unflagging Energy"
-		Icon = "skills/status_effect_139.png",
 		IconMini = "",
-		Overlay = "status_effect_139"
 	},
 	LegendWineTipsy = {
 		// to be remade/removed
