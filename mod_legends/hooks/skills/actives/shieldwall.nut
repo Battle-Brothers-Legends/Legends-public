@@ -45,6 +45,12 @@
 				]
 			},
 			{
+				id = 4,
+				type = "text",
+				icon = "ui/icons/block.png",
+				text = "Reduces damage taken by the shield by [color=%positive%]50%[/color]",
+			},
+			{
 				id = 5,
 				type = "text",
 				icon = "ui/icons/special.png",
