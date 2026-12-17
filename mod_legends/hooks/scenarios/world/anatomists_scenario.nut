@@ -139,6 +139,8 @@
 		::World.Statistics.getFlags().set("isGreaterFleshGolemPotionAcquired", false);
 		::World.Statistics.getFlags().set("isGrandDivinerPotionAcquired", false);
 
+		::World.Statistics.getFlags().set("isBasiliskDronePotionAcquired", false);
+		::World.Statistics.getFlags().set("isBasiliskSentryPotionAcquired", false);
 		::World.Statistics.getFlags().set("isConquerorPotionAcquired", false);
 		::World.Statistics.getFlags().set("isDemonAlpPotionAcquired", false);
 		::World.Statistics.getFlags().set("isDemonHoundPotionAcquired", false);
@@ -148,6 +150,7 @@
 		::World.Statistics.getFlags().set("isNecrosavantLorePotionAcquired", false);
 		::World.Statistics.getFlags().set("isOrcBehemothPotionAcquired", false);
 		::World.Statistics.getFlags().set("isOrcElitePotionAcquired", false);
+		::World.Statistics.getFlags().set("isRagingHyenaPotionAcquired", false);
 		::World.Statistics.getFlags().set("isRedbackPotionAcquired", false);
 		::World.Statistics.getFlags().set("isRockUnholdPotionAcquired", false);
 		::World.Statistics.getFlags().set("isSkinghoulPotionAcquired", false);

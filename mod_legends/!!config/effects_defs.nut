@@ -638,11 +638,24 @@ if (!("Effects" in ::Legends)) {
 	},
 	//LegendArmorTracking = {}, tbd, tracking all armor bonuses in one tooltip
 	LegendBaffled = {},
+	LegendBandOfBrothers = {
+		Overlay = ""
+	},
+	LegendBasiliskDronePotion = {
+		Name = "Headhunter's Focus"
+		IconMini = "",
+		Overlay = "status_effect_139" // NEEDS CHANGING (the entire line can be removed then when named accordingly) 
+	},
 	LegendBasiliskPoison = {
 		Name = "Poisoned (basilisk)",
 		Icon = "skills/status_effect_54.png",
 		IconMini = "status_effect_54_mini",
 		Overlay = ""
+	},
+	LegendBasiliskSentryPotion = {
+		Name = "Grand Resilience"
+		IconMini = "",
+		Overlay = "status_effect_139" // NEEDS CHANGING (the entire line can be removed then when named accordingly) 
 	},
 	LegendBeerBuzz = {
 		// to be remade?
@@ -811,9 +824,6 @@ if (!("Effects" in ::Legends)) {
 	LegendLurking = {
 		Overlay = ""
 	},
-	LegendBandOfBrothers = {
-		Overlay = ""
-	},
 	LegendMarked = {},
 	LegendMartialMarch = {},
 	LegendMeadWarmth = {
@@ -912,6 +922,11 @@ if (!("Effects" in ::Legends)) {
 	LegendPrayerOfHope = {},
 	LegendPrepareBullet = {},
 	LegendPushingForward = {},
+	LegendRagingHyenaPotion = {
+		Name = "Predator's Agility"
+		IconMini = "",
+		Overlay = "status_effect_139" // NEEDS CHANGING (the entire line can be removed then when named accordingly) 
+	},
 	LegendRamHammer = {
 		// is this used? if so, needs icons
 		Icon = "ui/perks/perk_53.png",

@@ -3,7 +3,7 @@ this.legend_necrosavant_lord_potion_effect <- this.inherit("scripts/skills/skill
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendNecrosavantLordPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "%Their% tendons have mutated to spring loose under duress, making %them% unnaturally agile. Also makes %them% quite a dancer.";
 		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/enemies/vampire_life_drain", 3);
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}

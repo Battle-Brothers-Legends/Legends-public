@@ -116,11 +116,16 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		if (this.getContainer().getActor() == null)
 			return this.m.StaminaModifier;
 
-		local perk = ::Legends.Perks.get(this, ::Legends.Perk.LegendFashionable);
-		if (perk != null && ::Legends.S.oneOf(this.m.Type, perk.m.FreeSlotTypes))
-			return 0;
+		local ignoreWeightSources = [::Legends.Perks.get(this, ::Legends.Perk.LegendFashionable), ::Legends.Effects.get(this, ::Legends.Effect.LegendRagingHyenaPotion)];
+		local ignoreWeight = false;
+		foreach (perk in ignoreWeightSources) {
+			if (perk != null && ::Legends.S.oneOf(this.m.Type, perk.m.FreeSlotTypes)) {
+				ignoreWeight = true;
+				break;
+			}
+		}
 
-		return this.m.StaminaModifier;
+		return ignoreWeight ? 0 : this.m.StaminaModifier;
 	}
 
 	function getDirectDamageModifier()

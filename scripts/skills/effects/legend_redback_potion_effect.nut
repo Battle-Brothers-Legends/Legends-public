@@ -3,7 +3,7 @@ this.legend_redback_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendRedbackPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Having mutated tiny, venom-secreting pores along %their% wrists, a foul toxin coats every weapon %they% grips. Has to be reminded to wash %their% hands before dinner though.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

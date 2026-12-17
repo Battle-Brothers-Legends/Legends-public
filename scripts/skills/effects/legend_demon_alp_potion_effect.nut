@@ -3,7 +3,7 @@ this.legend_demon_alp_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendDemonAlpPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "%Their% peripheral vision has mutated, putting %them% in a state of permanent paranoia. Though you cannot be sure if %they% even sleeps anymore.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

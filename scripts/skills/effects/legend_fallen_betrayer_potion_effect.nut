@@ -3,7 +3,7 @@ this.legend_fallen_betrayer_potion_effect <- this.inherit("scripts/skills/skill"
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendFallenBetrayerPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Mutated tendons lend %their% swings a suffocating, exhausting momentum. Coincidentally, %they% seems to be happier recently.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

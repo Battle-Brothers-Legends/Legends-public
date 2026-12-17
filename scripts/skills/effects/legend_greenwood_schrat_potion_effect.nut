@@ -3,7 +3,7 @@ this.legend_greenwood_schrat_potion_effect <- this.inherit("scripts/skills/skill
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendGreenwoodSchratPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Having mutated fibers as hard as an oak, %they% isn\'t especially bothered by fresh scars, allowing %them% to focus fully on the old wounds instead.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

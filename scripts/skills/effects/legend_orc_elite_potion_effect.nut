@@ -3,7 +3,7 @@ this.legend_orc_elite_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendOrcElitePotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Having mutated dense musculature along %their% back and shoulders, heavy steel feels remarkably light on %their% frame.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

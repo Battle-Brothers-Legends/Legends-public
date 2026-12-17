@@ -3,7 +3,7 @@ this.legend_hexe_leader_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendHexeLeaderPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Having mutated %their% nerve system, %they% now possesses the cold, calculating patience of an elder hag.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

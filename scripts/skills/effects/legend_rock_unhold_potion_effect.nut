@@ -3,7 +3,7 @@ this.legend_rock_unhold_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendRockUnholdPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Having mutated craggy calluses across %their% skin, %their% body reinforces whatever armor is strapped over it. Seems to be better at enduring jokes recently, too.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 
