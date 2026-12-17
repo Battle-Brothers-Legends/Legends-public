@@ -3047,7 +3047,7 @@
 					{
 						id = 1,
 						type = "title",
-						text = "Wait Round"
+						text = "Wait Round (E)"
 					},
 					{
 						id = 2,
