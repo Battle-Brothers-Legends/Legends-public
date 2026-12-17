@@ -150,8 +150,12 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.SecondTargetTiles = []
 
 		_targetTile.spawnDetail("mortar_target_02", ::Const.Tactical.DetailFlag.SpecialOverlay, false, true);
+		for( local i = 0; i != 6; i = ++i ) {
+			if (_targetTile.hasNextTile(i)) {
+				this.m.SecondTargetTiles.push(_targetTile.getNextTile(i));
+			}
+		}
 		::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " draws the bow to it's maximum and prepares a shot");
-
 		local actor = this.getContainer().getActor();
 		if (actor.isPlayerControlled()) {
 			if (actor.getCurrentProperties().IsSpecializedInBows && ::Tactical.TurnSequenceBar.canEntityWait(actor)) {
