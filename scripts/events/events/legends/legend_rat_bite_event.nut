@@ -83,7 +83,7 @@ this.legend_rat_bite_event <- this.inherit("scripts/events/event", {
 				continue;
 			}
 
-			if (bro.getBackground().getID() == "injury.legend_vermesthropy")
+			if (bro.getSkills().hasSkill("injury.legend_vermesthropy"))
 			{
 				ratman_candidates.push(bro);
 			}
@@ -98,7 +98,7 @@ this.legend_rat_bite_event <- this.inherit("scripts/events/event", {
 
 		foreach( bro in brothers )
 		{
-			if (!bro.getBackground().getID() == "injury.legend_vermesthropy")
+			if (!bro.getSkills().hasSkill("injury.legend_vermesthropy"))
 			{
 				bitten_candidates.push(bro);
 			}
@@ -110,7 +110,7 @@ this.legend_rat_bite_event <- this.inherit("scripts/events/event", {
 		}
 
 		this.m.Ratman = ratman_candidates[::Math.rand(0, ratman_candidates.len() - 1)];
-		this.m.Bitten = bitten_candidates[::Math.rand(0, this.raider_candidates.len() - 1)];
+		this.m.Bitten = bitten_candidates[::Math.rand(0, bitten_candidates.len() - 1)];
 		this.m.Score = ratman_candidates.len() * 3;
 	}
 
