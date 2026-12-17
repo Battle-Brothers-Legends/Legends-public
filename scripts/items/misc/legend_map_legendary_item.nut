@@ -7,7 +7,7 @@ this.legend_map_legendary_item <- this.inherit("scripts/items/item", {
         this.item.create();
         this.m.ID = ::Legends.Maps.Type.Legendary;
         this.m.Name = "Legendary location map";
-        this.m.Icon = "misc/map_legendary.png";
+        this.m.Icon = "consumables/legend_map_legendary.png";
         this.m.Description = "This map seems to have marked location and a lot of annotations. Right click to study it.";
         this.m.SlotType = ::Const.ItemSlot.None;
         this.m.ItemType = ::Const.Items.ItemType.Usable;
