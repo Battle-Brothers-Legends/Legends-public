@@ -670,8 +670,8 @@
 		_fallen.talents <- this.getTalents();
 		_fallen.stats <- [
 			this.getBaseProperties().Hitpoints,
-			this.getBaseProperties().Stamina,
 			this.getBaseProperties().Bravery,
+			this.getBaseProperties().Stamina,
 			this.getBaseProperties().Initiative,
 			this.getBaseProperties().MeleeSkill,
 			this.getBaseProperties().RangedSkill,

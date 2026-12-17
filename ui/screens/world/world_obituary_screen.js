@@ -494,7 +494,7 @@ WorldObituaryScreen.prototype.addListEntry = function (_data)
 		// Stats
 		if (_data.stats && _data.talents && _data.stats.length > 0)
 		{
-			var statsLabels = ['hptext', 'fttext', 'brtext', 'ittext', 'matext', 'ratext', 'mdtext', 'rdtext'];
+			var statsLabels = ['hptext', 'brtext', 'fttext', 'ittext', 'matext', 'ratext', 'mdtext', 'rdtext'];
 			var TalentStackedStars = MSU.getSettingValue("mod_legends", "StackedStars");
 			var statOrder = this.getStatOrder();
 
