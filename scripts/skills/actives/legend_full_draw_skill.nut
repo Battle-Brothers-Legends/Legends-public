@@ -2,12 +2,13 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 	m = {
 		Prepared = false,
 		TargetTile = null,
+		SecondTargetTiles = [],
 		SoundResumeOnUse = ::Legends.S.setSounds("sounds/combat/quick_shot", 3)
 	}
 	function create() {
 		this.aimed_shot.create();
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendFullDraw);
-		this.m.Description = "Take full advantage of the draw weight of your bow to deliver a devastating and accurate shot. Can not be used while engaged in melee.";
+		this.m.Description = "Take full advantage of the draw weight of your bow to deliver a devastating and accurate shot. Will target a zone around the target and if the tile is empty it'll pick a random tile from those around it. Can not be used while engaged in melee.";
 		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/combat/aimed", 3);
 		this.m.FatigueCost = 25;
 		this.m.MinRange = 3;
@@ -15,6 +16,7 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.DirectDamageMult = 0.5;
 		this.m.IsTargetingActor = false;
 		this.m.BlockBypass = 0.5;
+		this.m.IsShowingBlockedTiles = false;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 99; // as far as this character can see, the target tile still has to be visible to him
 	}
@@ -23,11 +25,17 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		local tooltip = this.getDefaultTooltip();
 
 		tooltip.push({
-				id = 6,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = "Aim at a tile and release an arrow with a delay",
-			});
+			id = 6,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = "Aim at a tile and release an arrow with a delay",
+		});
+		tooltip.push({
+			id = 6,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = "If the tile is empty, you will attack a random target from the surrounding tiles",
+		});
 
 		local actor = this.getContainer().getActor();
 		if (!::Legends.Weapons.isCharacterWeaponSpecialized(actor.getCurrentProperties(), this.getItem())) {
@@ -78,6 +86,29 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		return tooltip;
 	}
 
+	function onTargetSelected( _targetTile )
+	{
+		local affectedTiles = [];
+		affectedTiles.push(_targetTile);
+
+		for( local i = 0; i != 6; i = ++i )
+		{
+			if (!_targetTile.hasNextTile(i))
+			{
+			}
+			else
+			{
+				local tile = _targetTile.getNextTile(i);
+				affectedTiles.push(tile);
+			}
+		}
+
+		foreach( t in affectedTiles )
+		{
+			this.Tactical.getHighlighter().addOverlayIcon(this.Const.Tactical.Settings.AreaOfEffectIcon, t, t.Pos.X, t.Pos.Y);
+		}
+	}
+
 	function onResumeUse() {
 		this.m.Prepared = false;
 		local actor = this.getContainer().getActor();
@@ -86,9 +117,24 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		this.m.TargetTile = null;
 		targetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
 		this.consumeAmmo();
+		foreach (tile in this.m.SecondTargetTiles) {
+			tile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
+		}
 
 		if (!targetTile.IsOccupiedByActor) {
-			return false;
+			local filteredTiles = [];
+			foreach (tile in this.m.SecondTargetTiles) {
+				if (tile.IsOccupiedByActor) {
+					filteredTiles.push(tile);
+				}
+			}
+			this.m.SecondTargetTiles = [];
+			if (filteredTiles.len() > 0) {
+				targetTile = filteredTiles[::Math.rand(0, filteredTiles.len() - 1)];
+			}
+			else {
+				return false;
+			}
 		}
 
 		if (!actor.isHiddenToPlayer() || targetTile.IsVisibleForPlayer) {
@@ -127,7 +173,14 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 	function onUse(_user, _targetTile) {
 		this.m.Prepared = true;
 		this.m.TargetTile = _targetTile;
-		_targetTile.spawnDetail("mortar_target_02", ::Const.Tactical.DetailFlag.SpecialOverlay, false, true);
+		this.m.SecondTargetTiles = []
+
+		for( local i = 0; i != 6; i = ++i ) {
+			if (_targetTile.hasNextTile(i)) {
+				this.m.SecondTargetTiles.push(_targetTile.getNextTile(i));
+				_targetTile.getNextTile(i).spawnDetail("mortar_target_02", ::Const.Tactical.DetailFlag.SpecialOverlay, false, true);
+			}
+		}
 		::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " draws the bow to it's maximum and prepares a shot");
 		local actor = this.getContainer().getActor();
 		if (actor.isPlayerControlled()) {
