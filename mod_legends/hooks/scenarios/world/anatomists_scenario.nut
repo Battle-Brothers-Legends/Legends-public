@@ -1,4 +1,82 @@
 ::mods_hookExactClass("scenarios/world/anatomists_scenario", function (o) {
+	o.m.LegendAnatomistPotions <- [
+		{
+			Entity = "BasiliskDrone",
+			Type = "Beast",
+			CustomEntityList = ["LegendBasiliskDrone", "LegendBasiliskDroneLow"]
+		},
+		{
+			Entity = "BasiliskSentry",
+			Type = "Beast"
+		},
+		{
+			Entity = "Conqueror",
+			Type = "Undead",
+			CustomEntityList = ["SkeletonBoss"],
+			IsLegendary = true
+		},
+		{
+			Entity = "DemonAlp",
+			Type = "Beast"
+		},
+		{
+			Entity = "DemonHound",
+			Type = "Beast"
+		},
+		{
+			Entity = "FallenBetrayer",
+			Type = "Undead",
+			CustomEntityList = ["ZombieBetrayer"]
+		},
+		{
+			Entity = "GreenwoodSchrat",
+			Type = "Beast"
+		},
+		{
+			Entity = "HexeLeader",
+			Type = "Beast"
+		},
+		{
+			Entity = "NecrosavantLord",
+			Type = "Undead",
+			CustomEntityList = ["LegendVampireLord"] //tbd, normalize between VampireLord or NecrosavantLord on dev whatever it is supposed to be together with effects and all
+		},
+		{
+			Entity = "OrcBehemoth",
+			Type = "Greenskins"
+		},
+		{
+			Entity = "OrcElite",
+			Type = "Greenskins"
+		},
+		{
+			Entity = "RagingHyena",
+			Type = "Beast",
+			CustomEntityList = ["LegendEnragedHyena"] //tbd, normalize between Enraged or Raging Hyena on dev whatever it is supposed to be together with effects and all
+		},
+		{
+			Entity = "Redback", //tbd, change to redback spider on dev together with effect and all
+			Type = "Beast",
+			CustomEntityList = ["LegendRedbackSpider"] // can delete this then
+		},
+		{
+			Entity = "RockUnhold",
+			Type = "Beast"
+		},
+		{
+			Entity = "SkinGhoul",
+			Type = "Beast"
+		},
+		{
+			Entity = "Stollwurm",
+			Type = "Beast"
+		},
+		{
+			Entity = "WhiteDirewolf",
+			Type = "Beast"
+		}
+	];
+
 	local create = o.create;
 	o.create = function () {
 		create();
@@ -157,6 +235,50 @@
 		::World.Statistics.getFlags().set("isStollwurmPotionAcquired", false);
 		::World.Statistics.getFlags().set("isWhiteDirewolfPotionAcquired", false);
 		::World.Assets.m.Money = ::World.Assets.m.Money + 700;
+	}
+
+	local onActorKilled = o.onActorKilled;
+	o.onActorKilled = function (_actor, _killer, _combatID) {
+		onActorKilled(_actor, _killer, _combatID);
+		if (::Tactical.State.getStrategicProperties().IsArenaMode) {
+			return;
+		}
+
+		foreach (potion in this.m.LegendAnatomistPotions) {
+			if (!(::MSU.isIn("IsLegendary", potion) && potion.IsLegendary) && _killer != null && _killer.getFaction() != ::Const.Faction.Player && _killer.getFaction() != ::Const.Faction.PlayerAnimals) {
+				continue;
+			}
+			if ("CustomEntityList" in potion) {
+				foreach (entityType in potion.CustomEntityList) {
+					if (_actor.getType() == ::Const.EntityType[entityType]) {
+						::World.Statistics.getFlags().set("shouldDrop" + potion.Entity + "Potion", true);
+					}
+				}
+			} else if (_actor.getType() == ::Const.EntityType["Legend" + potion.Entity]) {
+				::World.Statistics.getFlags().set("shouldDrop" + potion.Entity + "Potion", true);
+			}
+		}
+	}
+
+	local onBattleWon = o.onBattleWon;
+	o.onBattleWon = function (_combatLoot) {
+		onBattleWon(_combatLoot);
+		foreach (potion in this.m.LegendAnatomistPotions.map(@(_potion)(_potion.Entity))) {
+			if (!::World.Statistics.getFlags().get("is" + potion + "PotionAcquired") && ::World.Statistics.getFlags().get("shouldDrop" + potion + "Potion")) {
+				::World.Statistics.getFlags().set("is" + potion + "PotionAcquired", true);
+				::World.Statistics.getFlags().set("is" + potion + "PotionDiscovered", true);
+				_combatLoot.add(::new("scripts/items/misc/anatomist/legend_" + ::Legends.DefsHelpers.convertToSnakeCase(potion) + "_potion_item"));
+			}
+		}
+	}
+
+	local onCombatFinished = o.onCombatFinished;
+	o.onCombatFinished = function () {
+		onCombatFinished();
+		foreach (potion in this.m.LegendAnatomistPotions.map(@(_potion)(_potion.Entity))) {
+			::World.Statistics.getFlags().set("shouldDrop" + potion + "Potion", false);
+		}
+		return true;
 	}
 
 	o.onUpdateHiringRoster <- function (_roster) {
