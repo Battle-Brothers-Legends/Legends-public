@@ -1186,6 +1186,8 @@ if (!("Actives" in ::Legends)) {
 	LegendClimb = {},
 	LegendCoatWithRedbackPoison = {
 		Name = "Use Redback Poison"
+		Icon = "skills/legend_redback_poison_active.png",
+		IconDisabled = "skills/legend_redback_poison_active_bw.png",
 	},
 	LegendCommandLegionary = {},
 	LegendCoordinatedVolleys = {},
