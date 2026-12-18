@@ -27,33 +27,34 @@
 		return false;
 	}
 
-	o.getBuyPrice = function() {
-		if (this.m.IsSold) {
-			return this.getSellPrice();
-		}
+	o.getTownSellPrice <- function( _town ) {
+		local isLocalCulture = this.m.Culture == ::Const.World.Culture.Neutral || _town.getCulture() == this.m.Culture || _town.hasBuilding("building.port");
+		local producedMult = this.isProducedInTown(_town) ? ::Const.World.Assets.BaseSellPrice : ::Const.World.Assets.SellPriceNotProducedHere;
+		local cultureMult = isLocalCulture ? 1.0 : ::Const.World.Assets.SellPriceNotLocalCulture;
+		return ::Math.floor(this.getValue() * this.getSellPriceMult() * ::World.Assets.m.SellPriceTradeMult * _town.getSellPriceMult() * producedMult * cultureMult);
+	}
 
+	o.getTownBuyPrice <- function( _town ) {
+		local isLocalCulture = this.m.Culture == ::Const.World.Culture.Neutral || _town.getCulture() == this.m.Culture || _town.hasBuilding("building.port");
+		local producedMult = this.isProducedInTown(_town) ? ::Const.World.Assets.BaseBuyPrice : ::Const.World.Assets.BuyPriceNotProducedHere;
+		local cultureMult = isLocalCulture ? 1.0 : ::Const.World.Assets.BuyPriceNotLocalCulture;
+		local price = ::Math.ceil(this.getValue() * this.getBuyPriceMult() * ::World.Assets.m.BuyPriceTradeMult * this.getPriceMult() * _town.getBuyPriceMult() * producedMult * cultureMult);
+		return ::Math.max(this.getTownSellPrice(_town), price);
+	}
+
+	o.getBuyPrice = function() {
 		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			local town = ::World.State.getCurrentTown();
-			local isLocalCulture = this.m.Culture == ::Const.World.Culture.Neutral || town.getCulture() == this.m.Culture || town.hasBuilding("building.port");
-			local producedMult = this.isProducedInTown(town) ? ::Const.World.Assets.BaseBuyPrice : ::Const.World.Assets.BuyPriceNotProducedHere;
-			local cultureMult = isLocalCulture ? 1.0 : ::Const.World.Assets.BuyPriceNotLocalCulture;
-			return ::Math.max(this.getSellPrice(), ::Math.ceil(this.getValue() * this.getBuyPriceMult() * ::World.Assets.m.BuyPriceTradeMult * this.getPriceMult() * town.getBuyPriceMult() * producedMult * cultureMult));
+			return this.m.IsSold ? this.getTownSellPrice(town) : this.getTownBuyPrice(town);
 		}
 
 		return this.item.getBuyPrice();
 	}
 
 	o.getSellPrice = function() {
-		if (this.m.IsBought) {
-			return this.getBuyPrice();
-		}
-
 		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			local town = ::World.State.getCurrentTown();
-			local isLocalCulture = this.m.Culture == ::Const.World.Culture.Neutral || town.getCulture() == this.m.Culture || town.hasBuilding("building.port");
-			local producedMult = this.isProducedInTown(town) ? ::Const.World.Assets.BaseSellPrice : ::Const.World.Assets.SellPriceNotProducedHere;
-			local cultureMult = isLocalCulture ? 1.0 : ::Const.World.Assets.SellPriceNotLocalCulture;
-			return ::Math.floor(this.getValue() * this.getSellPriceMult() * ::World.Assets.m.SellPriceTradeMult * town.getSellPriceMult() * producedMult * cultureMult);
+			return this.m.IsBought ? this.getTownBuyPrice(town) : this.getTownSellPrice(town);
 		}
 
 		return this.item.getSellPrice();
