@@ -7,7 +7,7 @@
 		local effects = _entity.getSkills().getAllSkillsOfType(::Const.SkillType.DamageOverTime);
 
 		foreach (dot in effects) {
-			dotDamage = dotDamage + dot.getDamage();
+			dotDamage += dot.getDamage();
 		}
 
 		foreach (opponent in _targets) {
@@ -20,40 +20,40 @@
 
 			local score = 10.0;
 
-			if (target.getSkills().hasEffect(::Legends.Effect.HexSlave)) {
+			if (::Legends.Effects.has(target, ::Legends.Effect.HexSlave)) {
 				continue;
 			}
 
-			score = score * (target.getHitpointsPct() * (100.0 / target.getHitpoints()));
-			score = score * (1.0 + target.getLevel() * ::Const.AI.Behavior.HexCharacterLevelMult);
+			score *= (target.getHitpointsPct() * (100.0 / target.getHitpoints())) * (1.0 + target.getLevel() * ::Const.AI.Behavior.HexCharacterLevelMult);
 
 			if (target.getHitpoints() <= dotDamage) {
-				score = score * ::Const.AI.Behavior.HexDOTCanKillMult;
+				score *= ::Const.AI.Behavior.HexDOTCanKillMult;
 			}
 
 			if (target.isPlayerControlled()) {
 				if (target.getLevel() <= 2 && this.getStrategy().getAveragePlayerLevel() >= 6 && target.getArmorMax(::Const.BodyPart.Body) + target.getArmorMax(::Const.BodyPart.Head) <= this.getStrategy().getAveragePlayerArmor() * 0.4) {
-					score = score * ::Const.AI.Behavior.LikelyPlayerBaitMult;
+					score *= ::Const.AI.Behavior.LikelyPlayerBaitMult;
 				}
 			}
 
-			if (this.getAgent().getForcedOpponent() != null && this.getAgent().getForcedOpponent().getID() == target.getID()) {
-				score = score * 100.0;
+			local taunter = this.getAgent().getForcedOpponent();
+			if (taunter != null && taunter.getID() == target.getID()) {
+				score *= 100.0;
 			}
 
-			if (target.getSkills().hasActive(::Legends.Active.Indomitable)) {
-				score = score * ::Const.AI.Behavior.HexAgainstIndomitable;
+			if (::Legends.Actives.has(target, ::Legends.Active.Indomitable)) {
+				score *= ::Const.AI.Behavior.HexAgainstIndomitable;
 			}
 
-			if (this.isKindOf(target, "player") || this.isKindOf(target, "firstborn") || this.isKindOf(target, "envoy")) {
-				score = score * ::Const.AI.Behavior.HexPreferPlayerMult;
+			if (::MSU.isKindOf(target, "player") || ::MSU.isKindOf(target, "firstborn") || ::MSU.isKindOf(target, "envoy")) {
+				score *= ::Const.AI.Behavior.HexPreferPlayerMult;
 			}
 
-			if ((target.getSkills().hasEffect(::Legends.Effect.Charmed) || target.getSkills().hasEffect(::Legends.Effect.LegendInfatuated)) && !this.isKindOf(target, "player")) {
-				score = score * ::Const.AI.Behavior.HexNotAGoodTargetMult;
+			if ((::Legends.Effects.has(target, ::Legends.Effect.Charmed) || ::Legends.Effects.has(target, ::Legends.Effect.LegendInfatuated)) && !::MSU.isKindOf(target, "player")) {
+				score *= ::Const.AI.Behavior.HexNotAGoodTargetMult;
 			}
 
-			score = score * target.getCurrentProperties().TargetAttractionMult * target.getCurrentProperties().AggroMult;
+			score *= target.getCurrentProperties().TargetAttractionMult * target.getCurrentProperties().AggroMult;
 
 			if (score > bestScore) {
 				bestScore = score;
