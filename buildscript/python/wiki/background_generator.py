@@ -220,13 +220,18 @@ class BackgroundGenerator(Generator):
 			traceback.print_exc()
 			return None
 
-	def _render_perk_tree(self, tree: PerkTrees, all_trees: dict[str, PerkTreeDef],
-						  target_file: str = "Perk%20Trees") -> str:
+	def _render_perk_tree(
+			self,
+			tree: PerkTrees,
+			all_trees: dict[str, PerkTreeDef],
+			target_file: str = "Perk%20Trees") -> str:
 		links = []
 		for perk in tree.trees:
 			name = self._convert_const(perk.split('.')[-1])
-			anchor = str(all_trees.get(perk, PerkTreeDef()).name).lower().replace(" ", "-")
+			tree_def = all_trees.get(perk.split('.')[-1], PerkTreeDef())
+			anchor = str(tree_def.name).lower().replace(" ", "-")
 			links.append(f'<a href="{target_file}#{anchor}">{name}</a>')
+			break
 
 		return self.TEMPLATE_PERK_TREES.format(perks="<br>".join(links))
 
