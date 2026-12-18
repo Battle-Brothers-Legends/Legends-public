@@ -20,8 +20,8 @@ this.legend_camp_legion_hunt_nobles_contract <- this.inherit("scripts/contracts/
 			[25, "supplies/armor_parts_item"],
 			[15, "tools/reinforced_throwing_net"],
 			[15, @() [
-				[70, "weapons/ancient/legend_broken_decorated_sword"],
-				[70, "weapons/ancient/legend_broken_spatha"],
+				[20, "weapons/ancient/legend_broken_decorated_sword"],
+				[20, "weapons/ancient/legend_broken_spatha"],
 				[50, "weapons/ancient/legend_sica"],
 				[50, "weapons/ancient/legend_gladius"],
 				[50, "weapons/ancient/legend_spatha"],

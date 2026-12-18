@@ -20,8 +20,8 @@ this.legend_camp_legion_hunt_barbarians_contract <- this.inherit("scripts/contra
 			[25, "supplies/armor_parts_item"],
 			[15, "tools/reinforced_throwing_net"],
 			[15, @() [
-				[70, "weapons/ancient/legend_broken_decorated_sword"],
-				[70, "weapons/ancient/legend_broken_spatha"],
+				[20, "weapons/ancient/legend_broken_decorated_sword"],
+				[20, "weapons/ancient/legend_broken_spatha"],
 				[50, "weapons/ancient/legend_sica"],
 				[50, "weapons/legend_dilapidated_sling"],
 				[50, "weapons/legend_sturdy_sling"],
