@@ -53,7 +53,7 @@ class BackgroundBaseAttrCrawler(Crawler[list[BackgroundBaseAttr]]):
 		result = []
 
 		if not (table := AstUtils.find_first(tree, TableConstruction, self.filter_tables)):
-			raise "Wtf, what happened to `::Legends.Backgrounds.BaseAttr` ?"
+			raise Exception("Wtf, what happened to `::Legends.Backgrounds.BaseAttr`?")
 
 		for slot in AstUtils.find(table, TableConstruction):
 			stats: dict[StatType, StatRange] = dict()
@@ -64,5 +64,4 @@ class BackgroundBaseAttrCrawler(Crawler[list[BackgroundBaseAttr]]):
 				target=slot.parent.name,
 				stats=stats
 			))
-
 		return result
