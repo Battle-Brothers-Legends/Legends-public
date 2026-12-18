@@ -85,6 +85,6 @@
 	}
 
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
-		return "[color=%positive%]+" + this.calculateBlock(this.getBonus()) + "[/color] " + ::Legends.Text.inlineIcons("block") + ",  shield damage is reduced by [color=%negative%]50%[/color]";
+		return "[color=%positive%]+" + this.calculateBlock(this.getBonus()) + "[/color] " + ::Legends.Text.inlineIcons("block") + ",  damage to shield reduced by [color=%negative%]50%[/color]";
 	}
 });
