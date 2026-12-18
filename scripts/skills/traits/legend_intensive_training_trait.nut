@@ -162,7 +162,16 @@ this.legend_intensive_training_trait <- this.inherit("scripts/skills/traits/char
 				icon = "ui/tooltips/warning.png",
 				text = "The donkey looks at you, somewhat confused..."
 			});
-		} else if (getStatsIncreased() > 0) {
+		}
+		if (this.getContainer().getActor().getBackground().getNameOnly() == "Puppet") {
+			tooltip.push({
+				id = 6,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "The undead flails around and stares into yonder, it cannot be trained..."
+			});
+		}
+		else if (getStatsIncreased() > 0) {
 			tooltip.push({
 				id = 6,
 				type = "text",
