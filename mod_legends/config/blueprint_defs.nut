@@ -1167,6 +1167,35 @@ if (!("Blueprints" in ::Legends)) {
         Category = ::Legends.Profession.LegendAlchemy,
         ProfessionRequired = true
     },
+    LegendBronzeIngot01 = {
+        ItemScript = "scripts/items/trade/legend_bronze_ingots_item",
+        Cost = 120,
+        Ingredients = [
+            {
+                Script = "scripts/items/trade/copper_ingots_item",
+                Num = 1
+            },
+            {
+                Script = "scripts/items/trade/legend_tin_ingots_item",
+                Num = 1
+            }
+        ],
+        Category = ::Legends.Profession.LegendMetalworking,
+        ProfessionRequired = true,
+        Crafts = 2
+    },
+    LegendCopperIngot01 = {
+        ItemScript = "scripts/items/trade/copper_ingots_item",
+        Cost = 110,
+        Ingredients = [
+            {
+                Script = "scripts/items/trade/legend_copper_ore_item",
+                Num = 4
+            }
+        ],
+        Category = ::Legends.Profession.LegendMetalworking,
+        ProfessionRequired = true
+    },
     LegendGoldIngot01 = {
         ItemScript = "scripts/items/trade/legend_gold_ingots_item",
         Cost = 3600,

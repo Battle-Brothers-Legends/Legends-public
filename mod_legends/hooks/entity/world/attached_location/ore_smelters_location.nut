@@ -12,6 +12,7 @@
 		this.attached_location.onUpdateProduce(_list);
 		_list.push("trade/copper_ingots_item");
 		_list.push("trade/legend_tin_ingots_item");
+		_list.push("trade/legend_bronze_ingots_item");
 		_list.push("trade/legend_silver_ingots_item");
 	}
 
@@ -43,6 +44,11 @@
 				R = 60,
 				P = 1.0,
 				S = "trade/legend_tin_ingots_item"
+			});
+			_list.push({
+				R = 70,
+				P = 1.0,
+				S = "trade/legend_bronze_ingots_item"
 			});
 			_list.push({
 				R = 80,
