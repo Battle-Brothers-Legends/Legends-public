@@ -4,6 +4,7 @@
 		onInit();
 		local b = this.m.BaseProperties;
 		b.IsAffectedByRain = false;
+		::Legends.Perks.remove(this, ::Legends.Perk.HoldOut);
 		if (::Legends.isLegendaryDifficulty()) {
 			b.Hitpoints *= 1.5;
 			this.m.ActionPoints = b.ActionPoints + 5;
