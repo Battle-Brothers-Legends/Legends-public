@@ -6,7 +6,7 @@ this.legion_origin_black_monolith_recruitment_event <- this.inherit("scripts/eve
 	function create() {
 		this.m.ID = "event.legion_origin_buried_castle";
 		this.m.Title = "Near the black monolith..";
-		this.m.Cooldown = 14.0 * ::World.getTime().SecondsPerDay;
+		this.m.Cooldown = 5.0 * ::World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
 			Text = "[img]gfx/ui/events/event_101.png[/img]{As you patrol near the imposing Monolith, a rhythmic hum fills your skull. Soon, you come across a lone sentry, dressed well and of some previously high stature. They stare into the distance, watching for an enemy that possibly never came. They pay no attention to you, instead fixing their gaze on the horizon. As you depart, you notice that they have, without question or further interaction, begun to follow you. | Nearing the Monolith, a sensation greets you that you have not felt in some time — as if you are drowning in warm water while everything around you freezes. With little warning, a legionary of some high statue approaches your band. Quickly producing a written set of transfer orders. You notice that the page is smudged and decaying in great flakes. The transfer order is for a legion wiped out before the calamity, and you can only make out a few words, including their name — %joiner%. Regardless, %joiner% falls into place without a word. | Nearing the Monolith, you feel a faint feeling of both dread and home, as if two sides of you are fighting within. Nearby, a tree shields a campfire. On investigation with weapons drawn, your legion discovers several other legionaries, all in various states of decay. One legionary, with little pause, rises from the campfire and joins the company, feet partially charred from the open fire.}",
@@ -30,7 +30,7 @@ this.legion_origin_black_monolith_recruitment_event <- this.inherit("scripts/eve
 			function start(_event) {
 				_event.m.Dude = ::World.getTemporaryRoster().create("scripts/entity/tactical/legend_player_legion");
 				_event.m.Dude.setStartValuesEx(::Const.CharacterLegionBackgroundsHIGH); //see: 'character_backgrounds' file
-				
+
 				this.Characters.push(_event.m.Dude.getImagePath());
 
 				foreach (n in ::World.FactionManager.getFactionsOfType(::Const.FactionType.NobleHouse)) {
