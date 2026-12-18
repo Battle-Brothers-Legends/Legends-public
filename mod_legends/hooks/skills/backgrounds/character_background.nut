@@ -712,7 +712,7 @@
 				this.getPerkTree().push([]);
 			}
 
-			if (this.getPerkTree()[tryRow].len() < 13) {
+			if (this.getPerkTree()[tryRow].len() < 15) { // 15 perks fit in a row before it needs scrolling
 				finalRow = tryRow;
 				foundRow = true;
 				break;
