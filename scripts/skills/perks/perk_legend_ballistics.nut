@@ -19,14 +19,21 @@ this.perk_legend_ballistics <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onAnySkillUsed( _skill, _targetEntity, _properties ) {
-		if (_targetEntity != null) {
-			local actor = this.getContainer().getActor();
-			local difference = actor.getTile().getDistanceTo(_targetEntity.getTile());
-			_properties.DamageAdditionalWithEachTile += 2;
-			foreach (skill in this.m.ApplicableSkills) {
-				if (_skill.getID() == ::Legends.Actives.getID(skill)) {
-					_properties.DamageDirectAdd += actor.getTile().getDistanceTo(_targetEntity.getTile()) <= 3 ? 0.15 : 0.05;
-				}
+		if (_targetEntity == null) {
+			return;
+		}
+
+		local actor = this.getContainer().getActor();
+		// if the target or the user is off the map here (like being mid Rotation) then getTile() on them crashes the game
+		if (!actor.isPlacedOnMap() || !_targetEntity.isPlacedOnMap()) {
+			return;
+		}
+
+		_properties.DamageAdditionalWithEachTile += 2;
+		local distance = actor.getTile().getDistanceTo(_targetEntity.getTile());
+		foreach (skill in this.m.ApplicableSkills) {
+			if (_skill.getID() == ::Legends.Actives.getID(skill)) {
+				_properties.DamageDirectAdd += distance <= 3 ? 0.15 : 0.05;
 			}
 		}
 	}
