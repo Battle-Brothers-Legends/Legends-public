@@ -1,4 +1,13 @@
 ::mods_hookExactClass("events/events/dlc4/cultist_origin_sacrifice_event", function (o) {
+	o.m.CultistProgression <- [
+		::Legends.Trait.CultistProphet,
+		::Legends.Trait.CultistChosen,
+		::Legends.Trait.CultistDisciple,
+		::Legends.Trait.CultistAcolyte,
+		::Legends.Trait.CultistZealot,
+		::Legends.Trait.CultistFanatic
+	];
+
 	local create = o.create;
 	o.create = function () {
 		create();
@@ -19,48 +28,32 @@
 					::World.getPlayerRoster().remove(_event.m.Sacrifice);
 					::Legends.Professions.recalculateAllProfessions();
 					local brothers = ::World.getPlayerRoster().getAll();
-					local hasProphet = false;
+					local hasProphet = brothers.filter(@(_, _bro)(::Legends.Traits.has(_bro, _event.m.CultistProgression[0]))).len() > 0;
 
-					foreach (bro in brothers) {
-						if (bro.getSkills().hasTrait(::Legends.Trait.CultistProphet)) {
-							hasProphet = true;
-							break;
-						}
-					}
-
-					// Keep two separe lists so candle changes can be displayed first
+					// Keep two separate lists so candle changes can be displayed first
 					local moodChanges = [];
 					local candleChanges = [];
 
 					foreach (bro in brothers) {
 						if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist | ::Const.BackgroundType.Cultist) || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)) {
-							bro.improveMood(3.0, "Appeased Davkul");
+							moodChanges.push(::Legends.EventList.changeMood(bro, 3.0, "Appeased Davkul"));
 
-							if (bro.getMoodState() >= ::Const.MoodState.Neutral) {
-								moodChanges.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-							}
-
-							if (::Math.rand(1, 100) > 50) {
+							if (::Math.rand(0, 1)) {
 								continue;
 							}
 
-							local skills = bro.getSkills();
-							local skill;
+							local skill = null;
 
-							if (skills.hasTrait(::Legends.Trait.CultistProphet)) {
+							if (::Legends.Traits.has(bro, _event.m.CultistProgression[0])) {
 								continue;
-							} else if (skills.hasTrait(::Legends.Trait.CultistChosen)) {
+							} else if (::Legends.Traits.has(bro, _event.m.CultistProgression[1])) {
 								if (hasProphet) {
 									continue;
 								}
 
 								hasProphet = true;
 								this.updateAchievement("VoiceOfDavkul", 1, 1);
-								::Legends.Traits.remove(skills, ::Legends.Trait.CultistChosen);
+								::Legends.Traits.remove(bro, _event.m.CultistProgression[1]);
 								::Legends.Actives.grant(bro, ::Legends.Active.VoiceOfDavkul);
 								skill = ::Legends.Actives.get(bro, ::Legends.Active.VoiceOfDavkul);
 								candleChanges.push({
@@ -69,40 +62,27 @@
 									text = bro.getName() + " has received " + ::Const.Strings.getArticle(skill.getName()) + skill.getName()
 								});
 
-								::Legends.Traits.grant(skills, ::Legends.Trait.CultistProphet);
-							} else if (skills.hasTrait(::Legends.Trait.CultistDisciple)) {
-								::Legends.Traits.remove(skills, ::Legends.Trait.CultistDisciple);
-								skill = ::Legends.Traits.grant(skills, ::Legends.Trait.CultistChosen);
-							} else if (skills.hasTrait(::Legends.Trait.CultistAcolyte)) {
-								::Legends.Traits.remove(skills, ::Legends.Trait.CultistAcolyte);
-								skill = ::Legends.Traits.grant(skills, ::Legends.Trait.CultistDisciple);
-							} else if (skills.hasTrait(::Legends.Trait.CultistZealot)) {
-								::Legends.Traits.remove(skills, ::Legends.Trait.CultistZealot);
-								skill = ::Legends.Traits.grant(skills, ::Legends.Trait.CultistAcolyte);
-							} else if (skills.hasTrait(::Legends.Trait.GloriousQuickness)) {
-								::Legends.Traits.remove(skills, ::Legends.Trait.GloriousQuickness);
-								skill = ::Legends.Traits.grant(skills, ::Legends.Trait.CultistZealot);
+								::Legends.Traits.grant(bro, _event.m.CultistProgression[0]);
 							} else {
-								skill = ::Legends.Traits.grant(skills, ::Legends.Trait.CultistFanatic);
-							}
+								for (local i = 2; i < _event.m.CultistProgression.len(); i++) {
+									if (::Legends.Traits.has(bro, _event.m.CultistProgression[i])) {
+										::Legends.Traits.remove(bro, _event.m.CultistProgression[i]);
+										skill = ::Legends.Traits.grant(bro, _event.m.CultistProgression[i - 1]);
+										break;
+									}
+								}
+								if (skill == null) {
+									skill = ::Legends.Traits.grant(bro, _event.m.CultistProgression[_event.m.CultistProgression.len() - 1]);
+								}
 
-							if (skill != null) {
 								candleChanges.push({
 									id = 10,
 									icon = skill.getIcon(),
 									text = bro.getName() + " is now " + ::Const.Strings.getArticle(skill.getName()) + skill.getName()
 								});
 							}
-						} else if (!bro.getSkills().hasTrait(::Legends.Trait.Mad)) {
-							bro.worsenMood(2.5, "Horrified by the sacrifice of " + _event.m.Sacrifice.getName());
-
-							if (bro.getMoodState() < ::Const.MoodState.Neutral) {
-								moodChanges.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-							}
+						} else if (!::Legends.Traits.has(bro, ::Legends.Trait.Mad)) {
+							moodChanges.push(::Legends.EventList.changeMood(bro, -2.5, "Horrified by the sacrifice of " + _event.m.Sacrifice.getName()));
 						}
 					}
 
