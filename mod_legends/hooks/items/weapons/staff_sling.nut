@@ -8,6 +8,7 @@
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon | ::Const.Items.ItemType.Defensive | ::Const.Items.ItemType.TwoHanded;
 		this.m.WeaponType = ::Const.Items.WeaponType.Sling | ::Const.Items.WeaponType.Staff;
 		this.m.StaminaModifier = -8;
+		this.m.Value = 650;
 		this.m.RangeMin = 2;
 		this.m.RangeMax = 8;
 		this.m.RangeIdeal = 8;
