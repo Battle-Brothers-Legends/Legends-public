@@ -3,6 +3,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 		Selection = null,
 		Cooldown = 10
 	},
+
 	function create() {
 		this.item.create();
 		this.m.ID = "misc.legend_scroll";
@@ -19,24 +20,26 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 
 	function randomSelection() {
 		local r = ::Math.rand(0, 100);
-		if (r < 50)
+		if (r < 50) {
 			this.m.Selection = 0;
-		else if (r < 55)
+		} else if (r < 55) {
 			this.m.Selection = 1;
-		else if (r < 70)
+		} else if (r < 70) {
 			this.m.Selection = 2;
-		else if (r < 85)
+		} else if (r < 85) {
 			this.m.Selection = 3;
-		else if (r <= 100)
+		} else if (r <= 100) {
 			this.m.Selection = 4;
+		}
 	}
 
-	function playInventorySound( _eventType ) {
+	function playInventorySound(_eventType) {
 		::Sound.play("sounds/scribble.wav", ::Const.Sound.Volume.Inventory);
 	}
 
 	function getTooltip() {
-		local result = [{
+		local result = [
+			{
 				id = 1,
 				type = "title",
 				text = getName()
@@ -95,8 +98,9 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 	}
 
 	function getBuyPrice() {
-		if (this.m.Selection == 0)
+		if (this.m.Selection != 0) {
 			return this.item.getBuyPrice();
+		}
 
 		if (this.m.IsSold) {
 			return this.getSellPrice();
@@ -104,16 +108,16 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 
 		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			return ::Math.max(this.getSellPrice(), ::Math.ceil(this.getValue() * ::World.State.getCurrentTown().getBeastPartsPriceMult()));
-		}
-		else {
+		} else {
 			return ::Math.ceil(this.getValue());
 		}
 	}
 
 	// turn the nutin scroll into a trade item
 	function getSellPrice() {
-		if (this.m.Selection == 0)
+		if (this.m.Selection != 0) {
 			return this.item.getSellPrice();
+		}
 
 		if (this.m.IsBought) {
 			return this.getBuyPrice();
@@ -121,27 +125,27 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 
 		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			return ::Math.floor(this.getValue() * ::World.State.getCurrentTown().getBeastPartsPriceMult());
-		}
-		else {
+		} else {
 			return ::Math.floor(this.getValue());
 		}
 	}
 
-	function applyScrollEffect( _result = null, _actor = null ) {
-		if (_result == null)
+	function applyScrollEffect(_result = null, _actor = null) {
+		if (_result == null) {
 			_result = ::Math.rand(0, 4);
+		}
 
 		switch (_result) {
-		case 1:
-			return gainGiftedEffect(_actor);
-		case 2:
-			return gainTrainingEffect(_actor);
-		case 3:
-			return gainExperience(_actor);
-		case 4:
-			return gainTrainingPoint(_actor);
-		default:
-			return "Nothing happens.";
+			case 1:
+				return gainGiftedEffect(_actor);
+			case 2:
+				return gainTrainingEffect(_actor);
+			case 3:
+				return gainExperience(_actor);
+			case 4:
+				return gainTrainingPoint(_actor);
+			default:
+				return "Nothing happens.";
 		}
 	}
 
@@ -160,47 +164,50 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 		}
 	}
 
-	function applySideEffect( _actor ) {
+	function applySideEffect(_actor) {
 		::Legends.Effects.grant(_actor, ::Legends.Effect.LegendHeadache, function (_effect) {
 			_effect.m.IrritableHealingTime = this.getCooldown();
 		}.bindenv(this));
 	}
 
-
-	function isAbleToUseScroll( _actor ) {
+	function isAbleToUseScroll(_actor) {
 		local effect = ::Legends.Effects.get(_actor, ::Legends.Effect.LegendIrritable);
 		local injury = ::Legends.Effects.get(_actor, ::Legends.Effect.LegendHeadache);
-		if (injury != null)
-			return "Failed to use this item as the user will be recovering from the last reading for another [color=%negative%]" + injury.m.HealingTimeMin + "-" + injury.m.HealingTimeMax +"[/color] days.";
-		if (effect != null)
+		if (injury != null) {
+			return "Failed to use this item as the user will be recovering from the last reading for another [color=%negative%]" + injury.m.HealingTimeMin + "-" + injury.m.HealingTimeMax + "[/color] days.";
+		}
+		if (effect != null) {
 			return "Failed to use this item as the user will be recovering from the last reading for another [color=%negative%]" + effect.m.HealingTime + "[/color] days.";
-		if (_actor.isStabled())
+		}
+		if (_actor.isStabled()) {
 			return "Are you trying to make an animal read?";
+		}
 
 		local trait = ::Legends.Traits.get(_actor, ::Legends.Trait.LegendIntensiveTraining);
-		if (this.m.Selection == 4 && trait.isMaxReached())
+		if (this.m.Selection == 4 && trait.isMaxReached()) {
 			return "Max training achieved so this scroll is not useful on this mercenary.";
+		}
 
 		return true;
 	}
 
-	function gainTrainingPoint( _actor ) {
+	function gainTrainingPoint(_actor) {
 		local trait = ::Legends.Traits.get(_actor, ::Legends.Trait.LegendIntensiveTraining);
 		trait.addRandomSkills(_actor, 3);
 		return format("You gain free [color=%s]3[/color] towards [color=%s]Intensive Training[/color].", ::Const.UI.Color.PositiveValue, ::Const.UI.Color.Status);
 	}
 
-	function gainGiftedEffect( _actor ) {
+	function gainGiftedEffect(_actor) {
 		_actor.m.LevelUps += 1;
 		_actor.fillAttributeLevelUpValues(1, true);
 		return format("You gain free [color=%s]Gifted[/color] perk worth amount of level-up stats.", ::Const.UI.Color.NegativeValue);
 	}
 
-	function gainExperience( _actor ) {
-		_actor.addXP( ::Math.rand(100, 150));
+	function gainExperience(_actor) {
+		_actor.addXP(::Math.rand(100, 150));
 	}
 
-	function gainTrainingEffect( _actor ) {
+	function gainTrainingEffect(_actor) {
 		local trained = ::Legends.Effects.get(_actor, ::Legends.Effect.Trained);
 
 		if (trained != null) {
@@ -222,7 +229,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 		return format("You gain [color=%s]%s[/color] effect that lasts for at least 3 battles.", ::Const.UI.Color.NegativeValue, trained.getName());
 	}
 
-	function onUse( _actor, _item = null ) {
+	function onUse(_actor, _item = null) {
 		local result = this.isAbleToUseScroll(_actor);
 
 		if (typeof result == "string") {
@@ -237,14 +244,15 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 	}
 
 	function getValue() {
-		if (m.Selection == null || m.Selection == 0)
+		if (m.Selection == null || m.Selection == 0) {
 			return 800;
+		}
 
 		return this.item.getValue();
 	}
 
 	function getName() {
-		switch(this.m.Selection) {
+		switch (this.m.Selection) {
 			case 0:
 				return "Scroll of .Nut\'in";
 			case 1:
@@ -259,7 +267,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 	}
 
 	function getDescription() {
-		switch(this.m.Selection) {
+		switch (this.m.Selection) {
 			case 0:
 				return "After a bit of labor the scroll seems to just be gibberish and there's nothing meaningful written on it. Can be sold to gullible scholars for a tidy sum.";
 			case 1:
@@ -273,15 +281,14 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 		}
 	}
 
-	function onSerialize( _out ) {
+	function onSerialize(_out) {
 		this.item.onSerialize(_out);
 		_out.writeU8(this.m.Selection);
 	}
 
-	function onDeserialize( _in ) {
+	function onDeserialize(_in) {
 		this.item.onDeserialize(_in);
 		this.m.Selection = _in.readU8();
 	}
 
 });
-
