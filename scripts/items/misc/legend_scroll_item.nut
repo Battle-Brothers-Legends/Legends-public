@@ -277,7 +277,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 			case 3:
 				return "Use the scroll on a character to gain 100-150 XP.";
 			case 4:
-				return "Use the scroll on a character to gain 3 point in extensive training.";
+				return "Use the scroll on a character to gain 3 points in extensive training.";
 		}
 	}
 
@@ -290,5 +290,4 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 		this.item.onDeserialize(_in);
 		this.m.Selection = _in.readU8();
 	}
-
 });
