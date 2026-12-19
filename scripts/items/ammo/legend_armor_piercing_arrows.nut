@@ -5,7 +5,7 @@ this.legend_armor_piercing_arrows <- this.inherit("scripts/items/ammo/ammo", {
 		this.ammo.create();
 		this.m.ID = "ammo.arrows";
 		this.m.Name = "Armor Piercing Arrows";
-		this.m.Description = "A quiver of arrows with piercing tips, designed for punching through thick armor. Is automatically refilled after each battle if you have enough ammunition. Grants 30% more armor piercing, but 10% less damage while wielding a bow.";
+		this.m.Description = "A quiver of arrows with piercing tips, designed for punching through thick armor. Is automatically refilled after each battle if you have enough ammunition. An additional 30% of damage ignores armor, but all damage is reduced by 10% while wielding a bow.";
 		this.m.Icon = "ammo/quiver_01_dark.png";
 		this.m.IconEmpty = "ammo/quiver_01_empty.png";
 		this.m.SlotType = ::Const.ItemSlot.Ammo;
@@ -87,7 +87,7 @@ this.legend_armor_piercing_arrows <- this.inherit("scripts/items/ammo/ammo", {
 		local item = _skill.getItem();
 		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Bow))
 		{
-			_properties.DamageDirectMult += 0.3;
+			_properties.DamageDirectAdd += 0.3;
 			_properties.RangedDamageMult -= 0.1;
 		}
 	}
