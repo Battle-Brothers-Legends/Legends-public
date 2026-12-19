@@ -43,6 +43,10 @@
 	}
 
 	o.getBuyPrice = function() {
+		if (this.m.LastTransactionPrice != null) {
+			return this.m.LastTransactionPrice;
+		}
+
 		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			local town = ::World.State.getCurrentTown();
 			return this.m.IsSold ? this.getTownSellPrice(town) : this.getTownBuyPrice(town);
@@ -52,6 +56,10 @@
 	}
 
 	o.getSellPrice = function() {
+		if (this.m.LastTransactionPrice != null) {
+			return this.m.LastTransactionPrice;
+		}
+
 		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			local town = ::World.State.getCurrentTown();
 			return this.m.IsBought ? this.getTownBuyPrice(town) : this.getTownSellPrice(town);
