@@ -41,7 +41,7 @@ this.legend_song_of_life_skill <- this.inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/health.png",
-				text = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of War[/color]",
+				text = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of Life[/color]",
 				param = [["_bonus", this.getBonus()], ["_bonusHalf", ::Math.max(1, ::Math.floor(this.getBonus() * 0.5))]]
 			}
 		];

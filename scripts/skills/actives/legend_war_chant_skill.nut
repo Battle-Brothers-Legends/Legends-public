@@ -48,7 +48,7 @@ this.legend_war_chant_skill <- this.inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]Warchant[/color]",
+				text = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]War Chant[/color]",
 				param = [["_bonus", ::Math.max(1, ::Math.floor(this.getBonus() * 0.5))]]
 			}
 		];
