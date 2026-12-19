@@ -2,6 +2,8 @@
 	local create = o.create;
 	o.create = function () {
 		create();
+		this.m.Ammo = 14;
+		this.m.AmmoMax = 14;
 		this.m.AddGenericSkill = true;
 	}
 
