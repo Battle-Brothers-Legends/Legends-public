@@ -95,8 +95,8 @@ this.legend_large_broad_head_arrows <- this.inherit("scripts/items/ammo/ammo", {
 		local item = _skill.getItem();
 		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Bow))
 		{
-			_properties.DamageDirectMult *= 0.9;
-			_properties.RangedDamageMult *= 1.1;
+			_properties.DamageDirectMult -= 0.1;
+			_properties.RangedDamageMult += 0.1;
 		}
 	}
 });

@@ -5,7 +5,7 @@ this.legend_broad_head_bolts <- this.inherit("scripts/items/ammo/ammo", {
 		this.ammo.create();
 		this.m.ID = "ammo.bolts";
 		this.m.Name = "Broad Head Bolts";
-		this.m.Description = "A quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage, but 10% less armor piercing damage while wielding a crossbow.";
+		this.m.Description = "A quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage and 20% more damage to armor, but 10% less armor piercing damage while wielding a crossbow.";
 		this.m.Icon = "ammo/quiver_02_light.png";
 		this.m.IconEmpty = "ammo/quiver_02_empty.png";
 		this.m.SlotType = ::Const.ItemSlot.Ammo;
@@ -87,8 +87,9 @@ this.legend_broad_head_bolts <- this.inherit("scripts/items/ammo/ammo", {
 		local item = _skill.getItem();
 		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Crossbow))
 		{
-			_properties.DamageDirectMult *= 0.9;
-			_properties.RangedDamageMult *= 1.1;
+			_properties.DamageDirectMult -= 0.1;
+			_properties.RangedDamageMult += 0.1;
+			_properties.DamageArmorMult += 0.2;
 		}
 	}
 });

@@ -95,8 +95,8 @@ this.legend_large_armor_piercing_arrows <- this.inherit("scripts/items/ammo/ammo
 		local item = _skill.getItem();
 		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Bow))
 		{
-			_properties.DamageDirectMult *= 1.3;
-			_properties.RangedDamageMult *= 0.9;
+			_properties.DamageDirectMult += 0.3;
+			_properties.RangedDamageMult -= 0.1;
 		}
 	}
 });
