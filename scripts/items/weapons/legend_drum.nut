@@ -40,7 +40,6 @@ this.legend_drum <- this.inherit("scripts/items/weapons/weapon", {
 		::Legends.Actives.grant(this, ::Legends.Active.KnockOut);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendWarChant);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSongOfLife);
-		::Legends.Actives.grant(this, ::Legends.Active.LegendMartialMarch);
 	}
 
 	function onUpdateProperties( _properties )

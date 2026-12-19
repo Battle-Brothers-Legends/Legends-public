@@ -57,7 +57,6 @@ this.legend_named_lute <- this.inherit("scripts/items/weapons/named/named_weapon
 		}.bindenv(this));
 		::Legends.Actives.grant(this, ::Legends.Active.LegendWarChant);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSongOfLife);
-		::Legends.Actives.grant(this, ::Legends.Active.LegendMartialMarch);
 	}
 
 });
