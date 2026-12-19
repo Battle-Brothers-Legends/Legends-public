@@ -268,6 +268,8 @@
 				promotions = kept;
 			}
 
+			bro.getFlags().set("LegendBDPLastArenaFightTime", ::World.Statistics.getFlags().getAsInt("ArenaFightsWon"));
+
 			::Legends.Arena.updateTraits(promotions, bro);
 
 			local highest = this.getArenaRank(bro);
@@ -360,9 +362,7 @@ local grantWins = ::Legends.Arena.grantWins;
 });
 
 ::mods_hookExactClass("ui/screens/world/world_town_screen/town_arena_dialog_module", function (o) {
-	local queryArenaInformation = o.queryArenaInformation;
 	o.queryArenaInformation = function () {
-		local arenaInfo = queryArenaInformation();
 		local arena = ::World.Arena.getArenaByCityStateID(this.m.ArenaBuilding.getSettlement().getID());
 		local comps = [];
 
@@ -380,7 +380,50 @@ local grantWins = ::Legends.Arena.grantWins;
 				Tournament = arena.isActiveTournament()
 			});
 		}
-		arenaInfo.Fights = comps;
-		return arenaInfo;
+
+		local brothers = ::World.getPlayerRoster().getAll();
+		local roster = [];
+
+		foreach (bro in brothers) {
+			local skills = bro.getSkills();
+			local entity = {
+				ID = bro.getID(),
+				Name = bro.getName(),
+				ImagePath = bro.getImagePath(),
+				Injuries = [],
+				Traits = [],
+				Stats = {},
+				Order = bro.getFlags().get("LegendBDPLastArenaFightTime") || 0
+			};
+			local injuries = skills.query(::Const.SkillType.TemporaryInjury | ::Const.SkillType.SemiInjury);
+
+			foreach (injury in injuries) {
+				entity.Injuries.push({
+					id = injury.getID(),
+					imagePath = injury.getIconColored(),
+					name = injury.getNameOnly()
+				});
+			}
+
+			local traits = skills.query(::Const.SkillType.Trait | ::Const.SkillType.PermanentInjury);
+
+			foreach (trait in traits) {
+				entity.Traits.push({
+					id = trait.getID(),
+					imagePath = trait.getIconColored()
+				});
+			}
+
+			::UIDataHelper.addStatsToUIData(bro, entity.Stats);
+			roster.push(entity);
+		}
+
+		roster.sort(@(_a, _b) _b.Order <=> _a.Order);
+
+		return {
+			Title = arena.getName(),
+			Fights = comps,
+			Bros = roster
+		};
 	}
 });
