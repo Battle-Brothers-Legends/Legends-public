@@ -281,7 +281,7 @@ this.workshop_building <- this.inherit("scripts/entity/world/camp/camp_building"
 
 	// equipment without any condition left that is set to autosalvage
 	function getBrokenItems() {
-		return ::Stash.getItems().filter(@(_, _item) _item != null && !_item.isIndestructible() && _item.canBeSalvaged() && _item.getRepair() <= 0 && (::Legends.Inventory.getCompositeAutomationState(_item) == 4 || ::Legends.Inventory.getCompositeAutomationState(_item) == 1));
+		return ::Stash.getItems().filter(@(_, _item) _item != null && !_item.isIndestructible() && !_item.isNamed() && _item.canBeSalvaged() && _item.getRepair() <= 0 && (::Legends.Inventory.getCompositeAutomationState(_item) == 4 || ::Legends.Inventory.getCompositeAutomationState(_item) == 1));
 	}
 
 	function getListOfEquipment() {
