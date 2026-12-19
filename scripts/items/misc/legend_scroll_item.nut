@@ -186,8 +186,8 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 
 	function gainTrainingPoint( _actor ) {
 		local trait = ::Legends.Traits.get(_actor, ::Legends.Trait.LegendIntensiveTraining);
-		trait.addRandomSkills(_actor, 1);
-		return format("You gain free [color=%s]1[/color] towards [color=%s]Intensive Training[/color].", ::Const.UI.Color.PositiveValue, ::Const.UI.Color.Status);
+		trait.addRandomSkills(_actor, 3);
+		return format("You gain free [color=%s]3[/color] towards [color=%s]Intensive Training[/color].", ::Const.UI.Color.PositiveValue, ::Const.UI.Color.Status);
 	}
 
 	function gainGiftedEffect( _actor ) {
@@ -269,7 +269,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 			case 3:
 				return "Use the scroll on a character to gain 100-150 XP.";
 			case 4:
-				return "Use the scroll on a character to gain 1 point in extensive training.";
+				return "Use the scroll on a character to gain 3 point in extensive training.";
 		}
 	}
 

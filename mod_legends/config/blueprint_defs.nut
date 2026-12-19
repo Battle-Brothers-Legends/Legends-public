@@ -2208,7 +2208,7 @@ if (!("Blueprints" in ::Legends)) {
     },
     LegendScroll = {
         ItemScript = "scripts/items/misc/legend_scroll_preview_item",
-        Cost = 2000,
+        Cost = 200,
         Ingredients = [
             {
                 Script = "scripts/items/trade/cloth_rolls_item",
