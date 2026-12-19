@@ -170,15 +170,20 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		return true;
 	}
 
+	function canUse(_actor) {
+		return this.m.Prepared && !_actor.getCurrentProperties().IsStunned && !this.getContainer().hasEffect(::Legends.Effect.Sleeping) && !_actor.isEngagedInMelee();
+	}
+
 	function onTurnStart() {
-		if (this.m.Prepared) {
+		local actor = this.getContainer().getActor();
+		if (this.canUse(actor)) {
 			this.onResumeUse();
 		}
 	}
 
 	function onResumeTurn() {
 		local actor = this.getContainer().getActor();
-		if (this.m.Prepared && actor.getCurrentProperties().IsSpecializedInBows) {
+		if (this.canUse(actor) && actor.getCurrentProperties().IsSpecializedInBows) {
 			this.onResumeUse();
 			if (actor.isPlayerControlled()) {
 				// actor.m.IsTurnDone = true;
@@ -195,7 +200,6 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 			this.m.BlockBypass += 0.25;
 			this.m.DirectDamageMult = 0.6;
 		}
-		this.m.MaxRange = this.m.Item.getRangeMax() + (_properties.IsSpecializedInBows ? 2 : 1);
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
