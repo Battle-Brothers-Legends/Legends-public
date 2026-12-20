@@ -273,8 +273,8 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.25
     },
     LegendMaterialist = {
-        ScalingArray = [0, 0.1], // better state of repair of undamaged by player items looted
-        ScalingFactor = 0.2
+        ScalingArray = [0, 0.1, 0.15, 0.20, 0.25, 0.30, 0.35, 0.4, 0.45, 0.50, 0.55, 0.6, 0.65], // better state of repair of undamaged by player items looted
+        ScalingFactor = 0
     },
     LegendMealPreparation = {
         ScalingArray = [0, 2], // crafting modifier
