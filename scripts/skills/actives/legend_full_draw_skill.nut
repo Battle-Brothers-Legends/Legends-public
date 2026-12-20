@@ -147,7 +147,7 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 	function onUse(_user, _targetTile) {
 		this.m.Prepared = true;
 		this.m.TargetTile = _targetTile;
-		this.m.SecondTargetTiles = []
+		this.m.SecondTargetTiles = [];
 
 		_targetTile.spawnDetail("mortar_target_02", ::Const.Tactical.DetailFlag.SpecialOverlay, false, true);
 		for( local i = 0; i != 6; i = ++i ) {

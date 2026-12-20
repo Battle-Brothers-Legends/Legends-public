@@ -194,17 +194,27 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 	function gainTrainingPoint(_actor) {
 		local trait = ::Legends.Traits.get(_actor, ::Legends.Trait.LegendIntensiveTraining);
 		trait.addRandomSkills(_actor, 3);
-		return format("You gain free [color=%s]3[/color] towards [color=%s]Intensive Training[/color].", ::Const.UI.Color.PositiveValue, ::Const.UI.Color.Status);
+		local pointsTrained = ::Math.min(trait.m.MaxSkillsCanBeAdded - trait.getStatsIncreased(), 3);
+		trait.addRandomSkills(_actor, pointsTrained);
+		if (trait.isMaxReached()) {
+			_actor.m.PerkPoints += 1;
+			local traitConst = ::Legends.Training.addRandomTrainingTrait(_actor);
+			trait.finishedTraining(traitConst);
+			::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", ::format("Trait [color=%s]%s[/color] gained. [color=%s]1[/color] perk point granted.", ::Const.UI.Color.PositiveEventValue, ::Legends.Traits.get(_actor, traitConst).getName(), ::Const.UI.Color.PositiveEventValue));
+		}
+		return format(_actor.getName() + " gains free [color=%s]3[/color] towards [color=%s]Intensive Training[/color].", ::Const.UI.Color.PositiveValue, ::Const.UI.Color.Status);
 	}
 
 	function gainGiftedEffect(_actor) {
 		_actor.m.LevelUps += 1;
 		_actor.fillAttributeLevelUpValues(1, true);
-		return format("You gain free [color=%s]Gifted[/color] perk worth amount of level-up stats.", ::Const.UI.Color.NegativeValue);
+		return format(_actor.getName() + " gains free [color=%s]Gifted[/color] perk worth amount of level-up stats.", ::Const.UI.Color.NegativeValue);
 	}
 
 	function gainExperience(_actor) {
-		_actor.addXP(::Math.rand(100, 150));
+		local xp = ::Math.rand(100, 150);
+		_actor.addXP(xp);
+		return format(_actor.getName() + " gains [color=%s]" + xp + "[/color] experience.", ::Const.UI.Color.PositiveValue);
 	}
 
 	function gainTrainingEffect(_actor) {
@@ -214,7 +224,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 			if (!::MSU.isKindOf(trained, "injury")) {
 				trained.m.Duration += 3;
 				trained.m.XPGainMult = 1.5;
-				trained.m.Description = format("Trained effect: +50% XP for %i battles", trained.m.Duration);
+				trained.m.Description = "Trained effect: +50% XP for " + trained.m.Duration + " battles";
 			} else {
 				trained.addHealingTime(3);
 			}
@@ -226,7 +236,7 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 		}
 
 		_actor.getSkills().add(trained);
-		return format("You gain [color=%s]%s[/color] effect that lasts for at least 3 battles.", ::Const.UI.Color.NegativeValue, trained.getName());
+		return format(_actor.getName() + " gains [color=%s]%s[/color] effect that lasts for at least 3 battles.", ::Const.UI.Color.NegativeValue, trained.getName());
 	}
 
 	function onUse(_actor, _item = null) {

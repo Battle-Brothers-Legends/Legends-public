@@ -1091,7 +1091,7 @@ if (!("Effects" in ::Legends)) {
 	Trained = {
 		Script = "scripts/skills/effects_world/new_trained_effect",
 		Name = "Training Experience",
-		Icon = "skills/status_effect_62.png",
+		Icon = "skills/status_effect_76.png",
 		IconMini = "",
 		Overlay = "",
 		Type = "effects_world"
