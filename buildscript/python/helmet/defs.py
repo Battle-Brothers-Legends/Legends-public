@@ -196,7 +196,7 @@ class Defs:
  "desc" :  "A thin headband decorated with small jingling coins. Typically worn by entertainers, designed to catch the light and the ear of onlookers.",
   "adesc" : "Includes a thin headband decorated with small jingling coins."
  },
- {"name" : "diviner_wraps"                  , "layer" : "hood", "min" : 1, "max" : 11, "base" : True, "value" : 100, "con" : 50, "stam" : -1, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
+ {"name" : "diviner_wraps"                  , "layer" : "hood", "min" : 1, "max" : 11, "base" : True, "value" : 600, "con" : 50, "stam" : -1, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
   "title" :  "Diviner's Wraps",
   "desc" :  "The headwear of The Diviner, despite not having any way to see through the fabric, once it sits on your face you can see through it as if it was never there at all.",
   "adesc" : "Includes the head wrap of The Diviner."
