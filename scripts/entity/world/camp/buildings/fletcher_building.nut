@@ -117,24 +117,8 @@ this.fletcher_building <- this.inherit("scripts/entity/world/camp/camp_building"
 			return;
 		}
 
-		local item = null;
 		if (this.m.AmmoAdded > 0) {
 			::World.Assets.addAmmo(::Math.floor(this.m.AmmoAdded));
-		}
-
-		if (!this.getUpgraded() || ::Stash.getNumberOfEmptySlots() == 0) {
-			return;
-		}
-
-		local secondary = [
-			"scripts/items/weapons/throwing_spear",
-			"scripts/items/weapons/javelin"
-		];
-
-		if (::Math.rand(1, 100) <= this.m.Camp.getElapsedHours()) {
-			local script = secondary[::Math.rand(0, secondary.len() - 1)];
-			this.m.Items.push(script);
-			::Stash.add(::new(script));
 		}
 	}
 
