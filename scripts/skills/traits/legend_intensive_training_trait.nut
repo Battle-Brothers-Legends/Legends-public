@@ -272,7 +272,7 @@ this.legend_intensive_training_trait <- this.inherit("scripts/skills/traits/char
 			});
 		}
 
-		if (this.m.SettlementTrainingDelay == 0) {
+		if (this.m.SettlementTrainingDelay == 0 || this.isMaxReached()) {
 			if (this.isMaxReached()) {
 				tooltip.push({
 					id = 6,
