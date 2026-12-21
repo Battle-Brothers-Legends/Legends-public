@@ -14,7 +14,7 @@ this.camp_healer_dialog_module <- this.inherit("scripts/ui/screens/ui_module", {
 	}
 
 	function onShow() {
-		this.getTent().onInit();
+		this.getTent().refreshQueue();
 		return this.queryLoad();
 	}
 

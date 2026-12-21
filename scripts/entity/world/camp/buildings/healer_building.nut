@@ -102,10 +102,10 @@ this.healer_building <- this.inherit("scripts/entity/world/camp/camp_building", 
 			this.m.PointsNeeded = ::Math.max(this.m.PointsNeeded, (bro.getHitpointsMax() - bro.getHitpoints()));
 		}
 		this.setModifiers();
-		this.onInit();
+		this.refreshQueue();
 	}
 
-	function onInit() {
+	function refreshQueue() {
 		local q = [];
 		if (this.m.Queue == null) {
 			foreach (b in ::World.getPlayerRoster().getAll()) {
@@ -227,22 +227,11 @@ this.healer_building <- this.inherit("scripts/entity/world/camp/camp_building", 
 		// Injury block
 		if (this.m.Queue == null) {
 			this.init();
+		} else {
+			this.refreshQueue();
 		}
 
 		local modifiers = this.getModifiers();
-		for (local i = this.m.Queue.len() - 1; i >= 0; --i) {
-			local obj = this.m.Queue[i];
-			if (obj == null || obj.Injury == null || ("isNull" in obj.Injury && obj.Injury.isNull()) || ("isGarbage" in obj.Injury && obj.Injury.isGarbage())) {
-				this.m.Queue.remove(i);
-				continue;
-			}
-
-			local bro = obj.Bro;
-			if (bro == null || !this.isBroInRoster(bro)) {
-				this.m.Queue.remove(i);
-				continue;
-			}
-		}
 
 		if (modifiers.Assigned > 0) {
 			foreach (i, obj in this.m.Queue) {
