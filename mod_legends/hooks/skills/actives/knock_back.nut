@@ -1,7 +1,6 @@
-::mods_hookExactClass("skills/actives/knock_back", function(o)
-{
+::mods_hookExactClass("skills/actives/knock_back", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		this.m.Name = "Shield Bash";
 		this.m.Description = "Use the shield to bash the target and deal damage. Targets hit on your own turn will be knocked back by one tile and may take damage if they are pushed down several levels of height. Shieldwall, Spearwall and Riposte will be canceled for a target that is successfully knocked back.";
@@ -44,7 +43,7 @@
 		return tooltip;
 	}
 
-	o.onVerifyTarget = function( _originTile, _targetTile ) {
+	o.onVerifyTarget = function (_originTile, _targetTile) {
 		this.m.IsAttack = false;
 		local result = this.skill.onVerifyTarget(_originTile, _targetTile);
 		this.m.IsAttack = true;
@@ -54,12 +53,13 @@
 
 		local pulledTo = this.skill.getForcedMovementDestinationTile(_originTile, _targetTile);
 		local target = _targetTile.getEntity();
-		if (result && pulledTo == null && (target != null && (!target.getCurrentProperties().IsRooted || target.isAlliedWith(this.getContainer().getActor()))))
+		if (result && pulledTo == null && (target != null && (!target.getCurrentProperties().IsRooted || target.isAlliedWith(this.getContainer().getActor())))) {
 			result = false;
+		}
 		return result;
 	}
 
-	o.onUse = function( _user, _targetTile ) {
+	o.onUse = function (_user, _targetTile) {
 		local target = _targetTile.getEntity();
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectSplitShield);
 		local success = false;
@@ -72,8 +72,7 @@
 					::Tactical.State.handleInvoluntaryMovement(target, _user, _targetTile, knockToTile, this, null, null);
 				}
 			}
-		}
-		else {
+		} else {
 			success = true;
 			local knockToTile = this.skill.getForcedMovementDestinationTile(_user.getTile(), _targetTile);
 			if (knockToTile != null && !target.getCurrentProperties().IsImmuneToKnockBackAndGrab && !target.getCurrentProperties().IsRooted) {
@@ -83,12 +82,11 @@
 		return success;
 	}
 
-	o.onAfterUpdate <- function ( _properties ) {
+	o.onAfterUpdate <- function (_properties) {
 		this.m.FatigueCostMult = _properties.IsSpecializedInShields ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 	}
 
-	local onAnySkillUsed = o.onAnySkillUsed;
-	o.onAnySkillUsed = function ( _skill, _targetEntity, _properties ) {
+	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		if (_skill != this) {
 			return;
 		}
@@ -103,19 +101,21 @@
 		if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash)) {
 			_properties.DamageArmorMult = 1.0;
 			_properties.DamageDirectAdd += 0.1;
-			_properties.DamageTotalMult += 1.25;
+			_properties.DamageTotalMult *= 1.25;
 		}
 		if (!::Legends.S.isEntityNullOrDead(_targetEntity) && _targetEntity.getCurrentProperties().IsRooted) {
 			_properties.DamageTotalMult *= 1.5;
 		}
 	}
 
-	o.onTargetHit <- function(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {
-		if (_skill != this)
+	o.onTargetHit <- function (_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {
+		if (_skill != this) {
 			return;
+		}
 
-		if (::Legends.S.isEntityNullOrDead(_targetEntity))
+		if (::Legends.S.isEntityNullOrDead(_targetEntity)) {
 			return;
+		}
 
 		local actor = this.getContainer().getActor();
 
@@ -126,8 +126,9 @@
 			}
 		}
 
-		if (actor.isAlliedWith(_targetEntity))
+		if (actor.isAlliedWith(_targetEntity)) {
 			return false;
+		}
 
 		local skill = ::Legends.Actives.get(actor, ::Legends.Active.Taunt);
 		if (skill != null && ::Legends.Perks.has(actor, ::Legends.Perk.Taunt)) {
@@ -135,11 +136,11 @@
 		}
 	}
 
-	o.findTileToKnockBackTo = function( _userTile, _targetTile ) {
+	o.findTileToKnockBackTo = function (_userTile, _targetTile) {
 		return this.skill.getForcedMovementDestinationTile(_userTile, _targetTile);
 	}
 
-	o.onTargetSelected <- function ( _targetTile ) {
+	o.onTargetSelected <- function (_targetTile) {
 		local knockToTile = this.findTileToKnockBackTo(this.getContainer().getActor().getTile(), _targetTile);
 
 		if (knockToTile == null) {
@@ -163,12 +164,14 @@
 		::Tactical.getHighlighter().addOverlayIcon("mortar_target_02", knockToTile, knockToTile.Pos.X, knockToTile.Pos.Y);
 	}
 
-	o.getHitchance <- function ( _targetEntity ) {
-		if ((::Legends.Traits.has(this, ::Legends.Trait.Teamplayer) || ::Legends.Perks.has(this, ::Legends.Perk.Taunt)) && _targetEntity.isAlliedWith(this.getContainer().getActor()))
+	o.getHitchance <- function (_targetEntity) {
+		if ((::Legends.Traits.has(this, ::Legends.Trait.Teamplayer) || ::Legends.Perks.has(this, ::Legends.Perk.Taunt)) && _targetEntity.isAlliedWith(this.getContainer().getActor())) {
 			return 100;
+		}
 
-		if (!this.isUsingHitchance())
+		if (!this.isUsingHitchance()) {
 			return 100;
+		}
 
 		return this.skill.getHitchance(_targetEntity);
 	}
