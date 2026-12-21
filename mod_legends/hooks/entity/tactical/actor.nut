@@ -374,10 +374,17 @@
 
 	local setDirty = o.setDirty;
 	o.setDirty = function (_value) {
-		if (this.isPlacedOnMap() && ::Tactical.TurnSequenceBar == null)
+		if (::Legends.S.isEntityNullOrDead(this))
 			return;
 
-		setDirty(_value);
+		if (!this.isPlacedOnMap() || ("TurnSequenceBar" in ::Tactical) && ::Tactical.TurnSequenceBar != null) {
+			setDirty(_value);
+			return;
+		}
+
+		this.updateOverlay();
+		this.m.ContentID = ::Math.rand() + ::Math.rand();
+		this.m.IsDirty = true;
 	}
 
 	local onAppearanceChanged = o.onAppearanceChanged;
