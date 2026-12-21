@@ -9,7 +9,7 @@
 
 			if (this.m.IsFirstExecuted) {
 				this.getAgent().getOrders().IsRetreating = true;
-				if (!::Legends.S.isEntityNullOrDead(_entity.m.Tail)) {
+				if (("Tail" in _entity.m) && !::Legends.S.isEntityNullOrDead(_entity.m.Tail)) {
 					_entity.m.Tail.getAIAgent().getOrders().IsRetreating = true;
 				}
 				local settings = navigator.createSettings();

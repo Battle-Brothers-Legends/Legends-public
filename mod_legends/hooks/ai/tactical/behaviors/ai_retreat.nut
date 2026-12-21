@@ -14,8 +14,7 @@
 		if (_entity.getTile().hasZoneOfControlOtherThan(_entity.getAlliedFactions()) && _entity.getFaction() != ::Const.Faction.Player) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
-
-		if (!::Legends.S.isEntityNullOrDead(_entity.m.Tail) && _entity.getTile().getDistanceTo(_entity.getTail().getTile()) > 1) {
+		if (("Tail" in _entity.m) && !::Legends.S.isEntityNullOrDead(_entity.m.Tail) && _entity.getTile().getDistanceTo(_entity.getTail().getTile()) > 1) {
 			return ::Const.AI.Behavior.Score.Zero;
 		}
 
@@ -96,7 +95,7 @@
 
 			if (this.m.IsFirstExecuted) {
 				this.getAgent().getOrders().IsRetreating = true;
-				if (!::Legends.S.isEntityNullOrDead(_entity.m.Tail)) {
+				if (("Tail" in _entity.m) && !::Legends.S.isEntityNullOrDead(_entity.m.Tail)) {
 					_entity.m.Tail.getAIAgent().getOrders().IsRetreating = true;
 				}
 				local settings = navigator.createSettings();
