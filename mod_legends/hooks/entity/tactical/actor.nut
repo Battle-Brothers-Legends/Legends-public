@@ -372,6 +372,14 @@
 		}
 	}
 
+	local setDirty = o.setDirty;
+	o.setDirty = function (_value) {
+		if (this.isPlacedOnMap() && ::Tactical.TurnSequenceBar == null)
+			return;
+
+		setDirty(_value);
+	}
+
 	local onAppearanceChanged = o.onAppearanceChanged;
 	o.onAppearanceChanged = function (_appearance, _setDirty = true) {
 		if (::Legends.S.isEntityNullOrDead(this)) {
