@@ -1019,6 +1019,7 @@ NewCampaignMenuModule.prototype.show = function ()
 	this.mDifficultySelectionPanel.removeClass('display-block').addClass('display-none');
 	this.mStartButton.changeButtonText("Next");
 	this.mCancelButton.changeButtonText("Cancel");
+	this.mStartButton.enableButton(true);
 
 	var self = this;
 
