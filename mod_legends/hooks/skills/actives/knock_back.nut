@@ -157,7 +157,7 @@
 		}
 
 		if (!_targetTile.IsEmpty) {
-			return
+			return;
 		}
 
 		// to show where the target may be knocked back

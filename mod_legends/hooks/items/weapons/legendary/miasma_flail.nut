@@ -1,7 +1,5 @@
-::mods_hookExactClass("items/weapons/legendary/miasma_flail", function(o) {
-	local onEquip = o.onEquip;
-	o.onEquip = function ()
-	{
+::mods_hookExactClass("items/weapons/legendary/miasma_flail", function (o) {
+	o.onEquip = function () {
 		this.weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.CenserStrike);
 		::Legends.Actives.grant(this, ::Legends.Active.Lash, function (_skill) {
