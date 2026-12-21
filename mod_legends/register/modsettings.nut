@@ -118,7 +118,7 @@ betterobituary.addDivider("Divider");
 betterobituary.addTitle("DisplayLimit", "Display Limit (Icons shrink beyond defaults)");
 betterobituary.addRangeSetting("show_num_traits", 8, 1, 12, 1, "Traits");
 betterobituary.addRangeSetting("show_num_perminjuries", 3, 1, 5, 1, "Permanent Injuries");
-betterobituary.addRangeSetting("show_num_perks", 10, 1, 20, 1, "Perks");
+betterobituary.addRangeSetting("show_num_perks", 20, 1, 20, 1, "Perks");
 betterobituary.addDivider("Divider");
 betterobituary.addTitle("TooltipSettings", "Tooltip Settings");
 betterobituary.addColorPickerSetting("obituary_hotkey_text_colour", "255,255,0,1", "Hotkey Text Colour");
