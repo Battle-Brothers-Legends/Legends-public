@@ -17,36 +17,32 @@ this.camp_manager <- {
 		WasCampingWhileEscorting = false
 	},
 
-	function create()
-	{
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/commander_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/rest_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/healer_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/repair_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/workshop_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/crafting_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/scout_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/training_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/fletcher_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/gatherer_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/kitchen_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/enchanter_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/barber_building"));
-		this.addBuilding(this.new("scripts/entity/world/camp/buildings/painter_building")); //PaintingTent
+	function create() {
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/commander_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/rest_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/healer_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/repair_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/workshop_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/crafting_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/scout_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/training_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/fletcher_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/gatherer_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/kitchen_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/enchanter_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/barber_building"));
+		this.addBuilding(::new("scripts/entity/world/camp/buildings/painter_building")); //PaintingTent
 	}
 
-	function destroy()
-	{
-		foreach( b in this.m.Tents )
-		{
+	function destroy() {
+		foreach (b in this.m.Tents) {
 			b.destroy();
 		}
 
 		this.m.Tents = [];
 	}
 
-	function clear()
-	{
+	function clear() {
 		this.m.Tents = [];
 		this.m.CampEncountersCooldownUntil = 0.0;
 		this.m.CampEncounters = [];
@@ -55,7 +51,7 @@ this.camp_manager <- {
 	function init() {
 		this.m.PendingUpdateText = [];
 
-		foreach( b in this.m.Tents ) {
+		foreach (b in this.m.Tents) {
 			if (this.canBuildingWorkCurrently(b, true, true)) {
 				b.init();
 			}
@@ -64,11 +60,11 @@ this.camp_manager <- {
 		this.updateAssignments(true);
 	}
 
-	function addUpdateText( _text ) {
+	function addUpdateText(_text) {
 		this.m.PendingUpdateText.push(_text);
 	}
 
-	function updateAssignments( _isReported = false ) {
+	function updateAssignments(_isReported = false) {
 		local isWorking = this.m.IsCamping || this.m.IsEscorting;
 		local moves = {};
 
@@ -99,7 +95,7 @@ this.camp_manager <- {
 	}
 
 	// The first of the Primary and Secondary tasks that has work the character can do at full efficiency, then the first that has work at all, as an injured character still helps a little at a dangerous tent. With nothing to do at either they rest
-	function getActiveAssignment( _bro, _requireCamping = true ) {
+	function getActiveAssignment(_bro, _requireCamping = true) {
 		local tents = [];
 
 		foreach (id in [_bro.getPrimaryCampAssignment(), _bro.getSecondaryCampAssignment()]) {
@@ -118,12 +114,9 @@ this.camp_manager <- {
 		return tents.len() != 0 ? tents[0].getID() : ::Legends.Camp.CampBuildings.Rest;
 	}
 
-	function getBuildingByID( _id )
-	{
-		foreach( b in this.m.Tents )
-		{
-			if (b.getID() != _id)
-			{
+	function getBuildingByID(_id) {
+		foreach (b in this.m.Tents) {
+			if (b.getID() != _id) {
 				continue;
 			}
 
@@ -133,47 +126,39 @@ this.camp_manager <- {
 		return null;
 	}
 
-	function canBuildingWorkCurrently (_building, _requireCamping = false, _notDangerous = false) {
+	function canBuildingWorkCurrently(_building, _requireCamping = false, _notDangerous = false) {
 		return ((this.isCamping() || !_requireCamping) && _building.Camping() && !this.m.IsEscorting) || (this.m.IsEscorting && (_notDangerous || !_building.isWorkDangerous()));
 	}
 
-	function isCamping()
-	{
+	function isCamping() {
 		return this.m.IsCamping;
 	}
 
-	function getStopTime()
-	{
+	function getStopTime() {
 		return this.m.StopTime;
 	}
 
-	function getElapsedTime()
-	{
+	function getElapsedTime() {
 		return ::Time.getVirtualTimeF() - this.m.StartTime;
 	}
 
-	function getElapsedHours()
-	{
+	function getElapsedHours() {
 		return (::Time.getVirtualTimeF() - this.m.StartTime) / (::World.getTime().SecondsPerDay / 24);
 	}
 
-	function getCampTime()
-	{
+	function getCampTime() {
 		return this.m.StopTime - this.m.StartTime;
 	}
 
-	function getCampTimeHours()
-	{
+	function getCampTimeHours() {
 		return this.getCampTime() / (::World.getTime().SecondsPerDay / 24);
 	}
 
-	function getHoursSinceLastCamp()
-	{
+	function getHoursSinceLastCamp() {
 		return (this.m.LastCampTime - this.m.StartTime) / (::World.getTime().SecondsPerDay / 24);
 	}
 
-	function getResults()
-	{
+	function getResults() {
 		local biomeText = this.m.StartedWhileEscorting ? "while escorting" : ::Const.World.TerrainLocation[::World.State.getPlayer().getTile().Type];
 		local L = [
 			{
@@ -183,16 +168,14 @@ this.camp_manager <- {
 			}
 		];
 
-		foreach( b in this.m.Tents )
-		{
+		foreach (b in this.m.Tents) {
 			L.extend(b.getResults());
 		}
 
 		return L;
 	}
 
-	function getBuildings()
-	{
+	function getBuildings() {
 		return this.m.Tents;
 	}
 
@@ -228,7 +211,7 @@ this.camp_manager <- {
 		} else {
 			if (this.m.IsCamping) {
 				this.m.WasCampingWhileEscorting = true;
-				this.completeCamping(@(_,_b) !_b.isWorkDangerous());
+				this.completeCamping(@(_, _b) ! _b.isWorkDangerous());
 				this.showCampEscortFinishedReport();
 			}
 			::World.TopbarDayTimeModule.hideMessage();
@@ -237,6 +220,9 @@ this.camp_manager <- {
 
 	function onCamp() {
 		if (!this.m.IsCamping) {
+			if (this.m.IsEscorting) {
+				this.m.WasCampingWhileEscorting = true;
+			}
 			this.m.IsCamping = true;
 			::World.State.getPlayer().setCamping(this.m.IsCamping);
 			this.m.StartTime = ::Time.getVirtualTimeF();
@@ -248,12 +234,12 @@ this.camp_manager <- {
 		}
 	}
 
-	function onCampAttacked () {
+	function onCampAttacked() {
 		this.completeCamping((@(_, _b) this.canBuildingWorkCurrently(_b)).bindenv(this));
 		this.showCampAttackedReport();
 	}
 
-	function onEnter () {
+	function onEnter() {
 		this.updateEncounters();
 		return true;
 	}
@@ -261,26 +247,24 @@ this.camp_manager <- {
 	/**
 	 * Callback function for UI, called on encounter icon click
 	 */
-	function onEncounterClicked (_i, _townScreen) {
+	function onEncounterClicked(_i, _townScreen) {
 		local selectedEncounter = this.m.CampEncounters.filter(@(_, _enc) _enc.isVisible())[_i];
 		::World.Encounters.fireCampEncounter(selectedEncounter);
-    	this.m.CampEncounters.remove(this.m.CampEncounters.find(selectedEncounter));
+		this.m.CampEncounters.remove(this.m.CampEncounters.find(selectedEncounter));
 	}
 
-	function assignRepairs()
-	{
+	function assignRepairs() {
 		this.getBuildingByID(::Legends.Camp.CampBuildings.Repair).assignEquipped();
 	}
 
-	function update( _worldState )
-	{
+	function update(_worldState) {
 		local escortEntity = ::World.State.getEscortedEntity();
-    	local isCurrentlyEscorting = escortEntity != null && !escortEntity.isNull();
-    	if (isCurrentlyEscorting != this.m.IsEscorting) {
-        	this.onEscort(isCurrentlyEscorting);
-    	}
+		local isCurrentlyEscorting = escortEntity != null && !escortEntity.isNull();
+		if (isCurrentlyEscorting != this.m.IsEscorting) {
+			this.onEscort(isCurrentlyEscorting);
+		}
 
-		foreach( b in this.m.Tents ) {
+		foreach (b in this.m.Tents) {
 			if (this.canBuildingWorkCurrently(b, true)) {
 				b.updateTick(this.getElapsedHours());
 			}
@@ -300,8 +284,7 @@ this.camp_manager <- {
 		}
 	}
 
-	function getCampingUpdateText()
-	{
+	function getCampingUpdateText() {
 		local updates = [];
 		local text;
 
@@ -310,7 +293,7 @@ this.camp_manager <- {
 		updates.push("Hours Encamped: " + ::Math.floor(this.getElapsedHours()));
 		updates.push("----------------------------------");
 
-		foreach( b in this.m.Tents ) {
+		foreach (b in this.m.Tents) {
 			if (this.canBuildingWorkCurrently(b, true)) {
 				text = b.update();
 
@@ -331,65 +314,49 @@ this.camp_manager <- {
 		return updates;
 	}
 
-	function getLastCampingUpdateText()
-	{
+	function getLastCampingUpdateText() {
 		return this.m.LastCampingUpdateText;
 	}
 
-	function fireEvent( _eventID, _name )
-	{
+	function fireEvent(_eventID, _name) {
 		local event = ::World.Events.getEvent(_eventID);
 
-		if (event == null)
-		{
+		if (event == null) {
 			return;
 		}
 
 		event.setTownName(_name);
 
-		if (::World.Events.canFireEvent(true))
-		{
+		if (::World.Events.canFireEvent(true)) {
 			::World.Events.fire(_eventID);
-		}
-		else
-		{
+		} else {
 			local me = this;
-			::Time.scheduleEvent(::TimeUnit.Real, 1000, function ( _t )
-			{
+			::Time.scheduleEvent(::TimeUnit.Real, 1000, function (_t) {
 				me.fireEvent(_eventID, _name);
 			}, null);
 		}
 	}
 
-	function addBuilding( _building )
-	{
+	function addBuilding(_building) {
 		_building.setCamp(this);
 		this.m.Tents.push(_building);
 	}
 
-	function saveAssignmentPreset( _presetNumber )
-	{
-		foreach(p in ::World.getPlayerRoster().getAll())
-		{
+	function saveAssignmentPreset(_presetNumber) {
+		foreach (p in ::World.getPlayerRoster().getAll()) {
 			p.getFlags().set("camping_preset_" + _presetNumber, p.getPrimaryCampAssignment());
 
-			if (p.getSecondaryCampAssignment() == null)
-			{
+			if (p.getSecondaryCampAssignment() == null) {
 				p.getFlags().remove("camping_preset_secondary_" + _presetNumber);
-			}
-			else
-			{
+			} else {
 				p.getFlags().set("camping_preset_secondary_" + _presetNumber, p.getSecondaryCampAssignment());
 			}
 		}
 	}
 
-	function loadAssignmentPreset( _presetNumber )
-	{
-		foreach(p in ::World.getPlayerRoster().getAll())
-		{
-			if(p.getFlags().has("camping_preset_" + _presetNumber))
-			{
+	function loadAssignmentPreset(_presetNumber) {
+		foreach (p in ::World.getPlayerRoster().getAll()) {
+			if (p.getFlags().has("camping_preset_" + _presetNumber)) {
 				p.setLastCampAssignment(p.getPrimaryCampAssignment());
 				p.setCampAssignment(p.getFlags().get("camping_preset_" + _presetNumber));
 				p.setSecondaryCampAssignment(p.getFlags().has("camping_preset_secondary_" + _presetNumber) ? p.getFlags().get("camping_preset_secondary_" + _presetNumber) : null);
@@ -399,19 +366,15 @@ this.camp_manager <- {
 		this.updateAssignments();
 	}
 
-	function setPresetName( _index, _presetName)
-	{
-		if(_index > this.m.PresetNames.len() + 1)
-		{
+	function setPresetName(_index, _presetName) {
+		if (_index > this.m.PresetNames.len() + 1) {
 			::Legends.Mod.Debug.printError(format("Index %i greater than length of m.PresetNames", _index));
 		}
 		this.m.PresetNames[_index] = _presetName;
 	}
 
-	function getPresetName( _index )
-	{
-		if(_index > this.m.PresetNames.len() + 1)
-		{
+	function getPresetName(_index) {
+		if (_index > this.m.PresetNames.len() + 1) {
 			::Legends.Mod.Debug.printError(format("Index %i greater than length of m.PresetNames", _index));
 		}
 		return this.m.PresetNames[_index];
@@ -420,10 +383,10 @@ this.camp_manager <- {
 	/**
 	 * Updates encounters in the camp.
 	 */
-	function updateEncounters () {
+	function updateEncounters() {
 		local self = this;
 		local encounters = [::World.Encounters.m.CampEncounters[0]];
-		encounters.extend(::World.Encounters.m.CampEncounters.filter(@(_, _encounter) (_encounter.isValid(self) && _encounter.isVisible() && _encounter.checkAvailability())));
+		encounters.extend(::World.Encounters.m.CampEncounters.filter(@(_, _encounter)(_encounter.isValid(self) && _encounter.isVisible() && _encounter.checkAvailability())));
 		this.m.CampEncounters = encounters;
 		// below can be removed if above turns out to work fine
 		/*if (this.m.CampEncountersCooldownUntil > ::Time.getVirtualTimeF()) {
@@ -437,14 +400,12 @@ this.camp_manager <- {
 			}
 			return;
 		}
-
 		local list = [::World.Encounters.m.CampEncounters[0]];
 		foreach (e in ::World.Encounters.m.CampEncounters) {
 			if (e.isValid(this) && e.isVisible() && e.checkAvailability()) {
 				list.push(e);
 			}
 		}
-
 		local count = ::Math.rand(::Legends.Encounters.CampMin, ::Legends.Encounters.CampMax);
 		while(list.len() > count + 1) {
 			local r = ::Math.rand(1, list.len() - 1);
@@ -459,18 +420,20 @@ this.camp_manager <- {
 
 	function getContracts() {
 		local contracts = [];
-		foreach(c in ::World.FactionManager.getFactionOfType(::Const.FactionType.FreeCompany).getContracts()) {
-			if (c.isVisible())
+		foreach (c in ::World.FactionManager.getFactionOfType(::Const.FactionType.FreeCompany).getContracts()) {
+			if (c.isVisible()) {
 				contracts.push(c);
+			}
 		}
 		return contracts;
 	}
 
-	function hasContract( _id ) {
+	function hasContract(_id) {
 		local contracts = this.getContracts();
-		foreach(c in contracts) {
-			if (c.getType() == _id)
+		foreach (c in contracts) {
+			if (c.getType() == _id) {
 				return true;
+			}
 		}
 		return false;
 	}
@@ -483,12 +446,14 @@ this.camp_manager <- {
 		};
 		local contracts = this.getContracts();
 
-		foreach( i, contract in contracts ) {
-			if (i > 9)
+		foreach (i, contract in contracts) {
+			if (i > 9) {
 				break;
+			}
 
-			if (contract.isActive())
+			if (contract.isActive()) {
 				continue;
+			}
 
 			local c = {
 				Icon = contract.getBanner(),
@@ -501,16 +466,17 @@ this.camp_manager <- {
 		return result;
 	}
 
-	function getCampingTerrain () {
+	function getCampingTerrain() {
 		local tile = ::World.State.getPlayer().getTile();
 		local terrain = [];
 		terrain.resize(::Const.World.TerrainType.COUNT, 0);
 
 		terrain[tile.Type] += 2;
 
-		for(local i = 0; i < 6; i++) {
-			if (tile.hasNextTile(i))
+		for (local i = 0; i < 6; i++) {
+			if (tile.hasNextTile(i)) {
 				++terrain[tile.getNextTile(i).Type];
+			}
 		}
 
 		terrain[::Const.World.TerrainType.Plains] = ::Math.max(0, terrain[::Const.World.TerrainType.Plains] - 2);
@@ -530,7 +496,7 @@ this.camp_manager <- {
 			highest = ::Const.World.TerrainType.Plains;
 		}
 
-		for(local i = 0; i < ::Const.World.TerrainType.COUNT; i++) {
+		for (local i = 0; i < ::Const.World.TerrainType.COUNT; i++) {
 			if (i != ::Const.World.TerrainType.Ocean && i != ::Const.World.TerrainType.Shore && terrain[i] > terrain[highest]) {
 				highest = i;
 			}
@@ -538,7 +504,7 @@ this.camp_manager <- {
 		return highest;
 	}
 
-	function getUIInformation () {
+	function getUIInformation() {
 		local night = !::World.getTime().IsDaytime;
 		local highest = this.getCampingTerrain();
 		local terrain = ::Legends.Camp.TerrainCampImages[highest];
@@ -549,9 +515,9 @@ this.camp_manager <- {
 			Title = ::World.Assets.getName() + " Camp",
 			SubTitle = "Give various camp tasks to your mercenaries while taking a break from marching.",
 			HeaderImagePath = null,
-			Background = background != null ? background + (night ? "_night" : "") + ".jpg" : null,
-			Mood = mood != null ? mood + ".png" : null,
-			Foreground = foreground != null ? foreground + (night ? "_night" : "") + ".png" : null,
+			Background = background != null ? background + (night ? "_night" : "") + ".jpg": null,
+			Mood = mood != null ? mood + ".png": null,
+			Foreground = foreground != null ? foreground + (night ? "_night" : "") + ".png": null,
 			Slots = [],
 			Situations = [],
 			Contracts = [],
@@ -577,8 +543,8 @@ this.camp_manager <- {
 		local isEscorting = ::World.State.m.EscortedEntity != null && !::World.State.m.EscortedEntity.isNull();
 		if (!isEscorting) {
 			result.Encounters <- [];
-			local visibleEncounters = this.m.CampEncounters.filter(@(_,_enc) (_enc != null && _enc.isVisible()));
-			foreach(encounter in visibleEncounters) {
+			local visibleEncounters = this.m.CampEncounters.filter(@(_, _enc)(_enc != null && _enc.isVisible()));
+			foreach (encounter in visibleEncounters) {
 				result.Encounters.push({
 					Icon = encounter.m.Icon,
 					Type = encounter.getType(),
@@ -587,13 +553,12 @@ this.camp_manager <- {
 		}
 
 		local contractUI = this.getUIContractInformation();
-		foreach(contract in contractUI.Contracts)
-			result.Contracts.push(contract);
+		foreach (contract in contractUI.Contracts) result.Contracts.push(contract);
 
 		return result;
 	}
 
-	function onSerialize( _out ) {
+	function onSerialize(_out) {
 		_out.writeBool(this.m.IsCamping);
 		_out.writeBool(this.m.IsEscorting);
 		_out.writeBool(this.m.StartedWhileEscorting);
@@ -602,14 +567,10 @@ this.camp_manager <- {
 		_out.writeF32(this.m.LastCampTime);
 		_out.writeU8(this.m.Tents.len());
 
-		foreach( building in this.m.Tents )
-		{
-			if (building == null)
-			{
+		foreach (building in this.m.Tents) {
+			if (building == null) {
 				_out.writeI32(0);
-			}
-			else
-			{
+			} else {
 				_out.writeI32(building.ClassNameHash);
 				building.onSerialize(_out);
 			}
@@ -618,7 +579,7 @@ this.camp_manager <- {
 		::MSU.Serialization.serialize(this.m.PresetNames, _out);
 		// serialize encounters
 		_out.writeF32(this.m.CampEncountersCooldownUntil);
-		foreach(_, e in this.m.CampEncounters) {
+		foreach (_, e in this.m.CampEncounters) {
 			if (e.isValid(this)) {
 				_out.writeBool(true);
 				_out.writeString(e.getType());
@@ -627,7 +588,7 @@ this.camp_manager <- {
 		_out.writeBool(false);
 	}
 
-	function onDeserialize( _in ) {
+	function onDeserialize(_in) {
 		this.m.IsCamping = _in.readBool();
 		this.m.IsEscorting = _in.readBool();
 		this.m.StartedWhileEscorting = _in.readBool();
@@ -637,12 +598,10 @@ this.camp_manager <- {
 		this.m.Tents = [];
 		local numBuildings = _in.readU8();
 
-		for( local i = 0; i < numBuildings; ++i )
-		{
+		for (local i = 0; i < numBuildings; ++i) {
 			local id = _in.readI32();
-			if (id != 0)
-			{
-				local b = this.new(this.IO.scriptFilenameByHash(id));
+			if (id != 0) {
+				local b = ::new(this.IO.scriptFilenameByHash(id));
 				b.setCamp(this);
 				b.onDeserialize(_in);
 				this.m.Tents.push(b);
@@ -651,7 +610,7 @@ this.camp_manager <- {
 		this.m.PresetNames = ::MSU.Serialization.deserialize(_in);
 		this.m.CampEncountersCooldownUntil = _in.readF32();
 		this.m.CampEncounters.push(::World.Encounters.m.CampEncounters[0]);
-		while(_in.readBool()) {
+		while (_in.readBool()) {
 			local e = ::World.Encounters.getEncounter(_in.readString());
 			if (e != null) {
 				this.m.CampEncounters.push(e);
@@ -660,7 +619,7 @@ this.camp_manager <- {
 	}
 
 	// a fight that is started from a contract or event screen has to wait for that screen to close
-	function showCampAttackedReport () {
+	function showCampAttackedReport() {
 		local screen = ::World.State.getEventScreen();
 
 		if (screen.isVisible() || screen.isAnimating()) {
@@ -680,7 +639,7 @@ this.camp_manager <- {
 		}
 	}
 
-	function showCampEscortFinishedReport () {
+	function showCampEscortFinishedReport() {
 		local screen = ::World.State.getEventScreen();
 
 		if (screen.isVisible() || screen.isAnimating()) {
@@ -697,4 +656,3 @@ this.camp_manager <- {
 		::World.State.setAutoPause(false);
 	}
 };
-
