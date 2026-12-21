@@ -9,6 +9,9 @@
 
 			if (this.m.IsFirstExecuted) {
 				this.getAgent().getOrders().IsRetreating = true;
+				if (!::Legends.S.isEntityNullOrDead(_entity.m.Tail)) {
+					_entity.m.Tail.getAIAgent().getOrders().IsRetreating = true;
+				}
 				local settings = navigator.createSettings();
 				settings.ActionPointCosts = _entity.getActionPointCosts();
 				settings.FatigueCosts = _entity.getFatigueCosts();
@@ -33,9 +36,7 @@
 				local movement = navigator.getCostForPath(_entity, settings, _entity.getActionPoints(), _entity.getFatigueMax() - _entity.getFatigue());
 				this.m.Agent.adjustCameraToDestination(movement.End);
 
-				if (::Tactical.State.getStrategicProperties() != null
-					&& ::Tactical.State.getStrategicProperties().IsArenaMode)
-				{
+				if (::Tactical.State.getStrategicProperties() != null && ::Tactical.State.getStrategicProperties().IsArenaMode) {
 					::Sound.play(::Const.Sound.ArenaFlee[::Math.rand(0, ::Const.Sound.ArenaFlee.len() - 1)], ::Const.Sound.Volume.Tactical * ::Const.Sound.Volume.Arena);
 				}
 
