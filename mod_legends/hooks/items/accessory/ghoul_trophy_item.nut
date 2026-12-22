@@ -7,7 +7,7 @@
 			id = 15,
 			type = "text",
 			icon = "ui/icons/bravery.png",
-			text = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-3[/color]"
+			text = "[color=%negative%]-3[/color] Resolve of any opponent engaged in melee"
 		});
 		return result;
 	}

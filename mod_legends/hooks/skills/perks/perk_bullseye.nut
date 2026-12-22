@@ -1,6 +1,5 @@
 ::mods_hookExactClass("skills/perks/perk_bullseye", function(o) {
 	o.m.Skills <- [
-		::Legends.Actives.getID(::Legends.Active.LegendFullDraw),
 		::Legends.Actives.getID(::Legends.Active.AimedShot)
 	];
 	o.onUpdate = function ( _properties )

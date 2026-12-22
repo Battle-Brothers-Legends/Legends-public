@@ -23,7 +23,8 @@
 		::Legends.Actives.getID(::Legends.Active.LegendBreach),
 		::Legends.Actives.getID(::Legends.Active.LegendFlowingSlash),
 		::Legends.Actives.getID(::Legends.Active.LegendBackstab),
-		::Legends.Actives.getID(::Legends.Active.LegendCull)
+		::Legends.Actives.getID(::Legends.Active.LegendCull),
+		::Legends.Actives.getID(::Legends.Active.Assault) // apparently missing in Vanilla for the time being
 	]);
 
 	// no general hook changes other than maxf at the end to prevent overflow by taunted Stollwurms (and perhaps other entities)

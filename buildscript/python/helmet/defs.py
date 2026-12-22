@@ -116,7 +116,7 @@ class Defs:
  "desc" :  "A hood made of chain mail with a leather brim. Offers good protection and while leaving the face unobstructed.",
  "adesc" : "Includes a chain mail hood."
  },
- {"name" : "chain_hood_masked"                     , "layer" : "hood", "min" : 1, "max" : 3, "base" : True, "value" : 400, "con" : 80, "stam" : -3, "vis" : -1, "hair" : "true", "beard" : "false", "impactSound" : "chain", "invSound" : "chain",
+ {"name" : "chain_hood_masked"                     , "layer" : "hood", "min" : 1, "max" : 3, "base" : True, "value" : 400, "con" : 80, "stam" : -3, "vis" : -1, "hair" : "true", "beard" : "true", "impactSound" : "chain", "invSound" : "chain",
  "title" :  "Masked Chain Mail Hood",
  "desc" :  "A hood made of chain mail with a leather brim and a cloth mask. Keeps the wearer's face obstructed while being surprisingly comfortable to wear.",
  "adesc" : "Includes a masked chain mail hood."
@@ -196,7 +196,7 @@ class Defs:
  "desc" :  "A thin headband decorated with small jingling coins. Typically worn by entertainers, designed to catch the light and the ear of onlookers.",
   "adesc" : "Includes a thin headband decorated with small jingling coins."
  },
- {"name" : "diviner_wraps"                  , "layer" : "hood", "min" : 1, "max" : 11, "base" : True, "value" : 100, "con" : 50, "stam" : -1, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
+ {"name" : "diviner_wraps"                  , "layer" : "hood", "min" : 1, "max" : 11, "base" : True, "value" : 600, "con" : 50, "stam" : -1, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
   "title" :  "Diviner's Wraps",
   "desc" :  "The headwear of The Diviner, despite not having any way to see through the fabric, once it sits on your face you can see through it as if it was never there at all.",
   "adesc" : "Includes the head wrap of The Diviner."
@@ -706,7 +706,7 @@ class Defs:
  "desc" :  "A set of leaves used by goblins to disguise themselves.",
  "adesc" : "Includes a set of leaves."
  },
-{"name" : "undertakers_scarf"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 4, "value" : 20, "con" : 5, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
+{"name" : "undertakers_scarf"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 4, "value" : 20, "con" : 5, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
  "title" :  "Undertaker's Scarf",
  "desc" :  "A cloth scarf designed to shield the face from the elements and the cloying stench of the dead.",
  "adesc" : "Includes a cloth scarf worn over the mouth."
@@ -1062,7 +1062,7 @@ class Defs:
  "desc" :  "The wide antlers of a beast, often a mark of distinction among the northern tribes.",
  "adesc" : "Includes the antlers of a beast."
  },
-{"name" : "bear_head"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 50, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+{"name" : "bear_head"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 50, "con" : 10, "stam" : 0, "vis" : 0, "threat" : 3, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Bear Headpiece",
  "desc" :  "The dried and prepped head of a large bear. Offers some protection, but is mostly donned for the intimidating looks.",
  "adesc" : "Includes a headpiece made from a pelt of a large bear."
@@ -1279,12 +1279,12 @@ class Defs:
  "desc" :  "A wide-brimmed feathered hat, a practical choice for those whose work continues regardless of the weather.",
  "adesc" : "Includes a wide-brimmed feathered hat."
  },
-{"name" : "wolf_helm"                     , "layer" : "vanity", "min" : 1, "max" : 3, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+{"name" : "wolf_helm"                     , "layer" : "vanity", "min" : 1, "max" : 3, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "threat" : 3, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Wolf Helm",
  "desc" :  "An impressive pelt of a dire wolf made into a head covering.",
  "adesc" : "Includes a dire wolf pelt head covering."
  },
-{"name" : "lion_pelt"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+{"name" : "lion_pelt"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "threat" : 5, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Lion Pelt",
  "desc" :  "A luxurious pelt of a rare beast, turned by a taxidermist into a regal head covering.",
  "adesc" : "Includes a lion's pelt head covering."

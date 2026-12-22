@@ -1,11 +1,11 @@
 this.legend_armor_piercing_bolts <- this.inherit("scripts/items/ammo/ammo", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		this.ammo.create();
 		this.m.ID = "ammo.bolts";
 		this.m.Name = "Armor Piercing Bolts";
-		this.m.Description = "A large quiver of bolts with thin piercing tips, designed for piercing armor, but doing less damage to flesh. Is automatically refilled after each battle if you have enough global ammunition. Grants 20% more armor piercing damage, but 10% less damage, while wielding a crossbow.";
+		this.m.Description = "A large quiver of bolts with thin piercing tips, designed for piercing armor, but doing less damage to flesh. Is automatically refilled after each battle if you have enough global ammunition.";
 		this.m.Icon = "ammo/quiver_02_dark.png";
 		this.m.IconEmpty = "ammo/quiver_02_empty.png";
 		this.m.SlotType = ::Const.ItemSlot.Ammo;
@@ -21,8 +21,7 @@ this.legend_armor_piercing_bolts <- this.inherit("scripts/items/ammo/ammo", {
 		this.m.AddGenericSkill = true;
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		local result = [
 			{
 				id = 1,
@@ -36,17 +35,14 @@ this.legend_armor_piercing_bolts <- this.inherit("scripts/items/ammo/ammo", {
 			}
 		];
 
-		if (this.getIconLarge() != null)
-		{
+		if (this.getIconLarge() != null) {
 			result.push({
 				id = 3,
 				type = "image",
 				image = this.getIconLarge(),
 				isLarge = true
 			});
-		}
-		else
-		{
+		} else {
 			result.push({
 				id = 3,
 				type = "image",
@@ -60,18 +56,17 @@ this.legend_armor_piercing_bolts <- this.inherit("scripts/items/ammo/ammo", {
 			text = this.getValueString()
 		});
 
-		if (this.m.Ammo != 0)
-		{
+		if (this.m.Ammo != 0) {
 			result.push({
 				id = 6,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
 				text = "Contains [color=%positive%]%_ammo%[/color] bolts",
-				param = [["_ammo", this.m.Ammo]]
+				param = [
+					["_ammo", this.m.Ammo]
+				]
 			});
-		}
-		else
-		{
+		} else {
 			result.push({
 				id = 6,
 				type = "text",
@@ -80,16 +75,29 @@ this.legend_armor_piercing_bolts <- this.inherit("scripts/items/ammo/ammo", {
 			});
 		}
 
+		result.extend([
+			{
+				id = 7,
+				type = "text",
+				icon = "ui/icons/direct_damage.png",
+				text = "[color=%positive%]+20%[/color] Damage ignoring Armor"
+			},
+			{
+				id = 8,
+				type = "text",
+				icon = "ui/icons/damage_dealt.png",
+				text = "[color=%negative%]-25%[/color] Damage"
+			}
+		]);
+
 		return result;
 	}
 
-	function onAnySkillUsed( _skill, _targetEntity, _properties )
-	{
+	function onAnySkillUsed(_skill, _targetEntity, _properties) {
 		local item = _skill.getItem();
-		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Crossbow))
-		{
-			_properties.DamageDirectMult *= 1.2;
-			_properties.RangedDamageMult *= 0.75;
+		if (_skill.isAttack() && _skill.isRanged() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Crossbow)) {
+			_properties.DamageDirectAdd += 0.2;
+			_properties.RangedDamageMult -= 0.25;
 		}
 	}
 });

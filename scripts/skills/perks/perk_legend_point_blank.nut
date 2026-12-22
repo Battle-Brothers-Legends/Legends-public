@@ -44,7 +44,8 @@ this.perk_legend_point_blank <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
-		if (_targetEntity == null || !_skill.isRanged() || !_skill.m.IsWeaponSkill || this.getContainer().getActor().getTile().getDistanceTo(_targetEntity.getTile()) > 4) {
+		local actor = this.getContainer().getActor();
+		if (::Legends.S.isEntityNullOrDead(_targetEntity, actor) || !_skill.isRanged() || !_skill.m.IsWeaponSkill || !actor.isPlacedOnMap() || !_targetEntity.isPlacedOnMap() || actor.getTile().getDistanceTo(_targetEntity.getTile()) > 4) {
 			return;
 		}
 

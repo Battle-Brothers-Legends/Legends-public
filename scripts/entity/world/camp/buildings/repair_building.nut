@@ -266,15 +266,18 @@ this.repair_building <- this.inherit("scripts/entity/world/camp/camp_building", 
 				});
 			}
 		}
+		local stashItemsToRepair = [];
 		local stashItemsToBeRepaired = ::Stash.getItems().filter(@(_, _item)(_item != null && _item.getRepair() < _item.getRepairMax()) && !_item.isToBeSalvaged());
 		foreach (item in stashItemsToBeRepaired) {
-			local target = item.isToBeRepaired() ? items : stash;
+			local target = item.isToBeRepaired() ? stashItemsToRepair : stash;
 			target.push({
 				Bro = null,
 				Item = item
 			});
 		}
 		items.sort(@(_a, _b) _a.Item.isToBeRepairedQ() - _b.Item.isToBeRepairedQ());
+		stashItemsToRepair.sort(@(_a, _b) _a.Item.isToBeRepairedQ() - _b.Item.isToBeRepairedQ());
+		items.extend(stashItemsToRepair);
 		return {
 			Items = items,
 			Stash = stash

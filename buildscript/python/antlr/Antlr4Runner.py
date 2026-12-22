@@ -1,4 +1,5 @@
 import sys
+import traceback
 
 from .crawlers import Crawler
 
@@ -12,9 +13,10 @@ except ImportError:
 
 class Antlr4Runner(object):
 	@staticmethod
-	def run(code: str, scrawler: Crawler):
+	def run(code: str, crawler: Crawler):
 		try:
-			return scrawler.run(code)
+			return crawler.run(code)
 		except Exception as e:
 			print(f"Syntax error: {str(e)}")
+			traceback.print_exc()
 			return None

@@ -207,98 +207,74 @@ this.training_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		});
 	}
 
-	function getBonus(bro) {
-		if (!bro.getSkills().hasTrait(::Legends.Trait.LegendIntensiveTraining)) {
+	function getBonus(_bro) {
+		if (!_bro.getSkills().hasTrait(::Legends.Trait.LegendIntensiveTraining)) {
 			return;
 		}
 
-		local inTraining = ::Legends.Traits.get(bro, ::Legends.Trait.LegendIntensiveTraining);
+		local trait = ::Legends.Traits.get(_bro, ::Legends.Trait.LegendIntensiveTraining);
 
-		if (inTraining.isMaxReached()) {
+		if (trait.isMaxReached()) {
 			return;
 		}
 
 		local text = "";
 		local icon = "";
-		local properties = bro.getBaseProperties();
+		local properties = clone _bro.getBaseProperties();
+		trait.addRandomSkills(_bro, 1);
+		local newProperties = _bro.getBaseProperties();
 
-		switch (::Math.rand(0, ::Const.Attributes.COUNT - 1)) {
-			case 0:
-				properties.Hitpoints += 1;
-				icon = "ui/icons/health.png";
-				text = "Hitpoint";
-				inTraining.addHitpoint();
-				break;
-
-			case 1:
-				properties.Bravery += 1;
-				icon = "ui/icons/bravery.png";
-				text = "Resolve";
-				inTraining.addBrave();
-				break;
-
-			case 2:
-				properties.Stamina += 1;
-				icon = "ui/icons/fatigue.png";
-				text = "Fatigue";
-				inTraining.addStamina();
-				break;
-
-			case 3:
-				properties.Initiative += 1;
-				icon = "ui/icons/initiative.png";
-				text = "Initiative";
-				inTraining.addIni();
-				break;
-
-			case 4:
-			case 5:
-				if (properties.MeleeSkill > properties.RangedSkill) {
-					properties.MeleeSkill += 1;
-					icon = "ui/icons/melee_skill.png";
-					text = "Melee Skill";
-					inTraining.addMatk();
-				} else {
-					properties.RangedSkill += 1;
-					icon = "ui/icons/ranged_skill.png";
-					text = "Ranged Skill";
-					inTraining.addRatk();
+		foreach (k, v in properties) {
+			if (properties[k] != newProperties[k]) {
+				switch(k) {
+					case "Hitpoints":
+						icon = "ui/icons/health.png";
+						text = "Hitpoint";
+						break;
+					case "Bravery":
+						icon = "ui/icons/bravery.png";
+						text = "Resolve";
+						break;
+					case "Stamina":
+						icon = "ui/icons/fatigue.png";
+						text = "Fatigue";
+						break;
+					case "Initiative":
+						icon = "ui/icons/initiative.png";
+						text = "Initiative";
+						break;
+					case "MeleeSkill":
+						icon = "ui/icons/melee_skill.png";
+						text = "Melee Skill";
+						break;
+					case "RangedSkill":
+						icon = "ui/icons/ranged_skill.png";
+						text = "Ranged Skill";
+						break;
+					case "MeleeDefense":
+						icon = "ui/icons/melee_defense.png";
+						text = "Melee Defense";
+						break;
+					case "RangedDefense":
+						icon = "ui/icons/ranged_defense.png";
+						text = "Ranged Defense";
+						break;
 				}
-
-				break;
-
-			case 6:
-				properties.MeleeDefense += 1;
-				icon = "ui/icons/melee_defense.png";
-				text = "Melee Defense";
-				inTraining.addMdef();
-				break;
-
-			case 7:
-				properties.RangedDefense += 1;
-				icon = "ui/icons/ranged_defense.png";
-				text = "Ranged Defense";
-				inTraining.addRdef();
-				break;
-
-			default:
-				::logDebug("Intensive training attribute selection bug, please report it.")
+			}
 		}
 
-		bro.getSkills().update();
-
-		if (inTraining.isMaxReached()) {
-			bro.m.PerkPoints += 1;
-			local traitConst = ::Legends.Training.addRandomTrainingTrait(bro);
-			inTraining.finishedTraining(traitConst);
+		if (trait.isMaxReached()) {
+			_bro.m.PerkPoints += 1;
+			local traitConst = ::Legends.Training.addRandomTrainingTrait(_bro);
+			trait.finishedTraining(traitConst);
 			this.m.Results.push({
 				Icon = "ui/icons/level.png",
-				Text = bro.getName() + " completed the training course and gained [color=%positiveEvent%]1[/color] " + text + ", Perk Point and " + ::Legends.Text.colorizeAndPluralize(::Legends.Traits.get(bro, traitConst).getName(), "positiveEvent")
+				Text = _bro.getName() + " completed the training course and gained [color=%positiveEvent%]1[/color] " + text + ", Perk Point and " + ::Legends.Text.colorizeAndPluralize(::Legends.Traits.get(_bro, traitConst).getName(), "positiveEvent")
 			});
 		} else {
 			this.m.Results.push({
 				Icon = icon,
-				Text = bro.getName() + " had a breakthrough training session and gains [color=%positiveEvent%]1[/color] " + text
+				Text = _bro.getName() + " had a breakthrough training session and gains [color=%positiveEvent%]1[/color] " + text
 			});
 		}
 	}

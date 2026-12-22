@@ -41,6 +41,7 @@
 		if (this.m.NextHead) {
 			_properties.HitChance[::Const.BodyPart.Head] = 100.0;
 		}
+		this.m.Stacks = ::Math.min(this.m.Stacks, 5);
 	}
 
 	o.onTargetHit = function (_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {};
@@ -82,8 +83,8 @@
 		if (_skill.isAttack() && this.m.NextHead) {
 			_properties.HitChanceMult[::Const.BodyPart.Body] = 0.0;
 		}
-		_properties.DamageAgainstMult[::Const.BodyPart.Head] += this.m.Stacks * 0.1;
-		_properties.HitChance[::Const.BodyPart.Head] += this.m.Stacks * 10;
+		_properties.DamageAgainstMult[::Const.BodyPart.Head] += this.m.Stacks * 0.5;
+		_properties.HitChance[::Const.BodyPart.Head] += this.m.Stacks * 5;
 	}
 
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {

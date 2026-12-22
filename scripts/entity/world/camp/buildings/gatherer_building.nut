@@ -45,11 +45,11 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 
 	function getHuntingLevel() {
 		local self = this;
-		local numBros = 0.0;
-		foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getCampAssignment() == self.m.ID))) {
-			numBros += this.getWorkEfficiency(bro);
+		local hunterLevel = 0.0;
+		foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::World.Camp.getActiveAssignment(_bro, false) == self.m.ID))) {
+			hunterLevel += this.getWorkEfficiency(bro) * bro.getLevel();
 		}
-		return ::World.Assets.m.ProfessionEffect.LegendHunting > 0 ? (::World.Assets.m.ProfessionEffect.LegendHunting * numBros) : (0.1 * numBros);
+		return ::World.Assets.m.ProfessionEffect.LegendHunting > 0 ? (::World.Assets.m.ProfessionEffect.LegendHunting * hunterLevel) : (0.1 * hunterLevel);
 	}
 
 	function getAllowedTargets() {

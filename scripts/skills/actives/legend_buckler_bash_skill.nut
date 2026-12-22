@@ -51,6 +51,9 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 
 	function onAfterUpdate(_properties) {
 		this.m.FatigueCostMult = _properties.IsSpecializedInShields ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
+		if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash)) {
+			this.m.ActionPointCost -= 2;
+		}
 	}
 
 	function onUse(_user, _targetTile) {
@@ -84,7 +87,7 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 			if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash)) {
 				_properties.DamageArmorMult = 1.0;
 				_properties.DamageDirectAdd += 0.1;
-				_properties.DamageTotalMult *= 1.25;
+				_properties.DamageTotalMult *= 1.50;
 			}
 		}
 	}

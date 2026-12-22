@@ -17,7 +17,7 @@ this.legend_armor_white_wolf_pelt_cloak <- this.inherit("scripts/items/legend_ar
 		this.m.Condition = 30;
 		this.m.ConditionMax = 30;
 		this.m.StaminaModifier = -2;
-		this.m.ThreatModifier = 15;
+		this.m.ThreatModifier = 10;
 	}
 
 	function updateVariant()

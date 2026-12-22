@@ -2,7 +2,7 @@
 	o.m.PossibleEffects <- ["scripts/skills/effects/legend_named_block_effect"];
 	o.m.EffectBounds <- [ [8, 15] ];
 	o.m.EffectTooltip <- {
-		Text = @(_item)"[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false),
+		Text = @(_item)"[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block in melee" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false),
 		Icon = "ui/icons/block.png"
 	};
 

@@ -363,9 +363,9 @@
 
 	o.onCraft = function (_stash) {
 		if ("ItemScript" in this.m) {
-			local item = ::new(this.m.ItemScript);
-			this.applyBasicPaint(item);
 			for (local i = 0; i < this.m.Crafts; i++) {
+				local item = ::new(this.m.ItemScript);
+				this.applyBasicPaint(item);
 				_stash.add(item);
 			}
 		}

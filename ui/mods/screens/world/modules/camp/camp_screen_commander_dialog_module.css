@@ -831,7 +831,7 @@ However this would change if you decide to add a subtitle or a tab bar to your p
 .camp-screen > .l-commander-dialog-container .ui-control.brother.is-on-secondary > .mood-layer img:first-child,
 .camp-screen > .l-commander-dialog-container .ui-control.brother.is-idle > .mood-layer img
 {
-	opacity: 0.35;
+	opacity: 0.5;
 }
 
 /* brothers that have the selected tent as their Secondary task are highlighted faintly */

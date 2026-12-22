@@ -18,7 +18,7 @@ this.legend_redback_poison_item <- this.inherit("scripts/items/accessory/accesso
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = false;
 		this.m.IconLarge = "";
-		this.m.Icon = "consumables/potion_04.png";
+		this.m.Icon = "consumables/legend_redback_poison.png";
 		this.m.StaminaModifier = -2;
 		this.m.Value = 500;
 		this.m.OriginalValue = this.m.Value;

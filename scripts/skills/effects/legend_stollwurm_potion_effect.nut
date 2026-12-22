@@ -3,7 +3,7 @@ this.legend_stollwurm_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendStollwurmPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "%They%\'ve mutated shock-absorbing cartilage inside %their% cranium. It helps keep %their% head clear, amortizing even the heaviest blows, even if they leave him a little hard of hearing.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

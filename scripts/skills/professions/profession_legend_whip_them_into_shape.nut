@@ -8,6 +8,12 @@ this.profession_legend_whip_them_into_shape <- this.inherit("scripts/skills/lege
 	function getDynamicTooltip(_def, _active) {
 		local ret = [
 			{
+				id = 9,
+				type = "text",
+				icon = "ui/icons/special.png"
+				text = "Current level: " + ::Legends.Professions.getCurrentProfessionLevel(_def)
+			},
+			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png"
@@ -29,7 +35,7 @@ this.profession_legend_whip_them_into_shape <- this.inherit("scripts/skills/lege
 				text = "Next: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 1) * 100 + "%[/color]"
 			});
 		}
-		
+
 		return ret;
 	}
 });

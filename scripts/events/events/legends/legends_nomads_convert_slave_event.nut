@@ -2,23 +2,28 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 	m = {
 		Slave = null
 	},
+
 	function create() {
 		this.m.ID = "event.legends_nomads_convert_slave";
 		this.m.Title = "During camp...";
 		this.m.Cooldown = 28.0 * ::World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_166.png[/img]%slave% has been with you for some time — regardless of where they came from, they have fully embraced the path of the interloper in both blood and spirit. The concept of keeping someone of their kind is an uneasy one for you. They have served in the tribe without much graditude or fair treatment. Perhaps it is time to cut the shackles and bring them into the fold?",
+			Text = "[img]gfx/ui/events/event_166.png[/img]%slave% has been with you for some time - regardless of where %they_slave% came from, %they_slave% has fully embraced the path of the interloper in both blood and spirit. The concept of keeping someone of %their_slave% kind is an uneasy one for you. They have served in the tribe without much gratitude or fair treatment. Perhaps it is time to cut the shackles and bring them into the fold?",
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "It is time.",
-				getResult = @(_event) "B" //accept
-			}, {
-				Text = "They are not ready.",
-				getResult = @(_event) "D" //Decline
-			}],
+			Options = [
+				{
+					Text = "It is time.",
+					getResult = @(_event)"B" //accept
+				},
+				{
+					Text = "They are not ready.",
+					getResult = @(_event)"D" //Decline
+				}
+			],
+
 			function start(_event) {
 				this.Characters.push(_event.m.Slave.getImagePath());
 			}
@@ -26,36 +31,45 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 		this.m.Screens.push({
 			//accept
 			ID = "B",
-			Text = "[img]gfx/ui/events/event_166.png[/img]While %slave%, unsurprisingly, welcomes their new freedom. There are several directions within the path of the interloper they could travel towards. But once the jurney is started, there is no going back...",
+			Text = "[img]gfx/ui/events/event_166.png[/img]While %slave%, unsurprisingly, welcomes %their_slave% new freedom, earning %their_slave% keep now becomes a concern and there are several directions within the path of the interloper %they_slave% could travel towards. But once the journey is started, there is no going back...",
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "Ask how they feel about fighting in the line with the other nomads.", //Become Nomad
-				getResult = @(_event) "C1"
-			}, {
-				Text = "Test their skill with a sling and bow.", //nomad ranged
-				getResult = @(_event) "C2"
-			}, {
-				Text = "Maybe they wish to travel the northern lands?", //Become Muladi
-				getResult = @(_event) "C3"
-			}, {
-				Text = "Perhaps they are ready to become a true protector of the tribe?", //Become blade dancer
-				getResult = @(_event) "C4"
-			}],
+			Options = [
+				{
+					Text = "Ask how %they_slave% feels about fighting in the front lines with the other nomads.", //Become Nomad
+					getResult = @(_event)"C1"
+				},
+				{
+					Text = "Test their skill with a sling and bow.", //nomad ranged
+					getResult = @(_event)"C2"
+				},
+				{
+					Text = "Maybe %they_slave% wishes to travel the northern lands?", //Become Muladi
+					getResult = @(_event)"C3"
+				},
+				{
+					Text = "Perhaps %they_slave% are to become a blade dancer?", //Become blade dancer
+					getResult = @(_event)"C4"
+				}
+			],
+
 			function start(_event) {}
 		});
 		this.m.Screens.push({
 			//—
 			ID = "C1",
-			Text = "[img]gfx/ui/events/event_156.png[/img]%slave% has been tested in the frontline more than most, and has found great company with those in the melee. After further consideration, they agree their new family is at the heart of the fighting with their nomad brothers — bloody saif in hand.",
+			Text = "[img]gfx/ui/events/event_156.png[/img]%slave% has been tested in the frontline more than most, and has found great company with those in the melee. After further consideration, %they_slave% agrees %their_slave% new family is at the heart of the fighting with %their_slave% nomad brothers - bloody saif in hand.",
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "They will do well here",
-				getResult = @(_event) 0
-			}],
+			Options = [
+				{
+					Text = "They will do well here",
+					getResult = @(_event)0
+				}
+			],
+
 			function start(_event) {
 				//nomad melee
 				this.Characters.push(_event.m.Slave.getImagePath());
@@ -65,7 +79,7 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.getSkills().removeByID("background.slave");
 				_event.m.Slave.getSkills().add(bg);
-				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% found a new home in your tribe with the first line of defense, further cementing their place as a true and fearless nomad.";
+				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% found a new home in your tribe with the first line of defense, further cementing %their% place as a true and fearless nomad.";
 				_event.m.Slave.getBackground().buildDescription(true);
 				_event.m.Slave.resetPerks();
 
@@ -90,14 +104,17 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 		this.m.Screens.push({
 			//—
 			ID = "C2",
-			Text = "[img]gfx/ui/events/event_170.png[/img]Their cruelty at the hands of their masters has made %slave% seek bloodshed from a distance. What their masters mistook for cowardice you realise is a quiet cunning as they visually dissect their prey before comitting to the killing blow.",
+			Text = "[img]gfx/ui/events/event_170.png[/img]The cruelty %they_slave% endured at the hands of %their_slave% masters has made %slave% feel safer at a distance from bloodshed. What their masters mistook for cowardice, you realize is just a healthy dose of self preservation.",
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "They will do well here",
-				getResult = @(_event) 0
-			}],
+			Options = [
+				{
+					Text = "%They_slave% will do well here",
+					getResult = @(_event)0
+				}
+			],
+
 			function start(_event) {
 				//nomad ranged
 				this.Characters.push(_event.m.Slave.getImagePath());
@@ -108,7 +125,7 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.getSkills().removeByID("background.slave");
 				_event.m.Slave.getSkills().add(bg);
-				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% adjusted well enough in your tribe to become one of the elite few of nomad marksmen.";
+				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% adjusted well enough in your tribe to become one of the nomad marksmen.";
 				_event.m.Slave.getBackground().buildDescription(true);
 				_event.m.Slave.resetPerks();
 
@@ -130,14 +147,17 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 		});
 		this.m.Screens.push({
 			ID = "C3",
-			Text = "[img]gfx/ui/events/event_170.png[/img]While %slave% has shown committment to the cause, you often catching them drawn to your northern cousins — ever seeking out crownlings and asking them about their work and homes. Perhaps this is what you will all eventually arrive at, a life between the worlds of the cold north and harsh south...",
+			Text = "[img]gfx/ui/events/event_170.png[/img]While %slave% has shown commitment to the cause, you often catch %them_slave% speaking to northerners - seeking out crownlings and asking them about their homes, their work and their lives. Perhaps this is what the future has in store for all of you, a life between the worlds of the cold north and harsh south...",
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "They seem happy enough",
-				getResult = @(_event) 0
-			}],
+			Options = [
+				{
+					Text = "%They_slave% seem happy enough",
+					getResult = @(_event)0
+				}
+			],
+
 			function start(_event) {
 				//muladi
 				this.Characters.push(_event.m.Slave.getImagePath());
@@ -175,14 +195,17 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 		});
 		this.m.Screens.push({
 			ID = "C4",
-			Text = "[img]gfx/ui/events/event_156.png[/img]%slave% has shown great speed and precision in every battle so far — always been near the heart of battle and being deft enough to avoid danger thus far. Their new charge as a protector of the tribe suits them perfectly.",
+			Text = "[img]gfx/ui/events/event_156.png[/img]%slave% has shown to be favoring speed and precision over other qualities of a warrior. Their new charge as a blade dancer suits them perfectly.",
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "Gloriously Swift!",
-				getResult = @(_event) 0
-			}],
+			Options = [
+				{
+					Text = "Gloriously Swift!",
+					getResult = @(_event)0
+				}
+			],
+
 			function start(_event) {
 				//blade dancer
 				this.Characters.push(_event.m.Slave.getImagePath());
@@ -193,7 +216,7 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 				bg.rebuildPerkTree(oldPerkTree);
 				_event.m.Slave.getSkills().removeByID("background.slave");
 				_event.m.Slave.getSkills().add(bg);
-				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% earned their place in the nomadic tribe as an elite Bladedancer";
+				_event.m.Slave.getBackground().m.RawDescription = "Previously a slave, %name% earned their place in the nomadic tribe as a Bladedancer";
 				_event.m.Slave.getBackground().buildDescription(true);
 				_event.m.Slave.resetPerks();
 
@@ -221,16 +244,19 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "Soon. But not now.",
-				getResult = @(_event) 0
-			}],
+			Options = [
+				{
+					Text = "Soon. But not now.",
+					getResult = @(_event)0
+				}
+			],
+
 			function start(_event) {}
 		});
 	}
 
 	function onUpdateScore() {
-		if (!::World.Assets.getOrigin().getID() == "scenario.legends_nomad") {
+		if (::World.Assets.getOrigin().getID() != "scenario.legends_nomad") {
 			return;
 		}
 
@@ -238,12 +264,15 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 		local slave_candidates = [];
 
 		foreach (bro in brothers) {
-			if (::Legends.Backgrounds.has(bro, ::Legends.Background.Slave)) //Indebted, both normal, north and south.
+			if (::Legends.Backgrounds.has(bro, ::Legends.Background.Slave)) {
+				//Indebted, both normal, north and south.
 				slave_candidates.push(bro);
+			}
 		}
 
-		if (slave_candidates.len() == 0)
+		if (slave_candidates.len() == 0) {
 			return;
+		}
 
 		this.m.Slave = slave_candidates[::Math.rand(0, slave_candidates.len() - 1)];
 		this.m.Score = (slave_candidates.len()) * 3;
@@ -262,4 +291,3 @@ this.legends_nomads_convert_slave_event <- this.inherit("scripts/events/event", 
 		this.m.Slave = null;
 	}
 });
-

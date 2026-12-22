@@ -1,5 +1,10 @@
 this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
-	m = {},
+	m = {
+		PossibleSkills = [
+			::Legends.Active.ShootBolt,
+			::Legends.Active.ShootStake
+		],
+	},
 
 	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendStrafingRun);
@@ -282,10 +287,17 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 
 		myTile = _entity.getTile();
 		local actors = ::Tactical.Entities.getAllInstancesAsArray(); //Take all actors instead of ones belonging to the user's faction
-		local skill = ::Legends.Actives.get(this, ::Legends.Active.ShootStake);
-		if (skill == null) {
-			skill = ::Legends.Actives.get(this, ::Legends.Active.ShootBolt);
+		local skill = null;
+		foreach (possibleSkill in this.m.PossibleSkills) {
+			skill = ::Legends.Actives.get(this, possibleSkill);
+			if (skill != null) {
+				break;
+			}
 		}
+		if (skill == null) {
+			return;
+		}
+
 		potentialVictims = [];
 		foreach (a in actors) {
 			if (a.getFaction() == _entity.getFaction()) {

@@ -3,7 +3,7 @@ this.legend_skin_ghoul_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendSkinGhoulPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Mutated instincts guide every swing toward soft spots and weak joints with slightly disturbing enthusiasm.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

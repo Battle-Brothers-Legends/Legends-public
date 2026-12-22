@@ -258,6 +258,6 @@
 
 ::Legends.Inventory.isItemWorthRepairing <- @(_item) ::Legends.Inventory.getMissingDurability(_item) != 0 && (::Legends.Inventory.getItemRepairGoldPerDurability(_item) * 10 >= ::World.Assets.m.RepairPotentialValue);
 
-::Legends.Inventory.isItemWorthSalvaging <- @(_item) _item.canBeSalvaged() && _item.getRepair() != 0 && ((::Legends.Inventory.getItemPredictedSalePrice(_item, _item.getValue()) / ::Legends.Inventory.getItemSalvageToolsRecovered(_item)) < ::World.Assets.m.SalvagePotentialValue);
+::Legends.Inventory.isItemWorthSalvaging <- @(_item) !_item.isNamed() && _item.canBeSalvaged() && _item.getRepair() != 0 && ((::Legends.Inventory.getItemPredictedSalePrice(_item, _item.getValue()) / ::Legends.Inventory.getItemSalvageToolsRecovered(_item)) < ::World.Assets.m.SalvagePotentialValue);
 
 ::Legends.Inventory.getItemValuePotential <- @(_item) (::Legends.Inventory.isItemWorthRepairing(_item) ? ::Legends.Inventory.getItemRepairValuePotential(_item) : (::Legends.Inventory.isItemWorthSalvaging(_item) ? ::Legends.Inventory.getItemSalvageValuePotential(_item) : ::Legends.Inventory.getItemPredictedSalePrice(_item, _item.getValue())));

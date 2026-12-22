@@ -89,7 +89,7 @@ RAAARGH!
 Nailed it!
 
 [color=%passive%][u]Passive:[/u][/color]
-• The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=%negative%]75%[/color] to [color=%negative%]25%[/color] for any ranged weapons and [color=%skill%]Aimed Shot[/color] and [color=%skill%]Full Draw[/color] will not have a penalty at all.
+• The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=%negative%]75%[/color] to [color=%negative%]25%[/color] for any ranged weapons and [color=%skill%]Aimed Shot[/color] will not have a penalty at all.
 
 • This Character's Vision is increased by [color=%positive%]+1[/color].
 ";
@@ -225,7 +225,7 @@ Go for the head!
 [color=%passive%][u]Passive:[/u][/color]
 • Hitting the head of a target will give you a guaranteed hit to the head with your next attack.
 
-• Killing an enemy with a hit to the head will increase chance to hit the head and Damage on a hit to the head by +10% for each kill until the end of combat.
+• Killing an enemy with a hit to the head will increase chance to hit the head and Damage on a hit to the head by [color=%positive%]+5%[/color] for each kill until the end of combat up to a maximum of [color=%positive%]25%[/color].
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.HeadHunter].Tooltip = ::Const.Strings.PerkDescription.HeadHunter;
 
@@ -411,9 +411,11 @@ Just like dancing with your nan when you were young.
 'Tell me how the grass tastes, little man!'
 
 [color=%passive%][u]Passive:[/u][/color]
-• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deals an additional [color=%positive%]25%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.
+• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deals an additional [color=%positive%]50%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.
 
 • [color=%skill%]Knock Back[/color], [color=%skill%]Hook[/color] and [color=%skill%]Repel[/color] now have a [color=%positive%]100%[/color] chance to apply [color=%status%]Knocked Over[/color] against targets that are [color=%status%]Netted[/color], [color=%status%]Rooted[/color] or [color=%status%]Webbed[/color].
+
+• Reduces the Action Point cost of [color=%skill%]Buckler Bash[/color] by [color=%negative%]2[/color].
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.ShieldBash].Tooltip = ::Const.Strings.PerkDescription.ShieldBash;
 

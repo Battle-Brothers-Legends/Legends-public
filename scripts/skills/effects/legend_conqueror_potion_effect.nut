@@ -3,7 +3,7 @@ this.legend_conqueror_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendConquerorPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Has mutated %their% blood into a thick, blue liquid capable of instantly closing %their% veins upon them being cut. Doesn't necessarily make them more noble, though.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

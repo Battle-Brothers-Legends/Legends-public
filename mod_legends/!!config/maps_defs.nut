@@ -1,8 +1,8 @@
 ::Legends.Map <- {};
 ::Legends.Maps <- {
 	Type = {
-		Legendary = "misc.legend_map_legendary",
-		Named = "misc.legend_map_named"
+		Legendary = "consumables.legend_map_legendary",
+		Named = "consumables.legend_map_named"
 	}
 	Locations = []
 	add = function(_id, _name) {

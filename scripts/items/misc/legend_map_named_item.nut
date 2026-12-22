@@ -8,7 +8,7 @@ this.legend_map_named_item <- this.inherit("scripts/items/item", {
         this.m.ID = ::Legends.Maps.Type.Named;
         this.m.Name = "Scout report";
         this.m.Description = "This map points to a location with valuable loot.";
-        this.m.Icon = "misc/map_named.png";
+        this.m.Icon = "consumables/legend_map_named.png";
         this.m.SlotType = ::Const.ItemSlot.None;
         this.m.ItemType = ::Const.Items.ItemType.Usable;
         this.m.IsUsable = true;

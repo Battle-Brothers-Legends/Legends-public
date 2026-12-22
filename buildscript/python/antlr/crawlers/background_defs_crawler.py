@@ -53,7 +53,7 @@ class BackgroundDefsCrawler(Crawler[list[BackgroundDef]]):
 				name=properties.get("Name", DefsHelpers.convert_to_display_name(slot.key)),
 				hiring_cost=str(properties.get("HiringCost", 0)),
 				daily_cost=str(properties.get("DailyCost", 0)),
-				icon=properties.get("Icon", DefsHelpers.convert_to_snake_case(slot.key)),
+				icon=properties.get("Icon", f"ui/backgrounds/{DefsHelpers.convert_to_snake_case(slot.key)}.png"),
 				const=slot.key
 			)
 			backgrounds.append(bg_def)

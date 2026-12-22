@@ -1,7 +1,7 @@
 this.legend_skeleton_gladiator_agent <- this.inherit("scripts/ai/tactical/agent", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		this.agent.create();
 		this.m.ID = ::Const.AI.Agent.ID.GoblinWolfrider; //needs to be changed //this.m.ID = ::Const.AI.Agent.ID.SkeletonMelee;
 		this.m.IsUsingHeat = true;
@@ -23,34 +23,26 @@ this.legend_skeleton_gladiator_agent <- this.inherit("scripts/ai/tactical/agent"
 		this.m.Properties.PreferCarefulEngage = true;
 	}
 
-	function onAddBehaviors()
-	{
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_engage_melee"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_engage_ranged"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_attack_throw_net"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_disengage"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_defend"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_break_free"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_wake_up_ally"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_attack_default"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_attack_splitshield"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_attack_puncture"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_switchto_melee"));
-		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_switchto_ranged"));
+	function onAddBehaviors() {
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_engage_melee"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_engage_ranged"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_throw_net"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_disengage"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_defend"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_break_free"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_wake_up_ally"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_default"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_splitshield"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_attack_puncture"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_switchto_melee"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_switchto_ranged"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_defend_shieldwall"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_defend_knock_back"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_defend_rotation"));
 	}
 
-	function onUpdate()
-	{
+	function onUpdate() {
 		this.setEngageRangeBasedOnWeapon();
-
-		if (this.getStrategy().getStats().IsEngaged)
-		{
-			this.m.IsUsingHeat = false;
-		}
-		else
-		{
-			this.m.IsUsingHeat = true;
-		}
+		this.m.IsUsingHeat = !this.getStrategy().getStats().IsEngaged;
 	}
 });
-

@@ -248,3 +248,85 @@
 	vertical-align: top;
 	margin-top: -0.2rem;
 }
+
+.new-campaign-menu-module.is-tall > .dialog
+{
+	background-image: none;
+}
+
+.new-campaign-menu-module.is-tall > .dialog:before,
+.new-campaign-menu-module.is-tall > .dialog:after
+{
+	left: 0;
+	right: 0;
+	height: 50%;
+	position: absolute;
+	background-image: url("coui://gfx/ui/skin/dialog_background_02.png");
+	background-size: 80.0rem 72.0rem;
+	background-repeat: no-repeat;
+	pointer-events: none;
+	content: "";
+}
+
+.new-campaign-menu-module.is-tall > .dialog:before
+{
+	top: 0;
+	background-position: center top;
+}
+
+.new-campaign-menu-module.is-tall > .dialog:after
+{
+	bottom: 0;
+	z-index: -1;
+	background-position: center bottom;
+}
+
+.new-campaign-menu-module.is-tall > .dialog .content .column2
+{
+	height: 100%;
+}
+
+.new-campaign-menu-module .column .row .l-banner-list-button
+{
+	width: 17.5rem;
+	height: 4.3rem;
+	margin: 1.0rem auto 0 auto;
+	position: relative;
+	line-height: 3.0rem;
+}
+
+.new-campaign-menu-module > .dialog .content .l-banner-list-container
+{
+	top: 1.0rem;
+	left: 2.0rem;
+	right: 2.0rem;
+	bottom: 1.0rem;
+	position: absolute;
+}
+
+.new-campaign-menu-module .l-banner-list-container .banner-entry
+{
+	width: 11.0rem;
+	margin: 0.4rem;
+	padding: 0.2rem;
+	float: left;
+	border: 2px solid transparent;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.new-campaign-menu-module .l-banner-list-container .banner-entry img
+{
+	width: 100%;
+	display: block;
+}
+
+.new-campaign-menu-module .l-banner-list-container .banner-entry:hover
+{
+	border-color: rgba(200, 160, 60, 0.5);
+}
+
+.new-campaign-menu-module .l-banner-list-container .banner-entry.is-selected
+{
+	border-color: rgba(230, 180, 50, 1.0);
+}

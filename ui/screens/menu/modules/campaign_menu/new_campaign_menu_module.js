@@ -24,6 +24,9 @@ var NewCampaignMenuModule = function ()
 	this.mOriginSelectionPanel = null;
 	this.mCompanyCrisisSelectionPanel = null;
 	this.mDifficultySelectionPanel = null;
+	this.mBannerSelectionPanel = null;
+	this.mBannerListScrollContainer = null;
+	this.mBannerListButton = null;
 
 	// controls
 	this.mDifficultyEasyCheckbox = null;
@@ -131,6 +134,28 @@ NewCampaignMenuModule.prototype.onDisconnection = function ()
 };
 
 
+NewCampaignMenuModule.prototype.getTallLayout = function ()
+{
+	var rem = parseFloat($('html').css('font-size')) || 10.0;
+	var height = Math.min(window.innerHeight - 6.0 * rem, 100.0 * rem);
+
+	if (height < 73.0 * rem)
+		return null;
+
+	return { Rem: rem, Height: height, Content: height - 14.0 * rem };
+};
+
+NewCampaignMenuModule.prototype.setTall = function (_isTall)
+{
+	if (this.mTallHeight === null || this.mTallHeight === undefined)
+		return;
+
+	if (_isTall)
+		this.mContainer.addClass('is-tall').css('height', this.mTallHeight + 'px');
+	else
+		this.mContainer.removeClass('is-tall').css('height', '');
+};
+
 NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 {
 	var self = this;
@@ -138,6 +163,12 @@ NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 	// create: dialog container
 	this.mContainer = $('<div class="new-campaign-menu-module display-none"/>');
 	_parentDiv.append(this.mContainer);
+
+	// on resolutions with room to spare the dialog is made taller, so that the origin list and descriptions need less scrolling
+	// the sizes are set before the lists are created, as their scrollbars are measured only once
+	var tall = this.getTallLayout();
+	this.mTallHeight = tall !== null ? tall.Height : null;
+	this.setTall(true);
 	this.mDialogContainer = this.mContainer.createDialog('New Campaign', null, null /*Path.GFX + Asset.HEADER_TACTICAL_COMBAT_DIALOG*/, false, 'dialog-800-720-2');
 
 	// create: content
@@ -301,6 +332,21 @@ NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 			_image.removeClass('display-none').addClass('display-block');
 			//_image.centerImageWithinParent();
 		}, null, 'display-none banner-image');
+
+		var bannerListLayout = $('<div class="l-banner-list-button"/>');
+		row.append(bannerListLayout);
+		this.mBannerListButton = bannerListLayout.createTextButton("Choose Banner", function ()
+		{
+			self.showBannerList();
+		}, '', 1);
+
+	// the list of all banners, opened by the button under the banner
+	this.mBannerSelectionPanel = $('<div class="display-none"/>');
+	contentContainer.append(this.mBannerSelectionPanel);
+
+		var bannerListContainer = $('<div class="l-banner-list-container"/>');
+		this.mBannerSelectionPanel.append(bannerListContainer);
+		this.mBannerListScrollContainer = bannerListContainer.createList(3, null, true).findListScrollContainer();
 
 	this.mDifficultySelectionPanel = $('<div class="display-none"/>');
 	contentContainer.append(this.mDifficultySelectionPanel);
@@ -582,6 +628,8 @@ NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 
 		var listContainerLayout = $('<div class="l-list-container"/>');
 		row.append(listContainerLayout);
+		if (tall !== null)
+			listContainerLayout.css({ 'position': 'relative', 'height': (tall.Content - 12.0 * tall.Rem) + 'px' });
 		this.mScenarioListContainer = listContainerLayout.createList(3, null, true);
 		this.mScenarioListScrollContainer = this.mScenarioListContainer.findListScrollContainer();
 
@@ -591,6 +639,8 @@ NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 
 		var row = $('<div class="row3" />');
 		rightColumn.append(row);
+		if (tall !== null)
+			row.css('height', (tall.Content - 6.0 * tall.Rem) + 'px');
 		this.mScenariosDesc = row.createList(10, 'text-font-medium font-color-description').findListScrollContainer();
 
 		this.mScenariosDifficulty = row.createImage('', function (_image) { _image.removeClass('display-none').addClass('display-block'); }, null, 'display-none difficulty');
@@ -604,10 +654,15 @@ NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 	footerButtonBar.append(layout);
 	this.mStartButton = layout.createTextButton("Next", function ()
 	{
-		if(self.mOriginSelectionPanel.hasClass('display-block'))
+		if(self.mBannerSelectionPanel.hasClass('display-block'))
+		{
+			return;
+		}
+		else if(self.mOriginSelectionPanel.hasClass('display-block'))
 		{
 			self.mOriginSelectionPanel.removeClass('display-block').addClass('display-none');
 			self.mCompanyCrisisSelectionPanel.addClass('display-block').removeClass('display-none');
+			self.setTall(false);
 			self.mCancelButton.changeButtonText("Previous");
 			self.mStartButton.enableButton(self.mCompanyName.getInputTextLength() >= 1);
 		}
@@ -627,7 +682,11 @@ NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 	footerButtonBar.append(layout);
 	this.mCancelButton = layout.createTextButton("Cancel", function ()
 	{
-		if(self.mOriginSelectionPanel.hasClass('display-block'))
+		if(self.mBannerSelectionPanel.hasClass('display-block'))
+		{
+			self.hideBannerList();
+		}
+		else if(self.mOriginSelectionPanel.hasClass('display-block'))
 		{
 			self.notifyBackendCancelButtonPressed();
 		}
@@ -642,6 +701,7 @@ NewCampaignMenuModule.prototype.createDIV = function (_parentDiv)
 		{
 			self.mOriginSelectionPanel.addClass('display-block').removeClass('display-none');
 			self.mCompanyCrisisSelectionPanel.removeClass('display-block').addClass('display-none');
+			self.setTall(true);
 			self.mStartButton.changeButtonText("Next");
 			self.mCancelButton.changeButtonText("Cancel");
 			self.mStartButton.enableButton(true);
@@ -700,6 +760,13 @@ NewCampaignMenuModule.prototype.destroyDIV = function ()
 	this.mDifficultySelectionPanel.empty();
 	this.mDifficultySelectionPanel.remove();
 	this.mDifficultySelectionPanel = null;
+
+	this.mBannerListButton.remove();
+	this.mBannerListButton = null;
+	this.mBannerListScrollContainer = null;
+	this.mBannerSelectionPanel.empty();
+	this.mBannerSelectionPanel.remove();
+	this.mBannerSelectionPanel = null;
 
 	this.mDialogContainer.empty();
 	this.mDialogContainer.remove();
@@ -947,9 +1014,12 @@ NewCampaignMenuModule.prototype.show = function ()
 	// reset panels
 	this.mOriginSelectionPanel.addClass('display-block').removeClass('display-none');
 	this.mCompanyCrisisSelectionPanel.removeClass('display-block').addClass('display-none');
+	this.mBannerSelectionPanel.removeClass('display-block').addClass('display-none');
+	this.setTall(true);
 	this.mDifficultySelectionPanel.removeClass('display-block').addClass('display-none');
 	this.mStartButton.changeButtonText("Next");
 	this.mCancelButton.changeButtonText("Cancel");
+	this.mStartButton.enableButton(true);
 
 	var self = this;
 
@@ -1021,6 +1091,45 @@ NewCampaignMenuModule.prototype.onNextBannerClicked = function()
 	this.mBannerImage.attr('src', Path.GFX + 'ui/banners/' + this.mBanners[this.mCurrentBannerIndex] + '.png');
 };
 
+
+NewCampaignMenuModule.prototype.showBannerList = function()
+{
+	var self = this;
+
+	this.mBannerListScrollContainer.empty();
+
+	for (var i = 0; i < this.mBanners.length; ++i)
+	{
+		var entry = $('<div class="banner-entry"/>');
+		entry.data('index', i);
+
+		if (i === this.mCurrentBannerIndex)
+			entry.addClass('is-selected');
+
+		entry.append($('<img/>').attr('src', Path.GFX + 'ui/banners/' + this.mBanners[i] + '.png'));
+		entry.on('click', function ()
+		{
+			self.mCurrentBannerIndex = $(this).data('index');
+			self.mBannerImage.attr('src', Path.GFX + 'ui/banners/' + self.mBanners[self.mCurrentBannerIndex] + '.png');
+			self.hideBannerList();
+		});
+
+		this.mBannerListScrollContainer.append(entry);
+	}
+
+	this.mCompanyCrisisSelectionPanel.removeClass('display-block').addClass('display-none');
+	this.mBannerSelectionPanel.addClass('display-block').removeClass('display-none');
+	this.mCancelButton.changeButtonText("Back");
+	this.mStartButton.enableButton(false);
+};
+
+NewCampaignMenuModule.prototype.hideBannerList = function()
+{
+	this.mBannerSelectionPanel.removeClass('display-block').addClass('display-none');
+	this.mCompanyCrisisSelectionPanel.addClass('display-block').removeClass('display-none');
+	this.mCancelButton.changeButtonText("Previous");
+	this.mStartButton.enableButton(this.mCompanyName.getInputTextLength() >= 1);
+};
 
 NewCampaignMenuModule.prototype.setBanners = function(_data)
 {

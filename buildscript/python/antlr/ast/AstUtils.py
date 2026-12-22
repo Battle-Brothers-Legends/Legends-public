@@ -30,11 +30,19 @@ class AstUtils:
 				yield from cls._walk(value)
 
 	@classmethod
-	def find(cls, node: SquirrelNode, node_type: Type[T], predicate: Optional[Callable[[T], bool]] = None) -> List[T]:
+	def find(
+			cls,
+			node: SquirrelNode,
+			node_type: Type[T],
+			predicate: Optional[Callable[[T], bool]] = None,
+			direct_child = False
+	) -> List[T]:
 		"""Finds all nodes of a given type that satisfy an optional predicate."""
 		results = []
 		for n in cls._walk(node):
 			if n is node:
+				continue
+			if direct_child and n.parent != node:
 				continue
 			if isinstance(n, node_type):
 				if predicate is None or predicate(n):
@@ -42,11 +50,18 @@ class AstUtils:
 		return results
 
 	@classmethod
-	def find_first(cls, node: SquirrelNode, node_type: Type[T], predicate: Optional[Callable[[T], bool]] = None) -> \
-	Optional[T]:
+	def find_first(
+			cls,
+			node: SquirrelNode,
+			node_type: Type[T],
+			predicate: Optional[Callable[[T], bool]] = None,
+			direct_child = False
+	) -> Optional[T]:
 		"""Null-safe search that returns the first node of a given type satisfying an optional predicate."""
 		for n in cls._walk(node):
 			if n is node:
+				continue
+			if direct_child and n.parent != node:
 				continue
 			if isinstance(n, node_type):
 				if predicate is None or predicate(n):

@@ -1167,6 +1167,35 @@ if (!("Blueprints" in ::Legends)) {
         Category = ::Legends.Profession.LegendAlchemy,
         ProfessionRequired = true
     },
+    LegendBronzeIngot01 = {
+        ItemScript = "scripts/items/trade/legend_bronze_ingots_item",
+        Cost = 120,
+        Ingredients = [
+            {
+                Script = "scripts/items/trade/copper_ingots_item",
+                Num = 1
+            },
+            {
+                Script = "scripts/items/trade/legend_tin_ingots_item",
+                Num = 1
+            }
+        ],
+        Category = ::Legends.Profession.LegendMetalworking,
+        ProfessionRequired = true,
+        Crafts = 2
+    },
+    LegendCopperIngot01 = {
+        ItemScript = "scripts/items/trade/copper_ingots_item",
+        Cost = 110,
+        Ingredients = [
+            {
+                Script = "scripts/items/trade/legend_copper_ore_item",
+                Num = 4
+            }
+        ],
+        Category = ::Legends.Profession.LegendMetalworking,
+        ProfessionRequired = true
+    },
     LegendGoldIngot01 = {
         ItemScript = "scripts/items/trade/legend_gold_ingots_item",
         Cost = 3600,
@@ -2179,7 +2208,7 @@ if (!("Blueprints" in ::Legends)) {
     },
     LegendScroll = {
         ItemScript = "scripts/items/misc/legend_scroll_preview_item",
-        Cost = 2000,
+        Cost = 200,
         Ingredients = [
             {
                 Script = "scripts/items/trade/cloth_rolls_item",
@@ -2545,6 +2574,18 @@ if (!("Blueprints" in ::Legends)) {
         ],
         Category = ::Legends.Profession.LegendMetalworking,
         ProfessionRequired = true
+    },
+    LegendWolfHelm = {
+        ItemScript = "scripts/items/legend_helmets/vanity/legend_helmet_wolf_helm",
+        Cost = 100,
+        Ingredients = [
+            {
+                Script = "scripts/items/misc/werewolf_pelt_item",
+                Num = 1
+            }
+        ],
+        Category = ::Legends.Profession.LegendLeatherworking,
+        ProfessionRequired = false
     },
     LegendWhiteWolfHelmet = {
         ItemScript = "scripts/items/legend_helmets/vanity/legend_helmet_white_wolf_helm",

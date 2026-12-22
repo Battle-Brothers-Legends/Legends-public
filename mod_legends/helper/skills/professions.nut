@@ -1,21 +1,27 @@
-if (!("Professions" in ::Legends))
+if (!("Professions" in ::Legends)) {
 	::Legends.Professions <- {};
+}
 
 ::Legends.Professions.getContainer <- function (_target, _onError = "") {
 	if (_target == null) {
 		::logError("_target == null " + _onError);
 		throw "_target == null";
 	}
-	if (::MSU.isKindOf(_target, "skill"))
+	if (::MSU.isKindOf(_target, "skill")) {
 		return _target.getContainer();
-	if (::MSU.isKindOf(_target, "skill_container"))
+	}
+	if (::MSU.isKindOf(_target, "skill_container")) {
 		return _target;
-	if (::MSU.isKindOf(_target, "actor"))
+	}
+	if (::MSU.isKindOf(_target, "actor")) {
 		return _target.getSkills();
-	if (::MSU.isKindOf(_target, "character_background"))
+	}
+	if (::MSU.isKindOf(_target, "character_background")) {
 		return _target.getContainer();
-	if (::MSU.isKindOf(_target, "item"))
+	}
+	if (::MSU.isKindOf(_target, "item")) {
 		return ::Legends.Professions.getContainer(_target.getContainer().getActor());
+	}
 	::logError("Unsupported _target class " + _onError);
 	throw "Unsupported _target class";
 }
@@ -46,11 +52,13 @@ if (!("Professions" in ::Legends))
 		skill = ::new(effectDef.Script);
 	}
 	skill.isRefundable <- _isRefundable;
-	if(!_isRefundable) { //tbd serialize this on skill on dev
+	if (!_isRefundable) {
+		//tbd serialize this on skill on dev
 		container.getActor().getFlags().set("Legends_" + skill.getID() + "_notRefundable", true);
 	}
-	if (_applyFn != null)
+	if (_applyFn != null) {
 		_applyFn(skill);
+	}
 	container.add(skill);
 	return skill;
 }
@@ -61,8 +69,9 @@ if (!("Professions" in ::Legends))
 
 ::Legends.Professions.get <- function (_target, _def) {
 	local container = ::Legends.Professions.getContainer(_target, "on get");
-	if (container.hasSkill(::Legends.Professions.getID(_def)))
+	if (container.hasSkill(::Legends.Professions.getID(_def))) {
 		return container.getSkillByID(::Legends.Professions.getID(_def));
+	}
 	return null;
 }
 
@@ -80,8 +89,9 @@ if (!("Professions" in ::Legends))
 
 ::Legends.Professions.remove <- function (_target, _def) {
 	local container = ::Legends.Professions.getContainer(_target, "on remove");
-	if (container.hasSkill(::Legends.Professions.getID(_def)))
+	if (container.hasSkill(::Legends.Professions.getID(_def))) {
 		container.removeByID(::Legends.Professions.getID(_def));
+	}
 }
 
 ::Legends.Professions.new <- function (_def) {
@@ -102,28 +112,30 @@ if (!("Professions" in ::Legends))
 	_profession.m.IsHidden = false;
 }
 
+::Legends.Professions.getCurrentProfessionLevel <- @(_def, _excludedBro = null) ::World.getPlayerRoster().getAll().filter(@(_, _bro) _bro.getSkills().hasSkill(_def.ID) && (_excludedBro == null || _bro.getID() != _excludedBro.getID())).len();
+
 // _excludedBro is a bro that is about to leave the company or lose the profession, but still counts at the time this is called
 ::Legends.Professions.getProfessionEffect <- function (_def, _additionalBros = 0, _excludedBro = null) {
-    local count = ::World.getPlayerRoster().getAll().filter(@(_, _bro) _bro.getSkills().hasSkill(_def.ID) && (_excludedBro == null || _bro.getID() != _excludedBro.getID())).len();
-    count += _additionalBros;
-    local effect = 0.0;
-    if (count > 0 && "ScalingArray" in _def) {
-        local end = _def.ScalingArray.len() - 1;
-        effect = count > end ? _def.ScalingArray[end] * (1.0 + ((count - end) * _def.ScalingFactor)) : _def.ScalingArray[count];
-    }
-    return effect;
+	local count = ::Legends.Professions.getCurrentProfessionLevel(_def, _excludedBro);
+	count += _additionalBros;
+	local effect = 0.0;
+	if (count > 0 && "ScalingArray" in _def) {
+		local end = _def.ScalingArray.len() - 1;
+		effect = count > end ? _def.ScalingArray[end] * (1.0 + ((count - end) * _def.ScalingFactor)) : _def.ScalingArray[count];
+	}
+	return effect;
 }
 
 ::Legends.Professions.setProfessionEffect <- function (_def, _excludedBro = null) {
 	::World.Assets.m.ProfessionEffect[_def.Const] = ::Legends.Professions.getProfessionEffect(_def, 0, _excludedBro);
 }
 
-::Legends.Professions.recalculateAllProfessions <- function() {
-    foreach (prof in ::Legends.Professions.ProfessionDefObjects) {
+::Legends.Professions.recalculateAllProfessions <- function () {
+	foreach (prof in ::Legends.Professions.ProfessionDefObjects) {
 		if ("ScalingArray" in prof) {
-        	::Legends.Professions.setProfessionEffect(prof);
+			::Legends.Professions.setProfessionEffect(prof);
 		}
-    }
+	}
 }
 
 ::Legends.Professions.DogBreederHitpoints <- 0.2;

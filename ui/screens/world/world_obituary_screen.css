@@ -93,6 +93,7 @@ img.header-icon {
 .world-obituary-screen > .l-obituary-dialog-container .table-header .table-header-traits       { left: 88.2rem; }
 .world-obituary-screen > .l-obituary-dialog-container .table-header .table-header-perminjuries { left: 113rem; }
 .world-obituary-screen > .l-obituary-dialog-container .table-header .table-header-perks        { left: 88.2rem; }
+.world-obituary-screen > .l-obituary-dialog-container .table-header .table-header-professions        { left: 88.2rem; }
 
 .world-obituary-screen > .l-obituary-dialog-container .table-header .table-header-hp { left: calc(119rem + 0 * 7.2rem + 1rem); }
 .world-obituary-screen > .l-obituary-dialog-container .table-header .table-header-ft { left: calc(119rem + 1 * 7.2rem + 1rem); }
@@ -177,7 +178,7 @@ img.header-icon {
 .world-obituary-screen > .l-obituary-dialog-container .content .scroll-container .l-row .killed-by	{ left: 45.8rem; }
 .world-obituary-screen > .l-obituary-dialog-container .content .scroll-container .l-row .level		{ left: 81.7rem; }
 
-.trait-group, .perminjury-group, .perk-group {
+.trait-group, .perminjury-group, .perk-group, .professions-group {
     position: absolute;
     top: 0;
     height: 2.6rem;
@@ -188,9 +189,9 @@ img.header-icon {
 
 .trait-group      { width: calc(0.5rem + (2.6 + 0.1) * 8rem); left: 87rem; justify-content: left;}
 .perminjury-group { width: calc((2.6 + 0.1) * 3rem); left: calc(87rem + 1.2rem + (2.6 + 0.1) * 8rem); justify-content: center;}
-.perk-group		  { width: calc(0.5rem + (2.6 + 0.1) * 11rem); align-items: left; }
+.perk-group, .professions-group		  { width: calc(0.5rem + (2.6 + 0.1) * 11rem); align-items: left; }
     
-.trait-group img, .perminjury-group img, .perk-group img {
+.trait-group img, .perminjury-group img, .perk-group img, .professions-group img {
     width: 2.6rem;
     height: 2.6rem;
     object-fit: contain;
@@ -369,4 +370,23 @@ img.header-icon {
 
 .obituary-checkbox-label{
 	padding-left: 0.8rem;
+}
+
+.obituary-skill-display-controls {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0.8rem;
+    right: 20.0rem;
+    z-index: 11;
+}
+
+.obituary-skill-display-controls .control {
+    display: flex;
+    align-items: center;
+    min-height: 2.3rem;
+}
+
+.obituary-skill-display-controls .control label {
+    margin-left: 0.5rem;
 }

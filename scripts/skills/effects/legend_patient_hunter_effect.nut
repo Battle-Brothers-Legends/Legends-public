@@ -1,6 +1,6 @@
 this.legend_patient_hunter_effect <- this.inherit("scripts/skills/skill", {
 	m = {
-		ApBonus = 0
+		Bonus = 0
 	},
 
 	function create() {
@@ -9,41 +9,37 @@ this.legend_patient_hunter_effect <- this.inherit("scripts/skills/skill", {
 		this.m.IsRemovedAfterBattle = true;
 	}
 
+	function isHidden() {
+		return this.m.Bonus == 0;
+	}
+
 	function getTooltip() {
-		local ret = [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			},
-			{
-				id = 12,
-				type = "text",
-				icon = "ui/icons/action_points.png",
-				text = "[color=%positive%]+%_bonus%[/color] Action Points until the end of your turn",
-				param = [["_bonus", this.m.ApBonus]]
-			}
-		];
-		return ret;
+		local tooltip = this.skill.getTooltip();
+		tooltip.push({
+			id = 12,
+			type = "text",
+			icon = "ui/icons/action_points.png",
+			text = "[color=%positive%]+%_bonus%[/color] Action Points until the end of your turn",
+			param = [
+				["_bonus", this.m.Bonus]
+			]
+		});
+		return tooltip;
 	}
 
 	function onUpdate(_properties) {
-		_properties.ActionPoints += this.m.ApBonus;
+		_properties.ActionPoints += this.m.Bonus;
+	}
+
+	function getBonus() {
+		this.m.Bonus = ::Math.max(0, ::Math.min(3, this.getContainer().getActor().getActionPoints()));
 	}
 
 	function onTurnEnd() {
-		this.m.ApBonus = ::Math.min(3, this.getContainer().getActor().getActionPoints());
-		if (this.m.ApBonus == 0) {
-			this.removeSelf();
-		}
+		this.getBonus();
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "[color=%positive%]+" + ::Math.min(3, this.getContainer().getActor().getActionPoints()) + "[/color] " + ::Legends.Text.inlineIcons("action_points");
+		return "[color=%positive%]+" + this.m.Bonus + "[/color] " + ::Legends.Text.inlineIcons("action_points");
 	}
 });

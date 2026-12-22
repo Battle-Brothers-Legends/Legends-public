@@ -1,0 +1,28 @@
+::mods_hookExactClass("items/shields/worn_kite_shield", function (o) {
+	o.m.ThreatBonus <- 3;
+
+	o.getTooltip <- function () {
+		local tooltip = this.shield.getTooltip();
+		tooltip.extend([
+			{
+				id = 11,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Reduces any ranged damage taken by [color=%negative%]30%[/color]"
+			},
+			{
+				id = 12,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "[color=%negative%]-" + this.m.ThreatBonus + "[/color] Resolve of any opponent engaged in melee"
+			}
+		]);
+		return tooltip;
+	}
+
+	o.onUpdateProperties <- function (_properties) {
+		this.shield.onUpdateProperties(_properties);
+		_properties.DamageReceivedRangedMult *= 0.7;
+		_properties.Threat += this.m.ThreatBonus;
+	}
+});

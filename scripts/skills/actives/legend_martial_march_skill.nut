@@ -67,11 +67,13 @@ this.legend_martial_march_skill <- this.inherit("scripts/skills/skill", {
 		return ret;
 	}
 
+	function isHoldingInstrument() {
+		local mainhand = this.getContainer().getActor().getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+		return mainhand != null && mainhand.isWeaponType(::Const.Items.WeaponType.Musical);
+	}
+
 	function isHidden() {
-		if (this.getContainer != null && !::Legends.Perks.has(this.getContainer(), ::Legends.Perk.LegendMeistersanger)) {
-			return true;
-		}
-		return this.skill.isHidden();
+		return !this.isHoldingInstrument() || this.skill.isHidden();
 	}
 
 	function isUsable() {
@@ -80,7 +82,7 @@ this.legend_martial_march_skill <- this.inherit("scripts/skills/skill", {
 		}
 
 		local tile = this.getContainer().getActor().getTile();
-		return this.skill.isUsable() && !tile.hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions());
+		return this.skill.isUsable() && this.isHoldingInstrument() && !tile.hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions());
 	}
 
 	function onUse(_user, _targetTile) {

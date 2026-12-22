@@ -1,6 +1,7 @@
 import os
 import re
-from dataclasses import asdict
+import shutil
+import traceback
 from typing import assert_never
 
 from antlr import Antlr4Runner
@@ -87,7 +88,6 @@ class BackgroundGenerator(Generator):
 		stats = self._get_stats() or {}
 		defs = self._get_defs() or {}
 		output = [
-			"# WIP",
 			f"## Base stats"
 		]
 		for const in sorted(base.keys()):
@@ -122,6 +122,14 @@ class BackgroundGenerator(Generator):
 		os.makedirs(self.root / self.output_path, exist_ok=True)
 		with open((self.root / self.output_path / "Backgrounds.md").resolve(), "w", encoding="utf-8") as f:
 			f.write("\n".join(output))
+		print("Backgrounds.md generated")
+
+		gfx_dir = self.root / "gfx"
+		for const in sorted(defs.keys()):
+			icon = gfx_dir / defs[const].icon
+			if icon.exists():
+				shutil.copy(icon, self.root / "wiki" / defs[const].icon)
+		print("Background icons copied")
 
 	def _format(self, template, entry, stat, title=""):
 		def get_stat_val(stat_dict, stat_type, attr):
@@ -175,6 +183,7 @@ class BackgroundGenerator(Generator):
 			return result
 		except Exception as e:
 			print(f"Error parsing background stats: {str(e)}")
+			traceback.print_exc()
 			return None
 
 	def _get_defs(self) -> dict[str, BackgroundDef] | None:
@@ -184,6 +193,7 @@ class BackgroundGenerator(Generator):
 					Antlr4Runner.run(code, BackgroundDefsCrawler())}
 		except Exception as e:
 			print(f"Error parsing background defs: {str(e)}")
+			traceback.print_exc()
 			return None
 
 	def _get_base(self) -> dict[str, BackgroundBaseAttr] | None:
@@ -193,6 +203,7 @@ class BackgroundGenerator(Generator):
 					Antlr4Runner.run(code, BackgroundBaseAttrCrawler())}
 		except Exception as e:
 			print(f"Error parsing char base stats: {str(e)}")
+			traceback.print_exc()
 			return None
 
 	def _get_all_trees(self, file) -> list[PerkTreeDef]:
@@ -206,15 +217,21 @@ class BackgroundGenerator(Generator):
 					Antlr4Runner.run(code, BackgroundPerkTreesCrawler())}
 		except Exception as e:
 			print(f"Error parsing background perk trees: {str(e)}")
+			traceback.print_exc()
 			return None
 
-	def _render_perk_tree(self, tree: PerkTrees, all_trees: dict[str, PerkTreeDef],
-						  target_file: str = "Perk%20Trees") -> str:
+	def _render_perk_tree(
+			self,
+			tree: PerkTrees,
+			all_trees: dict[str, PerkTreeDef],
+			target_file: str = "Perk%20Trees") -> str:
 		links = []
 		for perk in tree.trees:
 			name = self._convert_const(perk.split('.')[-1])
-			anchor = str(all_trees.get(perk, PerkTreeDef()).name).lower().replace(" ", "-")
+			tree_def = all_trees.get(perk.split('.')[-1], PerkTreeDef())
+			anchor = str(tree_def.name).lower().replace(" ", "-")
 			links.append(f'<a href="{target_file}#{anchor}">{name}</a>')
+			break
 
 		return self.TEMPLATE_PERK_TREES.format(perks="<br>".join(links))
 

@@ -346,7 +346,7 @@
 		ExtraLoot = [
 			[70, ""],
 			[27, "scripts/items/trade/legend_resin_item"],
-			[3, "scripts/items/trade/glowing_resin_item"]
+			[3, "scripts/items/misc/glowing_resin_item"]
 		]
 	},
 	Heartwood = {
@@ -355,7 +355,7 @@
 		Loot = "scripts/items/misc/ancient_wood_item",
 		ExtraLoot = [
 			[80, "scripts/items/trade/legend_resin_item"],
-			[20, "scripts/items/trade/glowing_resin_item"]
+			[20, "scripts/items/misc/glowing_resin_item"]
 		]
 	},
 	PetrifiedWood = {

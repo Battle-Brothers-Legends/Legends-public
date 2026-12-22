@@ -372,6 +372,21 @@
 		}
 	}
 
+	local setDirty = o.setDirty;
+	o.setDirty = function (_value) {
+		if (::Legends.S.isEntityNullOrDead(this))
+			return;
+
+		if (!this.isPlacedOnMap() || ("TurnSequenceBar" in ::Tactical) && ::Tactical.TurnSequenceBar != null) {
+			setDirty(_value);
+			return;
+		}
+
+		this.updateOverlay();
+		this.m.ContentID = ::Math.rand() + ::Math.rand();
+		this.m.IsDirty = true;
+	}
+
 	local onAppearanceChanged = o.onAppearanceChanged;
 	o.onAppearanceChanged = function (_appearance, _setDirty = true) {
 		if (::Legends.S.isEntityNullOrDead(this)) {

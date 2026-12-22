@@ -8,6 +8,12 @@ this.profession_legend_cut_to_the_chase <- this.inherit("scripts/skills/legend_p
 	function getDynamicTooltip(_def, _active) {
 		local ret = [
 			{
+				id = 9,
+				type = "text",
+				icon = "ui/icons/special.png"
+				text = "Current level: " + ::Legends.Professions.getCurrentProfessionLevel(_def)
+			},
+			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png"

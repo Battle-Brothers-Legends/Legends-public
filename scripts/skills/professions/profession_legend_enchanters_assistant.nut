@@ -8,6 +8,12 @@ this.profession_legend_enchanters_assistant <- this.inherit("scripts/skills/lege
 	function getDynamicTooltip(_def, _active) {
 		local ret = [
 			{
+				id = 9,
+				type = "text",
+				icon = "ui/icons/special.png"
+				text = "Current level: " + ::Legends.Professions.getCurrentProfessionLevel(_def)
+			},
+			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/special.png"
@@ -17,7 +23,7 @@ this.profession_legend_enchanters_assistant <- this.inherit("scripts/skills/lege
 				id = 11,
 				type = "text",
 				icon = "ui/icons/plus.png"
-				text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def, 0) == 0	? 1	: ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color]"
+				text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def, 0) == 0 ? 1 : ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color]"
 			},
 		];
 

@@ -157,7 +157,7 @@ if (!("Items" in ::Legends)) {
 			return {
 				ID = 11,
 				Icon = "ui/icons/special.png",
-				Text = "%modifier% to the Resolve of any opponent engaged in melee",
+				Text = "%modifier% Resolve of any opponent engaged in melee",
 				Param = [
 					["modifier", ::Legends.Text.addSignAndColorize(_value, false)]
 				]

@@ -1,7 +1,7 @@
 this.legend_nightvision_skill <- this.inherit("scripts/skills/skill", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendNightvision);
 		this.m.Description = "Use your superior vision to pick out enemies in the dark and point them out to your mercenaries.";
 		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/enemies/shaman_skill_nightvision", 3);
@@ -19,8 +19,7 @@ this.legend_nightvision_skill <- this.inherit("scripts/skills/skill", {
 		this.m.MaxRange = 0;
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		return [
 			{
 				id = 1,
@@ -41,35 +40,23 @@ this.legend_nightvision_skill <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text =  "Removes night penalties from all allies within [color=%positive%]4[/color] tiles"
+				text = "Removes night penalties from all allies within [color=%positive%]4[/color] tiles"
 			}
 		];
 	}
 
-	function onUse( _user, _targetTile )
-	{
+	function onUse(_user, _targetTile) {
 		local myTile = _user.getTile();
-		local actors = ::Tactical.Entities.getInstancesOfFaction(_user.getFaction());
-		foreach( a in actors)
-		{
+		foreach (actor in ::Tactical.Entities.getInstancesOfFaction(_user.getFaction()).filter(@(_, _ally)(myTile.getDistanceTo(_ally.getTile()) <= 4))) {
 
-			if (myTile.getDistanceTo(a.getTile()) > 4)
-			{
-				continue;
+			if (::Legends.Effects.has(actor, ::Legends.Effect.Night)) {
+				this.spawnIcon("status_effect_98", actor.getTile());
+				::Legends.Effects.remove(actor, ::Legends.Effect.Night);
 			}
-
-			if (a.getFaction() != _user.getFaction())
-			{
-				continue
-			}
-
-			if (a.getSkills().hasEffect(::Legends.Effect.Night))
-		 	{
-				this.spawnIcon("status_effect_98", a.getTile());
-				::Legends.Effects.remove(a, ::Legends.Effect.Night);
-		 	}
-
 		}
+		_user.getSkills().update();
+		_user.updateVisibility(_user.getTile(), _user.getCurrentProperties().getVision(), _user.getFaction());
+		_user.setDirty(true);
 
 		return true;
 	}

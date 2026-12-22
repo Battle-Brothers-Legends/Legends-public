@@ -18,6 +18,7 @@ this.$name <- this.inherit("scripts/items/legend_helmets/legend_helmet_upgrade",
 		this.m.ConditionMax = $condition;
 		this.m.StaminaModifier = $stamina;
 		this.m.Vision = $vision;
+		this.m.ThreatModifier = $threat;
 		this.m.Lower = $lower;
 		this.m.HideHair = $hair;
 		this.m.HideBeard = $beard;

@@ -810,6 +810,16 @@
 			this.setTacticalSpeed((key - 70).tofloat());
 			return true;
 		}
+
+		if (this.isInputLocked()) {
+			return ret;
+		}
+
+		if (key == 15 && (!(_key.getModifier() == 1))) {
+			::Tactical.TurnSequenceBar.onWaitTurnAllButtonPressed();
+			return true;
+		}
+
 		return ret;
 	}
 

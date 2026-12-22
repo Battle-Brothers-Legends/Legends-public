@@ -104,15 +104,18 @@
 		if (this.item.isDroppedAsLoot() && this.isNamed()) {
 			return true;
 		}
-
 		return isDroppedAsLoot();
 	}
 
 	local applyShieldDamage = o.applyShieldDamage;
 	o.applyShieldDamage = function (_damage, _playHitSound = true) {
+		if ("Assets" in ::World && ::World.Assets != null) {
+			::World.Assets.m.IsBlacksmithed = ::World.Assets.m.ProfessionEffect.LegendMaterialist > 0;
+		}
+
 		local actor = this.getContainer().getActor();
 		if (::Legends.Effects.has(actor, ::Legends.Effect.Shieldwall)) {
-			_damage = this.Math.max(1, this.Math.ceil(_damage * 0.5));
+			_damage = ::Math.max(1, ::Math.ceil(_damage * 0.5));
 		}
 
 		if (::Legends.Effects.has(actor, ::Legends.Effect.LegendRssDurability)) {

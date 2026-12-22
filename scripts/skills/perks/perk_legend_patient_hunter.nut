@@ -9,7 +9,7 @@ this.perk_legend_patient_hunter <- this.inherit("scripts/skills/skill", {
 
 	function onTurnEnd() {
 		::Legends.Effects.grant(this, ::Legends.Effect.LegendPatientHunter, function (_skill) {
-			_skill.m.ApBonus = ::Math.min(3, this.getContainer().getActor().getActionPoints());
+			_skill.m.Bonus = ::Math.max(0, ::Math.min(3, this.getContainer().getActor().getActionPoints()));
 		}.bindenv(this));
 	}
 });

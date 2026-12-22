@@ -3,7 +3,7 @@ this.legend_demon_hound_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendDemonHoundPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "%Their% lungs have mutated to work with unnatural efficiency. %They% recovers %their% breath effortlessly, though he does pant a bit when excited.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

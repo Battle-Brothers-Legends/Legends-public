@@ -3,7 +3,7 @@ this.legend_orc_behemoth_potion_effect <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendOrcBehemothPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Mutated arteries carry massive spikes of energy straight to %their% limbs without taxing %their% lungs. Afraid this one might have become an adrenaline junkie.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

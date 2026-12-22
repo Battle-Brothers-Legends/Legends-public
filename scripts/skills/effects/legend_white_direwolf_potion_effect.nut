@@ -3,7 +3,7 @@ this.legend_white_direwolf_potion_effect <- this.inherit("scripts/skills/skill",
 
 	function create() {
 		::Legends.Effects.onCreate(this, ::Legends.Effect.LegendConquerorPotion);
-		this.m.Description = "tbd";
+		this.m.Description = "Mutated wolf-like eyes allow to anticipate every strike strike coming %their% way and never get overwhelmed.";
 		this.m.Order = ::Const.SkillOrder.Perk;
 	}
 

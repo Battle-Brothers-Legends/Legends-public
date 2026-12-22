@@ -21,6 +21,5 @@
 		onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendWarChant);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSongOfLife);
-		::Legends.Actives.grant(this, ::Legends.Active.LegendMartialMarch);
 	}
 });
