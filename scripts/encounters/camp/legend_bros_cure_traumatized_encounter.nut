@@ -63,7 +63,7 @@ this.legend_bros_cure_traumatized_encounter <- this.inherit("scripts/encounters/
 		});
 		this.m.Screens.push({
 			ID = "Drunkard",
-			Text = "[img]gfx/ui/events/event_23.png[/img]The drunkard gives a thumbs up, then with a sheepish smile aproaches %traumatized% to plant a firm arm over %their_traumatized%\'s shoulder. %traumatized% looks assaulted by the slurring and the friendliness, but also has nowhere to run. %They_traumatized% gives you a pleading look before being dragged away.\n\nYou hear little of them for days. What you do notice is that %traumatized% seems always drunk now. Not just drunk — utterly wasted, shadowing %drunkard%\'s every step like a confused apprentice.",
+			Text = "[img]gfx/ui/events/event_23.png[/img]The drunkard gives a thumbs up, then with a sheepish smile aproaches %traumatized% to plant a firm arm over %their_traumatized% shoulder. %traumatized% looks assaulted by the slurring and the friendliness, but also has nowhere to run. %They_traumatized% gives you a pleading look before being dragged away.\n\nYou hear little of them for days. What you do notice is that %traumatized% seems always drunk now. Not just drunk — utterly wasted, shadowing %drunkard%\'s every step like a confused apprentice.",
 			Image = "",
 			List = [],
 			Characters = [],
