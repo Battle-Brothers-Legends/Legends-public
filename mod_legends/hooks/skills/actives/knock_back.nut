@@ -118,8 +118,9 @@
 		}
 
 		local actor = this.getContainer().getActor();
+		local currentEntity = ::Tactical.TurnSequenceBar.getActiveEntity();
 
-		if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash) && _targetEntity.getCurrentProperties().IsRooted) {
+		if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash) && _targetEntity.getCurrentProperties().IsRooted && currentEntity != null && currentEntity.getID() == actor.getID()) {
 			local effect = ::Legends.Effects.grant(_targetEntity, ::Legends.Effect.LegendKnockedOver);
 			if (!actor.isHiddenToPlayer() && _targetEntity.getTile().IsVisibleForPlayer) {
 				::Tactical.EventLog.log(effect.getLogEntryOnAdded(::Const.UI.getColorizedEntityName(actor), ::Const.UI.getColorizedEntityName(_targetEntity)));
