@@ -225,7 +225,7 @@ Go for the head!
 [color=%passive%][u]Passive:[/u][/color]
 • Hitting the head of a target will give you a guaranteed hit to the head with your next attack.
 
-• Killing an enemy with a hit to the head will increase chance to hit the head and Damage on a hit to the head by +10% for each kill until the end of combat.
+• Killing an enemy with a hit to the head will increase chance to hit the head and Damage on a hit to the head by [color=%positive%]+5%[/color] for each kill until the end of combat up to a maximum of [color=%positive%]25%[/color].
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.HeadHunter].Tooltip = ::Const.Strings.PerkDescription.HeadHunter;
 
