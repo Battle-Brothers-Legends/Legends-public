@@ -55,7 +55,7 @@ this.legend_burned_injury <- this.inherit("scripts/skills/injury_permanent/perma
 				id = 8,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-10[/color]"
+				text = "[color=%negative%]-10[/color] Resolve of any opponent engaged in melee"
 			}
 		];
 		this.addTooltipHint(ret);

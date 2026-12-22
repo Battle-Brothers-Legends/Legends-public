@@ -28,7 +28,7 @@
 				id = 12,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-" + this.m.ThreatBonus + "[/color]"
+				text = "[color=%negative%]-" + this.m.ThreatBonus + "[/color] Resolve of any opponent engaged in melee"
 			}
 		]);
 		return tooltip;
