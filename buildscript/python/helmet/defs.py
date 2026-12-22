@@ -706,7 +706,7 @@ class Defs:
  "desc" :  "A set of leaves used by goblins to disguise themselves.",
  "adesc" : "Includes a set of leaves."
  },
-{"name" : "undertakers_scarf"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 4, "value" : 20, "con" : 5, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
+{"name" : "undertakers_scarf"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 4, "value" : 20, "con" : 5, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
  "title" :  "Undertaker's Scarf",
  "desc" :  "A cloth scarf designed to shield the face from the elements and the cloying stench of the dead.",
  "adesc" : "Includes a cloth scarf worn over the mouth."
