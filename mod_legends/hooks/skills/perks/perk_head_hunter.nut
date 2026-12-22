@@ -41,7 +41,7 @@
 		if (this.m.NextHead) {
 			_properties.HitChance[::Const.BodyPart.Head] = 100.0;
 		}
-		this.m.Stacks = ::Math.min(this.m.Stacks, 5)
+		this.m.Stacks = ::Math.min(this.m.Stacks, 5);
 	}
 
 	o.onTargetHit = function (_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {};
