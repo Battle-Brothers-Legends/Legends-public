@@ -18,6 +18,7 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 		HideHair = false,
 		HideBeard = false,
 		Vision = 0,
+		ThreatModifier = 0,
 		IsImmuneToAcid = false,
 		Visible = true
 	},
@@ -44,6 +45,11 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 	function getVision()
 	{
 		return this.m.Vision;
+	}
+
+	function getThreatModifier()
+	{
+		return this.m.ThreatModifier;
 	}
 
 	function isAmountShown()
@@ -270,6 +276,16 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 			});
 		}
 
+		if (this.getThreatModifier() != 0)
+		{
+			result.push({
+				id = 8,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Reduces the Resolve of any opponent engaged in melee by " + ::Legends.Text.addSignAndColorize(-this.getThreatModifier(), false)
+			});
+		}
+
 		local rune = ::Legends.Runes.get(this.getRuneVariant());
 		if (rune != null) {
 			result.push({
@@ -336,6 +352,16 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 				type = "text",
 				icon = "ui/icons/vision.png",
 				text = "Vision " + ::Legends.Text.addSignAndColorize(this.getVision(), false)
+			});
+		}
+
+		if (this.getThreatModifier() != 0)
+		{
+			_result.push({
+				id = 8,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Reduces the Resolve of any opponent engaged in melee by " + ::Legends.Text.addSignAndColorize(-this.getThreatModifier(), false)
 			});
 		}
 
@@ -579,6 +605,11 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 
 	function onArmorTooltip( _result )
 	{
+	}
+
+	function onUpdateProperties( _properties )
+	{
+		if (this.getThreatModifier() != 0) _properties.Threat += this.getThreatModifier();
 	}
 
 	function onSerialize( _out )

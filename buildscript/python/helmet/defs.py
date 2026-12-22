@@ -1062,7 +1062,7 @@ class Defs:
  "desc" :  "The wide antlers of a beast, often a mark of distinction among the northern tribes.",
  "adesc" : "Includes the antlers of a beast."
  },
-{"name" : "bear_head"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 50, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+{"name" : "bear_head"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 50, "con" : 10, "stam" : 0, "vis" : 0, "threat" : 3, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Bear Headpiece",
  "desc" :  "The dried and prepped head of a large bear. Offers some protection, but is mostly donned for the intimidating looks.",
  "adesc" : "Includes a headpiece made from a pelt of a large bear."
@@ -1279,12 +1279,12 @@ class Defs:
  "desc" :  "A wide-brimmed feathered hat, a practical choice for those whose work continues regardless of the weather.",
  "adesc" : "Includes a wide-brimmed feathered hat."
  },
-{"name" : "wolf_helm"                     , "layer" : "vanity", "min" : 1, "max" : 3, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+{"name" : "wolf_helm"                     , "layer" : "vanity", "min" : 1, "max" : 3, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "threat" : 3, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Wolf Helm",
  "desc" :  "An impressive pelt of a dire wolf made into a head covering.",
  "adesc" : "Includes a dire wolf pelt head covering."
  },
-{"name" : "lion_pelt"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+{"name" : "lion_pelt"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "threat" : 5, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Lion Pelt",
  "desc" :  "A luxurious pelt of a rare beast, turned by a taxidermist into a regal head covering.",
  "adesc" : "Includes a lion's pelt head covering."
