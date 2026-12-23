@@ -1609,10 +1609,9 @@
 
 		bodyPartDamageMult = bodyPartDamageMult * _info.Properties.DamageAgainstMult[bodyPart];
 		local damageMult = this.m.IsRanged ? _info.Properties.RangedDamageMult : _info.Properties.MeleeDamageMult;
-		damageMult = damageMult * _info.Properties.DamageTotalMult;
-		local damageRegular = (::Math.rand(_info.Properties.DamageRegularMin, _info.Properties.DamageRegularMax) + _info.DistanceToTarget * _info.Properties.DamageAdditionalWithEachTile) * _info.Properties.DamageRegularMult;
-		local damageArmor = (::Math.rand(_info.Properties.DamageRegularMin, _info.Properties.DamageRegularMax) + _info.DistanceToTarget * _info.Properties.DamageAdditionalWithEachTile) * _info.Properties.DamageArmorMult;
-		damageArmor = ::Math.max(0, damageArmor + _info.DistanceToTarget * _info.Properties.DamageAdditionalWithEachTile);
+		damageMult *= _info.Properties.DamageTotalMult;
+		local damageRegular = ::Math.max(0, (::Math.rand(_info.Properties.DamageRegularMin, _info.Properties.DamageRegularMax) + _info.DistanceToTarget * _info.Properties.DamageAdditionalWithEachTile) * _info.Properties.DamageRegularMult);
+		local damageArmor = ::Math.max(0, (::Math.rand(_info.Properties.DamageRegularMin, _info.Properties.DamageRegularMax) + _info.DistanceToTarget * _info.Properties.DamageAdditionalWithEachTile) * _info.Properties.DamageArmorMult);
 		local damageDirect = ::Math.minf(1.0, _info.Properties.DamageDirectMult * (this.m.DirectDamageMult + _info.Properties.DamageDirectAdd + (this.m.IsRanged ? _info.Properties.DamageDirectRangedAdd : _info.Properties.DamageDirectMeleeAdd)));
 		local injuries;
 
@@ -1631,8 +1630,8 @@
 		}
 
 		local hitInfo = clone ::Const.Tactical.HitInfo;
-		damageRegular = damageRegular * damageMult;
-		damageArmor = damageArmor * damageMult;
+		damageRegular *= damageMult;
+		damageArmor *= damageMult;
 		hitInfo.DamageDirect = damageDirect;
 		hitInfo.DamageFatigue = ::Const.Combat.FatigueReceivedPerHit * _info.Properties.FatigueDealtPerHitMult + _info.Properties.FatigueDealtAsPercentOfMaxFatigue * _info.TargetEntity.getFatigueMax();
 		hitInfo.DamageMinimum = _info.Properties.DamageMinimum;
@@ -1664,7 +1663,7 @@
 
 		if (blockValue > 0 && !_info.User.isHiddenToPlayer() && !_info.TargetEntity.isHiddenToPlayer() && !("Shield" in _info)) {
 			local message = format("%s blocked %u", ::Const.UI.getColorizedEntityName(_info.TargetEntity), blockValue);
-			if (hitInfo.DamageRegular == 0.0 && hitInfo.DamageArmor == 0.0) {
+			if (hitInfo.DamageRegular == 0 && hitInfo.DamageArmor == 0) {
 				::Tactical.EventLog.logEx(format("%s fully blocked the attack! (%s)", ::Const.UI.getColorizedEntityName(_info.TargetEntity), message));
 			} else {
 				::Tactical.EventLog.logEx(message);
@@ -1718,22 +1717,17 @@
 		}
 
 		local pos = _info.TargetEntity.getPos();
-		local hasArmorHitSound = _info.TargetEntity.getItems().getAppearance().ImpactSound[bodyPart].len() != 0;
 		_info.TargetEntity.onDamageReceived(_info.User, _info.Skill, hitInfo);
 
-		if (hitInfo.DamageInflictedHitpoints >= ::Const.Combat.PlayHitSoundMinDamage) {
-			if (this.m.SoundOnHitHitpoints.len() != 0) {
-				::Sound.play(this.m.SoundOnHitHitpoints[::Math.rand(0, this.m.SoundOnHitHitpoints.len() - 1)], ::Const.Sound.Volume.Skill * this.m.SoundVolume, pos);
-			}
+		if (this.m.SoundOnHitHitpoints.len() != 0 && hitInfo.DamageInflictedHitpoints >= ::Const.Combat.PlayHitSoundMinDamage) {
+			::Sound.play(::Legends.Array.rand(this.m.SoundOnHitHitpoints), ::Const.Sound.Volume.Skill * this.m.SoundVolume, pos);
 		}
 
-		if (hitInfo.DamageInflictedHitpoints == 0 && hitInfo.DamageInflictedArmor >= ::Const.Combat.PlayHitSoundMinDamage) {
-			if (this.m.SoundOnHitArmor.len() != 0) {
-				::Sound.play(this.m.SoundOnHitArmor[::Math.rand(0, this.m.SoundOnHitArmor.len() - 1)], ::Const.Sound.Volume.Skill * this.m.SoundVolume, pos);
-			}
+		if (this.m.SoundOnHitArmor.len() != 0 && hitInfo.DamageInflictedHitpoints == 0 && hitInfo.DamageInflictedArmor >= ::Const.Combat.PlayHitSoundMinDamage) {
+			::Sound.play(::Legends.Array.rand(this.m.SoundOnHitArmor), ::Const.Sound.Volume.Skill * this.m.SoundVolume, pos);
 		}
 
-		if (typeof _info.User == "instance" && _info.User.isNull() || !_info.User.isAlive() || _info.User.isDying()) {
+		if (typeof _info.User == "instance" && ::Legends.S.isEntityNullOrDead(_info.User)) {
 			return;
 		}
 
@@ -1751,8 +1745,7 @@
 	}
 
 	o.playSound <- function () {
-		local sound = this.m.Sound[::Math.rand(0, this.m.Sound.len() - 1)];
-		::Sound.play(sound, ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
+		::Sound.play(::Legends.Array.rand(this.m.Sound), ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
 	}
 
 	local setItem = o.setItem;
