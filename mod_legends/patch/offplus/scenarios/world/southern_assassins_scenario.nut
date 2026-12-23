@@ -54,7 +54,7 @@
 	::mods_override(amf, "create", function () {
 		create();
 
-		m.Requirements = [
+		this.m.Requirements = [
 			{
 				Text = "You are a trusted assassin of the Southern guilds",
 				IsSatisfied = true,
@@ -73,7 +73,7 @@
 	::mods_override(pmf, "create", function () {
 		create();
 
-		m.Requirements = [
+		this.m.Requirements = [
 			{
 				Text = "You are a trusted assassin of the Southern guilds",
 				IsSatisfied = true,
