@@ -25,8 +25,8 @@
 		items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
 		items.unequip(items.getItemAtSlot(Const.ItemSlot.Head));
 
-		items.equip(Const.World.Common.pickArmor([ [1, "adorned_mail_shirt"] ]));
-		items.equip(Const.World.Common.pickHelmet([ [1, "heavy_mail_coif"] ]));
+		items.equip(::Legends.Items.pickArmor([ [1, "adorned_mail_shirt"] ]));
+		items.equip(::Legends.Items.pickHelmet([ [1, "heavy_mail_coif"] ]));
 
 		bros[1].getBackground().m.RawDescription = "{Orphaned by a brigand raid, %name% was taken in and raised by a traveling group of Oathtakers. The eclectic warriors taught %them% how to survive on the road, how to fight, and most importantly how to follow Young Anselm's Oaths. Though now a grown %person%, %they% has yet to let the world's horrors and grind wear %them% down. In moments of honesty, %they% reminds you of yourself. In moments of reflection, you realize that %they% will likely one day resemble you as you are now. But until then, %their% earnest nature is a nice change of pace from the cynicism typical of sellswords.}";
 		bros[1].getBackground().buildDescription(true);
@@ -35,8 +35,8 @@
 		items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
 		items.unequip(items.getItemAtSlot(Const.ItemSlot.Head));
 
-		items.equip(Const.World.Common.pickArmor([ [1, "adorned_warriors_armor"] ]));
-		items.equip(Const.World.Common.pickHelmet([ [1, "adorned_closed_flat_top_with_mail"] ]));
+		items.equip(::Legends.Items.pickArmor([ [1, "adorned_warriors_armor"] ]));
+		items.equip(::Legends.Items.pickHelmet([ [1, "adorned_closed_flat_top_with_mail"] ]));
 	});
 });
 
@@ -103,9 +103,9 @@
 				foreach (reward in rewards) {
 					local item;
 					if (reward.find("helmet") != null)
-						item = Const.World.Common.pickHelmet([ [1, reward.slice(8)] ]);
+						item = ::Legends.Items.pickHelmet([ [1, reward.slice(8)] ]);
 					else
-						item = Const.World.Common.pickArmor([ [1, reward.slice(6)] ]);
+						item = ::Legends.Items.pickArmor([ [1, reward.slice(6)] ]);
 
 					World.Assets.getStash().add(item);
 					List.push( { id = 10, icon = "ui/items/" + item.getIcon(), text = "You gain " + Const.Strings.getArticle(item.getName()) + item.getName() } );
@@ -126,25 +126,25 @@
 		if (helmet != null) {
 			if (helmet.getID() == "armor.head.heavy_mail_coif") {
 				items.unequip(helmet);
-				items.equip(Const.World.Common.pickHelmet([ [1, "heavy_mail_coif"] ]));
+				items.equip(::Legends.Items.pickHelmet([ [1, "heavy_mail_coif"] ]));
 			} else if (helmet.getID() == "armor.head.adorned_closed_flat_top_with_mail") {
 				items.unequip(helmet);
-				items.equip(Const.World.Common.pickHelmet([ [1, "adorned_closed_flat_top_with_mail"] ]));
+				items.equip(::Legends.Items.pickHelmet([ [1, "adorned_closed_flat_top_with_mail"] ]));
 			} else if (helmet.getID() == "armor.head.adorned_full_helm") {
 				items.unequip(helmet);
-				items.equip(Const.World.Common.pickHelmet([ [1, "adorned_full_helm"] ]));
+				items.equip(::Legends.Items.pickHelmet([ [1, "adorned_full_helm"] ]));
 			}
 		}
 
 		if (items.getItemAtSlot(Const.ItemSlot.Body).getID() == "armor.body.adorned_mail_shirt") {
 			items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
-			items.equip(Const.World.Common.pickArmor([ [1, "adorned_mail_shirt"] ]));
+			items.equip(::Legends.Items.pickArmor([ [1, "adorned_mail_shirt"] ]));
 		} else if (items.getItemAtSlot(Const.ItemSlot.Body).getID() == "armor.body.adorned_warriors_armor") {
 			items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
-			items.equip(Const.World.Common.pickArmor([ [1, "adorned_warriors_armor"] ]));
+			items.equip(::Legends.Items.pickArmor([ [1, "adorned_warriors_armor"] ]));
 		} else if (items.getItemAtSlot(Const.ItemSlot.Body).getID() == "armor.body.adorned_heavy_mail_hauberk") {
 			items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
-			items.equip(Const.World.Common.pickArmor([ [1, "adorned_heavy_mail_hauberk"] ]));
+			items.equip(::Legends.Items.pickArmor([ [1, "adorned_heavy_mail_hauberk"] ]));
 		}
 	}
 });
@@ -194,24 +194,24 @@
 				local items = _event.m.Dude.getItems();
 				if (items.getItemAtSlot(Const.ItemSlot.Head).getID() == "armor.head.heavy_mail_coif") {
 					items.unequip(items.getItemAtSlot(Const.ItemSlot.Head));
-					items.equip(Const.World.Common.pickHelmet([ [1, "heavy_mail_coif"] ]));
+					items.equip(::Legends.Items.pickHelmet([ [1, "heavy_mail_coif"] ]));
 				} else if (items.getItemAtSlot(Const.ItemSlot.Head).getID() == "armor.head.adorned_closed_flat_top_with_mail") {
 					items.unequip(items.getItemAtSlot(Const.ItemSlot.Head));
-					items.equip(Const.World.Common.pickHelmet([ [1, "adorned_closed_flat_top_with_mail"] ]));
+					items.equip(::Legends.Items.pickHelmet([ [1, "adorned_closed_flat_top_with_mail"] ]));
 				} else if (items.getItemAtSlot(Const.ItemSlot.Head).getID() == "armor.head.adorned_full_helm") {
 					items.unequip(items.getItemAtSlot(Const.ItemSlot.Head));
-					items.equip(Const.World.Common.pickHelmet([ [1, "adorned_full_helm"] ]));
+					items.equip(::Legends.Items.pickHelmet([ [1, "adorned_full_helm"] ]));
 				}
 
 				if (items.getItemAtSlot(Const.ItemSlot.Body).getID() == "armor.body.adorned_mail_shirt") {
 					items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
-					items.equip(Const.World.Common.pickArmor([ [1, "adorned_mail_shirt"] ]));
+					items.equip(::Legends.Items.pickArmor([ [1, "adorned_mail_shirt"] ]));
 				} else if (items.getItemAtSlot(Const.ItemSlot.Body).getID() == "armor.body.adorned_warriors_armor") {
 					items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
-					items.equip(Const.World.Common.pickArmor([ [1, "adorned_warriors_armor"] ]));
+					items.equip(::Legends.Items.pickArmor([ [1, "adorned_warriors_armor"] ]));
 				} else if (items.getItemAtSlot(Const.ItemSlot.Body).getID() == "armor.body.adorned_heavy_mail_hauberk") {
 					items.unequip(items.getItemAtSlot(Const.ItemSlot.Body));
-					items.equip(Const.World.Common.pickArmor([ [1, "adorned_heavy_mail_hauberk"] ]));
+					items.equip(::Legends.Items.pickArmor([ [1, "adorned_heavy_mail_hauberk"] ]));
 				}
 
 				Characters.push(_event.m.Dude.getImagePath());
@@ -226,11 +226,11 @@
 				local stash = World.Assets.getStash();
 
 				// Not sure if you can call `setCondition` on a layered item, so I'm leaving it off
-				item = Const.World.Common.pickArmor([ [1, "adorned_heavy_mail_hauberk"] ]);
+				item = ::Legends.Items.pickArmor([ [1, "adorned_heavy_mail_hauberk"] ]);
 				stash.add(item);
 				List.push({ id = 10, icon = "ui/items/" + item.getIcon(), text = "You gain " + Const.Strings.getArticle(item.getName()) + item.getName() });
 
-				item = Const.World.Common.pickHelmet([ [1, "adorned_full_helm"] ]);
+				item = ::Legends.Items.pickHelmet([ [1, "adorned_full_helm"] ]);
 				stash.add(item);
 				List.push({ id = 10, icon = "ui/items/" + item.getIcon(), text = "You gain " + Const.Strings.getArticle(item.getName()) + item.getName() });
 

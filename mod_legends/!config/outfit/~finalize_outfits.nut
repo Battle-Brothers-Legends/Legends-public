@@ -124,8 +124,8 @@ if (!("Items" in ::Legends)) {
 
 
 ::Const.World.Common.pickHelmet <- function(_helms) {
-	// TODO remove with 19.6
-	::logWarning("::Const.World.Common.pickHelmet deprecated, will be removed in 19.6, use ::Legends.Items.pickHelmet instead");
+	// TODO remove with 20.1
+	::logWarning("::Const.World.Common.pickHelmet deprecated, will be removed in 20.1, use ::Legends.Items.pickHelmet instead");
 	return ::Legends.Items.pickHelmet(_helms);
 }
 

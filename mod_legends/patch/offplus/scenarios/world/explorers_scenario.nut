@@ -24,7 +24,7 @@
 		local items = bros[0].getItems();
 		items.unequip(items.getItemAtSlot(::Const.ItemSlot.Body));
 
-		local armor = ::Const.World.Common.pickArmor([ [1, "ragged_surcoat"] ]);
+		local armor = ::Legends.Items.pickArmor([ [1, "ragged_surcoat"] ]);
 		armor.setUpgrade(::new("scripts/items/legend_armor/cloak/legend_direwolf_pelt_cloak"));
 		items.equip(armor);
 
@@ -41,8 +41,8 @@
 		items.unequip(items.getItemAtSlot(::Const.ItemSlot.Body));
 		items.unequip(items.getItemAtSlot(::Const.ItemSlot.Head));
 
-		items.equip(::Const.World.Common.pickArmor([ [1, "padded_surcoat"] ]));
-		items.equip(::Const.World.Common.pickHelmet([ [1, "greatsword_hat"] ]));
+		items.equip(::Legends.Items.Common.pickArmor([ [1, "padded_surcoat"] ]));
+		items.equip(::Legends.Items.pickHelmet([ [1, "greatsword_hat"] ]));
 
 		// Messengers can only be male in Legends v19, but they can still get assigned a Gender of 1.
 		bros[2].getBackground().setGender(0);
@@ -60,8 +60,8 @@
 		items.unequip(items.getItemAtSlot(::Const.ItemSlot.Body));
 		items.unequip(items.getItemAtSlot(::Const.ItemSlot.Head));
 
-		items.equip(::Const.World.Common.pickArmor([ [1, "leather_tunic"] ]));
-		items.equip(::Const.World.Common.pickHelmet([ [1, "hood"] ]));
+		items.equip(::Legends.Items.pickArmor([ [1, "leather_tunic"] ]));
+		items.equip(::Legends.Items.pickHelmet([ [1, "hood"] ]));
 	});
 });
 
@@ -122,11 +122,11 @@
 				local potential_armor_loot = [ "adorned_warriors_armor" ];
 				local potential_helmet_loot = [ "adorned_closed_flat_top_with_mail", "adorned_full_helm" ];
 
-				local item = ::Const.World.Common.pickArmor(potential_armor_loot[Math.rand(0, potential_armor_loot.len() - 1)]);
+				local item = ::Legends.Items.pickArmor(potential_armor_loot[Math.rand(0, potential_armor_loot.len() - 1)]);
 				List.push({ id = 10, icon = "ui/items/" + item.getIcon(), text = "You gain " + item.getName() });
 				World.Assets.getStash().add(item);
 
-				local item = ::Const.World.Common.pickHelmet(potential_helmet_loot[Math.rand(0, potential_helmet_loot.len() - 1)]);
+				local item = ::Legends.Items.pickHelmet(potential_helmet_loot[Math.rand(0, potential_helmet_loot.len() - 1)]);
 				item.setCondition(Math.max(1, item.getConditionMax() * 0.75));
 				List.push({ id = 10, icon = "ui/items/" + item.getIcon(), text = "You gain " + item.getName() });
 				World.Assets.getStash().add(item);
@@ -146,7 +146,7 @@
 
 				local potential_loot = [ "adorned_mail_shirt", "adorned_warriors_armor" ];
 
-				local item = ::Const.World.Common.pickArmor("scripts/items/" + potential_loot[Math.rand(0, potential_loot.len() - 1)]);
+				local item = ::Legends.Items.pickArmor("scripts/items/" + potential_loot[Math.rand(0, potential_loot.len() - 1)]);
 				item.setCondition(Math.max(1, item.getConditionMax() * 0.5));
 				List.push({ id = 10, icon = "ui/items/" + item.getIcon(), text = "You gain " + item.getName() });
 				World.Assets.getStash().add(item);
