@@ -16,45 +16,7 @@ this.legend_hidden_kobold_effect <- this.inherit("scripts/skills/skill", {
 	function getTooltip() {
 		local ret = this.getDefaultTooltip();
 		local actor = this.getContainer().getActor();
-		if (actor.getSkills().hasPerk(::Legends.Perk.LegendAssassinate)) {
-			ret.extend([
-				{
-					id = 11,
-					type = "text",
-					icon = "ui/icons/regular_damage.png",
-					text = "[color=%positive%]+50%[/color] Minimum Damage from the Assassinate perk"
-				},
-				{
-					id = 12,
-					type = "text",
-					icon = "ui/icons/regular_damage.png",
-					text = "[color=%positive%]+50%[/color] Maximum Damage from the Assassinate perk"
-				}
-			]);
-
-			if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.Assassin)) || actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.AssassinSouthern))) {
-				ret.extend([
-					{
-						id = 13,
-						type = "text",
-						icon = "ui/icons/regular_damage.png",
-						text = "[color=%positive%]+50%[/color] Maximum Damage from being an assassin"
-					}
-				]);
-			}
-
-			if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderAssassin))) {
-				ret.extend([
-					{
-						id = 13,
-						type = "text",
-						icon = "ui/icons/regular_damage.png",
-						text = "[color=%positive%]+100%[/color] Maximum Damage from being an assassin"
-					}
-				]);
-			}
-		}
-
+		
 		ret.push({
 			id = 13,
 			type = "text",
@@ -133,15 +95,7 @@ this.legend_hidden_kobold_effect <- this.inherit("scripts/skills/skill", {
 	function onUpdate(_properties) {
 		local actor = this.getContainer().getActor();
 		if (actor.getSkills().hasPerk(::Legends.Perk.LegendAssassinate)) {
-			_properties.DamageRegularMin *= 1.5;
-			_properties.DamageRegularMax *= 1.5;
-
-			if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.Assassin)) || actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.AssassinSouthern))) {
-				_properties.DamageRegularMax *= 1.5;
-			}
-			if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderAssassin))) {
-				_properties.DamageRegularMax *= 2.0;
-			}
+			_properties.DamageTotalMult *= 1.2;
 		}
 
 		_properties.AggroMult *= 0.5;

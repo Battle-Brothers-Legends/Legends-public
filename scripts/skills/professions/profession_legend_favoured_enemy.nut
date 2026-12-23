@@ -105,7 +105,7 @@ this.profession_legend_favoured_enemy <- this.inherit("scripts/skills/skill", {
 		local stats = this.getTotalKillStats();
 		_properties.MeleeSkill += stats.HitChance;
 		_properties.RangedSkill += stats.HitChance;
-		_properties.DamageRegularMax *= stats.HitMult;
+		_properties.DamageTotalMult *= stats.HitMult;
 
 	}
 
