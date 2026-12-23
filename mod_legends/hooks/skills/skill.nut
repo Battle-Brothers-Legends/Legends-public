@@ -1562,25 +1562,25 @@
 		local shield = _info.Shield;
 		local user = _info.User;
 		local targetEntity = _info.TargetEntity;
-		local damage = "DamageArmor" in _info ? _info.DamageArmor : this.Const.Combat.BasicShieldDamage;
+		local damage = "DamageArmor" in _info ? _info.DamageArmor : ::Const.Combat.BasicShieldDamage;
 
 		if (_info.Skill.m.SoundOnHitShield.len() != 0) {
-			this.Sound.play(_info.Skill.m.SoundOnHitShield[this.Math.rand(0, _info.Skill.m.SoundOnHitShield.len() - 1)], this.Const.Sound.Volume.Skill * this.m.SoundVolume, user.getPos());
+			::Sound.play(::Legends.Array.rand(_info.Skill.m.SoundOnHitShield), ::Const.Sound.Volume.Skill * this.m.SoundVolume, user.getPos());
 		}
 		local conditionBefore = shield.getCondition();
-		shield.applyShieldDamage(this.Math.max(1, damage * 0.1), _info.Skill.m.SoundOnHitShield.len() == 0);
+		shield.applyShieldDamage(::Math.max(1, damage * 0.1), _info.Skill.m.SoundOnHitShield.len() == 0);
 
 		if (shield.getCondition() == 0) {
 			if (!user.isHiddenToPlayer()) {
-				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has destroyed " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield");
+				::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(user) + " has destroyed " + ::Const.UI.getColorizedEntityName(targetEntity) + "\'s shield");
 			}
 		} else {
 			if (!user.isHiddenToPlayer()) {
-				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(user) + " has hit " + this.Const.UI.getColorizedEntityName(targetEntity) + "\'s shield for " + (conditionBefore - shield.getCondition()) + " damage");
+				::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(user) + " has hit " + ::Const.UI.getColorizedEntityName(targetEntity) + "\'s shield for " + (conditionBefore - shield.getCondition()) + " damage");
 			}
 
-			if (!this.Tactical.getNavigator().isTravelling(targetEntity)) {
-				this.Tactical.getShaker().shake(targetEntity, user.getTile(), 2, this.Const.Combat.ShakeEffectSplitShieldColor, this.Const.Combat.ShakeEffectSplitShieldHighlight, this.Const.Combat.ShakeEffectSplitShieldFactor, 1.0, [
+			if (!::Tactical.getNavigator().isTravelling(targetEntity)) {
+				::Tactical.getShaker().shake(targetEntity, user.getTile(), 2, ::Const.Combat.ShakeEffectSplitShieldColor, ::Const.Combat.ShakeEffectSplitShieldHighlight, ::Const.Combat.ShakeEffectSplitShieldFactor, 1.0, [
 					"shield_icon"
 				], 1.0);
 			}

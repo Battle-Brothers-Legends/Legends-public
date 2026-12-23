@@ -71,7 +71,7 @@ this.legend_basilisk_drone_potion_item <- this.inherit("scripts/items/misc/anato
 	}
 
 	function playInventorySound(_eventType) {
-		this.Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
+		::Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
 	}
 
 	function onUse(_actor, _item = null) {

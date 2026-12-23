@@ -156,7 +156,7 @@
 						local opponentTile = opponent.Actor.getTile();
 						local opponentZOCs = opponentTile.getZoneOfOccupationCountOtherThan(opponent.Actor.getAlliedFactions());
 
-						if (opponentZOCs > 2 || (opponentTile.getDistanceTo(myTile) <= this.getProperties().EngageRangeIdeal && this.Math.abs(opponentTile.Level - myTile.Level) <= 1)) {
+						if (opponentZOCs > 2 || (opponentTile.getDistanceTo(myTile) <= this.getProperties().EngageRangeIdeal && ::Math.abs(opponentTile.Level - myTile.Level) <= 1)) {
 							continue;
 						}
 

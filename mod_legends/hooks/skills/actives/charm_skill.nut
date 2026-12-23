@@ -68,7 +68,7 @@
 
 	o.onDeath = function (_fatalityType) {
 		for (local i = this.m.Slaves.len() - 1; i >= 0; i--) {
-			local e = this.Tactical.getEntityByID(this.m.Slaves[i]);
+			local e = ::Tactical.getEntityByID(this.m.Slaves[i]);
 			if (e != null) {
 				::Legends.Effects.remove(::Legends.Effect.Charmed);
 			}
