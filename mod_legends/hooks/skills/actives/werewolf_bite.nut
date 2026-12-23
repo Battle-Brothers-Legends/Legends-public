@@ -43,6 +43,7 @@
 	o.onUpdate = function (_properties) {}
 
 	o.onScheduledTargetHit <- function (_info) {
+		this.removeMainhandBonuses(_info.Properties);
 		_info.Properties.DamageRegularMin += 30;
 		_info.Properties.DamageRegularMax += 50;
 		_info.Properties.DamageArmorMult *= 0.7;
