@@ -22,7 +22,7 @@
 	}
 
 	o.onEquip = function () {
-		this.weapon.onEquip();
+		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendHew, function (_skill) {
 			_skill.m.Icon = "skills/active_182.png";
 			_skill.m.IconDisabled = "skills/active_182_sw.png";

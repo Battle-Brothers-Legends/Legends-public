@@ -32,9 +32,8 @@ this.legend_named_nomad_sling <- this.inherit("scripts/items/weapons/named/named
 		this.randomizeValues();
 	}
 
-	function onEquip()
-	{
-		this.weapon.onEquip();
+	function onEquip() {
+		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSlingHeavyStone);
 		::Legends.Actives.grant(this, ::Legends.Active.Bash, function (_skill) {
 			_skill.m.IsSlingBash = true;

@@ -42,7 +42,11 @@ this.legend_named_goblin_staff <- this.inherit("scripts/items/weapons/named/name
 	}
 
 	function createRandomName() {
-		return ::Legends.Array.rand(this.m.NameList);
+		if (this.m.SuffixList.len() == 0 || ::Math.rand(1, 100) <= 70) {
+			return ::Legends.Array.rand(this.m.PrefixList) + " " + ::Legends.Array.rand(this.m.NameList);
+		} else {
+			return ::Legends.Array.rand(this.m.NameList) + " " + ::Legends.Array.rand(this.m.SuffixList);
+		}
 	}
 
 	function updateVariant() {
@@ -52,7 +56,7 @@ this.legend_named_goblin_staff <- this.inherit("scripts/items/weapons/named/name
 	}
 
 	function onEquip() {
-		this.weapon.onEquip();
+		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.Bash, function (_skill) {
 			_skill.m.Icon = "skills/staff_bash_gnarled.png";
 			_skill.m.IconDisabled = "skills/staff_bash_gnarled_bw.png";
