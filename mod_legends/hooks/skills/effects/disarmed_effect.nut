@@ -20,7 +20,7 @@
 	o.onAdded = function () {
 		onAdded();
 		if (this.m.WeaponID != "") {
-			::Legends.Effects.remove(_actor, ::Legends.Effect.LegendReturnFavor);
+			::Legends.Effects.remove(this.getContainer().getActor(), ::Legends.Effect.LegendReturnFavor);
 		}
 	}
 
