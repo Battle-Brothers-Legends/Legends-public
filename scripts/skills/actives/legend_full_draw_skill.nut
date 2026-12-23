@@ -144,7 +144,18 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		return _tag.Skill.attackEntity(_tag.User, _tag.TargetTile.getEntity());
 	}
 
+	// Let it go, let it goooooooo
+	function cancelShot() {
+		if (this.m.TargetTile != null) {
+			this.m.TargetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
+			this.m.TargetTile = null;
+		}
+		this.m.SecondTargetTiles = [];
+		this.m.Prepared = false;
+	}
+
 	function onUse(_user, _targetTile) {
+		this.cancelShot();
 		this.m.Prepared = true;
 		this.m.TargetTile = _targetTile;
 		this.m.SecondTargetTiles = [];
@@ -174,23 +185,40 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 		return this.m.Prepared && !_actor.getCurrentProperties().IsStunned && !this.getContainer().hasEffect(::Legends.Effect.Sleeping) && !_actor.isEngagedInMelee();
 	}
 
-	function onTurnStart() {
+	function loseShot() {
 		local actor = this.getContainer().getActor();
-		if (this.canUse(actor)) {
+		this.cancelShot();
+		if (!actor.isHiddenToPlayer()) {
+			::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(actor) + " is forced to let go of the prepared shot");
+		}
+	}
+
+	function onTurnStart() {
+		if (!this.m.Prepared) {
+			return;
+		}
+		if (this.canUse(this.getContainer().getActor())) {
 			this.onResumeUse();
+		} else {
+			this.loseShot();
 		}
 	}
 
 	function onResumeTurn() {
 		local actor = this.getContainer().getActor();
-		if (this.canUse(actor) && actor.getCurrentProperties().IsSpecializedInBows) {
-			this.onResumeUse();
-			if (actor.isPlayerControlled()) {
-				// actor.m.IsTurnDone = true;
-				::Tactical.State.updateCurrentEntity();
-			} else {
-				actor.setActionPoints(0);
-			}
+		if (!this.m.Prepared || !actor.getCurrentProperties().IsSpecializedInBows) {
+			return;
+		}
+		if (!this.canUse(actor)) {
+			this.loseShot();
+			return;
+		}
+		this.onResumeUse();
+		if (actor.isPlayerControlled()) {
+			// actor.m.IsTurnDone = true;
+			::Tactical.State.updateCurrentEntity();
+		} else {
+			actor.setActionPoints(0);
 		}
 	}
 
@@ -215,20 +243,16 @@ this.legend_full_draw_skill <- this.inherit("scripts/skills/actives/aimed_shot",
 	function onUpdate(_properties) {
 		local actor = this.getContainer().getActor();
 		if (actor.m.MoraleState == ::Const.MoraleState.Fleeing) {
-			if (this.m.TargetTile != null) {
-				this.m.TargetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
-				this.m.TargetTile = null;
-			}
-			this.m.Prepared = false;
+			this.cancelShot();
 		}
 	}
 
 	function onDeath(_fatalityType) {
-		if (this.m.TargetTile != null) {
-			this.m.TargetTile.clear(::Const.Tactical.DetailFlag.SpecialOverlay);
-			this.m.TargetTile = null;
-		}
-		this.m.Prepared = false;
+		this.cancelShot();
+	}
+
+	function onRemoved() {
+		this.cancelShot();
 	}
 
 	function onCombatStarted() {
