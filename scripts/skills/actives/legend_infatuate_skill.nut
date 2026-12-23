@@ -126,8 +126,8 @@ this.legend_infatuate_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onDeath(_fatalityType) {
-		foreach (id in this.m.Slaves) {
-			local e = ::Tactical.getEntityByID(id);
+		for (local i = this.m.Slaves.len() - 1; i >= 0; i--){
+			local e = ::Tactical.getEntityByID(this.m.Slaves[i]);
 
 			if (e != null) {
 				::Legends.Effects.remove(e, ::Legends.Effect.LegendInfatuated);
