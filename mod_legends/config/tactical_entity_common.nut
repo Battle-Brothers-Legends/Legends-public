@@ -3,6 +3,7 @@
 	::Legends.Effects.remove(_actor, ::Legends.Effect.Spearwall);
 	::Legends.Effects.remove(_actor, ::Legends.Effect.Riposte);
 	::Legends.Effects.remove(_actor, ::Legends.Effect.LegendReturnFavor);
+	::Legends.Effects.remove(_actor, ::Legends.Effect.Indomitable);
 
 	if (_removeValaTrance) {
 		::Legends.Effects.remove(_actor, ::Legends.Effect.LegendValaCurrentlyChanting);

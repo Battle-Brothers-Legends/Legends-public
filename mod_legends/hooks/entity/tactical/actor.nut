@@ -132,6 +132,18 @@
 		return this.getCurrentProperties().FlatOnKillOtherActorModifier;
 	}
 
+	local setMoraleState = o.setMoraleState;
+	o.setMoraleState = function (_m) {
+		if (this.m.MoraleState == _m) {
+			return;
+		}
+
+		if (_m == this.Const.MoraleState.Fleeing) {
+			::Const.Tactical.Common.removeStances(this);
+		}
+		setMoraleState(_m);
+	}
+
 	o.isStabled <- function () {
 		return false;
 	}

@@ -16,6 +16,14 @@
 		return tooltip;
 	}
 
+	local onAdded = o.onAdded;
+	o.onAdded = function () {
+		onAdded();
+		if (this.m.WeaponID != "") {
+			::Legends.Effects.remove(_actor, ::Legends.Effect.LegendReturnFavor);
+		}
+	}
+
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
 		return "Cannot use weapon skills";
 	}
