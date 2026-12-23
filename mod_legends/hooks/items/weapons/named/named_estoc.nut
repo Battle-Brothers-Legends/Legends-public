@@ -12,7 +12,7 @@
 		this.m.IsAgainstShields = false;
 		this.m.ShieldDamage = 0;
 		this.m.Variants = [1,2,3];
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 	}
 
 	o.onEquip = function () {

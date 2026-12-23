@@ -26,7 +26,7 @@ this.legend_infantry_axe <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.DirectDamageMult = 0.4;
 		this.m.ChanceToHitHead = 0;
 		this.m.Variants = [1, 2, 3];
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 	}
 
 	function updateVariant()

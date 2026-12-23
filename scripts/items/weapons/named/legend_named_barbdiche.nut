@@ -4,7 +4,7 @@ this.legend_named_barbdiche <- this.inherit("scripts/items/weapons/named/named_w
 	{
 		this.named_weapon.create();
 		this.m.Variants = [1, 2];
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 		this.m.ID = "weapon.legend_named_barbdiche";
 		this.m.NameList = ::Const.Strings.AxeNames;
 		this.m.PrefixList = ::Const.Strings.BarbarianPrefix;

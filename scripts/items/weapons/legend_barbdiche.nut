@@ -6,7 +6,7 @@ this.legend_barbdiche <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ID = "weapon.legend_barbdiche";
 		this.m.Name = "Heavy Rusty Battleaxe";
 		this.m.Variants = [1, 2];
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 		this.m.Description = "A slab of sharpened metal placed on a long haft that can be brought down for devastating effect.";
 		this.m.Categories = "Axe, Two-Handed";
 		this.m.IconLarge = "weapons/melee/bardiche_01.png";
