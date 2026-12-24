@@ -18,7 +18,7 @@ this.legend_craftable_kraken_shield <- this.inherit("scripts/items/shields/named
 		this.m.StaminaModifier = -15;
 		this.m.Condition = 65;
 		this.m.ConditionMax = 65;
-		this.m.Block = 10;
+		this.m.Block = 15;
 		this.m.RegularDamage = 25;
 		this.m.RegularDamageMax = 50;
 		this.randomizeValues();
