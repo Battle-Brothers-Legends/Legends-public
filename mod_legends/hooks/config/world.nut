@@ -155,5 +155,6 @@ local reset = ::Const.World.Buildings.reset;
 ::Const.World.Buildings.reset = function()
 {
 	reset();
+	this.Blackmarket = 0;
 	this.Stables = 0;
 };
