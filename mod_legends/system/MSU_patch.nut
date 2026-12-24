@@ -1,13 +1,10 @@
-local canResurrectOnTile = this.MSU.Tile.canResurrectOnTile;
-this.MSU.Tile.canResurrectOnTile = function( _tile, _force = false )
-{
-	if (!canResurrectOnTile(_tile, _force)) 
-	{
+local canResurrectOnTile = ::MSU.Tile.canResurrectOnTile;
+::MSU.Tile.canResurrectOnTile = function (_tile, _force = false) {
+	if (!canResurrectOnTile(_tile, _force)) {
 		return false;
 	}
 
-	if (_tile.Properties.Effect != null && _tile.Properties.Effect.Type == "legend_holy_flame") 
-	{
+	if (_tile.Properties.Effect != null && _tile.Properties.Effect.Type == "legend_holy_flame") {
 		return false;
 	}
 
@@ -40,3 +37,13 @@ panel.getSetting("world_quicksave").set("");
 panel.getSetting("world_quickload").set("");
 panel.getSetting("tactical_hideCharacterScreen").set("");
 panel.getSetting("toggleMenuScreen").set("");
+
+// remove actor's onDeath hook
+local bucket = ::MSU.QueueBucket.VeryLate;
+for (local i = 0; i < bucket.len(); i++) {
+	local info = bucket[i].getinfos();
+
+	if (info.src != null && info.src.find("entity/tactical/actor") != null) {
+		bucket.remove(i);
+	}
+}
