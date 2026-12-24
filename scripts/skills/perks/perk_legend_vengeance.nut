@@ -23,9 +23,5 @@ this.perk_legend_vengeance <- this.inherit("scripts/skills/skill", {
 		}
 	}
 
-	function onOtherActorDeath(_killer, _victim, _skill, _deathTile, _corpseTile, _fatalityType) {
-		local actor = this.getContainer().getActor();
-		swearVengeance(actor, _victim.getFaction() == actor.getFaction());
-		swearVengeance(actor, _victim.getFaction() == ::Const.Faction.PlayerAnimals	&& actor.getFaction() == ::Const.Faction.Player);
-	}
+	// other actor death part handled in actor's onOtherActorDeath
 });
