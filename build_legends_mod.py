@@ -12,7 +12,8 @@ import hashlib
 import argparse
 from pathlib import Path
 import platform
-from buildscript.lib import VersionExtractor, BuildError, load_config, CACHE_DIR, load_cache, save_cache, scan_files, file_stamp
+from buildscript.lib import BuildError, load_config, CACHE_DIR, load_cache, save_cache, scan_files, file_stamp
+from buildscript.python.utils.version_extractor import VersionExtractor
 
 class LegendsModBuilder:
     # What goes into each archive
@@ -92,28 +93,6 @@ class LegendsModBuilder:
         except Exception as e:
             print(f"Warning: cleanup error {e}")
 
-
-    def build_assets_script(self):
-        """Build asset mod script dynamically"""
-        assets_version = self.version_extractor.get_legends_assets_version()
-        script_content = f"""::LegendsAssets <- {{
-    ID = "mod_legends_assets",
-    Version = "{assets_version}",
-    Name = "Legends assets"
-}};
-::mods_registerMod(::LegendsAssets.ID, ::LegendsAssets.Version, ::LegendsAssets.Name);"""
-        return script_content
-
-    def artifact_name_mod(self):
-        """Generate mod artifact name"""
-        version = self.version_extractor.extract_version()
-        return f"mod_legends-{version}.zip"
-
-    def artifact_name_assets(self):
-        """Generate assets artifact name"""
-        assets_version = self.version_extractor.get_legends_assets_version()
-        return f"mod_legends-assets-{assets_version}.zip"
-
     def copy_dead_assets(self):
         """Copy dead arrow and javelin assets"""
         dead_arrows_src = self.current_dir / "unpacked" / "dead_arrows.png"
@@ -154,13 +133,13 @@ class LegendsModBuilder:
 
     def create_mod_zip(self):
         """Create the mod archive with the scripts and the ui"""
-        self.write_zip(self.artifact_name_mod(), self.collect_files(self.MOD_SOURCES))
+        self.write_zip(self.version_extractor.artifact_name_mod(), self.collect_files(self.MOD_SOURCES))
 
     def create_assets_zip(self):
-        zip_name = self.artifact_name_assets()
+        zip_name = self.version_extractor.artifact_name_assets()
         zip_path = self.bb_dir / zip_name
         files = self.collect_files(self.ASSETS_SOURCES)
-        script = self.build_assets_script()
+        script = self.version_extractor.build_assets_script()
 
         digest = hashlib.sha1(script.encode())
         for arc_name in sorted(files):

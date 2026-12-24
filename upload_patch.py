@@ -1,17 +1,12 @@
-from pathlib import Path
-from buildscript.lib import VersionExtractor, load_config
-from buildscript.python.upload import NexusUploadTask, GithubUploadTask, ApiError
 import subprocess
 import build_patch
 
-
-def commits(tag: str) -> str:
-	if tag.endswith(".-1"):
-		return "\n"
-	messages = subprocess.check_output(["git", "log", f"{tag}..HEAD", "--no-merges", "--format=%s", "--reverse"], encoding="utf-8").strip()
-	lines = [m.split("     ")[0] for m in messages.split("\n")]
-	return "\n".join([f"- {m}" for m in lines])
-
+from pathlib import Path
+from buildscript.lib import load_config
+from buildscript.python.upload import NexusUploadTask, GithubUploadTask, ApiError
+from buildscript.python.utils.version_extractor import VersionExtractor
+from buildscript.upload.github_changelog import GithubChangelog
+from buildscript.upload.nexus_changelog import NexusChangelog
 
 def main():
 	config = load_config(Path(__file__).parent / ".build_config.py")
@@ -29,17 +24,7 @@ def main():
 	if config.NEXUS_TOKEN is not None:
 		nexus_task = NexusUploadTask(config.NEXUS_TOKEN, 60)
 		try:
-			nexus_task.run(file, f"""
-REQUIRES VERSION 1.5.2.2+ OF VANILLA GAME
-	
-SAVE COMPATIBLE WITH {base_version}+
-
-DO NOT UNZIP YOUR MOD FILES
-
-You need {version_extractor.artifact_name_assets()} to play!
-
-To install: drop into 'data' Battle Brothers folder
-			""".strip())
+			nexus_task.run(file, description=NexusChangelog(version_extractor).generate_patch())
 		except ApiError as e:
 			print(e.message)
 	else:
@@ -47,27 +32,11 @@ To install: drop into 'data' Battle Brothers folder
 
 	if config.GITHUB_TOKEN is not None:
 		build_name = version_extractor.extract_build_name()
-		parts = current_version.split(".")
-		previous_version = f"{'.'.join(parts[:-1])}.{int(parts[-1]) - 1}"
-
-		desc = f"""
-# {current_version} - {build_name}
-	
-`SAVE COMPATIBLE WITH {base_version}+`
-`DO NOT UNZIP YOUR MOD FILES`
-`REMOVE ALL YOUR PREVIOUS OFFICIAL LEGENDS PATCHES AND VERSIONS`
-
-Replace the `mod_legends-{previous_version}.zip` with `{version_extractor.artifact_name_mod()}`
-You need `{version_extractor.artifact_name_assets()}` to play. If you don't have it - download it from [here](https://github.com/Battle-Brothers-Legends/Legends-public/releases/tag/{version_extractor.get_legends_assets_version()}).
-	
-## Fixes
-{commits(previous_version)}
-		""".strip()
 		github_task = GithubUploadTask(config.GITHUB_TOKEN, owner="Battle-Brothers-Legends", repo="Legends-public")
 		try:
 			github_task.run(
 				files=[file],
-				description=desc,
+				description=GithubChangelog(version_extractor).generate_patch(),
 				branch=f"release/{base_version}",
 				releaseName=f"{build_name} {current_version}",
 				openBrowserWithRelease=config.GITHUB_OPEN_RELEASE

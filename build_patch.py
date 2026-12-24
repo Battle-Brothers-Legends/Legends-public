@@ -12,7 +12,9 @@ import argparse
 import platform
 import zipfile
 from pathlib import Path
-from buildscript.lib import VersionExtractor, BuildError, load_config
+from buildscript.lib import load_config
+from buildscript.python.utils.build_error import BuildError
+from buildscript.python.utils.version_extractor import VersionExtractor
 
 MOD_DIRS = ("mod_legends/", "scripts/", "ui/")
 PATCHED_DIRS = ("gfx/", "sounds/")
