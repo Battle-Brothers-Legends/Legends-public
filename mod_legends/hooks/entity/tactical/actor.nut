@@ -113,12 +113,11 @@
 
 		// Bloodthirsty
 		if (this == _killer && ::Legends.Traits.has(this, ::Legends.Trait.Bloodthirsty) && _victim.m.FatalitySuffered != ::Const.FatalityType.None) {
-			::logDebug(_victim.m.FatalitySuffered)
 			this.setHitpoints(::Math.min(this.getHitpointsMax(), this.getHitpoints() + 2));
 		}
 
 		// Vengeance
-		local vengeance = ::Legends.Perks.get(this, ::Legends.Perk.LegendVengeance)
+		local vengeance = ::Legends.Perks.get(this, ::Legends.Perk.LegendVengeance);
 		if (vengeance != null) {
 			vengeance.swearVengeance(this, _victim.getFaction() == this.getFaction());
 			vengeance.swearVengeance(this, _victim.getFaction() == ::Const.Faction.PlayerAnimals	&& this.getFaction() == ::Const.Faction.Player);
