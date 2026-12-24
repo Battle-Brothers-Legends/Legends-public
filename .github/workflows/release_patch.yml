@@ -1,0 +1,47 @@
+name: Release patch
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. 20.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r buildscript/requirements.txt
+
+      - name: Build zip artifact
+        run: python ./build_patch.py --no-copy
+
+      - name: Generate changelog path
+        id: changelog
+        run: python ./buildscript/ci_generate_changelog.py
+
+      - name: Create draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          draft: true
+          body_path: ${{ steps.changelog.outputs.changelog }}
+          files: build/*.zip
