@@ -299,7 +299,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = true
     },
     KrakenShield = {
-        ItemScript = "scripts/items/shields/special/craftable_kraken_shield",
+        ItemScript = "scripts/items/shields/special/legend_craftable_kraken_shield",
         Cost = 1100,
         Ingredients = [
             {
