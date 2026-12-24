@@ -116,6 +116,8 @@
 			bro.getSprite("socket").setBrush("bust_base_beasthunters");
 			return;
 		}
+		bro.replaceTrait(::Legends.Trait.FearBeasts);
+
 		local r;
 		r = ::Math.rand(0, 5);
 		if (bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.BeastSlayer)) {
