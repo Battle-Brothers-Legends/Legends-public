@@ -206,7 +206,7 @@ class Defs:
  "desc" :  "A hood cut from the hide and jaw of a rock unhold.",
  "adesc" : "Includes a hood of rock unhold hide."
  },
-{"name" : "demon_alp_hood"                     , "layer" : "hood", "min" : 1, "max" : 1, "base" : True, "value" : 750, "con" : 65, "stam" : -2, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
+{"name" : "demon_alp_hood"                     , "layer" : "hood", "min" : 1, "max" : 1, "base" : True, "value" : 750, "con" : 65, "stam" : -2, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
  "title" :  "Demon Alp Hood",
  "desc" :  "A hood stitched from the skin of a demon that hunts in the night.",
  "adesc" : "Includes a hood of demon skin."

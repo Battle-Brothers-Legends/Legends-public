@@ -447,8 +447,8 @@ if (!("Actives" in ::Legends)) {
 		Overlay = "active_41"
 	},
 	Horror = {
-		Icon = "skills/active_102.png",
-		IconDisabled = "skills/active_102.png",
+		Icon = "skills/legend_horrific_scream.png",
+		IconDisabled = "skills/legend_horrific_scream_bw.png",
 		Overlay = "active_102"
 	},
 	HyenaBite = {
