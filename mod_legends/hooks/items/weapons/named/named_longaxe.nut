@@ -5,7 +5,7 @@
 	{
 		create();
 		this.m.Variants = [1,2,3,4,5];
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 		this.m.WeaponType = ::Const.Items.WeaponType.Axe | ::Const.Items.WeaponType.Polearm;
 		this.setCategories("Axe/Polearm, Two-Handed");
 	}

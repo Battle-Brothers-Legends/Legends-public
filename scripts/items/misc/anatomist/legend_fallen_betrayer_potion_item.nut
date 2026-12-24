@@ -66,7 +66,7 @@ this.legend_fallen_betrayer_potion_item <- this.inherit("scripts/items/misc/anat
 	}
 
 	function playInventorySound(_eventType) {
-		this.Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
+		::Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
 	}
 
 	function onUse(_actor, _item = null) {

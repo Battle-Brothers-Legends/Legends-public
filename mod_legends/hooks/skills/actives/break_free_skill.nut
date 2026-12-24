@@ -61,10 +61,10 @@
 
 	o.getChance = function () {
 		local actor = this.getContainer().getActor();
-		local skill = this.m.SkillBonus == null ? actor.getCurrentProperties().getMeleeSkill() : this.m.SkillBonus;
+		local skill = this.m.SkillBonus == null ? actor.getCurrentProperties().getMeleeSkill() : this.m.SkillBonus.getCurrentProperties().getMeleeSkill();
 		local toHit = ::Math.min(100, skill - 10 + this.m.ChanceBonus + (actor.getSkills().hasEffect(::Legends.Effect.GoblinShamanPotion) ? 100 : 0));
 		local isBigGhoul = "getSize" in actor && actor.getSize() >= 2;
-		if (::Legends.Array.any([::Legends.Perk.LegendFreedomOfMovement, ::Legends.Perk.LegendEscapeArtist], @(_def) ::Legends.Perks.has(actor, _def)) || isBigGhoul) {
+		if ((this.m.SkillBonus == null && ::Legends.Perks.hasAny(actor, ::Legends.Perk.LegendFreedomOfMovement, ::Legends.Perk.LegendEscapeArtist)) || (this.m.SkillBonus != null && ::Legends.Perks.hasAny(this.m.SkillBonus, ::Legends.Perk.LegendFreedomOfMovement, ::Legends.Perk.LegendEscapeArtist)) || isBigGhoul) {
 			toHit = ::Math.max(99, toHit);
 		}
 		return toHit;
@@ -76,7 +76,7 @@
 		::Tactical.EventLog.log_newline();
 
 		if (rolled <= toHit) {
-			::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + (::Legends.Perks.has(_user, ::Legends.Perk.LegendFreedomOfMovement) ? " effortlessly" : "") + " breaks free (Chance: " + toHit + ", Rolled: " + rolled + ")");
+			::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + (((this.m.SkillBonus == null && ::Legends.Perks.hasAny(_user, ::Legends.Perk.LegendFreedomOfMovement, ::Legends.Perk.LegendEscapeArtist)) || (this.m.SkillBonus != null && ::Legends.Perks.hasAny(this.m.SkillBonus, ::Legends.Perk.LegendFreedomOfMovement, ::Legends.Perk.LegendEscapeArtist))) ? " effortlessly" : "") + " breaks free (Chance: " + toHit + ", Rolled: " + rolled + ")");
 
 			if (this.m.SoundOnHit.len() != 0) {
 				::Sound.play(this.m.SoundOnHit[::Math.rand(0, this.m.SoundOnHit.len() - 1)], ::Const.Sound.Volume.Skill, _targetTile.Pos);
@@ -134,7 +134,7 @@
 	}
 
 	o.onUseByAlly <- function (_ally, _targetTile) {
-		this.setSkillBonus(_ally.getCurrentProperties().getMeleeSkill());
+		this.setSkillBonus(_ally);
 
 		this.onUse(this.getContainer().getActor(), _targetTile);
 	}

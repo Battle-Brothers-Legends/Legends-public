@@ -7,7 +7,7 @@
 		this.m.Categories = "Throwing Weapon/Axe, One-Handed";
 		this.m.WeaponType = ::Const.Items.WeaponType.Throwing | ::Const.Items.WeaponType.Axe;
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.OneHanded;
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 	}
 
 	o.randomizeValues <- function () {

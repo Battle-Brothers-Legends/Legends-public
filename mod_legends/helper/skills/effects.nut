@@ -87,10 +87,11 @@ if (!("Effects" in ::Legends)) {
 	return ::Legends.Effects.getContainer(_target, "on has").hasSkill(::Legends.Effects.getID(_def));
 }
 
-::Legends.Effects.hasAny <- function(_target, ...) {
+::Legends.Effects.hasAny <- function (_target, ...) {
 	local arr = vargv;
-	if (typeof vargv[0] == "array")
+	if (typeof vargv[0] == "array") {
 		arr = vargv[0];
+	}
 	return ::Legends.Array.any(arr, @(_def) ::Legends.Effects.has(_target, _def));
 }
 
@@ -144,6 +145,10 @@ if (!("Effects" in ::Legends)) {
 		{
 			Source = ::Legends.Effect.LegendDemonHoundAuraSource,
 			Container = ::Legends.Effects
+		},
+		{
+			Source = ::Legends.Perk.InspiringPresence,
+			Container = ::Legends.Perks
 		}
 	];
 	foreach (aura in auras.filter(@(_, _aura)(_aura.Container.has(_actor, _aura.Source)))) {

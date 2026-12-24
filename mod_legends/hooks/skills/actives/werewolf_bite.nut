@@ -40,12 +40,14 @@
 		];
 	}
 
-	o.onUpdate = function (_properties) {
-		if (this.isUsable()) {
-			_properties.DamageRegularMin += 30;
-			_properties.DamageRegularMax += 50;
-			_properties.DamageArmorMult *= 0.7;
-		}
+	o.onUpdate = function (_properties) {}
+
+	o.onScheduledTargetHit <- function (_info) {
+		this.removeMainhandBonuses(_info.Properties);
+		_info.Properties.DamageRegularMin += 30;
+		_info.Properties.DamageRegularMax += 50;
+		_info.Properties.DamageArmorMult *= 0.7;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
 	local onUse = o.onUse;

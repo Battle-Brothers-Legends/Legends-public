@@ -262,17 +262,16 @@
 		local actor = this.getContainer().getActor();
         if (actor.getSkills().hasPerk(::Legends.Perk.LegendAssassinate))
         {
-            _properties.DamageRegularMin *= 1.2;
-            _properties.DamageRegularMax *= 1.2;
+            if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.Assassin)) || actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.AssassinSouthern)))  {
+                _properties.DamageTotalMult *= 1.3;
+            }
+            else if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderAssassin))) {
+                _properties.DamageTotalMult *= 1.5;
+            }
+            else {
+            	_properties.DamageTotalMult *= 1.2;
+            }
 
-            if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.Assassin)) || actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.AssassinSouthern)))
-            {
-                _properties.DamageRegularMax *= 1.3;
-            }
-            if (actor.getSkills().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderAssassin)))
-            {
-                _properties.DamageRegularMax *= 1.5;
-            }
         }
         //this missing for graphics start --
         //actor.setBrushAlpha(10);

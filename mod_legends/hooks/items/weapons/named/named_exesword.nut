@@ -8,7 +8,7 @@
 		this.m.IsAgainstShields = false;
 		this.m.Value = 4300;
 		this.m.Variants = [1, 2];
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 	}
 
 	o.randomizeValues <- function ()
@@ -20,7 +20,7 @@
 	}
 
 	o.onEquip = function () {
-		this.weapon.onEquip();
+		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendHew, function (_skill) {
 			_skill.m.Icon = "skills/active_239.png";
 			_skill.m.IconDisabled = "skills/active_239_sw.png";

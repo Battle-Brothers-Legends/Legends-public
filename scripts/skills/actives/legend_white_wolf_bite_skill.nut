@@ -3,12 +3,11 @@ this.legend_white_wolf_bite_skill <- this.inherit("scripts/skills/skill", {
 		IsRestrained = false,
 		IsSpent = false
 	},
-	function setRestrained( _f )
-	{
+
+	function setRestrained(_f) {
 		this.m.IsRestrained = _f;
 	}
-	function create()
-	{
+	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendWhiteWolfBite);
 		this.m.Description = "";
 		this.m.KilledString = "Ripped to shreds";
@@ -31,34 +30,26 @@ this.legend_white_wolf_bite_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 	}
 
-	function isUsable()
-	{
+	function isUsable() {
 		return this.skill.isUsable() && !this.m.IsSpent;
 	}
 
-	function onAnySkillUsed( _skill, _targetEntity, _properties )
-	{
-		if (_skill == this)
-		{
-			_properties.DamageRegularMin += 45;
-			_properties.DamageRegularMax += 75;
-			_properties.DamageArmorMult *= 0.8;
-		}
+	function onScheduledTargetHit(_info) {
+		_info.Properties.DamageRegularMin += 45;
+		_info.Properties.DamageRegularMax += 75;
+		_info.Properties.DamageArmorMult *= 0.8;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
-	function onUse( _user, _targetTile )
-	{
-		if (this.m.IsRestrained)
-		{
+	function onUse(_user, _targetTile) {
+		if (this.m.IsRestrained) {
 			this.m.IsSpent = true;
 		}
 		return this.attackEntity(_user, _targetTile.getEntity());
 	}
 
-	function onTurnStart()
-	{
+	function onTurnStart() {
 		this.m.IsSpent = false;
 	}
 
 });
-

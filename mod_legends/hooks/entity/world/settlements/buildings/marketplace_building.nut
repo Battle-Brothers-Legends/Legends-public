@@ -1,6 +1,6 @@
-::mods_hookExactClass("entity/world/settlements/buildings/marketplace_building", function(o) {
+::mods_hookExactClass("entity/world/settlements/buildings/marketplace_building", function (o) {
 	local getDefaultShopList = o.getDefaultShopList;
-	o.getDefaultShopList = function() {
+	o.getDefaultShopList = function () {
 		local item = @(r, p, s) {
 			R = r,
 			P = p,
@@ -49,12 +49,10 @@
 		}
 
 		if (this.m.Settlement.hasBuilding("building.tavern")) {
-			if (this.Math.rand(1, 100) <= 3 * this.m.Settlement.getSize()) {
-				list.push({
-					R = 99,
-					P = 2.0,
-					S = "weapons/named/legend_named_lute"
-				});
+			if (::Math.rand(1, 100) <= 3 * this.m.Settlement.getSize()) {
+				list.push(
+					item(99, 2.0, "weapons/named/legend_named_lute")
+				);
 			}
 		}
 
@@ -63,6 +61,6 @@
 				item(30, 1.0, "weapons/staff_sling"),
 			]);
 		}
-		return list
+		return list;
 	}
 });

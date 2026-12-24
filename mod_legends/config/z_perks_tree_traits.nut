@@ -9,7 +9,7 @@ if (!("Perks" in ::Const)) {
 	Descriptions = [
 		"is agile",
 		"moves gracefully",
-		"carries themself with ease",
+		"carries themselves with ease",
 		"is impressively agile",
 		"has an athletic physique",
 		"is spry as a fox",
@@ -31,9 +31,9 @@ if (!("Perks" in ::Const)) {
 	Name = "Tenacious",
 	Icon = "ui/perks/perk_30.png",
 	Descriptions = [
-		"is practicaly indestructible",
+		"is practically indestructible",
 		"is stubbornly relentless",
-		"is staunchly perserverent",
+		"is staunchly perseverant",
 		"has a strong will",
 		"steadfastly persists",
 		"seems unswervingly firm",
@@ -56,7 +56,7 @@ if (!("Perks" in ::Const)) {
 	Icon = "ui/perks/legend_vengeance.png",
 	Descriptions = [
 		"has martyr complex",
-		"strictly penatant ",
+		"strictly penitent",
 		"strives for atonement in hardship",
 		"sees their own torture as absolution",
 		"seems to revel in self-suffering",
@@ -84,7 +84,7 @@ if (!("Perks" in ::Const)) {
 		"is ferociously savage",
 		"is brutally harsh",
 		"appears diabolically fierce",
-		"is beastially dangerous",
+		"is beastly dangerous",
 		"enjoys martial butchery"
 	],
 	Attributes = clone ::Legends.Backgrounds.EmptyAttr,
@@ -129,7 +129,7 @@ if (!("Perks" in ::Const)) {
 	Descriptions = [
 		"is inspirational",
 		"arouses loyalty in people",
-		"galvanises trust in others",
+		"galvanizes trust in others",
 		"emboldens people to action",
 		"speaks with conviction",
 		"gives impressive speeches",

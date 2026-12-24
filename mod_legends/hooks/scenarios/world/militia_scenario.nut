@@ -171,10 +171,7 @@
 	o.equipAdditional <- function (_brothers) {
 		foreach (bro in _brothers) {
 			bro.getSprite("accessory_special").setBrush("bust_militia_band_01");
-			while (::Legends.Traits.get(bro, ::Legends.Trait.LegendFearNobles)) {
-				::Legends.Traits.remove(bro, ::Legends.Trait.LegendFearNobles);
-				bro.pickTraits([bro.getBackground()], 1);
-			}
+			bro.replaceTrait(::Legends.Trait.LegendFearNobles, [::Legends.Trait.LegendHateNobles]);
 			::Legends.Traits.grant(bro, ::Legends.Trait.LegendHateNobles);
 		}
 	}
@@ -261,10 +258,7 @@
 
 			bro.getSprite("accessory_special").setBrush("bust_militia_band_" + (::Legends.Backgrounds.has(bro, ::Legends.Background.LegendManAtArms) ? "02" : "01")); // blue/red
 
-			while (::Legends.Traits.get(bro, ::Legends.Trait.LegendFearNobles)) {
-				::Legends.Traits.remove(bro, ::Legends.Trait.LegendFearNobles);
-				bro.pickTraits([bro.getBackground()], 1);
-			}
+			bro.replaceTrait(::Legends.Trait.LegendFearNobles, [::Legends.Trait.LegendHateNobles]);
 			::Legends.Traits.grant(bro, ::Legends.Trait.LegendHateNobles);
 		}
 

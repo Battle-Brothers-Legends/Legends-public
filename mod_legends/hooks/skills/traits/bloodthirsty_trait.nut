@@ -19,19 +19,5 @@
 		return ret;
 	}
 
-	o.onOtherActorDeath <- function( _killer, _victim, _skill, _deathTile, _corpseTile, _fatalityType ) {
-		local actor = this.getContainer().getActor();
-		if (::Legends.S.isEntityNullOrDead(actor)) {
-			return;
-		}
-
-		if (_killer != actor ) {
-			return;
-		}
-
-		if (_fatalityType == ::Const.FatalityType.None) {
-			return;
-		}
-		actor.setHitpoints(::Math.max(actor.getHitpointsMax(), actor.getHitpoints() + 2));
-	}
+	// other actor death part handled in actor's onOtherActorDeath
 });

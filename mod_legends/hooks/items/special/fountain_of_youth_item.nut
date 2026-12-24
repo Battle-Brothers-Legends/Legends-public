@@ -1,21 +1,18 @@
-::mods_hookExactClass("items/special/fountain_of_youth_item", function(o) {
+::mods_hookExactClass("items/special/fountain_of_youth_item", function (o) {
 	local getTooltip = o.getTooltip;
-	o.getTooltip = function ()
-	{
+	o.getTooltip = function () {
 		local result = getTooltip();
 		result.push({
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Will remove all temporary, permanent and prosthetic injuries, as well as the Old, Addicted, Exhausted and Hangover traits and status effects."
+			text = "Will remove all temporary, permanent and prosthetic injuries, as well as the Old trait."
 		});
 		return result;
 	}
 
-	o.onUse = function ( _actor, _item = null )
-	{
-		if (!_actor.getSkills().hasSkillOfType(::Const.SkillType.Injury) && !_actor.getSkills().hasTrait(::Legends.Trait.Old))
-		{
+	o.onUse = function (_actor, _item = null) {
+		if (!_actor.getSkills().hasSkillOfType(::Const.SkillType.Injury) && !::Legends.Traits.has(_actor, ::Legends.Trait.Old)) {
 			return false;
 		}
 

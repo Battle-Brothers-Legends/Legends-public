@@ -55,10 +55,11 @@ this.legend_enraged_hyena_bite_skill <- this.inherit("scripts/skills/skill", {
 		return tooltip;
 	}
 
-	function onUpdate(_properties) {
-		_properties.DamageRegularMin += 25;
-		_properties.DamageRegularMax += 40;
-		_properties.DamageArmorMult *= 1.6;
+	function onScheduledTargetHit (_info) {
+		_info.Properties.DamageRegularMin += 25;
+		_info.Properties.DamageRegularMax += 40;
+		_info.Properties.DamageArmorMult *= 1.6;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
 	function formatTile(_t) {

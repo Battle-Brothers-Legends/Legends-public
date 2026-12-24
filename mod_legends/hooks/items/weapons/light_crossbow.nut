@@ -7,7 +7,7 @@
 		this.m.RangeIdeal = 5;
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon | ::Const.Items.ItemType.Defensive | ::Const.Items.ItemType.TwoHanded;
 		this.m.Variants = [0, 1, 2];
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 	}
 
 	o.updateVariant <- function() {

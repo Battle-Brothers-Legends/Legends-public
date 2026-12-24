@@ -1,7 +1,7 @@
 this.legend_named_nomad_sling <- this.inherit("scripts/items/weapons/named/named_weapon", { // credit to Emo
 	m = {},
-	function create()
-	{
+
+	function create() {
 		this.named_weapon.create();
 		this.m.ID = "weapon.legend_named_nomad_sling";
 		this.m.NameList = ::Const.Strings.SlingNames;
@@ -12,7 +12,7 @@ this.legend_named_nomad_sling <- this.inherit("scripts/items/weapons/named/named
 		this.m.WeaponType = ::Const.Items.WeaponType.Sling | ::Const.Items.WeaponType.Staff;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
-		this.m.ItemType =  ::Const.Items.ItemType.Named | ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon;
+		this.m.ItemType = ::Const.Items.ItemType.Named | ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon;
 		this.m.EquipSound = ::Const.Sound.ArmorLeatherImpact;
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = true;
@@ -32,9 +32,8 @@ this.legend_named_nomad_sling <- this.inherit("scripts/items/weapons/named/named
 		this.randomizeValues();
 	}
 
-	function onEquip()
-	{
-		this.weapon.onEquip();
+	function onEquip() {
+		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSlingHeavyStone);
 		::Legends.Actives.grant(this, ::Legends.Active.Bash, function (_skill) {
 			_skill.m.IsSlingBash = true;
@@ -47,13 +46,10 @@ this.legend_named_nomad_sling <- this.inherit("scripts/items/weapons/named/named
 		::Legends.Actives.grant(this, ::Legends.Active.LegendLaunchSmokeBomb);
 	}
 
-	function onUpdateProperties (_properties)
-	{
+	function onUpdateProperties(_properties) {
 		this.weapon.onUpdateProperties(_properties);
 		foreach (item in this.getContainer().getActor().getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag)) {
 			item.onSlingUpdateProperties();
 		}
 	}
-
 });
-

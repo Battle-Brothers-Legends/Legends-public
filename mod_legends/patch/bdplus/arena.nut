@@ -53,7 +53,7 @@
 		}
 
 		while (this.m.Compositions.len() < (::BDP.Arena.MaxCompositions + ::Legends.S.randomizeFractionToInt(::World.Assets.m.ProfessionEffect.LegendBreadAndGames, this.m.CityState.getBuilding("building.arena").m.AttemptsRoll)) && updatePressure > 0) {
-			if (this.Math.rand(1, 100) < 90) {
+			if (::Math.rand(1, 100) < 90) {
 				this.generateAndAddComposition();
 			}
 

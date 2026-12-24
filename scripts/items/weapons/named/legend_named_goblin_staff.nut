@@ -1,17 +1,19 @@
 this.legend_named_goblin_staff <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	m = {
 		PossibleEffects = ["scripts/skills/effects/legend_named_block_effect"],
-		EffectBounds = [ [8, 15] ],
+		EffectBounds = [
+			[8, 15]
+		],
 		EffectTooltip = {
-			Text = @(_item) ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+			Text = @(_item)("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
 			Icon = "ui/icons/block.png"
 		}
 	},
-	function create()
-	{
+
+	function create() {
 		this.named_weapon.create();
 		this.m.Variants = [1, 2];
-		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() -1)];
+		this.m.Variant = ::Legends.Array.rand(this.m.Variants);
 		this.updateVariant();
 		this.m.ID = "weapon.legend_named_goblin_staff";
 		this.m.NameList = ::Const.Strings.StaffNames;
@@ -40,19 +42,21 @@ this.legend_named_goblin_staff <- this.inherit("scripts/items/weapons/named/name
 	}
 
 	function createRandomName() {
-		return this.m.NameList[this.Math.rand(0, this.m.NameList.len() - 1)];
+		if (this.m.SuffixList.len() == 0 || ::Math.rand(1, 100) <= 70) {
+			return ::Legends.Array.rand(this.m.PrefixList) + " " + ::Legends.Array.rand(this.m.NameList);
+		} else {
+			return ::Legends.Array.rand(this.m.NameList) + " " + ::Legends.Array.rand(this.m.SuffixList);
+		}
 	}
 
-	function updateVariant()
-	{
+	function updateVariant() {
 		this.m.IconLarge = "weapons/melee/named_goblin_staff_0" + this.m.Variant + ".png";
 		this.m.Icon = "weapons/melee/named_goblin_staff_0" + this.m.Variant + "_70x70.png";
 		this.m.ArmamentIcon = "icon_named_goblin_staff_0" + this.m.Variant;
 	}
 
-	function onEquip()
-	{
-		this.weapon.onEquip();
+	function onEquip() {
+		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.Bash, function (_skill) {
 			_skill.m.Icon = "skills/staff_bash_gnarled.png";
 			_skill.m.IconDisabled = "skills/staff_bash_gnarled_bw.png";

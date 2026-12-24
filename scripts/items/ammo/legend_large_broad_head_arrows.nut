@@ -1,9 +1,10 @@
 this.legend_large_broad_head_arrows <- this.inherit("scripts/items/ammo/ammo", {
 	m = {
-		BleedDamage = 5
+		BleedDamage = 5,
+		BleedSounds = ::Legends.S.setSounds("sounds/combat/cleave_hit_hitpoints", 3)
 	},
-	function create()
-	{
+
+	function create() {
 		this.ammo.create();
 		this.m.ID = "ammo.arrows";
 		this.m.Name = "Large Quiver of Broad Head Arrows";
@@ -24,8 +25,7 @@ this.legend_large_broad_head_arrows <- this.inherit("scripts/items/ammo/ammo", {
 		this.m.AddGenericSkill = true;
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		local result = [
 			{
 				id = 1,
@@ -39,17 +39,14 @@ this.legend_large_broad_head_arrows <- this.inherit("scripts/items/ammo/ammo", {
 			}
 		];
 
-		if (this.getIconLarge() != null)
-		{
+		if (this.getIconLarge() != null) {
 			result.push({
 				id = 3,
 				type = "image",
 				image = this.getIconLarge(),
 				isLarge = true
 			});
-		}
-		else
-		{
+		} else {
 			result.push({
 				id = 3,
 				type = "image",
@@ -63,17 +60,14 @@ this.legend_large_broad_head_arrows <- this.inherit("scripts/items/ammo/ammo", {
 			text = this.getValueString()
 		});
 
-		if (this.m.Ammo != 0)
-		{
+		if (this.m.Ammo != 0) {
 			result.push({
 				id = 6,
 				type = "text",
 				icon = "ui/icons/ranged_skill.png",
 				text = "Contains [color=%positive%]" + this.m.Ammo + "[/color] arrows"
 			});
-		}
-		else
-		{
+		} else {
 			result.push({
 				id = 6,
 				type = "text",
@@ -99,21 +93,20 @@ this.legend_large_broad_head_arrows <- this.inherit("scripts/items/ammo/ammo", {
 		return result;
 	}
 
-	function onDamageDealt (_target, _skill, _hitInfo) {
+	function onDamageDealt(_target, _skill, _hitInfo) {
 		local item = _skill.getItem();
 		if (_skill.isAttack() && item != null && item.isItemType(::Const.Items.ItemType.Weapon) && item.isWeaponType(::Const.Items.WeaponType.Bow)) {
 			if (::Legends.S.isEntityNullOrDead(_target)) {
 				if (_target.getFlags().has("tail") || !_target.getCurrentProperties().IsImmuneToBleeding) {
-					::Sound.play(this.m.BleedSounds[::Math.rand(0, this.m.BleedSounds.len() - 1)], ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
+					::Sound.play(::Legends.Array.rand(this.m.BleedSounds), ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
 				}
 			} else if (!_target.getCurrentProperties().IsImmuneToBleeding && _hitInfo.DamageInflictedHitpoints >= ::Const.Combat.MinDamageToApplyBleeding) {
 				::Legends.Effects.grant(_target, ::Legends.Effect.Bleeding, function (_effect) {
 					_effect.setActor(this.getContainer().getActor());
 					_effect.setDamage(this.m.BleedDamage);
 				}.bindenv(this));
-				::Sound.play(this.m.BleedSounds[::Math.rand(0, this.m.BleedSounds.len() - 1)], ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
+				::Sound.play(::Legends.Array.rand(this.m.BleedSounds), ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
 			}
 		}
 	}
 });
-

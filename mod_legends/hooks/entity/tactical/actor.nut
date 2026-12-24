@@ -11,6 +11,7 @@
 	o.m.OnDeathLootTable <- [];
 	o.m.HitInfo <- null;
 	o.m.IsOffhandFlipped <- false;
+	o.m.FatalitySuffered <- null;
 
 	local getTooltip = o.getTooltip;
 	o.getTooltip = function (_targetedWithSkill = null) {
@@ -110,6 +111,18 @@
 			this.m.KillerFlatOnKillOtherActorModifier = _killer.getFlatOnKillOtherActorModifier();
 		}
 
+		// Bloodthirsty
+		if (this == _killer && ::Legends.Traits.has(this, ::Legends.Trait.Bloodthirsty) && _victim.m.FatalitySuffered != ::Const.FatalityType.None) {
+			this.setHitpoints(::Math.min(this.getHitpointsMax(), this.getHitpoints() + 2));
+		}
+
+		// Vengeance
+		local vengeance = ::Legends.Perks.get(this, ::Legends.Perk.LegendVengeance);
+		if (vengeance != null) {
+			vengeance.swearVengeance(this, _victim.getFaction() == this.getFaction());
+			vengeance.swearVengeance(this, _victim.getFaction() == ::Const.Faction.PlayerAnimals	&& this.getFaction() == ::Const.Faction.Player);
+		}
+
 		onOtherActorDeath(_killer, _victim, _skill);
 		this.m.KillerPercentOnKillOtherActorModifier = 1.0;
 		this.m.KillerFlatOnKillOtherActorModifier = 0;
@@ -130,6 +143,18 @@
 
 	o.getFlatOnKillOtherActorModifier <- function () {
 		return this.getCurrentProperties().FlatOnKillOtherActorModifier;
+	}
+
+	local setMoraleState = o.setMoraleState;
+	o.setMoraleState = function (_m) {
+		if (this.m.MoraleState == _m) {
+			return;
+		}
+
+		if (_m == this.Const.MoraleState.Fleeing) {
+			::Const.Tactical.Common.removeStances(this);
+		}
+		setMoraleState(_m);
 	}
 
 	o.isStabled <- function () {
@@ -374,8 +399,9 @@
 
 	local setDirty = o.setDirty;
 	o.setDirty = function (_value) {
-		if (::Legends.S.isEntityNullOrDead(this))
+		if (::Legends.S.isEntityNullOrDead(this)) {
 			return;
+		}
 
 		if (!this.isPlacedOnMap() || ("TurnSequenceBar" in ::Tactical) && ::Tactical.TurnSequenceBar != null) {
 			setDirty(_value);
@@ -659,6 +685,7 @@
 
 	local onDeath = o.onDeath;
 	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
+		this.m.FatalitySuffered = _fatalityType;
 		if (this.getFlags().has("tail")) {
 			// ignore killer when is tail
 			onDeath(null, _skill, _tile, _fatalityType);

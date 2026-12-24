@@ -1179,6 +1179,30 @@
 		this.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
 	}
 
+	// Removes the trait by ID and rolls another one in its place, never one of _excluded
+	// We use this for Beast Hunters and Peasant Militia (Fear of Beasts/Nobles)
+	o.replaceTrait <- function (_def, _excluded = []) {
+		if (!this.getSkills().hasTrait(_def)) {
+			return;
+		}
+
+		::Legends.Traits.remove(this, _def);
+		local excluded = [::Legends.Traits.getID(_def)];
+		excluded.extend(_excluded.map(@(_d) ::Legends.Traits.getID(_d)));
+		local replacement;
+		do {
+			local traits = [this.getBackground()];
+			traits.extend(this.getSkills().m.Skills.filter(@(_, _s) !_s.isGarbage() && ::isKindOf(_s, "character_trait")));
+			local count = traits.len();
+			this.pickTraits(traits, 1);
+			replacement = traits.len() > count ? traits.top() : null;
+		} while (replacement != null && excluded.find(replacement.getID()) != null);
+
+		if (replacement != null) {
+			this.getSkills().add(replacement);
+		}
+	}
+
 	o.pickTraits <- function (_backgrounds, _maxTraits) {
 		if (_maxTraits <= 0) {
 			return;

@@ -137,7 +137,7 @@
 
 	local str = xp / (::Legends.FavoriteEnemy.XPPerBonus * 1.0);
 	local hitChance = 5 + ::Math.min(::Math.floor(str), 20); // base bonus of 5 and cap total at 25
-	local hitMult = 1.0 + (0.01 * hitChance);
+	local hitMult = 1.0 + (0.005 * hitChance);
 	return {
 		Kills = kills,
 		XP = xp,

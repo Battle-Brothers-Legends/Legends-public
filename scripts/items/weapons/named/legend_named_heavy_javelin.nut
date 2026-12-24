@@ -1,17 +1,15 @@
 this.legend_named_heavy_javelin <- inherit("scripts/items/weapons/named/named_weapon", {
 	m = {},
-	function isAmountShown()
-	{
+
+	function isAmountShown() {
 		return true;
 	}
 
-	function getAmountString()
-	{
+	function getAmountString() {
 		return this.m.Ammo + "/" + this.m.AmmoMax;
 	}
 
-	function create()
-	{
+	function create() {
 		this.named_weapon.create();
 		this.m.ID = "weapon.legend_named_heavy_javelin";
 		this.m.Variants = [1];
@@ -40,21 +38,17 @@ this.legend_named_heavy_javelin <- inherit("scripts/items/weapons/named/named_we
 		this.m.IsDroppedAsLoot = true;
 		this.m.AdditionalAccuracy = -5;
 		this.m.DirectDamageAdd = 0.1;
-		this.setVariant(this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)]);
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 		this.randomizeValues();
 	}
 
-	function updateVariant()
-	{
-		if (this.m.Ammo > 0)
-		{
+	function updateVariant() {
+		if (this.m.Ammo > 0) {
 			this.m.IconLarge = "weapons/ranged/javelins_heavy_01_named_0" + this.m.Variant + ".png";
 			this.m.Icon = "weapons/ranged/javelins_heavy_01_named_0" + this.m.Variant + "_70x70.png";
 			this.m.ArmamentIcon = "icon_named_javelins_heavy_0" + this.m.Variant;
 			this.m.ShowArmamentIcon = true;
-		}
-		else
-		{
+		} else {
 			this.m.IconLarge = "weapons/ranged/javelins_01_bag.png";
 			this.m.Icon = "weapons/ranged/javelins_01_bag_70x70.png";
 			this.m.ArmamentIcon = "icon_named_javelins_heavy_0" + this.m.Variant;
@@ -62,31 +56,24 @@ this.legend_named_heavy_javelin <- inherit("scripts/items/weapons/named/named_we
 		}
 	}
 
-	function onEquip()
-	{
+	function onEquip() {
 		this.named_weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.ThrowJavelin);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendPiercingJavelin);
 	}
 
-	function onPutIntoBag()
-	{
+	function onPutIntoBag() {
 		this.item.onPutIntoBag();
-		if (this.m.Name.len() == 0)
-		{
-			if (::Math.rand(1, 100) <= 25)
-			{
+		if (this.m.Name.len() == 0) {
+			if (::Math.rand(1, 100) <= 25) {
 				this.setName(this.getContainer().getActor().getName() + "\'s " + this.m.NameList[::Math.rand(0, this.m.NameList.len() - 1)]);
-			}
-			else
-			{
+			} else {
 				this.setName(this.createRandomName());
 			}
 		}
 	}
 
-	function setAmmo(_a)
-	{
+	function setAmmo(_a) {
 		this.weapon.setAmmo(_a);
 		this.updateVariant();
 		this.updateAppearance();

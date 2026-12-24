@@ -26,8 +26,7 @@ this.perk_legend_carnage <- this.inherit("scripts/skills/skill", {
 			}
 		}
 		if (hasEffect && !_targetEntity.isAlliedWith(this.getContainer().getActor())) {
-			_properties.DamageRegularMin *= 1.15;
-			_properties.DamageRegularMax *= 1.15;
+			_properties.DamageTotalMult *= 1.15;
 		}
 	}
 });

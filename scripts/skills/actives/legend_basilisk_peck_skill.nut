@@ -47,16 +47,12 @@ this.legend_basilisk_peck_skill <- this.inherit("scripts/skills/skill", {
 		return this.attackEntity(_user, target);
 	}
 
-	function onAnySkillUsed( _skill, _targetEntity, _properties )
-	{
-		if (_skill == this)
-		{
-			_properties.DamageMinimum = ::Math.max(_properties.DamageMinimum, 10);
-			_properties.DamageRegularMin += 50;
-			_properties.DamageRegularMax += 75;
-			_properties.DamageArmorMult *= this.m.DamageArmorMult;
-		}
+	function onScheduledTargetHit (_info) {
+		_info.Properties.DamageMinimum = ::Math.max(_info.Properties.DamageMinimum, 10);
+		_info.Properties.DamageRegularMin += 50;
+		_info.Properties.DamageRegularMax += 75;
+		_info.Properties.DamageArmorMult *= this.m.DamageArmorMult;
+		this.skill.onScheduledTargetHit(_info);
 	}
-
 });
 

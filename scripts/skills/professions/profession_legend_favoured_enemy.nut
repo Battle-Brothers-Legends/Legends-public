@@ -54,7 +54,7 @@ this.profession_legend_favoured_enemy <- this.inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/damage_dealt.png",
-				text = "[color=%positive%]+" + stats.HitChance + "%[/color] Maximum Damage"
+				text = "[color=%positive%]+" + stats.HitChance * 0.5 + "%[/color] Damage"
 			},
 			{
 				id = 12,
@@ -105,7 +105,7 @@ this.profession_legend_favoured_enemy <- this.inherit("scripts/skills/skill", {
 		local stats = this.getTotalKillStats();
 		_properties.MeleeSkill += stats.HitChance;
 		_properties.RangedSkill += stats.HitChance;
-		_properties.DamageRegularMax *= stats.HitMult;
+		_properties.DamageTotalMult *= stats.HitMult;
 
 	}
 
