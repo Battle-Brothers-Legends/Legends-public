@@ -25,7 +25,7 @@ this.legend_limb_lopper <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.RegularDamage = 100;
 		this.m.RegularDamageMax = 115;
 		this.m.ArmorDamageMult = 1.5;
-		this.m.DirectDamageMult = 0.35;
+		this.m.DirectDamageMult = 0.25;
 		this.m.FatigueOnSkillUse = 5;
 	}
 

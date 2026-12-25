@@ -14,7 +14,7 @@
 		}
 		else if (this.m.IsTwoHand) {
 			this.m.ActionPointCost = 6;
-			this.m.DirectDamageMult = 0.35;
+			this.m.DirectDamageMult = 0.30;
 			this.m.FatigueCost = 25;
 		}
 	}

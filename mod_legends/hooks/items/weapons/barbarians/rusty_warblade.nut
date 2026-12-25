@@ -9,9 +9,9 @@
 		this.m.StaminaModifier = -16;
 		this.m.RegularDamage = 85;
 		this.m.RegularDamageMax = 105;
-		this.m.DirectDamageMult = 0.35;
 		this.m.DirectDamageAdd = 0.1;
 		this.m.ShieldDamage = 0;
+		this.m.DirectDamageMult = 0.25;
 		this.m.Variants = [0, 1, 2];
 		this.setVariant(::Legends.Array.rand(this.m.Variants));
 	}

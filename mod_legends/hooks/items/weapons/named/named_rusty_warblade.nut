@@ -15,7 +15,7 @@
 		this.m.StaminaModifier = -16;
 		this.m.RegularDamage = 85;
 		this.m.RegularDamageMax = 105;
-		this.m.DirectDamageMult = 0.35;
+		this.m.DirectDamageMult = 0.25;
 		this.m.DirectDamageAdd = 0.1;
 		this.m.ShieldDamage = 0;
 		this.named_weapon.randomizeValues();
