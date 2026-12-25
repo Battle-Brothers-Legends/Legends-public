@@ -15,7 +15,6 @@ this.legend_orc_tyrant <- this.inherit("scripts/entity/tactical/enemies/orc_warl
 		b.IsImmuneToStun = true;
 		::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
 		::Legends.Perks.grant(this, ::Legends.Perk.Brawny);
-		::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 		::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		::Legends.Actives.remove(this, ::Legends.Active.Warcry);
 		::Legends.Actives.grant(this, ::Legends.Active.Warcry, function (_skill) {
@@ -31,6 +30,10 @@ this.legend_orc_tyrant <- this.inherit("scripts/entity/tactical/enemies/orc_warl
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendImmovableObject);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendMuscularity);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendBoneBreaker);
+		}
+
+		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Orcs.LegendsOrcTyrantInspiringPresenceDay) {
+			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 		}
 	}
 
