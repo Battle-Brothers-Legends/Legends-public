@@ -1,6 +1,6 @@
-::mods_hookExactClass("events/events/dlc4/cultist_origin_finale_event", function(o) {
+::mods_hookExactClass("events/events/dlc4/cultist_origin_finale_event", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		foreach (s in this.m.Screens) {
 			if (s.ID == "A") {
@@ -11,7 +11,7 @@
 			}
 			if (s.ID == "C") {
 				s.Text = "[img]gfx/ui/events/event_33.png[/img]Davkul would be most unhappy with your failure to obey, not that you feel any urge other than to do what is asked. You and the %cultist% go to %sacrifice%\'s tent. Leaning up as though already expecting you, %sacrifice% sees the knife in the carriage of your party and nods at the simple sight of it. %cultist% kneels beside and you realize they\'ve already talked before this, that the question to you very well may have been a test of your devotion to Davkul. You are happy to have passed.\n\n%sacrifice% unbuttons their shirt and %cultist% pierces the chest as though he were putting a key into a lock, and twists it all the same. The sacrifice gasps and tenses, for no devotion to Davkul can put aside the manner in which death may be permitted, which is in pain and suffering. But %sacrifice% smiles, and the light doesn\'t so much go out of the eyes as the darkness, a sort you haven\'t seen before, replaces it. And like that, %sacrifice% is gone.\n\n %cultist% gets to work on the still warm corpse, carving the flesh with rapid slices across the skin and hard cuts into the tendons. Pulling the chest apart, a black fog lingers with the blade\'s every move, and it seems to sway cheerily after its every move. When %cultist% is done, %sacrfice% has been turned into a slab of armor, flesh torn asunder and stretched, teeth for rivets, tendons for strappings, bones for pauldrons, a cuirass of absolute carnage. And it pulses and moves as though that manifested it still lived. %cultist% turns to you, hands slopped red.%SPEECH_ON%Davkul awaits us all.%SPEECH_OFF%You nod and embrace your fellow comrade.";
-				s.start <- function ( _event ) {
+				s.start <- function (_event) {
 					this.Characters.push(_event.m.Sacrifice.getImagePath());
 					local dead = _event.m.Sacrifice;
 					::Legends.addFallen(dead, "Sacrificed to Davkul");
@@ -21,65 +21,28 @@
 						text = _event.m.Sacrifice.getName() + " has died"
 					});
 					_event.m.Sacrifice.getItems().transferToStash(::World.Assets.getStash());
+					_event.m.Sacrifice.getSkills().onDeath(::Const.FatalityType.None);
 					::World.getPlayerRoster().remove(_event.m.Sacrifice);
 					::Legends.Professions.recalculateAllProfessions();
 					::World.Assets.getStash().makeEmptySlots(1);
 
 					local item = this.new("scripts/items/legend_armor/legendary/legend_davkul_armor");
-
 					item.m.Description = "A grisly aspect of Davkul, an ancient power not from this world, and the last remnants of " + _event.m.Sacrifice.getName() + " from whose body it has been fashioned. It shall never break, but instead keep regrowing its scarred skin on the spot.";
-					::World.Assets.getStash().add(item);
-					this.List.push({
-						id = 10,
-						icon = "ui/items/" + item.getIcon(),
-						text = "You gain the " + item.getName()
-					});
-					local brothers = ::World.getPlayerRoster().getAll();
-
-					foreach (bro in brothers) {
-						if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)) {
-							bro.improveMood(2.0, "Appeased Davkul");
-
-							if (bro.getMoodState() >= ::Const.MoodState.Neutral) {
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-							}
-						} else {
-							bro.worsenMood(3.0, "Horrified by the death of " + _event.m.Sacrifice.getName());
-
-							if (bro.getMoodState() < ::Const.MoodState.Neutral) {
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-							}
-						}
+					this.List.push(::Legends.EventList.addItems([item], ::World.Assets.getStash()));
+					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)))) {
+						this.List.push(::Legends.EventList.changeMood(cultist, 2.0, "Appeased Davkul"));
+					}
+					foreach (nonCultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro)))) {
+						this.List.push(::Legends.EventList.changeMood(nonCultist, -3.0, "Horrified by the death of " + _event.m.Sacrifice.getName()));
 					}
 				}
 			}
 			if (s.ID == "D") {
 				s.Text = "[img]gfx/ui/events/event_33.png[/img]You feel this is a test. Not one to pass by sacrificing one of your men, but quite the opposite. Davkul may have sent false believers to see if you would do all that they say, simply because they say it. You do not know how you know this, you just know, which is the very sort of certainty one should follow most. Just as you stand to go tell %cultist% of your decision, half the candles in the room suddenly blow out. Tendrils of smoke waft in the remaining gloom, a twisting haze through which, for but a moment, you swear you see a blackened visage fade out the tent\'s opening. You get the feeling that %cultist% already knows what choice you\'ve made. You stay in the tent and await Davkul\'s presence. When it is not felt, you simply light the candles again and speak to the emptied room.%SPEECH_ON%Davkul awaits us all.%SPEECH_OFF%";
-				s.start <- function (_event)
-				{
+				s.start <- function (_event) {
 					this.Characters.push(_event.m.Cultist.getImagePath());
-					local brothers = ::World.getPlayerRoster().getAll();
-
-					foreach (bro in brothers) {
-						if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)) {
-							bro.worsenMood(2.0, "Was denied the chance to appease Davkul");
-
-							if (bro.getMoodState() < ::Const.MoodState.Neutral) {
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-							}
-						}
+					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)))) {
+						this.List.push(::Legends.EventList.changeMood(cultist, -2.0, "Was denied the chance to appease Davkul"));
 					}
 				}
 			}
@@ -87,55 +50,30 @@
 	}
 
 	o.onUpdateScore = function () {
-		if (!::Const.DLC.Wildmen)
+		if (::World.getTime().IsDaytime || ::World.getTime().Days <= 150 || ::World.Assets.getOrigin().getID() != "scenario.cultists" || !::World.Assets.getStash().hasEmptySlot()) {
 			return;
-
-		if (::World.getTime().IsDaytime)
-			return;
-
-		if (::World.getTime().Days <= 150)
-			return;
-
-		if (::World.Assets.getOrigin().getID() != "scenario.cultists")
-			return;
+		}
 
 		local brothers = ::World.getPlayerRoster().getAll();
-
-		if (brothers.len() < 12)
+		if (brothers.len() < 12) {
 			return;
+		}
 
-		if (!::World.Assets.getStash().hasEmptySlot())
-			return;
-
-		local sacrifice_candidates = [];
-		local cultist_candidates = [];
-		local bestCultist;
-
-		foreach( bro in brothers ) {
-			if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)) {
-				cultist_candidates.push(bro);
-				// This requires a Cultist, that isn't a convert.
-				if ((bestCultist == null || bro.getLevel() > bestCultist.getLevel()) && ::Legends.Backgrounds.has(bro, ::Legends.Background.Cultist))
-					bestCultist = bro;
-
-				if (bro.getLevel() >= 11)
-					sacrifice_candidates.push(bro);
+		local cultist_candidates = brothers.filter(@(_, _bro) ::Legends.Roster.isCultist(_bro));
+		foreach (cultist in cultist_candidates.filter(@(_, _bro)(::Legends.Backgrounds.has(cultist, ::Legends.Background.Cultist)))) {
+			// This requires a Cultist, that isn't a convert.
+			if ((this.m.Cultist == null || cultist.getLevel() > this.m.Cultist.getLevel())) {
+				this.m.Cultist = cultist;
 			}
 		}
 
-		if (cultist_candidates.len() <= 5 || bestCultist == null || bestCultist.getLevel() < 11 || sacrifice_candidates.len() < 2)
-			return;
+		local self = this;
+		this.m.Sacrifice = ::Legends.Array.rand(cultist_candidates.filter(@(_, _bro) _bro.getLevel() >= ::Const.XP.MaxLevelWithPerkpoints && _bro.getID() != self.m.Cultist.getID()));
 
-		for( local i = 0; i < sacrifice_candidates.len(); i = ++i ) {
-			if (bestCultist.getID() == sacrifice_candidates[i].getID()) {
-				sacrifice_candidates.remove(i);
-				break;
-			}
+		if (cultist_candidates.len() <= 5 || this.m.Cultist == null || this.m.Cultist.getLevel() < ::Const.XP.MaxLevelWithPerkpoints || this.m.Sacrifice == null) {
+			return;
 		}
 
-		this.m.Cultist = bestCultist;
-		this.m.Sacrifice = sacrifice_candidates[::Math.rand(0, sacrifice_candidates.len() - 1)];
 		this.m.Score = cultist_candidates.len();
 	}
-
 })

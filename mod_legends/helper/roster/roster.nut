@@ -33,3 +33,5 @@ if (!("Roster" in ::Legends)) {
 }
 
 ::Legends.Roster.isHuman <- @(_bro)(!_bro.getFlags().get("donkey") && !_bro.getFlags().get("PlayerZombie") && !::MSU.isKindOf(_bro, "legend_player_legion"));
+
+::Legends.Roster.isCultist <- @(_bro)(_bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist | ::Const.BackgroundType.Cultist));

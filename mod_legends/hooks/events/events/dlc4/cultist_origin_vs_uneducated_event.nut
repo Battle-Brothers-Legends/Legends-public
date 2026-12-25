@@ -1,6 +1,6 @@
-::mods_hookExactClass("events/events/dlc4/cultist_origin_vs_uneducated_event", function(o) {
+::mods_hookExactClass("events/events/dlc4/cultist_origin_vs_uneducated_event", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		foreach (s in this.m.Screens) {
 			if (s.ID == "A") {
@@ -9,7 +9,7 @@
 			}
 			if (s.ID == "B") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]You nod and turn away. By next morning, %uneducated% is found with a freshly wounded forehead, the blood of conversion and the price some must pay to devote themselves to Davkul. When you ask how  %uneducated% is doing, the reply is simple.%SPEECH_ON%Davkul is coming.%SPEECH_OFF%Shaking your head, you correct the initiate.%SPEECH_ON%Davkul is not coming. Davkul AWAITS us all.%SPEECH_OFF%";
-				s.start <- function ( _event ) {
+				s.start <- function (_event) {
 					this.Characters.push(_event.m.Cultist.getImagePath());
 					this.Characters.push(_event.m.Uneducated.getImagePath());
 					_event.m.Uneducated.getBackground().Convert();
@@ -34,54 +34,26 @@
 	}
 
 	o.onUpdateScore = function () {
-		if (::World.Assets.getOrigin().getID() != "scenario.cultists" && ::World.Assets.getOrigin().getID() != "scenario.legends_necro" )
+		if (::World.Assets.getOrigin().getID() != "scenario.cultists" && ::World.Assets.getOrigin().getID() != "scenario.legends_necro") {
 			return;
+		}
 
 		local brothers = ::World.getPlayerRoster().getAll();
 
-		if (brothers.len() < 3)
+		if (brothers.len() < 3) {
 			return;
-
-		local cultist_candidates = [];
-		local uneducated_candidates = [];
-
-		foreach( bro in brothers ) {
-			switch (true)
-			{
-				case bro.getFlags().get("IsSpecial"):
-				case bro.getFlags().get("IsPlayerCharacter"):
-				case ::Legends.Backgrounds.has(bro, ::Legends.Background.Slave):
-				case ::Legends.Backgrounds.has(bro, ::Legends.Background.LegendPuppet):
-				case ::Legends.Backgrounds.has(bro, ::Legends.Background.LegendCommanderBerserker):
-				case ::Legends.Backgrounds.has(bro, ::Legends.Background.LegendBerserker):
-				case ::Legends.Backgrounds.has(bro, ::Legends.Background.LegendDonkey):
-					continue;
-				case bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist):
-				case bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist):
-					{
-						cultist_candidates.push(bro);
-						continue;
-					}
-				case bro.getSkills().hasTrait(::Legends.Trait.Dumb):
-				case bro.getSkills().hasSkill("injury.brain_damage"):
-				{
-					uneducated_candidates.push(bro);
-					continue;
-				}
-				case bro.getSkills().hasTrait(::Legends.Trait.Bright):
-				case bro.getBackground().isBackgroundType(::Const.BackgroundType.Noble):
-				case bro.getBackground().isBackgroundType(::Const.BackgroundType.Educated):
-				case !bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn):
-					continue;
-			}
-			uneducated_candidates.push(bro);
 		}
 
-		if (cultist_candidates.len() == 0 || uneducated_candidates.len() == 0)
-			return;
+		local eligibleBros = brothers.filter(@(_, _bro)(!_bro.getFlags().get("IsSpecial") && !_bro.getFlags().get("IsPlayerCharacter") && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Slave, ::Legends.Background.LegendBerserker, ::Legends.Background.LegendCommanderBerserker, ::Legends.Background.LegendPuppet, ::Legends.Background.LegendDonkey)));
 
-		this.m.Cultist = cultist_candidates[::Math.rand(0, cultist_candidates.len() - 1)];
-		this.m.Uneducated = uneducated_candidates[::Math.rand(0, uneducated_candidates.len() - 1)];
-		this.m.Score = cultist_candidates.len() * 9;
+		local cultist_candidates = eligibleBros.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)));
+		this.m.Cultist = ::Legends.Array.rand(cultist_candidates);
+		this.m.Uneducated = ::Legends.Array.rand(eligibleBros.filter(@(_, _bro)(::Legends.Traits.has(::Legends.Trait.Dumb)
+			|| _bro.getSkills().hasSkill("injury.brain_damage")
+			|| (!::Legends.Traits.has(::Legends.Trait.Bright) && !_bro.getBackground().isBackgroundType(::Const.BackgroundType.Noble | ::Const.BackgroundType.Educated) && _bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn)))));
+
+		if (this.m.Uneducated != null) {
+			this.m.Score = cultist_candidates.len() * 9;
+		}
 	}
 })

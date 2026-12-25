@@ -1,6 +1,6 @@
-::mods_hookExactClass("events/events/cultist_vs_old_gods_event", function(o) {
+::mods_hookExactClass("events/events/cultist_vs_old_gods_event", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		foreach (s in this.m.Screens) {
 			if (s.ID == "B") {
@@ -14,34 +14,22 @@
 	}
 
 	o.onUpdateScore = function () {
-		if (::World.Assets.getOrigin().getID() == "scenario.cultists")
+		if (::World.Assets.getOrigin().getID() == "scenario.cultists") {
 			return;
+		}
 
 		local brothers = ::World.getPlayerRoster().getAll();
-
-		if (brothers.len() < 3)
+		if (brothers.len() < 3) {
 			return;
+		}
 
-		local cultist_candidates = [];
+		local cultist_candidates = brothers.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)));
+		local oldgods_candidates = brothers.filter(@(_, _bro)(::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Monk, ::Legends.Background.Flagellant, ::Legends.Background.PacifiedFlagellant, ::Legends.Background.MonkTurnedFlagellant)));
+		this.m.Cultist = ::Legends.Array.rand(cultist_candidates);
+		this.m.OldGods = ::Legends.Array.rand(oldgods_candidates);
 
-		foreach( bro in brothers )
-			if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist))
-				cultist_candidates.push(bro);
-
-		if (cultist_candidates.len() == 0)
-			return;
-
-		local oldgods_candidates = [];
-
-		foreach( bro in brothers )
-			if (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Monk, ::Legends.Background.Flagellant, ::Legends.Background.PacifiedFlagellant, ::Legends.Background.MonkTurnedFlagellant))
-				oldgods_candidates.push(bro);
-
-		if (oldgods_candidates.len() == 0)
-			return;
-
-		this.m.Cultist = cultist_candidates[::Math.rand(0, cultist_candidates.len() - 1)];
-		this.m.OldGods = oldgods_candidates[::Math.rand(0, oldgods_candidates.len() - 1)];
-		this.m.Score = (cultist_candidates.len() + oldgods_candidates.len()) * 5;
+		if (this.m.Cultist != null && this.m.OldGods != null) {
+			this.m.Score = (cultist_candidates.len() + oldgods_candidates.len()) * 5;
+		}
 	}
 })

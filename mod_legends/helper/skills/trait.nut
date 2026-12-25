@@ -68,6 +68,13 @@ if (!("Traits" in ::Legends))
 	return ::Legends.Traits.getContainer(_target, "on has").hasSkill(::Legends.Traits.getID(_def));
 }
 
+::Legends.Traits.hasAny <- function(_target, ...) {
+	local arr = vargv;
+	if (typeof vargv[0] == "array")
+		arr = vargv[0];
+	return ::Legends.Array.any(arr, @(_def) ::Legends.Traits.has(_target, _def));
+}
+
 ::Legends.Traits.remove <- function (_target, _def) {
 	local container = ::Legends.Traits.getContainer(_target, "on remove");
 	container.removeByID(::Legends.Traits.getID(_def));

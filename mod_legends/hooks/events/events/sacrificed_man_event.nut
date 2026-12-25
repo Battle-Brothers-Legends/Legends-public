@@ -33,7 +33,7 @@
 	}
 
 	o.onUpdateScore = function () {
-		if (::World.getPlayerRoster().getSize() >= ::World.Assets.getBrothersMax()) {
+		if (::World.getPlayerRoster().getSize() >= ::World.Assets.getBrothersMax() || !::World.Assets.getStash().hasEmptySlot()) {
 			return;
 		}
 
@@ -47,34 +47,12 @@
 			return;
 		}
 
-		if (!::World.Assets.getStash().hasEmptySlot()) {
-			return;
+		local regularBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Traits.has(::Legends.Trait.Player)));
+		this.m.Cultist = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro))));
+		this.m.Other = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.has(_bro, ::Legends.Background.Slave))));
+
+		if (this.m.Other != null) {
+			this.m.Score = 3;
 		}
-
-		local brothers = ::World.getPlayerRoster().getAll();
-		local candidates_cultist = [];
-		local candidates_other = [];
-
-		foreach (bro in brothers) {
-			if (bro.getSkills().hasTrait(::Legends.Trait.Player)) {
-				continue;
-			}
-			if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)) {
-				candidates_cultist.push(bro);
-			} else if (!::Legends.Backgrounds.has(bro, ::Legends.Background.Slave)) {
-				candidates_other.push(bro);
-			}
-		}
-
-		if (candidates_other.len() == 0) {
-			return;
-		}
-
-		if (candidates_cultist.len() != 0) {
-			this.m.Cultist = candidates_cultist[::Math.rand(0, candidates_cultist.len() - 1)];
-		}
-
-		this.m.Other = candidates_other[::Math.rand(0, candidates_other.len() - 1)];
-		this.m.Score = 3;
 	}
 })
