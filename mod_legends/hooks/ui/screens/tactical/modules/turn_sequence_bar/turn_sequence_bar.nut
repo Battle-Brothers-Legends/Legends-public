@@ -19,6 +19,44 @@
 		return result;
 	}
 
+	o.initNextTurn = function (_force = false) {
+		if (this.m.IsBattleEnded || this.m.IsLocked || !_force && (::Time.hasEventScheduled(::TimeUnit.Virtual) || ::Tactical.State.isPaused())) {
+			return;
+		}
+
+		if (this.m.OnNextTurnListener != null) {
+			if (!this.m.OnNextTurnListener()) {
+				return;
+			}
+		}
+
+		if (this.m.CurrentEntities.len() <= 1) {
+			if (!this.m.IsInitNextRound) {
+				this.m.IsInitNextRound = true;
+				this.m.CheckEnemyRetreat = true;
+			}
+			return;
+		}
+
+		local activeEntity = this.m.CurrentEntities[0];
+
+		if (this.m.CurrentEntities.len() > 1) {
+			this.m.CurrentEntities[1].onBeforeActivation();
+		}
+
+		this.m.IsLocked = true;
+		this.m.JSHandle.asyncCall("removeEntity", activeEntity.getID());
+		activeEntity.onTurnEnd();
+		this.m.CurrentEntities.remove(this.m.CurrentEntities.find(activeEntity));
+		++this.m.TurnPosition;
+		this.m.IsLastEntityPlayerControlled = activeEntity.isPlayerControlled();
+
+		if (this.m.CurrentEntities.len() >= this.m.MaxVisibleEntities) {
+			local entityToAddIndex = this.Math.min(this.m.CurrentEntities.len() - 1, this.m.MaxVisibleEntities - 1);
+			this.m.JSHandle.asyncCall("addEntity", this.convertEntityToUIData(this.m.CurrentEntities[entityToAddIndex], entityToAddIndex == this.m.CurrentEntities.len() - 1));
+		}
+	}
+
 	o.updateEntity = function (_entityId) {
 		if (this.m.CurrentEntities.len() == 0) {
 			return;
