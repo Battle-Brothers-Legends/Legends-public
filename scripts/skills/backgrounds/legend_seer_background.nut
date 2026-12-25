@@ -36,7 +36,7 @@ this.legend_seer_background <- this.inherit("scripts/skills/backgrounds/characte
 		this.m.Beards = null;
 		this.m.Bodies = ::Const.Bodies.NorthernFemale;
 
-		this.m.BackgroundType = ::Const.BackgroundType.Female | ::Const.BackgroundType.Untalented | ::Const.BackgroundType.Educated;
+		this.m.BackgroundType = ::Const.BackgroundType.Female | ::Const.BackgroundType.Untalented | ::Const.BackgroundType.Educated | ::Const.BackgroundType.Cultist;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Good;
 		this.m.Level = 3;
