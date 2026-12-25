@@ -180,7 +180,6 @@ this.legend_hexe_leader <- this.inherit("scripts/entity/tactical/actor", {
 		this.getSprite("status_rooted").Scale = 0.55;
 
 		::Legends.Actives.grant(this, ::Legends.Active.LegendInfatuate);
-		::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
 		::Legends.Actives.grant(this, ::Legends.Active.Hex);
 		::Legends.Actives.grant(this, ::Legends.Active.Wither);
 		::Legends.Actives.grant(this, ::Legends.Active.Sleep);
@@ -188,11 +187,10 @@ this.legend_hexe_leader <- this.inherit("scripts/entity/tactical/actor", {
 		::Legends.Actives.grant(this, ::Legends.Active.FakeDrinkNightVision);
 
 		if (::Legends.isLegendaryDifficulty()) {
-			b.IsImmuneToStun = true;
-			::Legends.Traits.grant(this, ::Legends.Trait.RacialSchrat);
-			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
+			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
 			::Legends.Perks.grant(this, ::Legends.Perk.HoldOut);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
+			b.Initiative += 50;
 		}
 
 		::Legends.S.scaleBaseProperties(b);

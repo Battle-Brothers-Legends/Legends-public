@@ -18,8 +18,15 @@
 			Weight = 0, // 0 guarantees this will be added
 			Guards = [
 				{
+					Type = ::Const.World.Spawn.Troops.LegendWhiteDirewolfBodyguard,
+					Cost = 200,
+					function Weight(scale) {
+						return 50;
+					}
+				},
+				{
 					Type = ::Const.World.Spawn.Troops.LegendRedbackSpiderBodyguard,
-					Cost = 250,
+					Cost = 150,
 					function Weight(scale) {
 						return 50;
 					}
@@ -43,7 +50,7 @@
 				{
 					Type = ::Const.World.Spawn.Troops.LegendEnragedHyena,
 					MinR = 600,
-					Cost = 25
+					Cost = 400
 				}
 			]
 		},
@@ -273,14 +280,14 @@
 					Guards = [
 						{
 							Type = ::Const.World.Spawn.Troops.DirewolfBodyguard,
-							Cost = 20,
+							Cost = 0,
 							function Weight(scale) {
 								return 50;
 							}
 						},
 						{
 							Type = ::Const.World.Spawn.Troops.SpiderBodyguard,
-							Cost = 20,
+							Cost = 0,
 							function Weight(scale) {
 								return 50;
 							}
@@ -297,14 +304,14 @@
 					Guards = [
 						{
 							Type = ::Const.World.Spawn.Troops.LegendWhiteDirewolfBodyguard,
-							Cost = 400,
+							Cost = 200,
 							function Weight(scale) {
 								return 50;
 							}
 						},
 						{
 							Type = ::Const.World.Spawn.Troops.LegendRedbackSpiderBodyguard,
-							Cost = 250,
+							Cost = 150,
 							function Weight(scale) {
 								return 50;
 							}
