@@ -47,7 +47,7 @@
 
 ::Const.World.Scaling.Orcs.LegendsOrcHighStatIncreaseDay <- 200;
 ::Const.World.Scaling.Orcs.LegendsOrcWarlordInspiringPresenceDay <- 150;
-::Const.World.Scaling.Orcs.LegendsOrcTyrantInspiringPresenceDay <- 150;
+::Const.World.Scaling.Orcs.LegendsOrcTyrantInspiringPresenceDay <- 120;
 
 ::Const.World.Scaling.Undead.LegendsUndeadHighMDefIncreaseDay <- 140;
 
