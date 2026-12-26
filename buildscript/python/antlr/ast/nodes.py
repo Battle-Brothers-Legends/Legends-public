@@ -27,7 +27,7 @@ def _unquote(s: str) -> str:
 
 @dataclass
 class Statement(SquirrelNode):
-	pass
+	semi: bool = field(init=False, default=False)
 
 
 @dataclass
@@ -36,7 +36,7 @@ class Program(SquirrelNode):
 
 
 @dataclass
-class Expression(SquirrelNode):
+class Expression(Statement):
 	pass
 
 
@@ -282,7 +282,7 @@ class ConstStatement(Statement):
 
 
 @dataclass
-class IndexAssign(SquirrelNode):
+class IndexAssign(Statement):
 	id: Expression = field()
 	key: Expression = field()
 	expr: Expression = field()
@@ -295,7 +295,7 @@ class Enumeration(SquirrelNode):
 
 
 @dataclass
-class EnumStatement(SquirrelNode):
+class EnumStatement(Statement):
 	name: str = field()
 	values: List[Enumeration] = field(default_factory=list)
 

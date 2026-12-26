@@ -81,7 +81,10 @@ class SquirrelAstVisitor(SquirrelParserVisitor):
         return [self.visit(statement) for statement in ctx.statement()] # flatten
 
     def visitStatement(self, ctx: SquirrelParser.StatementContext):
-        return self.visit(ctx.statementBody())  # flatten
+        node = self.visit(ctx.statementBody())  # flatten
+        if isinstance(node, Statement):
+            node.semi = bool(ctx.SEMICOLON())
+        return node
 
     def visitStatementBody(self, ctx: SquirrelParser.StatementBodyContext):
         return self.visit(ctx.getChild(0))
@@ -105,7 +108,7 @@ class SquirrelAstVisitor(SquirrelParserVisitor):
         return SwitchCase(self.visit(ctx.expression()), [self.visit(c) for c in ctx.statements().statement()])
 
     def visitDefaultCase(self, ctx:SquirrelParser.DefaultCaseContext):
-        return DefaultCase([self.visit(c) for c in ctx.statements()])
+        return DefaultCase(self.visit(ctx.statements()))
 
     def visitForStatement(self, ctx:SquirrelParser.ForStatementContext):
         return ForStatement(
@@ -131,10 +134,10 @@ class SquirrelAstVisitor(SquirrelParserVisitor):
         return ContinueStatement()
 
     def visitReturnStatement(self, ctx:SquirrelParser.ReturnStatementContext):
-        return ReturnStatement(self.visit(ctx.expression()))
+        return ReturnStatement(self.tryVisit(ctx.expression()))
 
     def visitYieldStatement(self, ctx:SquirrelParser.YieldStatementContext):
-        return YieldStatement(self.visit(ctx.expression()))
+        return YieldStatement(self.tryVisit(ctx.expression()))
 
     def visitFunctionDeclareEnd(self, ctx:SquirrelParser.FunctionDeclareEndContext):
         return self.tryVisit(ctx.args()), self.visit(ctx.statement())
