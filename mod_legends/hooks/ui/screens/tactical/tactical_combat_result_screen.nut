@@ -87,7 +87,7 @@
 		local sourceItemIdx = _data[0];
 		local targetItemIdx = _data[2];
 
-		if (_data[4] && sourceItemOwner == ownerPlayer && targetItemOwner == ownerPlayer) {
+		if (_data[4] && sourceItemOwner == ownerPlayer && targetItemOwner == ownerPlayer && ::Stash.getItemAtIndex(targetItemIdx).item != null) {
 			return this.general_onUpgradeInventoryItem(_data);
 		}
 
