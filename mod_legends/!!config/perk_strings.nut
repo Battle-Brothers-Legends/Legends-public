@@ -479,7 +479,7 @@ Who would have thought that hitting the head would feel better than hitting the 
 Onward unto death! Die like a nail hammered into a coffin.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Grants a stacking [color=%positive%]+5%[/color] to hit as long as you attack the same tile. The bonus is capped at [color=%positive%]10%[/color].
+• Grants a stacking [color=%positive%]+5%[/color] to hit and half that as Damage Dealt as long as you attack the same tile. The bonus is capped at [color=%positive%]20%[/color].
 
 • The bonus only works on attacks that are not AOE.
 ";
