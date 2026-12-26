@@ -127,12 +127,15 @@
     text-align: left;
 }
 
-.world-combat-dialog>.l-dialog-container .right-column .entity-table {
-    top: 4.0rem;
+.world-combat-dialog>.l-dialog-container .right-column .entity-list {
+    width: 92%;
+    height: 37.0rem;
     position: relative;
+    top: 3.0rem;
+}
 
-    margin-left: auto;
-    margin-right: auto;
+.world-combat-dialog>.l-dialog-container .right-column .entity-table {
+    position: relative;
     vertical-align: middle;
 }
 

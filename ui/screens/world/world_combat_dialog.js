@@ -20,6 +20,8 @@ var WorldCombatDialog = function () {
     this.mContainer = null;
     this.mDialogContainer = null;
 
+    this.mEntityList = null;
+
     // generics
     this.mIsVisible = false;
 };
@@ -85,6 +87,11 @@ WorldCombatDialog.prototype.loadFromData = function (_data) {
         this.mDialogContainer = null;
     }
 
+    if (this.mEntityList !== null) {
+        this.mEntityList.destroyList();
+        this.mEntityList = null;
+    }
+
     var dialogLayout = $('<div class="l-dialog-container"/>');
     this.mContainer.append(dialogLayout);
     this.mDialogContainer = dialogLayout.createDialog(allowDisengage ? 'Prepare for Combat' : 'You are being attacked', null, /*Path.GFX + Asset.HEADER_TACTICAL_COMBAT_DIALOG*/null, true, 'dialog-800-720-2');
@@ -117,12 +124,12 @@ WorldCombatDialog.prototype.loadFromData = function (_data) {
         var titleLabel = $('<div class="title-label text-font-medium font-color-subtitle">Your scout reports that he has seen the following...</div>');
         rightColumn.append(titleLabel);
 
+        this.mEntityList = rightColumn.createList(1.0, 'entity-list');
+        var scrollContainer = this.mEntityList.findListScrollContainer();
+
         var table = '<table class="entity-table" width="70%">';
 
         for (var i = 0; i < entities.length; ++i) {
-            if (i > 6)
-                break;
-
             table += '<tr><td width="10%"><div class="entity-div"><img src="' + Path.GFX + 'ui/orientation/' + entities[i]['Icon'] + '.png" />';
 
             if (entities[i]['Overlay'] != null)
@@ -132,7 +139,8 @@ WorldCombatDialog.prototype.loadFromData = function (_data) {
         }
 
         table += '</table>';
-        rightColumn.append($(table));
+        scrollContainer.append($(table));
+        this.mEntityList.trigger('update', true);
     }
 
     if (_data.AllyBanners.length != 0) {
@@ -198,6 +206,11 @@ WorldCombatDialog.prototype.destroyDIV = function () {
         this.mDialogContainer.empty();
         this.mDialogContainer.remove();
         this.mDialogContainer = null;
+    }
+
+    if (this.mEntityList !== null) {
+        this.mEntityList.destroyList();
+        this.mEntityList = null;
     }
 
     this.mContainer.empty();
