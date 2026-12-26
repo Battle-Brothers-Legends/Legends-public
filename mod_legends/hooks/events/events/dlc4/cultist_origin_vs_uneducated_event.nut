@@ -48,9 +48,9 @@
 
 		local cultist_candidates = eligibleBros.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)));
 		this.m.Cultist = ::Legends.Array.rand(cultist_candidates);
-		this.m.Uneducated = ::Legends.Array.rand(eligibleBros.filter(@(_, _bro)(::Legends.Traits.has(::Legends.Trait.Dumb)
+		this.m.Uneducated = ::Legends.Array.rand(eligibleBros.filter(@(_, _bro)(::Legends.Traits.has(_bro, ::Legends.Trait.Dumb)
 			|| _bro.getSkills().hasSkill("injury.brain_damage")
-			|| (!::Legends.Traits.has(::Legends.Trait.Bright) && !_bro.getBackground().isBackgroundType(::Const.BackgroundType.Noble | ::Const.BackgroundType.Educated) && _bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn)))));
+			|| (!::Legends.Traits.has(_bro, ::Legends.Trait.Bright) && !_bro.getBackground().isBackgroundType(::Const.BackgroundType.Noble | ::Const.BackgroundType.Educated) && _bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn)))));
 
 		if (this.m.Uneducated != null) {
 			this.m.Score = cultist_candidates.len() * 9;

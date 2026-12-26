@@ -47,7 +47,7 @@
 			return;
 		}
 
-		local regularBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Traits.has(::Legends.Trait.Player)));
+		local regularBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Traits.has(_bro, ::Legends.Trait.Player)));
 		this.m.Cultist = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro))));
 		this.m.Other = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.has(_bro, ::Legends.Background.Slave))));
 
