@@ -11,6 +11,10 @@ There are always two sides to every story.
 [color=%passive%][u]Passive:[/u][/color]
 • When your offhand is free, follow up attacks with [color=%skill%]Hand to Hand[/color]. Gain [color=%positive%]+5[/color] Melee Skill and [color=%positive%]+10[/color] Melee Defense if both hands are free.
 
+• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deal [color=%positive%]+5[/color] Damage.
+
+• When armed with a shield, gain [color=%positive%]+5[/color] Block.
+
 • When dual wielding other weapons, the weight penalty is reduced by [color=%positive%]33%[/color].
 ";
 

@@ -108,6 +108,9 @@ this.perk_legend_ambidextrous <- this.inherit("scripts/skills/skill", {
 			_properties.MeleeDefense += 10;
 			_properties.MeleeSkill += 5;
 		}
+		if (actor.isArmedWithShield()) {
+			_properties.Block += 5;
+		}
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {

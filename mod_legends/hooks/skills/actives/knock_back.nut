@@ -103,6 +103,10 @@
 			_properties.DamageDirectAdd += 0.1;
 			_properties.DamageTotalMult *= 1.5;
 		}
+		if (::Legends.Perks.has(this, ::Legends.Perk.LegendAmbidextrous)) {
+			_properties.DamageRegularMin += 5;
+			_properties.DamageRegularMax += 5;
+		}
 		if (!::Legends.S.isEntityNullOrDead(_targetEntity) && _targetEntity.getCurrentProperties().IsRooted) {
 			_properties.DamageTotalMult *= 1.5;
 		}

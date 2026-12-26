@@ -77,18 +77,23 @@ this.legend_buckler_bash_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {
-		if (_skill == this) {
-			_properties.DamageRegularMin = this.getItem().m.RegularDamage;
-			_properties.DamageRegularMax = this.getItem().m.RegularDamageMax;
-			_properties.DamageArmorMult = 0.5;
-			_properties.FatigueDealtPerHitMult += 1.0;
-			local bonus = _properties.IsSpecializedInShields ? 15 : 0;
-			_properties.MeleeSkill += this.addHitChanceBonus(bonus);
-			if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash)) {
-				_properties.DamageArmorMult = 1.0;
-				_properties.DamageDirectAdd += 0.1;
-				_properties.DamageTotalMult *= 1.50;
-			}
+		if (_skill != this) {
+			return;
+		}
+		_properties.DamageRegularMin = this.getItem().m.RegularDamage;
+		_properties.DamageRegularMax = this.getItem().m.RegularDamageMax;
+		_properties.DamageArmorMult = 0.5;
+		_properties.FatigueDealtPerHitMult += 1.0;
+		local bonus = _properties.IsSpecializedInShields ? 15 : 0;
+		_properties.MeleeSkill += this.addHitChanceBonus(bonus);
+		if (::Legends.Perks.has(this, ::Legends.Perk.ShieldBash)) {
+			_properties.DamageArmorMult = 1.0;
+			_properties.DamageDirectAdd += 0.1;
+			_properties.DamageTotalMult *= 1.50;
+		}
+		if (::Legends.Perks.has(this, ::Legends.Perk.LegendAmbidextrous)) {
+			_properties.DamageRegularMin += 5;
+			_properties.DamageRegularMax += 5;
 		}
 	}
 
