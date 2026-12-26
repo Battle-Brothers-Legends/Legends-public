@@ -247,7 +247,6 @@ this.legend_spitter_spider <- this.inherit("scripts/entity/tactical/enemies/spid
 		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
 			::Legends.Perks.grant(this, ::Legends.Perk.CripplingStrikes);
-			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 

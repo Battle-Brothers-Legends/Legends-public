@@ -84,7 +84,7 @@ this.legend_redback_dagger <- this.inherit("scripts/items/weapons/weapon", {
 
 	function onDamageDealt(_target, _skill, _hitInfo) {
 		this.weapon.onDamageDealt(_target, _skill, _hitInfo);
-		if (!::Legends.S.isEntityNullOrDead(_target)) {
+		if (::Legends.S.isEntityNullOrDead(_target)) {
 			return;
 		}
 

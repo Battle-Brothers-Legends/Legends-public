@@ -52,7 +52,7 @@
 		this.m.IsLastEntityPlayerControlled = activeEntity.isPlayerControlled();
 
 		if (this.m.CurrentEntities.len() >= this.m.MaxVisibleEntities) {
-			local entityToAddIndex = this.Math.min(this.m.CurrentEntities.len() - 1, this.m.MaxVisibleEntities - 1);
+			local entityToAddIndex = ::Math.min(this.m.CurrentEntities.len() - 1, this.m.MaxVisibleEntities - 1);
 			this.m.JSHandle.asyncCall("addEntity", this.convertEntityToUIData(this.m.CurrentEntities[entityToAddIndex], entityToAddIndex == this.m.CurrentEntities.len() - 1));
 		}
 	}
