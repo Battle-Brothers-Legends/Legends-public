@@ -1,7 +1,7 @@
 this.legend_redback_spider_bite_skill <- this.inherit("scripts/skills/skill", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendRedbackSpiderBite);
 		this.m.Description = "";
 		this.m.KilledString = "Ripped to shreds";
@@ -24,17 +24,14 @@ this.legend_redback_spider_bite_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 	}
 
-	function onUpdate( _properties )
-	{
-		_properties.DamageRegularMin += 30;
-		_properties.DamageRegularMax += 50;
-		_properties.DamageArmorMult *= 0.8;
+	function onScheduledTargetHit(_info) {
+		_info.Properties.DamageRegularMin += 30;
+		_info.Properties.DamageRegularMax += 50;
+		_info.Properties.DamageArmorMult *= 0.8;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
-	function onUse( _user, _targetTile )
-	{
+	function onUse(_user, _targetTile) {
 		return this.attackEntity(_user, _targetTile.getEntity());
 	}
-
 });
-

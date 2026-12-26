@@ -1,7 +1,7 @@
 this.legend_demon_hound_bite_skill <- this.inherit("scripts/skills/skill", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendDemonHoundBite);
 		this.m.Description = "";
 		this.m.KilledString = "Drained of life";
@@ -23,39 +23,31 @@ this.legend_demon_hound_bite_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 	}
 
-	function onUpdate( _properties )
-	{
-		_properties.DamageRegularMin += 30;
-		_properties.DamageRegularMax += 50;
-		_properties.DamageArmorMult *= 1.0;
+	function onScheduledTargetHit(_info) {
+		_info.Properties.DamageRegularMin += 30;
+		_info.Properties.DamageRegularMax += 50;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
-	function onUse( _user, _targetTile )
-	{
+	function onUse(_user, _targetTile) {
 		return this.attackEntity(_user, _targetTile.getEntity());
 	}
 
-	function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
-	{
-		if (_targetEntity.getHitpoints() <= 0)
-		{
+	function onTargetHit(_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {
+		if (_targetEntity.getHitpoints() <= 0) {
 			return;
 		}
 
-		if (!_targetEntity.isAlive())
-		{
+		if (!_targetEntity.isAlive()) {
 			return;
 		}
 
-		if (_targetEntity.getFlags().has("undead"))
-		{
+		if (_targetEntity.getFlags().has("undead")) {
 			return;
 		}
 
-		if (!_targetEntity.isHiddenToPlayer())
-		{
-			if (this.m.SoundOnUse.len() != 0)
-			{
+		if (!_targetEntity.isHiddenToPlayer()) {
+			if (this.m.SoundOnUse.len() != 0) {
 				::Sound.play(this.m.SoundOnUse[::Math.rand(0, this.m.SoundOnUse.len() - 1)], ::Const.Sound.Volume.RacialEffect * 1.5, _targetEntity.getPos());
 			}
 
@@ -64,15 +56,10 @@ this.legend_demon_hound_bite_skill <- this.inherit("scripts/skills/skill", {
 
 		local poison = ::Legends.Effects.get(_targetEntity, ::Legends.Effect.LegendDemonHoundBite);
 
-		if (poison == null)
-		{
+		if (poison == null) {
 			::Legends.Effects.grant(_targetEntity, ::Legends.Effect.LegendDemonHoundBite);
-		}
-		else
-		{
+		} else {
 			poison.resetTime();
 		}
 	}
-
 });
-

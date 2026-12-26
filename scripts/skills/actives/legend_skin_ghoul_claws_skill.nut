@@ -57,14 +57,14 @@ this.legend_skin_ghoul_claws_skill <- this.inherit("scripts/skills/skill", {
 		];
 	}
 
-	function onUpdate(_properties) {
-
+	function onScheduledTargetHit(_info) {
 		local size = this.getContainer().getActor().getSize();
-		_properties.DamageRegularMin += 5 * size;
-		_properties.DamageRegularMax += 10 * size;
-		_properties.DamageArmorMult *= 0.75;
+		_info.Properties.DamageRegularMin += 5 * size;
+		_info.Properties.DamageRegularMax += 10 * size;
+		_info.Properties.DamageArmorMult *= 0.75;
 		this.m.ChanceDecapitate = 25 * size;
 		this.m.ChanceDisembowel = 25 * size;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
 	function onUse(_user, _targetTile) {
