@@ -26,7 +26,7 @@
 				icon = "ui/icons/chance_to_hit_head.png",
 				text = "Grants [color=%positive%]+%_chance%%[/color] chance to hit the head and Damage on a hit to the head",
 				param = [
-					["_chance", this.m.Stacks * 10]
+					["_chance", this.m.Stacks * 5]
 				]
 			});
 		}
@@ -88,6 +88,6 @@
 	}
 
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
-		return "[color=%positive%]+" + (this.m.Stacks * 10) + "%[/color] " + ::Legends.Text.inlineIcons("chance_to_hit_head") + ", " + ::Legends.Text.inlineIcons("damage_dealt") + "on hits to the head. Guaranteed to hit the head if possible";
+		return "[color=%positive%]+" + (this.m.Stacks * 5) + "%[/color] " + ::Legends.Text.inlineIcons("chance_to_hit_head") + ", " + ::Legends.Text.inlineIcons("damage_dealt") + "on hits to the head. Guaranteed to hit the head if possible";
 	}
 });
