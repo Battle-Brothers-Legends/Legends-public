@@ -10,8 +10,8 @@
 		this.m.MeleeDefense = 4;
 		this.m.RangedDefense = 8;
 		this.m.Block = 4;
-		this.m.RegularDamage = 5;
-		this.m.RegularDamageMax = 10;
+		this.m.RegularDamageMax = 7;
+		this.m.RegularDamageMax = 15;
 		this.m.Condition = 14;
 		this.m.ConditionMax = 14;
 		this.m.Value = 65;

@@ -19,8 +19,8 @@ this.legend_craftable_greenwood_schrat_shield <- this.inherit("scripts/items/shi
 		this.m.Condition = 72;
 		this.m.ConditionMax = 72;
 		this.m.Block = 15;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 25;
+		this.m.RegularDamage = 15;
+		this.m.RegularDamageMax = 35;
 		this.updateVariant();
 		this.m.Value = 7000;
 		this.randomizeValues();

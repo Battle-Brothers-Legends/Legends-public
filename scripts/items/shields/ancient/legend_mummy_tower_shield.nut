@@ -23,8 +23,8 @@ this.legend_mummy_tower_shield <- this.inherit("scripts/items/shields/shield", {
 		this.m.Condition = 52;
 		this.m.ConditionMax = 52;
 		this.m.Block = 13;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 20;
+		this.m.RegularDamage = 15;
+		this.m.RegularDamageMax = 30;
 	}
 
 	function getTooltip () {

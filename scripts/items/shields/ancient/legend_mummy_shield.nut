@@ -23,8 +23,8 @@ this.legend_mummy_shield <- this.inherit("scripts/items/shields/shield", {
 		this.m.MeleeDefense = 8;
 		this.m.RangedDefense = 8;
 		this.m.Block = 6;
-		this.m.RegularDamage = 5;
-		this.m.RegularDamageMax = 10;
+		this.m.RegularDamageMax = 7;
+		this.m.RegularDamageMax = 15;
 		this.m.StaminaModifier = -6;
 		this.m.Condition = 18;
 		this.m.ConditionMax = 18;

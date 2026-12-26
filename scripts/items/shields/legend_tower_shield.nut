@@ -77,8 +77,8 @@ this.legend_tower_shield <- this.inherit("scripts/items/shields/shield", {
 		this.m.Condition = 96;
 		this.m.ConditionMax = 96;
 		this.m.Block = 15;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 20;
+		this.m.RegularDamage = 15;
+		this.m.RegularDamageMax = 30;
 	}
 
 	function addVariants() {
