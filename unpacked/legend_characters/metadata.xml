@@ -537,6 +537,9 @@
 	<sprite id="warpaint_01_bust_female_southern_body_00" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_00.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_southern_body_00" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_00.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_southern_body_00" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_00.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_southern_body_00_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_southern_body_00_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_southern_body_00_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_female_southern_body_01" offsetY="35" ic="FF4C709A" width="104" height="142" img="entity\bodies\bust_female_southern_body_01.png" left="-42" right="40" top="-49" bottom="9" />
 	<sprite id="bust_female_southern_body_01_dead" offsetX="6" offsetY="10" ic="FF354C74" width="131" height="114" img="entity\bodies\bust_female_southern_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -554,6 +557,9 @@
 	<sprite id="warpaint_01_bust_female_southern_body_01" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_01.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_southern_body_01" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_01.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_southern_body_01" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_01.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_southern_body_01_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_southern_body_01_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_southern_body_01_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_female_southern_body_02" offsetY="35" ic="FF4C709A" width="104" height="142" img="entity\bodies\bust_female_southern_body_02.png" left="-42" right="40" top="-49" bottom="9" />
 	<sprite id="bust_female_southern_body_02_dead" offsetX="6" offsetY="10" ic="FF354C74" width="131" height="114" img="entity\bodies\bust_female_southern_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -571,6 +577,10 @@
 	<sprite id="warpaint_01_bust_female_southern_body_02" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_02.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_southern_body_02" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_02.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_southern_body_02" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_02.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_southern_body_02_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_southern_body_02_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_southern_body_02_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+
 
 	<sprite id="bust_female_southern_body_03" offsetY="35" ic="FF4C709A" width="104" height="142" img="entity\bodies\bust_female_african_body_00.png" left="-42" right="40" top="-49" bottom="9" />
 	<sprite id="bust_female_southern_body_03_dead" offsetX="6" offsetY="10" ic="FF354C74" width="131" height="114" img="entity\bodies\bust_female_southern_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -588,6 +598,9 @@
 	<sprite id="warpaint_01_bust_female_southern_body_03" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_00.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_southern_body_03" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_00.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_southern_body_03" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_00.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_southern_body_03_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_southern_body_03_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_southern_body_03_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_female_southern_body_04" offsetY="35" ic="FF4C709A" width="104" height="142" img="entity\bodies\bust_female_african_body_01.png" left="-42" right="40" top="-49" bottom="9" />
 	<sprite id="bust_female_southern_body_04_dead" offsetX="6" offsetY="10" ic="FF354C74" width="131" height="114" img="entity\bodies\bust_female_southern_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -605,6 +618,9 @@
 	<sprite id="warpaint_01_bust_female_southern_body_04" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_01.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_southern_body_04" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_01.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_southern_body_04" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_01.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_southern_body_04_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_southern_body_04_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_southern_body_04_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_female_southern_body_05" offsetY="35" ic="FF4C709A" width="104" height="142" img="entity\bodies\bust_female_african_body_02.png" left="-42" right="40" top="-49" bottom="9" />
 	<sprite id="bust_female_southern_body_05_dead" offsetX="6" offsetY="10" ic="FF354C74" width="131" height="114" img="entity\bodies\bust_female_southern_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -622,6 +638,9 @@
 	<sprite id="warpaint_01_bust_female_southern_body_05" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_02.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_southern_body_05" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_02.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_southern_body_05" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_02.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_southern_body_05_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_southern_body_05_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_southern_body_05_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_naked_body_03" offsetY="35" ic="FF4D719A" width="104" height="142" img="entity\bodies\bust_naked_body_03.png" top="-48" bottom="10" />
 	<sprite id="bust_naked_body_03_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\bodies\bust_naked_body_03_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -656,6 +675,9 @@
 	<sprite id="warpaint_01_bust_female_northern_body_00" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_00.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_northern_body_00" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_00.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_northern_body_00" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_00.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_northern_body_00_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_northern_body_00_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_northern_body_00_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_female_northern_body_01" offsetY="35" ic="FF4C709A" width="104" height="142" img="entity\bodies\bust_female_northern_body_01.png" left="-42" right="40" top="-49" bottom="9" />
 	<sprite id="bust_female_northern_body_01_dead" offsetX="6" offsetY="10" ic="FF354C74" width="131" height="114" img="entity\bodies\bust_female_northern_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -673,6 +695,9 @@
 	<sprite id="warpaint_01_bust_female_northern_body_01" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_01.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_northern_body_01" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_01.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_northern_body_01" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_01.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_northern_body_01_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_northern_body_01_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_northern_body_01_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_female_northern_body_02" offsetY="35" ic="FF4D719B" width="104" height="142" img="entity\bodies\bust_female_northern_body_02.png" left="-42" right="40" top="-50" bottom="10" />
 	<sprite id="bust_female_northern_body_02_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\bodies\bust_female_northern_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
@@ -690,6 +715,9 @@
 	<sprite id="warpaint_01_bust_female_northern_body_02" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_01_body_02.png" top="-48" bottom="10" />
 	<sprite id="warpaint_02_bust_female_northern_body_02" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_02_body_02.png" top="-48" bottom="10" />
 	<sprite id="warpaint_03_bust_female_northern_body_02" offsetY="35" ic="FF242D3B" img="entity\female\tattoos\warpaint_03_body_02.png" top="-48" bottom="10" />
+	<sprite id="warpaint_01_bust_female_northern_body_02_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_01_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_02_bust_female_northern_body_02_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_02_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
+	<sprite id="warpaint_03_bust_female_northern_body_02_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\female\tattoos\warpaint_03_body_dead.png" left="-65" right="66" top="-57" bottom="53" />
 
 	<sprite id="bust_naked_body_african_00" offsetY="35" ic="FF4D719A" width="104" height="142" img="entity\bodies\bust_naked_african_body_00.png" top="-48" bottom="10" />
 	<sprite id="bust_naked_body_african_00_dead" offsetX="6" offsetY="10" ic="FF374D76" width="131" height="114" img="entity\bodies\bust_naked_african_body_00_dead.png" left="-65" right="66" top="-57" bottom="53" />
