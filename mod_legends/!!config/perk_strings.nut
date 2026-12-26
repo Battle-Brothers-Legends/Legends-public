@@ -1032,7 +1032,7 @@ Nothing gets the blood going like a stern declaration of faith.
 [color=%active%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Prayer of Faith[/color] skill.
 
-• When activated adjacent allies gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.
+• When activated adjacent non-cultist brothers gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.
 
 • Adjacent cultists and undead are [color=%status%]Baffled[/color].
 
@@ -1047,7 +1047,7 @@ Pray for hope, pray for love, pray for gifts from gods above.
 [color=%active%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Prayer of Hope[/color] skill.
 
-• When activated adjacent allies gain [color=%positive%]+20%[/color] of your current Resolve as Hitpoints spread out over several turns. Can not heal more than 10 Hitpoints per turn.
+• When activated adjacent allies restore [color=%positive%]+20%[/color] of your current Resolve as Hitpoints (10 maximum).
 
 • Inflicts a disintegrating ailment on each adjacent undead dealing [color=%damage%]10[/color] damage per turn for two turns.
 

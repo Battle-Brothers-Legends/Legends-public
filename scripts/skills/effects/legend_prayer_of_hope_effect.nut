@@ -1,4 +1,5 @@
 this.legend_prayer_of_hope_effect <- this.inherit("scripts/skills/skill", {
+	// tbd, this heals instantly and doesn't really need the effect?
 	m = {
 		Heal = 0,
 		LastRoundApplied = 0,

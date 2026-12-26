@@ -3,7 +3,7 @@ this.legend_prayer_of_hope_skill <- this.inherit("scripts/skills/skill", {
 
 	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendPrayerOfHope);
-		this.m.Description = "Push allies on with your chant of holy scripture, restoring the health of all allies within 1 tile by 20% of your resolve. Does not work on cultists. Inflicts a disintegrating ailment on each adjacent undead.";
+		this.m.Description = "Quote a chant of holy scripture to restore your allies and damage the undead.";
 		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/ambience/buildings/temple_prayer", 3, 0);
 		this.m.SoundVolume = 1.5;
 		this.m.Type = ::Const.SkillType.Active;
@@ -21,7 +21,8 @@ this.legend_prayer_of_hope_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getTooltip() {
-		local ret = [
+		local bonus = this.getBonus();
+		return [
 			{
 				id = 1,
 				type = "title",
@@ -36,37 +37,37 @@ this.legend_prayer_of_hope_skill <- this.inherit("scripts/skills/skill", {
 				id = 3,
 				type = "text",
 				text = this.getCostString()
+			},
+			{
+				id = 4,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Adjacent undead and granted the [color=%effect%]Disintegrating[/color] effect ",
+			},
+			{
+				id = 5,
+				type = "text",
+				icon = "ui/icons/health.png",
+				text = "Adjacent non-cultist brothers restore [color=%positive%]" + bonus + "[/color] Health on cast.",
 			}
 		];
-
-		return ret;
 	}
 
-	function isUsable() {
-		return this.skill.isUsable();
+	function getBonus() {
+		return ::Math.min(10, this.getContainer().getActor().getCurrentProperties().Bravery * 0.2);
 	}
 
 	function onUse(_user, _targetTile) {
-		local myTile = _user.getTile();
-		local actors = ::Tactical.Entities.getAllInstancesAsArray();
-		local bonus = _user.getCurrentProperties().Bravery * 0.20;
-		foreach (a in actors) {
-			if (a.getID() == _user.getID()) {
-				continue;
-			}
-
-			if (myTile.getDistanceTo(a.getTile()) > 1) {
-				continue;
-			}
-
-			if (a.getFaction() == _user.getFaction()) {
-				if (!a.getFlags().has("cultist") && !::Legends.Effects.has(a, ::Legends.Effect.LegendPrayerOfHope)) {
-					::Legends.Effects.grant(a, ::Legends.Effect.LegendPrayerOfHope, @(_effect) _effect.setHeal(bonus));
+		local bonus = this.getBonus();
+		foreach (target in ::Tactical.Entities.getAllInstancesAsArray().filter(@(_, _entity) _entity.getID() != _user.getID() && _user.getTile().getDistanceTo(_entity.getTile()) == 1)) {
+			if (target.getFaction() == _user.getFaction()) {
+				if (!target.getFlags().has("cultist") && !::Legends.Effects.has(target, ::Legends.Effect.LegendPrayerOfHope)) {
+					::Legends.Effects.grant(target, ::Legends.Effect.LegendPrayerOfHope, @(_effect) _effect.setHeal(bonus));
 				}
 			}
 
-			if (a.getFlags().has("undead") && !a.getFlags().has("ghoul")) {
-				::Legends.Effects.grant(a, ::Legends.Effect.LegendDisintegrating);
+			if (target.getFlags().has("undead") && !target.getFlags().has("ghoul")) {
+				::Legends.Effects.grant(target, ::Legends.Effect.LegendDisintegrating);
 			}
 		}
 
