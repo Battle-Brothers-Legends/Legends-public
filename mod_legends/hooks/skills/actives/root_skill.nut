@@ -5,6 +5,8 @@
 	o.create = function () {
 		create();
 		this.m.Description = "Unleash roots from the ground to ensnare your targets to prevent them from moving or defending themselves effectively. Will always hit if the enemy isn\'t immune. This spell is easier to cast when it\'s raining.";
+		this.m.IsRanged = true;
+		this.m.IsShowingBlockedTiles = false;
 	}
 
 	o.getTooltip <- function () {
