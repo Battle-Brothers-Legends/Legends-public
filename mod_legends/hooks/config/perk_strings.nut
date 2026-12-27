@@ -441,11 +441,11 @@ Master the art of archery and pelting your opponents with arrows from afar.
 
 • View range and maximum firing range with bows is increased by [color=%positive%]+1[/color].
 
-• [color=%skill%]Cascade[/color] now deals an additional [color=%positive%]10%[/color] damage from the Initiative difference between you and your target.
+• [color=%skill%]Cascade[/color] deals an additional [color=%positive%]10%[/color] damage from the Initiative difference between you and your target.
 
-• [color=%skill%]Mark Target[/color] now has 2 uses per turn.
+• [color=%skill%]Mark Target[/color] gains 1 more use per turn.
 
-• [color=%skill%]Full Draw[/color] now will execute after on resuming your turn after using the [color=%skill%]Wait[/color] command, an additional [color=%positive%]10%[/color] of damage inflicted ignores armor and ignores an additional [color=%positive%]25%[/color] of Block value.
+• [color=%skill%]Full Draw[/color] will automatically execute the [color=%skill%]Wait[/color] command if available and loose the shot on resuming your turn, an additional [color=%positive%]10%[/color] of damage inflicted ignores armor and ignores an additional [color=%positive%]25%[/color] of Block value.
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecBow].Tooltip = ::Const.Strings.PerkDescription.SpecBow;
 
