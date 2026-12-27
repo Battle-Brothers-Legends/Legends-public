@@ -18,7 +18,7 @@
 		local candidates_historian = [];
 		local candidates_other = [];
 
-		foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Traits.has(bro, ::Legends.Trait.Mad)))) {
+		foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Traits.has(_bro, ::Legends.Trait.Mad)))) {
 			if ((::Legends.Backgrounds.has(bro, ::Legends.Background.Historian) && bro.getLevel() >= 2) || (::Legends.Backgrounds.has(bro, ::Legends.Background.Cultist) && bro.getLevel() >= 9) || (::Legends.Professions.has(bro, ::Legends.Profession.LegendInterpretation))) {
 				candidates_historian.push(bro);
 			} else {

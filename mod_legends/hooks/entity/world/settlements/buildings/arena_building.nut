@@ -46,7 +46,7 @@
 			_out.writeU32(a);
 		}
 		_out.writeI8(this.m.AttemptsRoll);
-		_out.writeI8(this.m.AttemptsRollDay);
+		_out.writeU8(this.m.AttemptsRollDay);
 	}
 
 	local onDeserialize = o.onDeserialize;
@@ -58,7 +58,7 @@
 			this.m.Attempts.push(_in.readU32());
 		}
 		this.m.AttemptsRoll = _in.readI8();
-		this.m.AttemptsRollDay = _in.readI8();
+		this.m.AttemptsRollDay = _in.readU8();
 	}
 
 
