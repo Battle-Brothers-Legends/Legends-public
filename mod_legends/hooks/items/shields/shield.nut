@@ -3,7 +3,7 @@
 	o.m.IsIndestructible <- false;
 	o.m.Block <- 10;
 	o.m.RegularDamage <- 15;
-	o.m.RegularDamageMax <- 30;
+	o.m.RegularDamageMax <- 25;
 
 	o.getIconOverlay <- function () {
 		if (this.isRuned()) {
