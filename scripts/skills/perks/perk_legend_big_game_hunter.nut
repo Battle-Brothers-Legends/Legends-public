@@ -19,10 +19,10 @@ this.perk_legend_big_game_hunter <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		if (!::Const.EntityType.getDefaultFaction(_targetEntity.getType()) == ::Const.FactionType.Beasts && _targetEntity.getType() == ::Const.EntityType.BarbarianUnhold && _targetEntity.getType() == ::Const.EntityType.BarbarianUnholdFrost) {
-			_properties.RangedDamageMult *= 1.10;
-		} else {
+		if (::Legends.FavoriteEnemy.getCategory(_targetEntity) == ::Legends.FavoriteEnemy.Types.Beast) {
 			_properties.DamageRegularMult += 1.0 - _targetEntity.getHitpoints() / (_targetEntity.getHitpointsMax() * 1.0);
+		} else {
+			_properties.RangedDamageMult *= 1.1;
 		}
 	}
 });
