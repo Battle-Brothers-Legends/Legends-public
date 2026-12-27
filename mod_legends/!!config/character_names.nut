@@ -143,7 +143,7 @@
 	"Of The West",
 	"Of The South",
 	"Of The North",
-	"dan Glokta"
+	"Dan Glokta"
 ];
 
 ::Const.Strings.LadyNames <- [

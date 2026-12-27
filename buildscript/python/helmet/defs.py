@@ -834,7 +834,7 @@ class Defs:
  "desc" :  "A rough leather hood commonly used in cultist ceremonies. Counts as a cultist item.",
  "adesc" : "Includes a rough leather hood."
  },
- {"name" : "executioner_hood_full"                     , "itemType" : "::Const.Items.ItemType.Cultist", "layer" : "top", "min" : 1, "max" : 6, "value" : 120, "con" : 25, "stam" : -1, "vis" : -1, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+ {"name" : "executioner_hood_full"                     , "itemType" : "::Const.Items.ItemType.Cultist", "layer" : "top", "min" : 1, "max" : 6, "value" : 120, "con" : 25, "stam" : -1, "vis" : -1, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Executioner\'s Hood",
  "desc" :  "A hood worn by executioners to protect their identity and prevent retaliation. Counts as a cultist item.",
  "adesc" : "Includes a tall leather hood."
