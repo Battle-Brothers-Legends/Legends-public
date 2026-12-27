@@ -135,6 +135,16 @@
 
 ::Legends.S.setSounds <- @(_prefix, _count = 1, _startIndex = 1, _suffix = ".wav") array(_count).map(@(_) format(_prefix + "_%02d" + _suffix, _startIndex++));
 
+::Legends.S.ChoicePopupDialogState <- null;
+
+::Legends.S.openChoicePopupDialog <- function (_tooltip, _context, _callback) {
+	::Legends.S.ChoicePopupDialogState = {
+		Context = _context,
+		Callback = _callback
+	};
+	::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openChoicePopupDialog", _tooltip);
+}
+
 // unused
 /*::Legends.S.getNeighbouringActors <- function (_tile) {
 	local actors = [];

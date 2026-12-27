@@ -1,5 +1,6 @@
 this.legend_vala_inscription_token <- this.inherit("scripts/items/item", {
 	m = {},
+
 	function create() {
 		this.item.create();
 		this.m.ID = "token.legend_vala_inscription";
@@ -17,16 +18,16 @@ this.legend_vala_inscription_token <- this.inherit("scripts/items/item", {
 
 	function getTooltip() {
 		local result = [
-		{
-			id = 1,
-			type = "title",
-			text = this.getName()
-		},
-		{
-			id = 2,
-			type = "description",
-			text = this.getDescription()
-		}
+			{
+				id = 1,
+				type = "title",
+				text = this.getName()
+			},
+			{
+				id = 2,
+				type = "description",
+				text = this.getDescription()
+			}
 		];
 		result.push({
 			id = 3,
@@ -58,9 +59,9 @@ this.legend_vala_inscription_token <- this.inherit("scripts/items/item", {
 		local def = ::Legends.Runes.get(this.getRuneVariant());
 		local slot = "";
 		if (def.ItemType == ::Legends.Runes.Target.Weapon) {
-    		slot = "Weapon";
+			slot = "Weapon";
 		} else if (def.ItemType == ::Legends.Runes.Target.Shield) {
-    		slot = "Shield";
+			slot = "Shield";
 		}
 		result.push({
 			id = 66,
@@ -86,7 +87,6 @@ this.legend_vala_inscription_token <- this.inherit("scripts/items/item", {
 		return result;
 	}
 
-
 	function onUse(_actor, _item = null, _playSound = true) {
 		local target = null;
 		local def = ::Legends.Runes.get(this.getRuneVariant());
@@ -95,38 +95,60 @@ this.legend_vala_inscription_token <- this.inherit("scripts/items/item", {
 				target = _actor.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
 			} else {
 				target = _actor.getItems().getItemAtSlot(::Const.ItemSlot.Offhand);
-        	}
-			if (target == null)
+			}
+			if (target == null) {
 				return false;
+			}
 		} else if (def.ItemType == ::Legends.Runes.Target.Helmet) {
 			target = _actor.getItems().getItemAtSlot(::Const.ItemSlot.Head);
-			if (target == null)
+			if (target == null) {
 				return false;
+			}
 		} else if (def.ItemType == ::Legends.Runes.Target.Armor) {
 			target = _actor.getItems().getItemAtSlot(::Const.ItemSlot.Body);
-			if (target == null)
+			if (target == null) {
 				return false;
+			}
 		} else if (def.ItemType == ::Legends.Runes.Target.Shield) {
 			target = _actor.getItems().getItemAtSlot(::Const.ItemSlot.Offhand);
-			if (target == null)
+			if (target == null) {
 				return false;
-			if (target.getID().find("shield") == null)
+			}
+			if (target.getID().find("shield") == null) {
 				return false;
+			}
 		} else {
 			return false;
 		}
-		if (_playSound)
+		if (_playSound) {
 			::Sound.play("sounds/combat/legend_vala_inscribe.wav");
-		local alreadyRuned = target.isRuned();
-		target.setRuneVariant(this.getRuneVariant());
-		target.setRuneBonus1(this.getRuneBonus1());
-		target.setRuneBonus2(this.getRuneBonus2());
-		if (!alreadyRuned) {
-			target.updateRuneSigil();
 		}
-		_actor.getItems().unequip(target);
-		_actor.getItems().equip(target);
-		return true;
+
+		local alreadyRuned = target.isRuned();
+		if (::Legends.S.oneOf(def.ItemType, ::Legends.Runes.Target.Weapon, ::Legends.Runes.Target.Shield) && ::Legends.S.ChoicePopupDialogState == null) {
+			::Legends.S.openChoicePopupDialog(::Legends.tooltip("Runes etched in weapons and shields can only be removed by salvaging the item. " + (alreadyRuned ? "This will also destroy the equipped rune. " : "") + "Are you sure?"), {
+				Method = "equipInventoryItem",
+				Arguments = [
+					_actor.getID(),
+					this.getInstanceID(),
+					null,
+					target == _actor.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) ? "mainhand" : "offhand"
+				]
+			}, function (_context) {
+				::World.State.m.CharacterScreen.m.JSHandle.asyncCall("forwardChoice", _context);
+			});
+			return false;
+		} else {
+			target.setRuneVariant(this.getRuneVariant());
+			target.setRuneBonus1(this.getRuneBonus1());
+			target.setRuneBonus2(this.getRuneBonus2());
+			if (!alreadyRuned) {
+				target.updateRuneSigil();
+			}
+			_actor.getItems().unequip(target);
+			_actor.getItems().equip(target);
+			return true;
+		}
 	}
 
 	function onDeserialize(_in) {

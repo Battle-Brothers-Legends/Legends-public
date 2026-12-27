@@ -1101,6 +1101,13 @@
 		::World.Assets.m.SalvagePotentialValue = _value;
 	}
 
+	o.onChoicePopupDialogButtonPressed <- function (_result) {
+		if (_result) {
+			::Legends.S.ChoicePopupDialogState.Callback(::Legends.S.ChoicePopupDialogState.Context);
+		}
+		::Legends.S.ChoicePopupDialogState = null;
+	}
+
 	// horse
 	o.onAssignRider <- function (_data) {
 		local riderID = _data[0];
