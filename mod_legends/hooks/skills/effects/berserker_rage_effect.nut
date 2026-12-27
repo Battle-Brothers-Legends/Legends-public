@@ -51,7 +51,7 @@
 	}
 
 	o.addRage <- function (_r, _scream = false) {
-		this.m.Stacks += _r;
+		this.m.Stacks = ::Math.min(50, this.m.Stacks + _r);
 		local actor = this.getContainer().getActor();
 
 		if (!actor.isHiddenToPlayer()) {
