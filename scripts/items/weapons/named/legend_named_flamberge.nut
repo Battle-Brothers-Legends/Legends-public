@@ -6,7 +6,7 @@ this.legend_named_flamberge <- this.inherit("scripts/items/weapons/named/named_w
 		PossibleEffects = ["scripts/skills/effects/legend_named_block_effect", "scripts/skills/effects/legend_named_whip_bleed_effect"],
 		EffectBounds = [ [8, 15], [30, 50]  ],
 		EffectTooltip = {
-			Text = @(_item) (_item.m.PossibleEffectIdx == 0 ? ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)) : ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply Bleeding to the Target on Hit " + ::Legends.Items.Named.getRangeOfSpecialEffect(_item))),
+			Text = @(_item) (_item.m.PossibleEffectIdx == 0 ? ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block in melee" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)) : ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply Bleeding to the Target on Hit " + ::Legends.Items.Named.getRangeOfSpecialEffect(_item))),
 			Icon = @(_item) (_item.m.PossibleEffectIdx == 0 ? "ui/icons/block.png" : "ui/icons/chance_to_hit_head.png")
 		}
 	},

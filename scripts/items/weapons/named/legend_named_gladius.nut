@@ -3,7 +3,7 @@ this.legend_named_gladius <- this.inherit("scripts/items/weapons/named/named_wea
 		PossibleEffects = ["scripts/skills/effects/legend_named_block_effect"],
 		EffectBounds = [ [4, 8] ],
 		EffectTooltip = {
-			Text = @(_item) ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+			Text = @(_item) ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block in melee" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
 			Icon = "ui/icons/block.png"
 		}
 	},
