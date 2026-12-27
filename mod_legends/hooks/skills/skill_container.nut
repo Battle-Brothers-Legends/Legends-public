@@ -1,4 +1,38 @@
 ::mods_hookNewObject("skills/skill_container", function (o) {
+	o.add = function (_skill, _order = 0) {
+		if (!_skill.isStacking()) {
+			foreach (_, skill in this.m.Skills) {
+				if (!skill.isGarbage() && skill.getID() == _skill.getID()) {
+					skill.onRefresh();
+					return;
+				}
+			}
+
+			foreach (_, skill in this.m.SkillsToAdd) {
+				if (!skill.isGarbage() && skill.getID() == _skill.getID()) {
+					return;
+				}
+			}
+		}
+
+		_skill.setContainer(this);
+
+		if (_skill.getItem() != null && _skill.getItem().getCurrentSlotType() == ::Const.ItemSlot.Offhand) {
+			_order += 100;
+		}
+		_skill.setOrder(_skill.getOrder() + _order);
+
+		if (this.m.IsUpdating) {
+			this.m.SkillsToAdd.push(_skill);
+		} else {
+			this.m.Skills.push(_skill);
+			_skill.onAdded();
+			_skill.m.IsNew = false;
+			this.m.Skills.sort(this.compareSkillsByOrder);
+			this.update();
+		}
+	}
+
 	local buildPropertiesForUse = o.buildPropertiesForUse;
 	o.buildPropertiesForUse = function (_caller, _targetEntity) {
 		local ret = buildPropertiesForUse(_caller, _targetEntity);

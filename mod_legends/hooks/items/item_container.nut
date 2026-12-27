@@ -81,6 +81,8 @@
 
 				if (oh != null && oh.isItemType(::Const.Items.ItemType.Weapon)) {
 					oh.onUnequip();
+					_item.onUnequip();
+					_item.onEquip();
 					oh.onEquip();
 
 					if (!::Legends.S.isEntityNullOrDead(this.m.Actor)) {
