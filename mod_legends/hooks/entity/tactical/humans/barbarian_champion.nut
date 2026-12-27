@@ -36,6 +36,7 @@
 				"weapons/barbarians/two_handed_spiked_mace",
 				"weapons/barbarians/rusty_warblade",
 				"weapons/barbarians/heavy_rusty_axe"
+				"weapons/barbarians/legend_barbdiche"
 			];
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
 		}
