@@ -32,8 +32,9 @@ this.perk_legend_hammer_the_gap <- this.inherit("scripts/skills/skill", {
 		local bonus = ::Math.min(20, this.m.Bonus * 5);
 		_properties.MeleeSkill += bonus;
 		_properties.RangedSkill += bonus;
-		_properties.DamageRegularMin += ::Math.round(bonus / 2);
-		_properties.DamageRegularMax += ::Math.round(bonus / 2);
+		local damageBonus = _skill.getItem() != null ? -_skill.getItem().getStaminaModifier() : 1;
+		_properties.DamageRegularMin += ::Math.floor(damageBonus * 0.25);
+		_properties.DamageRegularMax += ::Math.floor(damageBonus * 0.25);
 
 		if (!_skill.isUsingHitchance())
 			return;

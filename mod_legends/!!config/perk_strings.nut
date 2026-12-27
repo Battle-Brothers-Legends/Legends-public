@@ -479,7 +479,9 @@ Who would have thought that hitting the head would feel better than hitting the 
 Onward unto death! Die like a nail hammered into a coffin.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Grants a stacking [color=%positive%]+5%[/color] to hit and half that as Damage Dealt as long as you attack the same tile. The bonus is capped at [color=%positive%]20%[/color].
+• Grants a stacking [color=%positive%]+5%[/color] to hit as long as you attack the same tile. The bonus is capped at [color=%positive%]4[/color] stacks or [color=%positive%]20%[/color].
+
+• Additionally each stack grants [color=%positive%]25%[/color] of the weapon's weight as a flat damage bonus. If the attack isn't from a weapon or the weapon has 0 weight, the bonus damage will be capped at 1.
 
 • The bonus only works on attacks that are not AOE.
 ";
