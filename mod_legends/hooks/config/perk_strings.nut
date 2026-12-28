@@ -441,7 +441,7 @@ Master the art of archery and pelting your opponents with arrows from afar.
 
 • View range and maximum firing range with bows is increased by [color=%positive%]+1[/color].
 
-• [color=%skill%]Cascade[/color] deals an additional [color=%positive%]10%[/color] damage from the Initiative difference between you and your target.
+• [color=%skill%]Volley[/color] deals an additional [color=%positive%]10%[/color] damage from the Initiative difference between you and your target.
 
 • [color=%skill%]Mark Target[/color] gains 1 more use per turn.
 
