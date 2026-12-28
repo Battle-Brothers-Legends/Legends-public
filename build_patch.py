@@ -147,7 +147,7 @@ class PatchBuilder:
 				print(f"Copying {dir_name} to {dest_dir} ...")
 				if dest_dir.exists():
 					# For scripts directory, merge instead of replace to preserve generated content
-					if dir_name == "scripts":
+					if dir_name == "scripts/":
 						# Use the merge function from build_legends_mod
 						self._merge_directories(src_dir, dest_dir)
 					else:
@@ -178,12 +178,11 @@ class PatchBuilder:
 
 		with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
 			# Only walk through the specific directories we want to include
-			for dir_name in ["mod_legends", "scripts", "ui"]:
-				if Path(dir_name).exists():
-					for root, dirs, files in os.walk(dir_name):
-						for file in files:
-							file_path = Path(root) / file
-							zf.write(file_path, file_path)
+			for dir_name in MOD_DIRS:
+				for root, dirs, files in os.walk(self.build_dir / dir_name):
+					for file in files:
+						file_path = Path(root) / file
+						zf.write(file_path, file_path.relative_to(self.build_dir))
 
 		return zip_path
 
