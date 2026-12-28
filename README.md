@@ -38,7 +38,6 @@
 - *James Luong* - programming
 - *Vazl* - vala, backgrounds, rune system, events
 - *Karl* - Character art, enemies, armor, weapons, items
-- *Von Krolok* - Enemy Art, skills, effects and Items
 - *Pixel Profligate* - Armor art
 - *Wuxiangjinxing* - Programming and testing
 - *SoSaltySalt* - programming
