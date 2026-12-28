@@ -1,7 +1,7 @@
 this.legend_emperors_countenance <- this.inherit("scripts/items/legend_helmets/legend_helmet_upgrade", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		this.legend_helmet_upgrade.create();
 		this.m.ID = "armor.head.legend_emperors_countenance";
 		this.m.Type = ::Const.Items.HelmetUpgrades.Helm;
@@ -23,8 +23,7 @@ this.legend_emperors_countenance <- this.inherit("scripts/items/legend_helmets/l
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Legendary;
 	}
 
-	function updateVariant()
-	{
+	function updateVariant() {
 		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
 		this.m.Sprite = "bust_helmet_" + variant;
 		this.m.SpriteDamaged = "bust_helmet_" + variant + "_damaged";
@@ -35,15 +34,13 @@ this.legend_emperors_countenance <- this.inherit("scripts/items/legend_helmets/l
 		this.m.OverlayIconLarge = this.m.OverlayIcon;
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		local result = this.legend_helmet_upgrade.getTooltip();
 		this.onArmorTooltip(result);
 		return result;
 	}
 
-	function onArmorTooltip( _result )
-	{
+	function onArmorTooltip(_result) {
 		_result.push({
 			id = 6,
 			type = "text",
@@ -52,11 +49,10 @@ this.legend_emperors_countenance <- this.inherit("scripts/items/legend_helmets/l
 		});
 	}
 
-	function onDamageReceived( _damage, _fatalityType, _attacker )
-	{
+	function onDamageReceived(_damage, _fatalityType, _attacker) {
 		local ret = this.legend_helmet_upgrade.onDamageReceived(_damage, _fatalityType, _attacker);
-		if (_attacker != null && _attacker.isAlive() && _attacker.getHitpoints() > 0 && _attacker.getID() != this.getContainer().getActor().getID() && _attacker.getTile().getDistanceTo(this.getContainer().getActor().getTile()) == 1 && !_attacker.getCurrentProperties().IsImmuneToDamageReflection)
-		{
+		local actor = this.getContainer().getActor();
+		if (!::Legends.S.isEntityNullOrDead(_attacker) && _attacker.getID() != actor.getID() && _attacker.getTile().getDistanceTo(actor.getTile()) == 1 && !_attacker.getCurrentProperties().IsImmuneToDamageReflection) {
 			local hitInfo = clone ::Const.Tactical.HitInfo;
 			hitInfo.DamageRegular = ::Math.maxf(1.0, _damage * 0.25);
 			hitInfo.DamageArmor = ::Math.maxf(1.0, _damage * 0.25);
@@ -70,4 +66,3 @@ this.legend_emperors_countenance <- this.inherit("scripts/items/legend_helmets/l
 	}
 
 });
-
