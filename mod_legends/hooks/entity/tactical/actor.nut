@@ -291,7 +291,8 @@
 			local items = this.getItems();
 			local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
 			local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
-			local riposteItem = this.m.Skills.getSkillByID(::Legends.Actives.getID(::Legends.Active.Riposte)).getItem().get();
+			local riposte = this.m.Skills.getSkillByID(::Legends.Actives.getID(::Legends.Active.Riposte));
+			local riposteItem = riposte != null && !::Legends.S.isNull(riposte.getItem()) ? riposte.getItem().get() : mh;
 			local riposteSkill = null;
 			local ohRiposteSkill = null;
 			if (mh == riposteItem) {
@@ -300,6 +301,10 @@
 			} else {
 				riposteSkill = ::Legends.Weapons.findPrimaryAttackSkill(this, oh);
 				ohRiposteSkill = mh != null && mh.isItemType(::Const.Items.ItemType.Weapon) ? ::Legends.Weapons.findPrimaryAttackSkill(this, mh) : null;
+			}
+
+			if (riposteSkill == null) {
+				return;
 			}
 
 			local info = {
