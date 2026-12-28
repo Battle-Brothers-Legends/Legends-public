@@ -109,7 +109,7 @@
 		if (_bro.isStabled()) {
 			return;
 		}
-		if (::Legends.Roster.isCultist(_bro.getBackground())) {
+		if (::Legends.Roster.isCultist(_bro)) {
 			_bro.improveMood(2.0, "Embraced by Davkul");
 			_bro.getSprite("socket").setBrush("bust_base_orcs");
 		} else {
@@ -168,7 +168,7 @@
 
 	o.onBuildPerkTree <- function (_background) //give true believer
 	{
-		if (::Legends.Roster.isCultist(_background)) {
+		if (_background.isBackgroundType(::Const.BackgroundType.ConvertedCultist | ::Const.BackgroundType.Cultist)) {
 			this.addScenarioPerk(_background, ::Const.Perks.PerkDefs.LegendTrueBeliever);
 		}
 	}

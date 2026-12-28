@@ -46,8 +46,10 @@
 		local candidates = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Traits.has(_bro, ::Legends.Trait.Player) && ::Legends.Backgrounds.has(_bro, ::Legends.Background.Sellsword) && (_bro.getLevel() >= 4 && _bro.getLevel() <= 9) && (::Time.getVirtualTimeF() - _bro.getHireTime() > ::World.getTime().SecondsPerDay * 25.0) && !_bro.getFlags().has("convincedToStayWithCompany") && !::Legends.Roster.isCultist(_bro)));
 
 		this.m.Sellsword = ::Legends.Array.rand(candidates);
-		this.m.Amount = ::Math.rand(5, 15);
-		this.m.OldPay = this.m.Sellsword.getDailyCost();
-		this.m.Score = candidates.len() * 10;
+		if (this.m.Sellsword != null) {
+			this.m.Amount = ::Math.rand(5, 15);
+			this.m.OldPay = this.m.Sellsword.getDailyCost();
+			this.m.Score = candidates.len() * 10;
+		}
 	}
 });

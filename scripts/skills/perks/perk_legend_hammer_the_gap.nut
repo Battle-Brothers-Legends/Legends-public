@@ -17,7 +17,7 @@ this.perk_legend_hammer_the_gap <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		local bonus = :Math.min(this.m.Stacks, 4)
+		local bonus = ::Math.min(this.m.Stacks, 4);
 		this.addHitChanceBonus(bonus * 5);
 		local damageBonus = _skill.getItem() != null ? -_skill.getItem().getStaminaModifier() : 1;
 		_properties.DamageRegularMin += ::Math.floor(damageBonus * bonus * 0.25);
