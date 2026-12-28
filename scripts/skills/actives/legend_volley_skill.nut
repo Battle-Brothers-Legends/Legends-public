@@ -168,12 +168,14 @@ this.legend_volley_skill <- this.inherit("scripts/skills/skill", {
 			_properties.RangedSkill += this.addHitChanceBonus(bonus);
 			_properties.HitChanceAdditionalWithEachTile -= 4;
 			_properties.DamageTotalMult *= 0.33333334;
-			_properties.DamageTooltipMinMult *= 3.0;
-			_properties.DamageTooltipMaxMult *= 3.0;
 			_properties.RangedAttackBlockedChanceMult *= 1.5;
 			if (this.getContainer().hasPerk(::Legends.Perk.LegendBallistics)) {
 				_properties.DamageTooltipMinMult *= 4.0;
 				_properties.DamageTooltipMaxMult *= 4.0;
+			}
+			else {
+				_properties.DamageTooltipMinMult *= 3.0;
+				_properties.DamageTooltipMaxMult *= 3.0;
 			}
 			if (_targetEntity != null) {
 				local defenderCurrentInitiative = _targetEntity.getInitiative();
