@@ -38,7 +38,6 @@ this.legend_limb_lopper <- this.inherit("scripts/items/weapons/weapon", {
 			_skill.m.IsTwoHand = true;
 		}.bindenv(this));
 		::Legends.Actives.grant(this, ::Legends.Active.SplitShield, function (_skill) {
-			_skill.setApplyAxeMastery(true);
 			_skill.setFatigueCost(::Math.round(_skill.getFatigueCostRaw() + 5));
 		}.bindenv(this));
 	}

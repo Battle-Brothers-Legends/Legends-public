@@ -42,8 +42,7 @@ this.legend_goblin_infantry_axe <- this.inherit("scripts/items/weapons/weapon", 
 			_skill.m.IconDisabled = "skills/active_67_sw.png";
 			_skill.m.Overlay = "active_67";
 			_skill.setApplyAxeMastery(true);
-			_skill.m.ActionPointCost = 4;
-			_skill.setFatigueCost(_skill.getFatigueCostRaw() + 5);
+			_skill.m.IsInfantryAxe = true;
 		}.bindenv(this));
 	}
 });
