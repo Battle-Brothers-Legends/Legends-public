@@ -41,7 +41,7 @@
 		items.unequip(items.getItemAtSlot(::Const.ItemSlot.Body));
 		items.unequip(items.getItemAtSlot(::Const.ItemSlot.Head));
 
-		items.equip(::Legends.Items.Common.pickArmor([
+		items.equip(::Legends.Items.pickArmor([
 			[1, "padded_surcoat"]
 		]));
 		items.equip(::Legends.Items.pickHelmet([
