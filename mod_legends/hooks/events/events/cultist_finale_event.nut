@@ -53,7 +53,7 @@
 		}
 
 		local cultist_candidates = brothers.filter(@(_, _bro) ::Legends.Roster.isCultist(_bro));
-		foreach (cultist in cultist_candidates.filter(@(_, _bro)(::Legends.Backgrounds.has(cultist, ::Legends.Background.Cultist)))) {
+		foreach (cultist in cultist_candidates.filter(@(_, _bro)(::Legends.Backgrounds.has(_bro, ::Legends.Background.Cultist)))) {
 			// This requires a Cultist, that isn't a convert.
 			if ((this.m.Cultist == null || cultist.getLevel() > this.m.Cultist.getLevel())) {
 				this.m.Cultist = cultist;
