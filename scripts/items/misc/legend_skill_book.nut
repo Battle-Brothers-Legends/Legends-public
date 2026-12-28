@@ -207,7 +207,7 @@ this.legend_skill_book <- ::inherit("scripts/items/item", {
 		::Sound.play("sounds/scribble.wav", ::Const.Sound.Volume.Inventory);
 
 		if (::Legends.S.ChoicePopupDialogState == null) {
-			::Legends.S.openChoicePopupDialog(::Legends.tooltip("Characters can read a limited amount of texts. Are you sure?"), {
+			::Legends.S.openChoicePopupDialog(::Legends.tooltip("Characters can read a limited amount of texts. It will also cause a headache. Are you sure?"), {
 				Method = "equipInventoryItem",
 				Arguments = [
 					_actor.getID(),
