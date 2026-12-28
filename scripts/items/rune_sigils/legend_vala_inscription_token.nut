@@ -125,7 +125,7 @@ this.legend_vala_inscription_token <- this.inherit("scripts/items/item", {
 		}
 
 		local alreadyRuned = target.isRuned();
-		if (::Legends.S.oneOf(def.ItemType, ::Legends.Runes.Target.Weapon, ::Legends.Runes.Target.Shield) && ::Legends.S.ChoicePopupDialogState == null) {
+		if (::World.State.isInCharacterScreen() && ::MSU.isKindOf(_actor, "player") && ::Legends.S.oneOf(def.ItemType, ::Legends.Runes.Target.Weapon, ::Legends.Runes.Target.Shield) && ::Legends.S.ChoicePopupDialogState == null) {
 			::Legends.S.openChoicePopupDialog(::Legends.tooltip("Runes etched in weapons and shields can only be removed by salvaging the item. " + (alreadyRuned ? "This will also destroy the equipped rune. " : "") + "Are you sure?"), {
 				Method = "equipInventoryItem",
 				Arguments = [
