@@ -1,7 +1,7 @@
 this.legend_climb_skill <- this.inherit("scripts/skills/skill", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendClimb);
 		this.m.Description = "Allows you to move up or down levels. Does not trigger attacks of opportunity. Can not be used on flat ground.";
 		this.m.SoundOnUse = ["sounds/combat/footwork_01.wav"];
@@ -12,19 +12,17 @@ this.legend_climb_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsTargeted = true;
 		this.m.IsTargetingActor = false;
 		this.m.IsVisibleTileNeeded = false;
-		this.m.IsStacking = false;
-		this.m.IsAttack = false;
-		this.m.IsIgnoredAsAOO = true;
+		this.m.IsRanged = true;
 		this.m.IsDisengagement = true;
 		this.m.ActionPointCost = 3;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
-		this.m.MaxRange = 1;
+		this.m.MaxRange = 4;
+		this.m.MaxRangeBonus = -3;
 		this.m.MaxLevelDifference = 5;
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		local ret = [
 			{
 				id = 1,
@@ -43,9 +41,7 @@ this.legend_climb_skill <- this.inherit("scripts/skills/skill", {
 			}
 		];
 
-
-		if (this.getContainer().getActor().getCurrentProperties().IsRooted)
-		{
+		if (this.getContainer().getActor().getCurrentProperties().IsRooted) {
 			ret.push({
 				id = 9,
 				type = "text",
@@ -63,70 +59,24 @@ this.legend_climb_skill <- this.inherit("scripts/skills/skill", {
 		}
 
 		local actor = this.getContainer().getActor();
-		if (this.skill.isUsable() && !actor.getCurrentProperties().IsRooted) {
-			local myTile = actor.getTile();
-			for (local i = 0; i < 6; i = ++i) {
-				if (!myTile.hasNextTile(i)) {
-				} else {
-					local nextTile = myTile.getNextTile(i);
-
-					if (::Math.abs(nextTile.Level - myTile.Level) < 1) {
-					} else {
-						return true;
-					}
-				}
-			}
-		} else {
-			return false;
-		}
+		local myTile = actor.getTile();
+		return this.skill.isUsable() && !actor.getCurrentProperties().IsRooted && [0, 1, 2, 3, 4, 5].filter(@(_, _direction) myTile.hasNextTile(_direction)).map(@(_direction) myTile.getNextTile(_direction)).filter(@(_, _tile)(::Math.abs(_tile.Level - myTile.Level) >= 1)).len() > 0;
 	}
 
-	function onAfterUpdate( _properties )
-	{
-		if (this.getContainer().getActor().getSkills().hasPerk(::Legends.Perk.LegendBackflip))
-		{
-			this.m.MaxRange = 2;
-		}
-
+	function onAfterUpdate(_properties) {
 		this.m.FatigueCostMult = _properties.IsFleetfooted ? 0.5 : 1.0;
 
-		if (this.getContainer().getActor().getSkills().hasEffect(::Legends.Effect.GoblinGruntPotion))
-		{
-			this.m.ActionPointCost = 2;
+		if (this.getContainer().getActor().getSkills().hasEffect(::Legends.Effect.GoblinGruntPotion)) {
+			this.m.ActionPointCost -= 1;
 		}
 	}
 
-	function onVerifyTarget( _originTile, _targetTile )
-	{
-
-		if (_targetTile.IsOccupiedByActor)
-		{
-			return false;
-		}
-
-		if (!this.skill.onVerifyTarget(_originTile, _targetTile))
-		{
-			return false;
-		}
-
-		if (!_targetTile.IsEmpty)
-		{
-			return false;
-		}
-
-		if (::Math.abs(_targetTile.Level - _originTile.Level) == 0)
-		{
-			return false;
-		}
-
-		return true;
+	function onVerifyTarget(_originTile, _targetTile) {
+		return !_targetTile.IsOccupiedByActor && _targetTile.IsEmpty && ::Math.abs(_targetTile.Level - _originTile.Level) != 0 && this.skill.onVerifyTarget(_originTile, _targetTile);
 	}
 
-	function onUse( _user, _targetTile )
-	{
+	function onUse(_user, _targetTile) {
 		::Tactical.getNavigator().teleport(_user, _targetTile, null, null, false);
 		return true;
 	}
-
 });
-
