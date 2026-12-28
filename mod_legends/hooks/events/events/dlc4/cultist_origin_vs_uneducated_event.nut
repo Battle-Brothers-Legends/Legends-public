@@ -18,11 +18,13 @@
 					_event.m.Uneducated.getBaseProperties().DailyWage -= _event.m.Uneducated.getDailyCost() / 2;
 					_event.m.Uneducated.getSkills().update();
 
-					this.List = [{
-						id = 13,
-						icon = _event.m.Uneducated.getBackground().getIcon(),
-						text = _event.m.Uneducated.getName() + " has been converted to a Cultist"
-					}];
+					this.List = [
+						{
+							id = 13,
+							icon = _event.m.Uneducated.getBackground().getIcon(),
+							text = _event.m.Uneducated.getName() + " has been converted to a Cultist"
+						}
+					];
 					this.List.push(::Legends.EventList.changeResolve(_event.m.Cultist, 2));
 					this.List.push(::Legends.EventList.changeMeleeSkill(_event.m.Uneducated, 10));
 				}
@@ -48,9 +50,8 @@
 
 		local cultist_candidates = eligibleBros.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)));
 		this.m.Cultist = ::Legends.Array.rand(cultist_candidates);
-		this.m.Uneducated = ::Legends.Array.rand(eligibleBros.filter(@(_, _bro)(::Legends.Traits.has(_bro, ::Legends.Trait.Dumb)
-			|| _bro.getSkills().hasSkill("injury.brain_damage")
-			|| (!::Legends.Traits.has(_bro, ::Legends.Trait.Bright) && !_bro.getBackground().isBackgroundType(::Const.BackgroundType.Noble | ::Const.BackgroundType.Educated) && _bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn)))));
+		this.m.Uneducated = ::Legends.Array.rand(eligibleBros.filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro)
+			&& (::Legends.Traits.has(_bro, ::Legends.Trait.Dumb) || _bro.getSkills().hasSkill("injury.brain_damage") || (!::Legends.Traits.has(_bro, ::Legends.Trait.Bright) && !_bro.getBackground().isBackgroundType(::Const.BackgroundType.Noble | ::Const.BackgroundType.Educated) && _bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn))))));
 
 		if (this.m.Uneducated != null) {
 			this.m.Score = cultist_candidates.len() * 9;
