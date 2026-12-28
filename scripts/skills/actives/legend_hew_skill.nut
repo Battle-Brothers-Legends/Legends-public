@@ -4,6 +4,7 @@ this.legend_hew_skill <- this.inherit("scripts/skills/skill", {
 		SoundsA = ::Legends.S.setSounds("sounds/combat/cleave_hit_hitpoints", 3),
 		SoundsB = ::Legends.S.setSounds("sounds/combat/chop_hit", 3)
 	},
+
 	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendHew);
 		this.m.Description = "An overhead strike that bears the full force on the targets entire body.";
@@ -31,7 +32,7 @@ this.legend_hew_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 	}
 
-	function getTooltip () {
+	function getTooltip() {
 		local tooltip = this.getDefaultTooltip();
 
 		local specialized = this.getContainer().getActor().getCurrentProperties().IsSpecializedInCleavers;
@@ -52,31 +53,41 @@ this.legend_hew_skill <- this.inherit("scripts/skills/skill", {
 		return tooltip;
 	}
 
-	function onAfterUpdate( _properties ) {
+	function onAfterUpdate(_properties) {
 		this.m.FatigueCostMult = _properties.IsSpecializedInCleavers ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 	}
 
-	function onUse( _user, _targetTile ) {
-		local target = _targetTile.getEntity();
-		local hp = target.getHitpoints();
-		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectChop);
+	function onUse(_user, _targetTile) {
+		local targetEntity = _targetTile.getEntity();
+
+		if (::Legends.S.isEntityNullOrDead(targetEntity)) {
+			return false;
+		}
+
+		local hp = targetEntity.getHitpoints();
 		this.m.ApplyHead = true;
-		local success = this.attackEntity(_user, target);
-
-		if (::Legends.S.isEntityNullOrDead(_user))
-			return success;
-
-		if (success)
-			::Legends.S.applyBleed(target, _user, hp, this.m.SoundsA, this.m.SoundsB);
-
-		if (::Legends.S.isEntityNullOrDead(target))
-			return success;
+		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectChop);
+		local success = this.attackEntity(_user, targetEntity);
 
 		this.m.ApplyHead = false;
-		if (success)
-		{
-			hp = target.getHitpoints();
-			local p = this.getContainer().buildPropertiesForUse(this, target);
+		::Time.scheduleEvent(::TimeUnit.Virtual, 10, this.followUpAttack.bindenv(this), {
+			User = _user,
+			TargetTile = _targetTile,
+			TargetEntity = targetEntity,
+			Success = success
+		});
+
+		if (!::Legends.S.isEntityNullOrDead(targetEntity) && success) {
+			::Legends.S.applyBleed(targetEntity, _user, hp, this.m.SoundsA, this.m.SoundsB);
+		}
+
+		return success;
+	}
+
+	function followUpAttack(_tag) {
+		if (_tag.Success && !_tag.TargetTile.IsEmpty && !::Legends.S.isEntityNullOrDead(_tag.User, _tag.TargetEntity) && this.getContainer() != null) {
+			local hp = _tag.TargetEntity.getHitpoints();
+			local p = this.getContainer().buildPropertiesForUse(this, _tag.TargetEntity);
 			local hitInfo = clone ::Const.Tactical.HitInfo;
 			local damageMult = p.MeleeDamageMult * p.DamageTotalMult;
 			local damageRegular = ::Math.rand(p.DamageRegularMin, p.DamageRegularMax) * p.DamageRegularMult;
@@ -88,27 +99,27 @@ this.legend_hew_skill <- this.inherit("scripts/skills/skill", {
 			hitInfo.BodyPart = ::Const.BodyPart.Body;
 			hitInfo.BodyDamageMult = 1.0;
 			hitInfo.FatalityChanceMult = 1.0;
-			target.onDamageReceived(this.getContainer().getActor(), this, hitInfo);
-			::Legends.S.applyBleed(target, _user, hp, this.m.SoundsA, this.m.SoundsB);
+			_tag.TargetEntity.onDamageReceived(_tag.User, this, hitInfo);
+			::Legends.S.applyBleed(_tag.TargetEntity, _tag.User, hp, this.m.SoundsA, this.m.SoundsB);
 		}
-
-		return success;
 	}
 
-	function onAnySkillUsed( _skill, _targetEntity, _properties ) {
-		if (_skill != this)
+	function onAnySkillUsed(_skill, _targetEntity, _properties) {
+		if (_skill != this) {
 			return;
+		}
 
-		if (this.m.ApplyHead)
+		if (this.m.ApplyHead) {
 			_properties.HitChance[::Const.BodyPart.Head] = 100;
-		
+		}
+
 		_properties.DamageTooltipMinMult *= 2.0;
 		_properties.DamageTooltipMaxMult *= 2.0;
 
-		if (_targetEntity != null && _properties.IsSpecializedInCleavers)
+		if (_targetEntity != null && _properties.IsSpecializedInCleavers) {
 			_properties.DamageTotalMult *= 0.8;
-		else
+		} else {
 			_properties.DamageTotalMult *= 0.7;
+		}
 	}
 });
-
