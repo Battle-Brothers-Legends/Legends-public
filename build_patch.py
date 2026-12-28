@@ -12,7 +12,12 @@ import argparse
 import platform
 import zipfile
 from pathlib import Path
-from buildscript.lib import VersionExtractor, BuildError, load_config
+from buildscript.lib import load_config
+from buildscript.python.utils.build_error import BuildError
+from buildscript.python.utils.version_extractor import VersionExtractor
+from buildscript.python.make_legend_armor import generate_legend_armor
+from buildscript.python.make_legend_enemies import generate_legend_enemies
+from buildscript.python.make_legend_helmets import generate_legend_helmets
 
 MOD_DIRS = ("mod_legends/", "scripts/", "ui/")
 PATCHED_DIRS = ("gfx/", "sounds/")
@@ -96,16 +101,13 @@ class PatchBuilder:
 		helmet_scripts_dir.mkdir(exist_ok=True)
 
 		# Run helmet generation directly
-		from buildscript.python.make_legend_helmets import generate_legend_helmets
-
 		generate_legend_helmets(self.current_dir)
 
 		# Copy helmet scripts to build directory
 		build_helmet_dir = self.build_dir / "scripts" / "items" / "legend_helmets"
 		build_helmet_dir.mkdir(parents=True, exist_ok=True)
 
-		if helmet_scripts_dir.exists() and any(helmet_scripts_dir.iterdir()):
-			shutil.copytree(helmet_scripts_dir, build_helmet_dir, dirs_exist_ok=True)
+		shutil.copytree(helmet_scripts_dir, build_helmet_dir, dirs_exist_ok=True)
 
 	def build_armor(self):
 		"""Build armor scripts"""
@@ -118,22 +120,17 @@ class PatchBuilder:
 		armor_scripts_dir.mkdir(exist_ok=True)
 
 		# Run armor generation directly
-		from buildscript.python.make_legend_armor import generate_legend_armor
-
 		generate_legend_armor(self.current_dir)
 
 		# Copy armor scripts to build directory
 		build_armor_dir = self.build_dir / "scripts" / "items" / "legend_armor"
 		build_armor_dir.mkdir(parents=True, exist_ok=True)
 
-		if armor_scripts_dir.exists() and any(armor_scripts_dir.iterdir()):
-			shutil.copytree(armor_scripts_dir, build_armor_dir, dirs_exist_ok=True)
+		shutil.copytree(armor_scripts_dir, build_armor_dir, dirs_exist_ok=True)
 
 	def build_enemies(self):
 		"""Build enemies"""
 		print("Building enemies...")
-		from buildscript.python.make_legend_enemies import generate_legend_enemies
-
 		generate_legend_enemies(self.current_dir)
 
 	def copy_mod_directories(self):
@@ -145,45 +142,22 @@ class PatchBuilder:
 
 			if src_dir.exists():
 				print(f"Copying {dir_name} to {dest_dir} ...")
-				if dest_dir.exists():
-					# For scripts directory, merge instead of replace to preserve generated content
-					if dir_name == "scripts/":
-						# Use the merge function from build_legends_mod
-						self._merge_directories(src_dir, dest_dir)
-					else:
-						shutil.rmtree(dest_dir)
-						shutil.copytree(src_dir, dest_dir)
-				else:
-					shutil.copytree(src_dir, dest_dir)
+				shutil.copytree(src_dir, dest_dir, dirs_exist_ok=True)
 
-	def _merge_directories(self, src_dir, dest_dir):
-		"""Merge source directory into destination, preserving existing content"""
-		for item in src_dir.rglob("*"):
-			if item.is_file():
-				# Calculate relative path and destination
-				rel_path = item.relative_to(src_dir)
-				dest_item = dest_dir / rel_path
-
-				# Create parent directories if they don't exist
-				dest_item.parent.mkdir(parents=True, exist_ok=True)
-
-				# Copy the file (overwrites existing files)
-				shutil.copy2(item, dest_item)
-
-	def create_initial_zip(self):
-		"""Create initial zip archive"""
-
+	def create_zip(self):
+		"""Create zip archive"""
 		zip_archive = self.version_extractor.artifact_name_mod()
 		zip_path = self.build_dir / zip_archive
 
 		with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-			# Only walk through the specific directories we want to include
 			for dir_name in MOD_DIRS:
-				for root, dirs, files in os.walk(self.build_dir / dir_name):
-					for file in files:
-						file_path = Path(root) / file
-						zf.write(file_path, file_path.relative_to(self.build_dir))
-
+				if Path(self.build_dir / dir_name).exists():
+					for root, dirs, files in os.walk(self.build_dir / dir_name):
+						for file in files:
+							if file.endswith(".zip"):
+								continue
+							file_path = Path(root) / file
+							zf.write(file_path, file_path.relative_to(self.build_dir))
 		return zip_path
 
 	def get_modified_files(self):
@@ -246,16 +220,16 @@ class PatchBuilder:
 				shutil.rmtree(self.build_dir)
 			self.build_dir.mkdir(parents=True)
 
+			# Copy mod directories
+			self.copy_mod_directories()
+
 			# Build script components (no brushes)
 			self.build_helmets()
 			self.build_armor()
 			self.build_enemies()
 
-			# Copy mod directories
-			self.copy_mod_directories()
-
 			# Move final zip to Battle Brothers data directory
-			zip_path = self.create_initial_zip()
+			zip_path = self.create_zip()
 			final_zip_path = self.bb_dir / zip_path.name
 
 			if self.args.copy:

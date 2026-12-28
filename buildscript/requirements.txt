@@ -1,0 +1,4 @@
+Pillow==12.3.0
+requests
+tqdm
+dacite
