@@ -4,7 +4,7 @@ this.legend_basilisk_sentry_potion_item <- this.inherit("scripts/items/misc/anat
 	function create() {
 		this.anatomist_potion_item.create();
 		this.m.ID = "misc.legend_basilisk_sentry_potion";
-		this.m.Name = "Elixir of Obsession";
+		this.m.Name = "Elixir of Resilience";
 		this.m.Description = "Any half-decent poisoner learns early on to sample their own supply in small doses. Drink this bitter concoction of basilisk blood to purge your bloodflow of weakness!";
 		this.m.IconLarge = "";
 		this.m.Icon = "consumables/legend_potion_basilisk_sentry.png";

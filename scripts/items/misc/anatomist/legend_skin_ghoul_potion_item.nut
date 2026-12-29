@@ -4,7 +4,7 @@ this.legend_skin_ghoul_potion_item <- this.inherit("scripts/items/misc/anatomist
 	function create() {
 		this.anatomist_potion_item.create();
 		this.m.ID = "misc.legend_skin_ghoul_potion";
-		this.m.Name = "Elixir of Steel Dome";
+		this.m.Name = "Elixir of Fury";
 		this.m.Description = "Why stab at a problem when you can rip, tear and sever at it? This potion will grant you the unmatched ferocity of a ravenous beast!";
 		this.m.IconLarge = "";
 		this.m.Icon = "consumables/legend_potion_skin_ghoul.png";
