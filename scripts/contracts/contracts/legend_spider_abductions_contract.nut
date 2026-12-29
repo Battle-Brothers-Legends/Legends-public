@@ -81,7 +81,6 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 				this.Contract.setScreen("Overview");
 				::World.Contracts.setActiveContract(this.Contract);
 			}
-
 		});
 		this.m.States.push({
 			ID = "Running",
@@ -119,7 +118,6 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 					::World.Contracts.showActiveContract();
 					this.Contract.setState("Return");
 				}
-
 			}
 
 			function onDestinationAttacked(_dest, _isPlayerAttacking = true) {
@@ -185,7 +183,7 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 								Script = "scripts/entity/tactical/enemies/spider_eggs",
 								Faction = ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(),
 								Callback = this.onEggPlaced.bindenv(this)
-							}
+							};
 							eggs.push(egg);
 						}
 
@@ -250,7 +248,7 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 									break;
 							}
 						}
-					}
+					};
 
 					p.PlayerDeploymentWithFrontlineCallback = onPlayerDeployment.bindenv(this);
 					::World.Contracts.startScriptedCombat(p, false, false, true);
@@ -292,7 +290,6 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 					this.Contract.m.Destination = null;
 				}
 			}
-
 		});
 		this.m.States.push({
 			ID = "Return",
@@ -383,7 +380,6 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 					}
 				},
 				{
-
 					//For result, 'We'll come back later', how about turning it into a night battle, with 50% of victims already dead, and no large spiders?
 					//"You wait until nightfall, when the larger creatures are away hunting for prey. It seems quieter now, many of the victims seem to have expired during the day. Regrettable, but you reckon that if can still grab a few survivors and torch the nest you'll likely get paid the same regardless."
 					Text = "{We\'ll come back later.}",
@@ -541,7 +537,6 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 				});
 			}
 		});
-
 	}
 
 	function onPrepareVariables(_vars) {
@@ -606,5 +601,4 @@ this.legend_spider_abductions_contract <- this.inherit("scripts/contracts/contra
 
 		this.contract.onDeserialize(_in);
 	}
-
 });

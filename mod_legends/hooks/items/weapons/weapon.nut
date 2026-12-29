@@ -10,7 +10,7 @@
 			return;
 		}
 		onDelayedRemoveSelf(_tag);
-	}
+	};
 
 	o.m.Variants <- [];
 	o.m.PossibleEffectIdx <- -1;
@@ -22,7 +22,7 @@
 		local perk = ::Legends.Perks.get(this, ::Legends.Perk.LegendSmashingShields);
 		local shieldDamage = perk == null ? this.m.ShieldDamage : this.m.ShieldDamage * perk.getModifier();
 		return ::Math.floor(this.getContainer().getActor().canDoubleGrip() ? shieldDamage * 1.25 : shieldDamage);
-	}
+	};
 
 	local onDamageDealt = o.onDamageDealt;
 	o.onDamageDealt = function (_target, _skill, _hitInfo) {
@@ -37,7 +37,7 @@
 			return;
 		}
 		onDamageDealt(_target, _skill, _hitInfo);
-	}
+	};
 
 	local getTooltip = o.getTooltip;
 	o.getTooltip = function () {
@@ -98,22 +98,21 @@
 		}
 
 		return result;
-	}
+	};
 
 	o.getIconOverlay <- function () {
 		if (this.isRuned()) {
 			return ["layers/glow_runed_icon.png"];
 		}
 		return [""];
-
-	}
+	};
 
 	o.getIconLargeOverlay <- function () {
 		if (this.isRuned()) {
 			return ["layers/glow_runed_inventory.png"];
 		}
 		return [""];
-	}
+	};
 
 	o.isDroppedAsLoot = function () {
 		if (!this.item.isDroppedAsLoot()) {
@@ -128,7 +127,7 @@
 		local isLucky = !::Tactical.State.isScenarioMode() && !isPlayer && ::World.Assets.getOrigin().isDroppedAsLoot(this);
 		local isBlacksmithed = isPlayer && !::Tactical.State.isScenarioMode() && ::World.Assets.m.ProfessionEffect.LegendMaterialist > 0;
 		return (!this.item.isItemType(::Const.Items.ItemType.Ammo) || isPlayer || this.m.Ammo > 0 && this.getCurrentSlotType() != ::Const.ItemSlot.Bag || this.m.Ammo > 0 && this.m.Ammo < this.m.AmmoMax && this.getCurrentSlotType() == ::Const.ItemSlot.Bag) && (this.m.Condition >= 12 || this.m.ConditionMax <= 1 || isLucky || isBlacksmithed) && (isPlayer || isLucky || ::Math.rand(1, 100) <= 90);
-	}
+	};
 
 	o.updateAppearance = function () {
 		if (!this.isEquipped()) {
@@ -162,7 +161,7 @@
 		if (changed) {
 			this.getContainer().updateAppearance();
 		}
-	}
+	};
 
 	o.onEquip = function () {
 		this.item.onEquip();
@@ -180,7 +179,7 @@
 		if (this.m.Condition == this.m.ConditionMax && !this.isKindOf(this.getContainer().getActor().get(), "player")) {
 			this.m.Condition = ::Math.rand(1, ::Math.max(1, this.m.ConditionMax - 2)) * 1.0;
 		}
-	}
+	};
 
 	o.onUnequip = function () {
 		local currentSlot = this.getCurrentSlotType();
@@ -199,7 +198,7 @@
 		}
 
 		this.getContainer().updateAppearance();
-	}
+	};
 
 	o.setBloodied = function (_isBloodied) {
 		if (_isBloodied == this.m.IsBloodied) {
@@ -221,17 +220,16 @@
 
 			this.getContainer().updateAppearance();
 		}
-	}
+	};
 
 	local onUpdateProperties = o.onUpdateProperties;
 	o.onUpdateProperties = function (_properties) {
 		if (this.getCurrentSlotType() == ::Const.ItemSlot.Mainhand) {
 			onUpdateProperties(_properties);
-		}
-		else {
+		} else {
 			_properties.Stamina += this.m.StaminaModifier;
 		}
-	}
+	};
 
 	o.updateRuneSigil <- function () {
 		this.item.updateRuneSigil();
@@ -241,7 +239,7 @@
 		// 	return;
 		// }
 		// this.m.ArmamentIcon = "runed_" + this.m.ArmamentIcon;
-	}
+	};
 
 	o.getGrantedSkills <- function () {
 		local skillsGranted = [];
@@ -253,13 +251,12 @@
 				skillsGranted.push(_skill);
 			}
 		};
-		dummyItem.weapon.onEquip = @() {
-		};
+		dummyItem.weapon.onEquip = @() {};
 		dummyItem.setContainer(dummy.getItems());
 		dummyItem.onEquip();
 		::World.getTemporaryRoster().clear();
 		return skillsGranted;
-	}
+	};
 
 	o.allowsOffhandActions <- @() this.m.AllowsOffhandActions;
 
@@ -272,5 +269,5 @@
 		if (this.isItemType(::Const.Items.ItemType.Ammo) && this.isItemType(::Const.Items.ItemType.Tool)) {
 			this.setAmmo(this.m.Ammo);
 		}
-	}
+	};
 });

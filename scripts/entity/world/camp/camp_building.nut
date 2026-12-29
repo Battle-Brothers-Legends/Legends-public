@@ -108,7 +108,7 @@ this.camp_building <- {
 	}
 
 	function getUIImage(_terrain) {
-		return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_"	+ (::World.getTime().IsDaytime ? "day" : "night");
+		return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_" + (::World.getTime().IsDaytime ? "day" : "night");
 	}
 
 	function getTooltipID() {
@@ -229,7 +229,7 @@ this.camp_building <- {
 
 	function onDeserialize(_in) {}
 
-	function sortModifiers( _f1, _f2 ) {
+	function sortModifiers(_f1, _f2) {
 		if (_f1[0] > _f2[0]) {
 			return -1;
 		} else if (_f1[0] < _f2[0]) {
@@ -245,7 +245,7 @@ this.camp_building <- {
 			Craft = 0.0, // total Craft value of all characters assigned to the tent
 			Assigned = 0, // number of characters assigned to the tent
 			Modifiers = [] // each element is [Craft value contributed by the character (including bonuses), Name of character, Background of character]
-		}
+		};
 		local self = this;
 		local assignedBros = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getCampAssignment() == self.m.ID));
 		foreach (bro in assignedBros) {
@@ -290,11 +290,15 @@ this.camp_building <- {
 			roster.push(bro);
 		}
 
-		roster.sort(function(_a, _b) {
-            if (_a.Modifier > _b.Modifier) return -1;
-            if (_a.Modifier < _b.Modifier) return 1;
-            return 0;
-        });
+		roster.sort(function (_a, _b) {
+			if (_a.Modifier > _b.Modifier) {
+				return -1;
+			}
+			if (_a.Modifier < _b.Modifier) {
+				return 1;
+			}
+			return 0;
+		});
 		return roster;
 	}
 
@@ -305,7 +309,7 @@ this.camp_building <- {
 	}
 
 	function isRecovering(_bro, _addToResults = false) {
-		if(!this.isWorkDangerous()) {
+		if (!this.isWorkDangerous()) {
 			return false;
 		}
 		local skills = _bro.getSkills();
@@ -320,7 +324,7 @@ this.camp_building <- {
 		return false;
 	}
 
-	function addRecoveryReasonToResults( _bro, cause ) {
+	function addRecoveryReasonToResults(_bro, cause) {
 		this.m.Results.push({
 			Icon = "ui/icons/days_wounded.png",
 			Text = _bro.getName() + " was " + cause + ", working at " + ::Math.round(::Legends.Camp.InjuredWorkMult * 100) + "% efficiency while " + this.m.ActivityName.tolower() + "."
@@ -374,4 +378,4 @@ this.camp_building <- {
 		});
 		this.m.Camp.addUpdateText(_text);
 	}
-}
+};

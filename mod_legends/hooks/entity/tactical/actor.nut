@@ -16,19 +16,19 @@
 	local getTooltip = o.getTooltip;
 	o.getTooltip = function (_targetedWithSkill = null) {
 		return ::Legends.JimmysTooltips.modTacticalTooltip(getTooltip(_targetedWithSkill), _targetedWithSkill, this);
-	}
+	};
 
 	o.getBlock <- function () {
 		return this.getCurrentProperties().getBlock();
-	}
+	};
 
 	o.getGender <- function () {
 		return -1;
-	}
+	};
 
 	o.getInitiative = function () {
 		return ::Math.round(this.m.CurrentProperties.Initiative * (this.m.CurrentProperties.InitiativeMult >= 0 ? this.m.CurrentProperties.InitiativeMult : 1.0 / this.m.CurrentProperties.InitiativeMult) - this.m.Fatigue * this.m.CurrentProperties.FatigueToInitiativeRate - ::Math.max(0, this.m.BaseProperties.Stamina - this.m.CurrentProperties.Stamina + this.m.CurrentProperties.InitiativeFatigueOffset));
-	}
+	};
 
 	local setCurrentMovementType = o.setCurrentMovementType;
 	o.setCurrentMovementType = function (_t) // to trigger the removal of stances skill upon being moved out of will
@@ -38,7 +38,7 @@
 		}
 
 		setCurrentMovementType(_t);
-	}
+	};
 
 	o.querySwitchableItems <- function () {
 		local items = [];
@@ -66,19 +66,14 @@
 					continue;
 				}
 
-				if ((item.isItemType(::Const.Items.ItemType.Weapon) || item.isItemType(::Const.Items.ItemType.Tool) || item.isItemType(::Const.Items.ItemType.Shield) || item.isItemType(::Const.Items.ItemType.Accessory) || item.isItemType(::Const.Items.ItemType.Ammo) && item.m.Ammo != 0) && inv.isActionAffordable(currentItem != null ? [
-					currentItem,
-					item
-				] : [
-					item
-				])) {
+				if ((item.isItemType(::Const.Items.ItemType.Weapon) || item.isItemType(::Const.Items.ItemType.Tool) || item.isItemType(::Const.Items.ItemType.Shield) || item.isItemType(::Const.Items.ItemType.Accessory) || item.isItemType(::Const.Items.ItemType.Ammo) && item.m.Ammo != 0) && inv.isActionAffordable(currentItem != null ? [currentItem, item] : [item])) {
 					items.append(item);
 				}
 			}
 		}
 
 		return items;
-	}
+	};
 
 	local onActorKilled = o.onActorKilled;
 	o.onActorKilled = function (_actor, _tile, _skill) {
@@ -94,11 +89,11 @@
 			} else {
 				groupXPPerBro = xp / brothers.len();
 			}
-			foreach (bro in brothers.filter(@(_, _bro)(!_bro.getCurrentProperties().IsAllyXPBlocked))) {
+			foreach (bro in brothers.filter(@(_, _bro) (!_bro.getCurrentProperties().IsAllyXPBlocked))) {
 				::Legends.FavoriteEnemy.recordXP(bro, _actor, ::Math.max(1, ::Math.floor(::Legends.Player.calculateExperienceOnKill(bro, groupXPPerBro))));
 			}
 		}
-	}
+	};
 
 	local onOtherActorDeath = o.onOtherActorDeath;
 	o.onOtherActorDeath = function (_killer, _victim, _skill) {
@@ -120,13 +115,13 @@
 		local vengeance = ::Legends.Perks.get(this, ::Legends.Perk.LegendVengeance);
 		if (vengeance != null) {
 			vengeance.swearVengeance(this, _victim.getFaction() == this.getFaction());
-			vengeance.swearVengeance(this, _victim.getFaction() == ::Const.Faction.PlayerAnimals	&& this.getFaction() == ::Const.Faction.Player);
+			vengeance.swearVengeance(this, _victim.getFaction() == ::Const.Faction.PlayerAnimals && this.getFaction() == ::Const.Faction.Player);
 		}
 
 		onOtherActorDeath(_killer, _victim, _skill);
 		this.m.KillerPercentOnKillOtherActorModifier = 1.0;
 		this.m.KillerFlatOnKillOtherActorModifier = 0;
-	}
+	};
 
 	local checkMorale = o.checkMorale;
 	o.checkMorale = function (_change, _difficulty, _type = ::Const.MoraleCheckType.Default, _showIconBeforeMoraleIcon = "", _noNewLine = false) {
@@ -135,15 +130,15 @@
 		}
 
 		return checkMorale(_change, _difficulty + this.m.KillerFlatOnKillOtherActorModifier, _type, _showIconBeforeMoraleIcon, _noNewLine);
-	}
+	};
 
 	o.getPercentOnKillOtherActorModifier <- function () {
 		return this.getCurrentProperties().PercentOnKillOtherActorModifier;
-	}
+	};
 
 	o.getFlatOnKillOtherActorModifier <- function () {
 		return this.getCurrentProperties().FlatOnKillOtherActorModifier;
-	}
+	};
 
 	local setMoraleState = o.setMoraleState;
 	o.setMoraleState = function (_m) {
@@ -155,11 +150,11 @@
 			::Const.Tactical.Common.removeStances(this);
 		}
 		setMoraleState(_m);
-	}
+	};
 
 	o.isStabled <- function () {
 		return false;
-	}
+	};
 
 	local isTurnDone = o.isTurnDone;
 	o.isTurnDone = function () {
@@ -174,7 +169,7 @@
 			return this.m.IsTurnDone || this.m.IsSkippingTurn || this.m.ActionPoints < ::Const.Movement.AutoEndTurnBelowAP && !this.m.Skills.isBusy() && !usableSkill;
 		}
 		return isTurnDone();
-	}
+	};
 
 	o.onMovementFinish = function (_tile) {
 		this.m.IsMoving = true;
@@ -249,7 +244,7 @@
 		this.m.Items.onMovementFinished();
 		this.setDirty(true);
 		this.m.IsMoving = false;
-	}
+	};
 
 	local hasRangedWeapon = o.hasRangedWeapon;
 	o.hasRangedWeapon = @(_trueRangedOnly = false) this.isAMagician() ? true : hasRangedWeapon(_trueRangedOnly);
@@ -260,30 +255,30 @@
 	o.isArmedWithMagicStaff <- function () {
 		local item = this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
 		return item != null && item.isWeaponType(::Const.Items.WeaponType.MagicStaff);
-	}
+	};
 
 	o.isArmedWithPoleWeapon <- function () {
 		local item = this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand);
 		return item != null && item.isItemType(::Const.Items.ItemType.MeleeWeapon) && item.m.RangeMax > 1;
-	}
+	};
 
 	o.equipItem <- function (_item) {
 		return this.getItems().equip(_item);
-	}
+	};
 
 	o.bagItem <- function (_item) {
 		return this.getItems().addToBag(_item);
-	}
+	};
 
 	o.setArmor <- function (_bodyPart, _value) {
 		this.m.BaseProperties.Armor[_bodyPart] = _value;
-	}
+	};
 
 	local onMissed = o.onMissed;
 	o.onMissed = function (_attacker, _skill, _dontShake = false) {
 		this.onBeforeRiposte(_attacker, _skill);
 		onMissed(_attacker, _skill, _dontShake);
-	}
+	};
 
 	// Check riposte conditions; skill counter condition will stop the vanilla riposte in onMissed automatically
 	o.onBeforeRiposte <- function (_attacker, _skill) {
@@ -319,17 +314,17 @@
 					User = this,
 					Skill = ohRiposteSkill,
 					TargetTile = _attacker.getTile()
-				}
+				};
 				::Time.scheduleEvent(::TimeUnit.Virtual, ::Const.Combat.RiposteDelay, this.onOffhandRiposte.bindenv(this), ohInfo);
 			}
 		}
-	}
+	};
 
 	o.onOffhandRiposte <- function (_info) {
 		if (!::Legends.S.isEntityNullOrDead(_info.User)) {
 			_info.Skill.useForFree(_info.TargetTile);
 		}
-	}
+	};
 
 	o.resetPerks <- function () {
 		local perks = 0;
@@ -376,7 +371,7 @@
 		this.m.PerkPoints = 0;
 		this.m.PerkPointsSpent = 0;
 
-		local skillsToRemove = this.getSkills().query(::Const.SkillType.Perk, true).filter(@(_, _skill)(_skill.m.IsSerialized && nonRefundable.find(_skill.getID()) == null));
+		local skillsToRemove = this.getSkills().query(::Const.SkillType.Perk, true).filter(@(_, _skill) (_skill.m.IsSerialized && nonRefundable.find(_skill.getID()) == null));
 		foreach (s in skillsToRemove) {
 			this.getSkills().removeByID(s.getID());
 		}
@@ -400,7 +395,7 @@
 		foreach (item in items) {
 			this.getItems().equip(item);
 		}
-	}
+	};
 
 	local setDirty = o.setDirty;
 	o.setDirty = function (_value) {
@@ -416,7 +411,7 @@
 		this.updateOverlay();
 		this.m.ContentID = ::Math.rand() + ::Math.rand();
 		this.m.IsDirty = true;
-	}
+	};
 
 	local onAppearanceChanged = o.onAppearanceChanged;
 	o.onAppearanceChanged = function (_appearance, _setDirty = true) {
@@ -492,7 +487,7 @@
 				this.setSpriteOffset("shield_icon", this.createVec(0, 0));
 			}
 		}
-	}
+	};
 
 	local onFactionChanged = o.onFactionChanged;
 	o.onFactionChanged = function () {
@@ -500,7 +495,7 @@
 		if (this.hasSprite("shield_icon") && ::Legends.Weapons.isDualWielding(this)) {
 			this.flipOffhandSprite();
 		}
-	}
+	};
 
 	o.flipOffhandSprite <- function () {
 		this.setAlwaysApplySpriteOffset(true);
@@ -516,7 +511,7 @@
 		ohSprite.Scale = 1.0;
 		this.setSpriteOffset("shield_icon", this.createVec(flip ? -40 : 40, 0));
 		//}
-	}
+	};
 
 	local setHitpoints = o.setHitpoints;
 	o.setHitpoints = function (_h) {
@@ -524,7 +519,7 @@
 		local healTick = ::Math.floor(healGoal);
 		this.m.HealRemainder = healGoal - healTick;
 		setHitpoints(healTick);
-	}
+	};
 
 	o.removeArmorUpgrade <- function (_slot, _item) {
 		local armor = this.getItems().getItemAtSlot(_slot);
@@ -533,27 +528,7 @@
 		}
 
 		return armor.removeUpgrade(_item);
-	}
-
-	o.setRiderID <- function (_id) {
-		if (_id == null) {
-			_id = "";
-		}
-		this.m.RiderID = _id;
-	}
-
-	o.getRiderID <- function () {
-		return this.m.RiderID;
-	}
-
-	o.getRider <- function () {
-		return null;
-	}
-
-	// o.getCompanyID <- function()
-	// {
-	// 	return -1;
-	// }
+	};
 
 	o.setTarget <- function (_entity) {
 		if (this.m.AIAgent == null) {
@@ -561,9 +536,7 @@
 		}
 
 		this.m.AIAgent.setPriorityTarget(_entity);
-	}
-
-	o.TherianthropeInfection <- function (_killer) {}
+	};
 
 	local makeMiniboss = o.makeMiniboss;
 	o.makeMiniboss = function () {
@@ -577,19 +550,19 @@
 			]);
 		}
 		return ret;
-	}
+	};
 
 	local isReallyKilled = o.isReallyKilled;
 	o.isReallyKilled = function (_fatalityType) {
 		local ret = isReallyKilled(_fatalityType);
 		//if (!ret) TherianthropeInfection(_killer);
 		return ret;
-	}
+	};
 
 	local getSurroundedCount = o.getSurroundedCount;
 	o.getSurroundedCount = function () {
 		return !this.isPlacedOnMap() ? 0 : getSurroundedCount();
-	}
+	};
 
 	o.setBrushAlpha <- function (level) {}
 
@@ -599,7 +572,7 @@
 		_hitInfo.BodyDamageMultBeforeSteelBrow = _hitInfo.BodyDamageMult;
 		local ret = onDamageReceived(_attacker, _skill, _hitInfo);
 		return ret;
-	}
+	};
 
 	local getLootForTile = o.getLootForTile;
 	o.getLootForTile = function (_killer, _loot) {
@@ -638,19 +611,7 @@
 		}
 
 		return getLootForTile(_killer, _loot);
-	}
-
-	local onSerialize = o.onSerialize;
-	o.onSerialize = function (_out) {
-		onSerialize(_out);
-		_out.writeString(this.m.RiderID);
-	}
-
-	local onDeserialize = o.onDeserialize;
-	o.onDeserialize = function (_in) {
-		onDeserialize(_in);
-		this.m.RiderID = _in.readString();
-	}
+	};
 
 	local onMovementStart = o.onMovementStart;
 	o.onMovementStart = function (_tile, _numTiles) {
@@ -658,7 +619,7 @@
 		::Const.Movement.HiddenStatusEffectID = "effects.lol_nothing"; //necro encouraged this
 		onMovementStart(_tile, _numTiles);
 		::Const.Movement.HiddenStatusEffectID = oldID;
-	}
+	};
 
 	local kill = o.kill;
 	o.kill = function (_killer = null, _skill = null, _fatalityType = ::Const.FatalityType.None, _silent = false) {
@@ -678,7 +639,7 @@
 			}
 			kill(_killer, _skill, _fatalityType, _silent);
 		}
-	}
+	};
 
 	local onDeath = o.onDeath;
 	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
@@ -689,7 +650,7 @@
 		} else {
 			onDeath(_killer, _skill, _tile, _fatalityType);
 		}
-	}
+	};
 
 	o.getTumbleDefense <- function (_attackingEntity, _skill, _properties) {
 		local malus = 0;
@@ -730,7 +691,7 @@
 		}
 
 		return d;
-	}
+	};
 
 	o.isEngagedInMelee <- @() ::Tactical.isActive() && this.isPlacedOnMap() && this.getTile().hasZoneOfControlOtherThan(this.getAlliedFactions());
 
@@ -741,9 +702,9 @@
 		local result = {
 			Opponents = 0
 		}
-		::Tactical.queryActorsInRange(this.getTile(), _minRange, _maxRange, @(_actor, _tag)(!_actor.isAlliedWithPlayer()) ? _tag.Opponents++ : "", result);
+		::Tactical.queryActorsInRange(this.getTile(), _minRange, _maxRange, @(_actor, _tag) (!_actor.isAlliedWithPlayer()) ? _tag.Opponents++ : "", result);
 		return result.Opponents;
-	}
+	};
 
 	o.isMainhandFree <- @() this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) == null || ::Legends.Effects.has(this, ::Legends.Effect.Disarmed);
 
@@ -751,7 +712,7 @@
 		local hasBothHands = this.getSkills().getSkillByID("injury.missing_hand") == null || ::Legends.Traits.get(this, ::Legends.Trait.LegendProstheticHand) != null;
 		local offhand = this.getItems().getItemAtSlot(::Const.ItemSlot.Offhand);
 		return hasBothHands && !this.getItems().hasBlockedSlot(::Const.ItemSlot.Offhand) && (offhand == null || ("AllowsOffhandActions" in offhand.m && offhand.allowsOffhandActions()));
-	}
+	};
 
 	o.canDoubleGrip <- @() this.isOffhandFree() && !this.isMainhandFree() && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).isDoubleGrippable();
 
@@ -763,7 +724,7 @@
 		if (this.m.IsRaising || this.m.IsSinking) {
 			this.setRenderCallbackEnabled(true);
 		}
-	}
+	};
 
 	local onPlacedOnMap = o.onPlacedOnMap;
 	o.onPlacedOnMap = function () {
@@ -777,5 +738,39 @@
 		if (properties.IsAffectedByRain && ::Tactical.Entities.m.IsLegendRaining && !::Legends.Effects.has(this, ::Legends.Effect.LegendRain)) {
 			::Legends.Effects.grant(this, ::Legends.Effect.LegendRain);
 		}
-	}
+	};
+
+	o.setRiderID <- function (_id) {
+		if (_id == null) {
+			_id = "";
+		}
+		this.m.RiderID = _id;
+	};
+
+	o.getRiderID <- function () {
+		return this.m.RiderID;
+	};
+
+	o.getRider <- function () {
+		return null;
+	};
+
+	// o.getCompanyID <- function()
+	// {
+	// 	return -1;
+	// }
+
+	o.TherianthropeInfection <- function (_killer) {};
+
+	local onSerialize = o.onSerialize;
+	o.onSerialize = function (_out) {
+		onSerialize(_out);
+		_out.writeString(this.m.RiderID);
+	};
+
+	local onDeserialize = o.onDeserialize;
+	o.onDeserialize = function (_in) {
+		onDeserialize(_in);
+		this.m.RiderID = _in.readString();
+	};
 });

@@ -32,31 +32,31 @@
 
 	o.getPerkPlan <- function () {
 		return this.m.PerkPlan;
-	}
+	};
 
 	o.getProfessionPlan <- function () {
 		return this.m.ProfessionPlan;
-	}
+	};
 
 	o.getProfessionPoints <- function () {
 		return this.m.ProfessionPoints;
-	}
+	};
 
 	o.setProfessionPoints <- function (_value) {
 		this.m.ProfessionPoints = _value;
-	}
+	};
 
 	o.getProfessionPointsSpent <- function () {
 		return this.m.ProfessionPointsSpent;
-	}
+	};
 
 	o.getProfessionLevel <- function () {
 		return this.m.ProfessionLevel;
-	}
+	};
 
 	o.getProfessionExp <- function () {
 		return this.m.ProfessionExp;
-	}
+	};
 
 	// Profession experience is counted in hours of camp work, each level grants a profession point
 	o.addProfessionExp <- function (_exp) {
@@ -72,7 +72,7 @@
 				++this.m.ProfessionPoints;
 			}
 		}
-	}
+	};
 
 	o.getTryoutCost = function () {
 		local cost = ::Math.max(10, ::Math.min(this.m.HiringCost - 25, 25 + this.m.HiringCost * ::Const.Tryouts.CostMult) * ::World.Assets.m.TryoutPriceMult);
@@ -80,7 +80,7 @@
 			cost /= ::World.Assets.m.ProfessionEffect.LegendSilverTongued;
 		}
 		return ::Math.ceil(cost);
-	}
+	};
 
 	o.getDailyCost = function () {
 		if (!("State" in ::World)) {
@@ -89,7 +89,7 @@
 		local worldMult = ::World.State != null ? ::World.Assets.getDailyWageMult() : 1.0;
 		local wageMult = (this.m.CurrentProperties.DailyWageMult * worldMult);
 		return ::Math.max(0, this.m.CurrentProperties.DailyWage * wageMult);
-	}
+	};
 
 	o.getDailyFood = function () {
 		local food = ::Math.maxf(0.0, this.m.CurrentProperties.DailyFood);
@@ -103,52 +103,53 @@
 			food *= 0.8;
 		}
 		return ::Math.maxf(0.0, food);
-	}
+	};
+
 	//for zombies
 	o.getDailyMedicine <- function () {
 		return ::Math.maxf(0.0, this.m.CurrentProperties.DailyMedicine);
-	}
+	};
 
 	o.getCombatStartHP <- function () {
 		return this.m.CombatStartHP;
-	}
+	};
 
 	o.isLeveled <- function () {
 		return (this.m.PerkPoints != 0 || this.m.ProfessionPoints != 0 || this.m.LevelUps != 0) && !this.m.IsGuest;
-	}
+	};
 
 	o.setCommander <- function (_f) {
 		this.m.IsCommander = _f;
-	}
+	};
 
 	o.setVeteranPerks <- function (_f) {
 		this.m.VeteranPerks = _f;
-	}
+	};
 
 	o.getVeteranPerks <- function () {
 		return this.m.VeteranPerks;
-	}
+	};
 
 	o.isCommander <- function () {
 		return this.m.IsCommander;
-	}
+	};
 
 	o.getCampAssignment <- function () {
 		return this.m.ActiveCampAssignment == null ? this.m.CampAssignment : this.m.ActiveCampAssignment;
-	}
+	};
 
 	o.setCampAssignment <- function (_id) {
 		this.m.CampAssignment = _id;
 		this.m.ActiveCampAssignment = null;
-	}
+	};
 
 	o.getPrimaryCampAssignment <- function () {
 		return this.m.CampAssignment;
-	}
+	};
 
 	o.getSecondaryCampAssignment <- function () {
 		return this.getFlags().has("CampSecondaryAssignment") ? this.getFlags().get("CampSecondaryAssignment") : null;
-	}
+	};
 
 	o.setSecondaryCampAssignment <- function (_id) {
 		if (_id == null) {
@@ -156,25 +157,25 @@
 		} else {
 			this.getFlags().set("CampSecondaryAssignment", _id);
 		}
-	}
+	};
 
 	// Set by the camp when it moves characters between their Primary and Secondary tasks
 	o.setActiveCampAssignment <- function (_id) {
 		this.m.ActiveCampAssignment = _id == this.m.CampAssignment ? null : _id;
-	}
+	};
 
 	o.getLastCampAssignment <- function () {
 		return this.m.LastCampAssignment;
-	}
+	};
 
 	o.setLastCampAssignment <- function (_id) {
 		this.m.LastCampAssignment = _id;
-	}
+	};
 
 	local improveMood = o.improveMood;
 	o.improveMood = function (_a = 1.0, _reason = "") {
 		improveMood(_a * (1 + ::World.Assets.m.ProfessionEffect.LegendAmusingOurselvesToDeath), _reason);
-	}
+	};
 
 	o.getHiringTraits = function () {
 		local ret = [];
@@ -195,7 +196,7 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.getHiringTalents <- function () {
 		local ret = [];
@@ -219,7 +220,7 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.getHiringAttributes <- function () {
 		local ret = {};
@@ -258,7 +259,7 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.getTooltip = function (_targetedWithSkill = null) {
 		if (!this.isPlacedOnMap() || !this.isAlive() || this.isDying()) {
@@ -294,7 +295,7 @@
 				id = 2,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = ::Tactical.TurnSequenceBar.getActiveEntity() == this ? "Acting right now!": this.m.IsTurnDone || turnsToGo == null ? "Turn done": "Acts in " + turnsToGo + (turnsToGo > 1 ? " turns" : " turn")
+				text = ::Tactical.TurnSequenceBar.getActiveEntity() == this ? "Acting right now!" : this.m.IsTurnDone || turnsToGo == null ? "Turn done" : "Acts in " + turnsToGo + (turnsToGo > 1 ? " turns" : " turn")
 			},
 			{
 				id = 3,
@@ -354,7 +355,7 @@
 		}
 
 		return ::Legends.JimmysTooltips.modTacticalTooltip(tooltip, _targetedWithSkill, this);
-	}
+	};
 
 	o.getRosterTooltip = function () {
 		local tooltip = [
@@ -514,15 +515,15 @@
 		}
 
 		return tooltip;
-	}
+	};
 
 	o.isInReserves <- function () {
 		return this.m.InReserves;
-	}
+	};
 
 	o.setInReserves <- function (_v) {
 		this.m.InReserves = _v;
-	}
+	};
 
 	o.isStabled <- function () {
 		if (this.getBackground() == null) {
@@ -530,14 +531,14 @@
 		}
 
 		return this.getBackground().isBackgroundType(::Const.BackgroundType.Stabled);
-	}
+	};
 
 	local create = o.create;
 	o.create = function () {
 		create();
 		this.m.Formations = this.new("scripts/entity/tactical/formations_container");
 		this.m.LifetimeStats.Tags = this.new("scripts/tools/tag_collection");
-	}
+	};
 
 	local onInit = o.onInit;
 	o.onInit = function () {
@@ -545,7 +546,7 @@
 		//::Legends.Effects.grant(this, ::Legends.Effect.LegendArmorTracking);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendGrapple);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendKick);
-	}
+	};
 
 	local onHired = o.onHired;
 	o.onHired = function () {
@@ -572,7 +573,7 @@
 		if (::World.State.getPlayer() != null) {
 			::World.State.getPlayer().calculateModifiers();
 		}
-	}
+	};
 
 	local isReallyKilled = o.isReallyKilled;
 	o.isReallyKilled = function (_fatalityType) {
@@ -624,7 +625,8 @@
 		 && !::Tactical.State.isScenarioMode() // not real run
 		 && !::Tactical.State.isAutoRetreat() // left behind
 		 && !this.isGuest() // not player
-		) {
+		)
+		{
 			this.getFlags().add("undead");
 			this.getFlags().add("zombie_minion");
 			this.getFlags().add("PlayerZombie");
@@ -660,7 +662,7 @@
 		}
 
 		return result;
-	}
+	};
 
 	o.finalizeFallen <- function (_fallen) {
 		_fallen.level <- this.getLevel();
@@ -680,7 +682,7 @@
 			this.getBaseProperties().RangedDefense
 		];
 		return _fallen;
-	}
+	};
 
 	local onDeath = o.onDeath;
 	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
@@ -690,7 +692,7 @@
 		local bro = this;
 
 		if (this.getItems() != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null && this.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.player_banner") {
-			foreach (ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally)(_ally.getID() != bro.getID() && _ally.isPlacedOnMap()))) {
+			foreach (ally in ::Tactical.Entities.getInstancesOfFaction(this.getFaction()).filter(@(_, _ally) (_ally.getID() != bro.getID() && _ally.isPlacedOnMap()))) {
 				ally.getSkills().update(); // clear banner buff overlay on banner bearer's death
 				ally.setDirty(true);
 			}
@@ -699,12 +701,12 @@
 		local appearance = this.getItems().getAppearance();
 		appearance.HelmetCorpse = "";
 		onDeath(_killer, _skill, _tile, _fatalityType);
-	}
+	};
 
 	local getObituaryInfo = o.getObituaryInfo;
 	o.getObituaryInfo = function (_skill, _killer, _fatalityType) {
 		return this.finalizeFallen(getObituaryInfo(_skill, _killer, _fatalityType));
-	}
+	};
 
 	local onActorKilled = o.onActorKilled;
 	o.onActorKilled = function (_actor, _tile, _skill) {
@@ -712,7 +714,7 @@
 		local brothers = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player);
 		local groupXPPerBro = _actor.getXPValue() * (1.0 - ::Const.XP.XPForKillerPct) / brothers.len();
 
-		foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.isInReserves() && _bro.getSkills().hasPerk(::Legends.Perk.LegendPacifist)))) {
+		foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.isInReserves() && _bro.getSkills().hasPerk(::Legends.Perk.LegendPacifist)))) {
 			bro.addXP(::Math.max(1, ::Math.floor(groupXPPerBro)));
 		}
 
@@ -721,11 +723,11 @@
 		}
 
 		if (("State" in ::World) && ::World.State != null && ::World.Assets.m.ProfessionEffect.LegendWhipThemIntoShape > 0.0 && this.getLevel() >= 12) {
-			foreach (bro in brothers.filter(@(_, _bro)(!_bro.getCurrentProperties().IsAllyXPBlocked && _bro.getLevel() < 12))) {
+			foreach (bro in brothers.filter(@(_, _bro) (!_bro.getCurrentProperties().IsAllyXPBlocked && _bro.getLevel() < 12))) {
 				bro.addXP(::Math.max(1, ::Math.floor(::World.Assets.m.ProfessionEffect.LegendWhipThemIntoShape * groupXPPerBro)));
 			}
 		}
-	}
+	};
 
 	o.checkMorale = function (_change, _difficulty, _type = ::Const.MoraleCheckType.Default, _showIconBeforeMoraleIcon = "", _noNewLine = false) {
 		if (_change > 0 && this.m.MoraleState == ::Const.MoraleState.Steady && this.m.Skills.hasTrait(::Legends.Trait.Insecure)) {
@@ -760,7 +762,7 @@
 		}
 
 		return this.actor.checkMorale(_change, _difficulty, _type, _showIconBeforeMoraleIcon, _noNewLine);
-	}
+	};
 
 	// overwriting entire function
 	o.addXP = function (_xp, _scale = true) {
@@ -783,7 +785,7 @@
 
 		this.m.XP += ::Math.floor(_xp);
 		this.m.CombatStats.XPGained += ::Math.floor(_xp);
-	}
+	};
 
 	o.unlockPerk = function (_id) {
 		if (this.hasPerk(_id)) {
@@ -820,7 +822,7 @@
 		//++this.m.PerkPoints //// DEBUG, UNCOMMENT FOR UNLIMITED UNLOCKS
 
 		return true;
-	}
+	};
 
 	o.unlockProfession <- function (_id) {
 		if (this.hasProfession(_id)) {
@@ -852,7 +854,7 @@
 		}
 
 		return true;
-	}
+	};
 
 	o.resetProfessions <- function () {
 		local known = this.getBackground().getProfessionBranches().Known;
@@ -877,7 +879,7 @@
 		this.m.ProfessionPointsSpent = ::Math.max(0, this.m.ProfessionPointsSpent - refunded);
 		this.getSkills().update();
 		::Legends.Professions.Branches.prunePlan(this);
-	}
+	};
 
 	o.updateLevel = function () {
 		while (this.m.Level < ::Const.LevelXP.len() && this.m.XP >= ::Const.LevelXP[this.m.Level]) {
@@ -908,7 +910,7 @@
 				this.updateAchievement("TooStubbornToDie", 1, 1);
 			}
 		}
-	}
+	};
 
 	o.isPerkUnlockable = function (_id) {
 		if (this.m.PerkPoints == 0 || this.hasPerk(_id)) {
@@ -925,7 +927,7 @@
 		}
 
 		return false;
-	}
+	};
 
 	o.isProfessionUnlockable <- function (_id) {
 		if (this.m.ProfessionPoints == 0 || this.hasProfession(_id)) {
@@ -946,18 +948,17 @@
 		}
 
 		return false;
-	}
+	};
 
 	o.hasProfession <- function (_id) {
 		return this.m.Skills.hasSkill(_id);
-	}
+	};
 
 	o.isPerkTierUnlocked = function (_category, _tier) {
 		local numPerks = 0;
 
 		for (local j = 0; j < this.m.PerksUnlocked[_category].len(); j = ++j) {
 			numPerks = numPerks + this.m.PerksUnlocked[_category][j];
-
 		}
 
 		if (numPerks < ::Const.Perks.UnlockRequirementsPerTier[_tier]) {
@@ -965,11 +966,11 @@
 		}
 
 		return true;
-	}
+	};
 
 	o.isProfessionTierUnlocked <- function (_category, _tier) {
 		return true;
-	}
+	};
 
 	o.assignRandomMeleeEquipment = function () {
 
@@ -1072,7 +1073,7 @@
 		} else if (r == 17) {
 			this.m.Items.equip(this.new("scripts/items/weapons/warbrand"));
 		}
-	}
+	};
 
 	o.assignRandomRangedEquipment = function () {
 		this.m.Items.equip(::Legends.Items.pickArmor([
@@ -1120,7 +1121,7 @@
 		} else if (r == 6) {
 			this.m.Items.equip(this.new("scripts/items/weapons/staff_sling"));
 		}
-	}
+	};
 
 	o.assignRandomThrowingEquipment = function () {
 		this.m.Items.equip(::Legends.Items.pickArmor([
@@ -1152,7 +1153,7 @@
 		} else if (r == 2) {
 			this.m.Items.equip(this.new("scripts/items/weapons/javelin"));
 		}
-	}
+	};
 
 	o.setScenarioValues = function () {
 		local b = this.m.BaseProperties;
@@ -1177,7 +1178,7 @@
 		this.m.Hitpoints = c.Hitpoints;
 		this.m.Talents.resize(::Const.Attributes.COUNT, 0);
 		this.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
-	}
+	};
 
 	// Removes the trait by ID and rolls another one in its place, never one of _excluded
 	// We use this for Beast Hunters and Peasant Militia (Fear of Beasts/Nobles)
@@ -1201,7 +1202,7 @@
 		if (replacement != null) {
 			this.getSkills().add(replacement);
 		}
-	}
+	};
 
 	o.pickTraits <- function (_backgrounds, _maxTraits) {
 		if (_maxTraits <= 0) {
@@ -1241,7 +1242,7 @@
 			}
 		}
 		_backgrounds.extend(picked_traits);
-	}
+	};
 
 	o.setStartValuesEx = function (_backgrounds, _addTraits = true, _gender = -1, _addEquipment = true) {
 		if (this.isSomethingToSee() && ::World.getTime().Days >= 7) {
@@ -1333,7 +1334,9 @@
 
 		this.m.Hiring.Talents = (function () {
 			local c = [];
-			for (local i = 0; i < ::Const.Attributes.COUNT; i++) c.push(i);
+			for (local i = 0; i < ::Const.Attributes.COUNT; i++) {
+				c.push(i);
+			};
 			return c;
 		})();
 		for (local i = ::Const.Attributes.COUNT - 1; i > 0; i--) {
@@ -1352,11 +1355,11 @@
 		foreach (key, _ in ::Legends.Backgrounds.BaseAttr.Default) {
 			this.m.Hiring.AttributeBias[key] <- ::Math.rand(0, 100) / 100.0;
 		}
-	}
+	};
 
 	o.getAlignment <- function () {
 		return this.m.Alignment;
-	}
+	};
 
 	// o.getCompanyID <- function()
 	// {
@@ -1422,11 +1425,9 @@
 				} else {
 					totalhere = totalhere + weights[i];
 				}
-
 			}
-
 		}
-	}
+	};
 
 	o.getAttributeLevelUpValues = function () {
 		local b = this.getBaseProperties();
@@ -1471,7 +1472,7 @@
 			rangeDefenseIncrease = this.m.Attributes[::Const.Attributes.RangedDefense][0]
 		};
 		return ret;
-	}
+	};
 
 	o.setAttributeLevelUpValues = function (_v) {
 		local b = this.getBaseProperties();
@@ -1488,7 +1489,6 @@
 
 		for (local i = 0; i != ::Const.Attributes.COUNT; i = ++i) {
 			this.m.Attributes[i].remove(0);
-
 		}
 
 		this.getSkills().update();
@@ -1501,16 +1501,16 @@
 		if (b.RangedSkill >= 90) {
 			this.updateAchievement("Deadeye", 1, 1);
 		}
-	}
+	};
 
 	o.copyFormation <- function (_from, _to) {
 		this.m.Formations.copy(_from, _to);
-	}
+	};
 
 	o.saveFormation <- function () {
 		this.m.Formations.savePosition(this.m.PlaceInFormation);
 		this.m.Formations.saveItems(this.getItems());
-	}
+	};
 
 	o.setFormation <- function (_i, _stash) {
 		if (_i == this.m.Formations.getCurrentIndex()) {
@@ -1551,13 +1551,13 @@
 			bTransfer.push(item);
 		}
 		return [eTransfer, bTransfer];
-	}
+	};
 
 	local onCombatStart = o.onCombatStart;
 	o.onCombatStart = function () {
 		onCombatStart();
 		this.m.CombatStartHP = this.getHitpoints();
-	}
+	};
 
 	o.onCombatFinished <- function () {
 		this.actor.resetRenderEffects();
@@ -1587,7 +1587,7 @@
 			this.updateInjuryVisuals(false);
 			this.onAppearanceChanged(this.m.Items.getAppearance(), true);
 		}
-	}
+	};
 
 	o.getStashModifier <- function () {
 		local broStash = this.getCurrentProperties().Modifiers.Stash;
@@ -1603,15 +1603,15 @@
 		}
 
 		return broStash;
-	}
+	};
 
 	o.getAmmoModifier <- function () {
 		return this.getCurrentProperties().Modifiers.Ammo;
-	}
+	};
 
 	o.getArmorPartsModifier <- function () {
 		return this.getCurrentProperties().Modifiers.ArmorParts;
-	}
+	};
 
 	// Means repair efficiency
 	o.getToolEfficiencyModifier <- function () {
@@ -1620,7 +1620,7 @@
 
 	o.getMedsModifier <- function () {
 		return this.getCurrentProperties().Modifiers.Meds;
-	}
+	};
 
 	o.getHaggleModifier <- function () {
 		local mod = this.getCurrentProperties().Modifiers.Haggle;
@@ -1630,38 +1630,42 @@
 			mod += skill.getModifier();
 		}
 		return mod;
-	}
+	};
 
 	o.getCampHealing <- function () {
 		return this.m.CampHealing;
-	}
+	};
 
 	o.setCampHealing <- function (_v) {
 		this.m.CampHealing = _v;
-	}
+	};
 
 	o.getLastCampTime <- function () {
 		return this.m.LastCampTime;
-	}
+	};
 
 	o.setLastCampTime <- function (_t) {
 		this.m.LastCampTime = _t;
-	}
+	};
 
-	o.getDeadTraits <- @() this.getSkills().query(::Const.SkillType.Trait, false, true).filter(@(_, _skill)(!_skill.isType(::Const.SkillType.Special))).map(@(_skill) {
-		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+	o.getDeadTraits <- @() this.getSkills().query(::Const.SkillType.Trait, false, true).filter(@(_, _skill) (!_skill.isType(::Const.SkillType.Special))).map(@(_skill) {
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash),
+		icon = _skill.getIcon()
 	});
 
 	o.getDeadPerks <- @() this.getSkills().query(::Const.SkillType.Perk, true, true).map(@(_skill) {
-		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash),
+		icon = _skill.getIcon()
 	});
 
 	o.getDeadProfessions <- @() this.getSkills().query(::Const.SkillType.Profession, true, true).map(@(_skill) {
-		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash),
+		icon = _skill.getIcon()
 	});
 
 	o.getDeadPermanentInjury <- @() this.getSkills().query(::Const.SkillType.PermanentInjury, true, true).map(@(_skill) {
-		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash), icon = _skill.getIcon()
+		id = ::IO.scriptFilenameByHash(_skill.ClassNameHash),
+		icon = _skill.getIcon()
 	});
 
 	o.playSound <- function (_type, _volume, _pitch = 1.0) {
@@ -1681,7 +1685,7 @@
 		}
 
 		::Sound.play(this.m.Sound[_type][::Math.rand(0, this.m.Sound[_type].len() - 1)], volume, this.getPos(), _pitch);
-	}
+	};
 
 	o.getToggleAccessoryTooltip <- function (_slot, _layer) {
 		return [
@@ -1696,7 +1700,7 @@
 				text = "Click to toggle the visibility of the accessory layer."
 			}
 		];
-	}
+	};
 
 	o.getRemoveLayerTooltip <- function (_slot, _layer) {
 		local armor = this.getItems().getItemAtSlot(_slot);
@@ -1740,7 +1744,7 @@
 			tt.push({
 				id = 2,
 				type = "description",
-				text = _slot == ::Const.ItemSlot.Body ? "A base piece of armor, such as a tunic or surcoat, needs to be worn in order to attach a layer": "A base piece of helmet, such as a hood or scarf, needs to be worn in order to attach a layer"
+				text = _slot == ::Const.ItemSlot.Body ? "A base piece of armor, such as a tunic or surcoat, needs to be worn in order to attach a layer" : "A base piece of helmet, such as a hood or scarf, needs to be worn in order to attach a layer"
 			});
 			return tt;
 		}
@@ -1749,7 +1753,7 @@
 			tt.push({
 				id = 2,
 				type = "description",
-				text = _slot == ::Const.ItemSlot.Body ? "The layer can not be attached to this piece of armor.": "The layer can not be attached to this helmet"
+				text = _slot == ::Const.ItemSlot.Body ? "The layer can not be attached to this piece of armor." : "The layer can not be attached to this helmet"
 			});
 			return tt;
 		}
@@ -1778,7 +1782,6 @@
 				icon = "ui/icons/mouse_left_button.png",
 				text = "Unequip layer"
 			});
-
 		}
 
 		foreach (t in tt) {
@@ -1791,7 +1794,7 @@
 		}
 
 		return tt;
-	}
+	};
 
 	local onSerialize = o.onSerialize;
 	o.onSerialize = function (_out) {
@@ -1844,7 +1847,7 @@
 			_out.writeString(attributeID);
 			_out.writeF32(attributeID in this.m.Hiring.AttributeBias ? this.m.Hiring.AttributeBias[attributeID] : 0.5);
 		}
-	}
+	};
 
 	// copied entirely because adjustHiringCostBasedOnEquipment is commented out
 	local onDeserialize = o.onDeserialize;
@@ -1898,5 +1901,5 @@
 		for (local i = 0; i < attributesLen; i++) {
 			this.m.Hiring.AttributeBias[_in.readString()] <- _in.readF32();
 		}
-	}
+	};
 });

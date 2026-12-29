@@ -3,6 +3,7 @@ this.enchanter_building <- this.inherit("scripts/entity/world/camp/item_crafting
 		ActivityName = "Enchant",
 		BaseCraft = 30.0,
 	},
+
 	function create() {
 		this.camp_building.create();
 		this.m.ID = ::Legends.Camp.CampBuildings.Enchanter;
@@ -23,14 +24,14 @@ this.enchanter_building <- this.inherit("scripts/entity/world/camp/item_crafting
 		return "Inscribe runes in selected order when encamped. Partial progress is kept. Only the Vala can work here.";
 	}
 
-	function getModifiers()	{
-		local ret =	{
+	function getModifiers() {
+		local ret = {
 			Craft = 0.0,
 			Assigned = 0,
 			Modifiers = []
-		}
+		};
 		local self = this;
-		local assignedBros = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getCampAssignment() == self.m.ID));
+		local assignedBros = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getCampAssignment() == self.m.ID));
 		foreach (bro in assignedBros) {
 			local rm = this.m.BaseCraft * bro.getCurrentProperties().Modifiers.Enchanting;
 			if (bro.getLevel() >= 12) {
@@ -41,14 +42,14 @@ this.enchanter_building <- this.inherit("scripts/entity/world/camp/item_crafting
 			ret.Modifiers.push([rm, bro.getName(), bro.getBackground().getNameOnly()]);
 		}
 
-		if (this.getUpgraded())	{
+		if (this.getUpgraded()) {
 			ret.Craft *= 1.15;
 		}
 
 		return ret;
 	}
 
-	function onBroEnter ( _bro ) {
+	function onBroEnter(_bro) {
 		return _bro.getCurrentProperties().Modifiers.Enchanting > 0;
 	}
 });

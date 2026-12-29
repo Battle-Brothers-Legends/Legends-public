@@ -4,7 +4,7 @@
 		create();
 		this.m.Description = "Let them fly! Use your limbs to inflict damage on your enemy.";
 		this.m.Order = ::Const.SkillOrder.OffensiveTargeted + 3;
-	}
+	};
 
 	o.getTooltip = function () {
 		local tooltip = this.getDefaultTooltip();
@@ -38,16 +38,16 @@
 		}
 
 		return tooltip;
-	}
+	};
 
 	o.isUsable = function () {
 		return this.skill.isUsable();
-	}
+	};
 
 	o.isHidden = function () {
 		local actor = this.getContainer().getActor();
 		return (!actor.isMainhandFree() && (!actor.isOffhandFree() || !::Legends.Perks.has(actor, ::Legends.Perk.LegendAmbidextrous))) || actor.isStabled() || this.skill.isHidden();
-	}
+	};
 
 	o.onUpdate = function (_properties) {
 		this.m.FatigueCostMult = _properties.IsSpecializedInFists ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
@@ -55,12 +55,12 @@
 		if (_properties.IsSpecializedInFists) {
 			this.m.ActionPointCost -= 1;
 		}
-	}
+	};
 
 	o.onAfterUpdate <- function (_properties) {
 		// If ambidextrous & you have a mainhand use that as your AOO.
 		this.m.IsIgnoredAsAOO = ::Legends.Perks.has(this, ::Legends.Perk.LegendAmbidextrous) && this.getContainer().getActor().getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null;
-	}
+	};
 
 	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		if (_skill != this) {
@@ -85,5 +85,5 @@
 			_properties.DamageArmorMult += accessory.m.ArmorDamageMult;
 			_properties.DamageDirectAdd += accessory.m.DirectDamageMult;
 		}
-	}
+	};
 });

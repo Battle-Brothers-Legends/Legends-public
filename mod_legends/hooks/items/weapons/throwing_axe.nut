@@ -1,7 +1,7 @@
-::mods_hookExactClass("items/weapons/throwing_axe", function(o) {
+::mods_hookExactClass("items/weapons/throwing_axe", function (o) {
 
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		this.m.Categories = "Throwing Weapon/Axe, One-Handed";
 		this.m.WeaponType = ::Const.Items.WeaponType.Throwing | ::Const.Items.WeaponType.Axe;
@@ -11,17 +11,17 @@
 		this.m.Ammo = 6;
 		this.m.AmmoMax = 6;
 		this.updateVariant();
-	}
+	};
 
-	o.updateVariant <- function() {
+	o.updateVariant <- function () {
 		local v = this.getVariant() == 0 ? "" : "_" + this.getVariant();
 		this.m.Icon = "weapons/ranged/throwing_axes_01" + v + "_70x70.png";
 		this.m.IconLarge = "weapons/ranged/throwing_axes_01" + v + ".png";
 		this.m.ArmamentIcon = "icon_throwing_axes_01" + v;
-	}
+	};
 
 	local setAmmo = o.setAmmo;
-	o.setAmmo = function(_a) {
+	o.setAmmo = function (_a) {
 		setAmmo(_a);
 		if (this.m.Variant == 0) {
 			return;
@@ -30,6 +30,5 @@
 			this.updateVariant();
 			this.updateAppearance();
 		}
-	}
-
+	};
 });

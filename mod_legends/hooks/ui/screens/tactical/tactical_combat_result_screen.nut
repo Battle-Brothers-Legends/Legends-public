@@ -18,12 +18,12 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.onSortButtonClicked <- function () {
 		::Stash.sort();
 		this.loadStashList();
-	}
+	};
 
 	o.general_onUpgradeInventoryItem <- function (_data) {
 		local data = ::Legends.Inventory.queryStashItemDataByIndex(_data[0], _data[2]);
@@ -41,12 +41,12 @@
 			stash = this.UIDataHelper.convertStashToUIData(true),
 			foundLoot = this.UIDataHelper.convertCombatResultLootToUIData()
 		};
-	}
+	};
 
 	o.removeInventoryItemUpgrades <- function (_data) {
 		local armor = ::Stash.getItemAtIndex(_data[0]).item;
 		return this.removeAllUpgradesFromItem(armor);
-	}
+	};
 
 	o.removeAllUpgradesFromItem <- function (_item, _entity = null) {
 		local isErrored = ::Legends.Inventory.removeAllUpgradesFromItem(_item, _entity);
@@ -54,7 +54,7 @@
 			return isErrored;
 		}
 		return this.UIDataHelper.convertStashToUIData(true);
-	}
+	};
 
 	local onLootAllItemsButtonPressed = o.onLootAllItemsButtonPressed;
 	o.onLootAllItemsButtonPressed = function () {
@@ -76,7 +76,7 @@
 			this.applyAutomationStateEffectsOnLoot(::Tactical.CombatResultLoot.getItemAtIndex(idx));
 		}
 		return onLootAllItemsButtonPressed();
-	}
+	};
 
 	local onSwapItem = o.onSwapItem;
 	o.onSwapItem = function (_data) {
@@ -123,14 +123,14 @@
 		}
 
 		return onSwapItem(_data);
-	}
+	};
 
 	o.applyAutomationStateEffectsOnLoot <- function (_itemWrapper) {
 		if (_itemWrapper != null && _itemWrapper.item != null) {
 			local item = _itemWrapper.item;
 			::Legends.Inventory.applyAutomationStateEffects(item, 0, ::Legends.Inventory.getCompositeAutomationState(item));
 		}
-	}
+	};
 
 	o.sortByValueForLoot <- function (_array) {
 		_array.sort(function (a, b) {
@@ -148,7 +148,7 @@
 			}
 			return 0;
 		});
-	}
+	};
 
 	o.onValueLootItemsButtonPressed <- function () {
 		if (!("State" in ::World) || ::World.State == null) {
@@ -227,7 +227,7 @@
 			stash = ::UIDataHelper.convertStashToUIData(true),
 			foundLoot = ::UIDataHelper.convertCombatResultLootToUIData()
 		};
-	}
+	};
 
 	// unlocks the inventory temporarily, dumps the loot inside, unlayers, sorts by named and value potential, layers most expensive on most expensive, removes surplus back to loot, locks inventory back | owned food and quest stuff stays untouched
 	o.onPotentialValueLootItemsButtonPressed <- function () {
@@ -352,7 +352,7 @@
 			stash = ::UIDataHelper.convertStashToUIData(true),
 			foundLoot = ::UIDataHelper.convertCombatResultLootToUIData()
 		};
-	}
+	};
 
 	o.onOrganizeLayeredItems <- function () {
 		if ("State" in ::World && ::World.State != null) {
@@ -363,5 +363,5 @@
 			stash = ::UIDataHelper.convertStashToUIData(true),
 			foundLoot = ::UIDataHelper.convertCombatResultLootToUIData()
 		};
-	}
+	};
 });

@@ -5,7 +5,7 @@
 		::Legends.Perks.remove(this, ::Legends.Perk.Anticipation);
 		::Legends.Effects.remove(this, ::Legends.Effect.Captain);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
-	}
+	};
 
 	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
 		local appearance = this.getItems().getAppearance();
@@ -32,10 +32,9 @@
 			];
 
 			if (appearance.CorpseArmorUpgradeFront != "") {
-		    	armorLayers.push("CorpseArmorUpgradeBack");
-			} 
-			else {
-    			armorLayers.insert(3, "CorpseArmorUpgradeBack");
+				armorLayers.push("CorpseArmorUpgradeBack");
+			} else {
+				armorLayers.insert(3, "CorpseArmorUpgradeBack");
 			}
 
 			foreach (layer in armorLayers) {
@@ -47,17 +46,17 @@
 			}
 
 			local helmetLowerLayers = [
-					"HelmetLayerVanityLowerCorpse",
-					"HelmetLayerVanity2LowerCorpse"
+				"HelmetLayerVanityLowerCorpse",
+				"HelmetLayerVanity2LowerCorpse"
 			];
 			local helmetLayers = [
-					"HelmetCorpse",
-					"HelmetLayerHelmLowerCorpse",
-					"HelmetLayerTopLowerCorpse",
-					"HelmetLayerHelmCorpse",
-					"HelmetLayerTopCorpse",
-					"HelmetLayerVanityCorpse",
-					"HelmetLayerVanity2Corpse"
+				"HelmetCorpse",
+				"HelmetLayerHelmLowerCorpse",
+				"HelmetLayerTopLowerCorpse",
+				"HelmetLayerHelmCorpse",
+				"HelmetLayerTopCorpse",
+				"HelmetLayerVanityCorpse",
+				"HelmetLayerVanity2Corpse"
 			];
 
 			if (_fatalityType != ::Const.FatalityType.Decapitated) {
@@ -78,15 +77,15 @@
 				}
 
 				foreach (layer in helmetLayers) {
-						if (appearance[layer] != "") {
-							decal = _tile.spawnDetail(appearance[layer], ::Const.Tactical.DetailFlag.Corpse, flip);
-							decal.Scale = targetScale;
-							decal.setBrightness(targetBrightness);
-						}
+					if (appearance[layer] != "") {
+						decal = _tile.spawnDetail(appearance[layer], ::Const.Tactical.DetailFlag.Corpse, flip);
+						decal.Scale = targetScale;
+						decal.setBrightness(targetBrightness);
 					}
+				}
 			} else if (_fatalityType == ::Const.FatalityType.Decapitated) {
 				local layers = [];
-				
+
 				//uncomment this and the one lower if we ever fix offsets on helms to accommodate decap heads having hats
 				//foreach (layer in helmetLowerLayers) {
 				//	if (appearance[layer] != "") {
@@ -111,7 +110,7 @@
 				//		idx = ++idx;
 				//	}
 				//}
-				
+
 				decap[idx].Color = skin.Color;
 				decap[idx].Saturation = skin.Saturation;
 				decap[idx].setBrightness(targetBrightness);
@@ -153,5 +152,5 @@
 		}
 
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
-	}
+	};
 });

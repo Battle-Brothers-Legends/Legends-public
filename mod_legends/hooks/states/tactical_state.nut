@@ -17,11 +17,11 @@
 		if (!_f) {
 			::Time.setVirtualSpeed(::Const.Tactical.Settings.AnimationSpeed);
 		}
-	}
+	};
 
 	o.onCancelQuitToMainMenu = function () {
 		::Tactical.State.setPause(false);
-	}
+	};
 
 	o.swapToItem <- function (_activeEntity, _item) {
 		if (this.m.CurrentActionState != null) {
@@ -34,7 +34,7 @@
 		]);
 		_activeEntity.getSkills().update();
 		_activeEntity.setDirty(true);
-	}
+	};
 
 	local _turnsequencebar_onEntitySkillClicked = o.turnsequencebar_onEntitySkillClicked;
 	o.turnsequencebar_onEntitySkillClicked = function (_skillId) {
@@ -49,7 +49,7 @@
 				this.swapToItem(activeEntity, item);
 			}
 		}
-	}
+	};
 
 	local _setActionStateBySkillIndex = o.setActionStateBySkillIndex;
 	o.setActionStateBySkillIndex = function (_index) {
@@ -96,7 +96,7 @@
 			BonusFat = 0,
 			BuffApplied = false
 		};
-	}
+	};
 
 	o.disableAllFreeMoveSkills <- function (_activeEntity) {
 		foreach (skill in this.m.FreeMoveSkills) {
@@ -124,7 +124,7 @@
 			ActionPoints = actionPoints,
 			Fatigue = ::Math.round(fatigue * _activeEntity.getCurrentProperties().FatigueEffectMult)
 		};
-	}
+	};
 
 	o.computeEntityPath = function (_activeEntity, _mouseEvent) {
 		if (this.m.IsGameFinishable && this.isBattleEnded() || this.wasInCameraMovementMode()) {
@@ -208,7 +208,7 @@
 			_activeEntity.setActionPoints(_activeEntity.getActionPoints() - freeMove.BonusAP); // reset temporary stats after engine's prediction
 			_activeEntity.setFatigue(_activeEntity.getFatigue() + freeMove.BonusFat);
 		}
-	}
+	};
 
 	o.executeEntityTravel = function (_activeEntity, _mouseEvent) {
 		if (this.wasInCameraMovementMode()) {
@@ -259,7 +259,7 @@
 		} else {
 			this.computeEntityPath(_activeEntity, _mouseEvent);
 		}
-	}
+	};
 
 	o.onProcessAI = function () {
 		if (::Tactical.State == null || ::Tactical.State.isBattleEnded()) {
@@ -275,7 +275,7 @@
 
 			activeEntity.getAIAgent().think(true);
 		}
-	}
+	};
 
 	o.onBattleEnded = function () {
 		if (this.m.IsExitingToMenu) {
@@ -338,13 +338,9 @@
 						bro.getSkills().onDeath(::Const.FatalityType.Devoured);
 						bro.onDeath(null, null, null, ::Const.FatalityType.Devoured);
 						::World.getPlayerRoster().remove(bro);
-					}
-
-					else if (bro.getSkills().hasPerk(::Legends.Perk.LegendPacifist) && bro.isPlacedOnMap()) {
+					} else if (bro.getSkills().hasPerk(::Legends.Perk.LegendPacifist) && bro.isPlacedOnMap()) {
 						bro.getLifetimeStats().BattlesWithoutMe = 0;
-					}
-
-					else if (this.m.StrategicProperties.IsUsingSetPlayers && bro.isPlacedOnMap()) {
+					} else if (this.m.StrategicProperties.IsUsingSetPlayers && bro.isPlacedOnMap()) {
 						bro.getLifetimeStats().BattlesWithoutMe = 0;
 
 						if (this.m.StrategicProperties.IsArenaMode) {
@@ -352,9 +348,7 @@
 						} else {
 							bro.improveMood(::Const.MoodChange.BattleWon, "Won a battle");
 						}
-					}
-
-					else if (!this.m.StrategicProperties.IsUsingSetPlayers) {
+					} else if (!this.m.StrategicProperties.IsUsingSetPlayers) {
 						if (bro.isPlacedOnMap()) {
 							bro.getLifetimeStats().BattlesWithoutMe = 0;
 							bro.improveMood(::Const.MoodChange.BattleWon, "Won a battle");
@@ -424,7 +418,7 @@
 		this.gatherBrothers(isVictory);
 		this.gatherLoot();
 		::Time.scheduleEvent(::TimeUnit.Real, 800, this.onBattleEndedDelayed.bindenv(this), isVictory);
-	}
+	};
 
 	o.onBattleEndedDelayed = function (_isVictory) {
 		if (this.m.MenuStack.hasBacksteps()) {
@@ -458,7 +452,7 @@
 				return false;
 			});
 		}
-	}
+	};
 
 	o.returnBrokenNetToOwner <- function () {
 		local bros = {};
@@ -491,7 +485,7 @@
 				}
 			}
 		}
-	}
+	};
 
 	o.gatherLoot = function () {
 		local playerKills = 0;
@@ -513,8 +507,8 @@
 		local corpseSalvageThreshold = 10;
 		local zombieLoot = false;
 
-		local livingBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.isAlive()));
-		local CannibalisticButchersInRoster = livingBrothers.filter(@(_, _bro)(::Legends.Backgrounds.has(_bro, ::Legends.Background.Butcher) && ::Legends.Traits.has(_bro, ::Legends.Trait.LegendCannibalistic))).len();
+		local livingBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.isAlive()));
+		local CannibalisticButchersInRoster = livingBrothers.filter(@(_, _bro) (::Legends.Backgrounds.has(_bro, ::Legends.Background.Butcher) && ::Legends.Traits.has(_bro, ::Legends.Trait.LegendCannibalistic))).len();
 
 		foreach (bro in livingBrothers) {
 			if (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Gravedigger, ::Legends.Background.Graverobber)) {
@@ -535,7 +529,7 @@
 		local alive = ::Tactical.Entities.getAllInstancesAsArray();
 		foreach (actor in alive) {
 			if (!::Legends.S.isEntityNullOrDead(actor) && actor.getFaction() == ::Const.Faction.PlayerAnimals && actor.getType() == ::Const.EntityType.ZombieYeoman) {
-				local eligibleItems = actor.getItems().getAllItems().filter(@(_, _item)(!isArena || _item.getLastEquippedByFaction() == 1));
+				local eligibleItems = actor.getItems().getAllItems().filter(@(_, _item) (!isArena || _item.getLastEquippedByFaction() == 1));
 				foreach (item in eligibleItems) {
 					item.onCombatFinished();
 					if (!item.isChangeableInBattle() && item.isDroppedAsLoot()) {
@@ -558,7 +552,7 @@
 			for (local y = 0; y < size.Y; y = ++y) {
 				local tile = ::Tactical.getTileSquare(x, y);
 				if (tile.IsContainingItems) {
-					local eligibleItems = tile.Items.filter(@(_, _item)(!isArena || _item.getLastEquippedByFaction() == 1));
+					local eligibleItems = tile.Items.filter(@(_, _item) (!isArena || _item.getLastEquippedByFaction() == 1));
 					foreach (item in eligibleItems) {
 						item.onCombatFinished();
 						loot.push(item);
@@ -581,7 +575,7 @@
 				}
 
 				if (tile.Properties.has("Corpse") && tile.Properties.get("Corpse").Items != null && !tile.Properties.has("IsSummoned")) {
-					local eligibleItems = tile.Properties.get("Corpse").Items.getAllItems().filter(@(_, _item)(!isArena || _item.getLastEquippedByFaction() == 1));
+					local eligibleItems = tile.Properties.get("Corpse").Items.getAllItems().filter(@(_, _item) (!isArena || _item.getLastEquippedByFaction() == 1));
 					foreach (item in eligibleItems) {
 						item.onCombatFinished();
 						if (!item.isChangeableInBattle() && item.isDroppedAsLoot()) {
@@ -600,7 +594,7 @@
 		}
 		if (!isArena && this.m.StrategicProperties != null) {
 			local self = this;
-			local eligibleParties = this.m.StrategicProperties.Parties.filter(@(_, _party)(_party.getTroops().len() == 0 && _party.isAlive() && !_party.isAlliedWithPlayer() && _party.isDroppingLoot() && (playerKills > 0 || self.m.IsDeveloperModeEnabled)));
+			local eligibleParties = this.m.StrategicProperties.Parties.filter(@(_, _party) (_party.getTroops().len() == 0 && _party.isAlive() && !_party.isAlliedWithPlayer() && _party.isDroppingLoot() && (playerKills > 0 || self.m.IsDeveloperModeEnabled)));
 			foreach (party in eligibleParties) {
 				party.onDropLootForPlayer(loot);
 			}
@@ -637,7 +631,7 @@
 		loot.extend(this.m.CombatResultLoot.getItems());
 		this.m.CombatResultLoot.assign(loot);
 		this.m.CombatResultLoot.sort();
-	}
+	};
 
 	o.gatherBrothers = function (_isVictory) {
 		this.m.CombatResultRoster = [];
@@ -703,11 +697,11 @@
 	o.showRetreatScreen = function (_tag = null) {
 		this.m.TacticalScreen.getTopbarOptionsModule().changeFleeButtonToAllowRetreat(true);
 		return showRetreatScreen();
-	}
+	};
 
 	o.isEnemyRetreatDialogShown <- function () {
 		return this.m.IsEnemyRetreatDialogShown;
-	}
+	};
 
 	// todo same as vanilla, i've added it because vanilla line numbers are off, trying to catch turn_sequence_bar bug - chopeks
 	o.turnsequencebar_onNextRound = function (_round) {
@@ -747,7 +741,7 @@
 		::Tactical.Entities.updateTileEffects();
 		::Tactical.TopbarRoundInformation.update();
 		this.m.MaxHostiles = ::Math.max(this.m.MaxHostiles, ::Tactical.Entities.getHostilesNum());
-	}
+	};
 
 	o.tactical_flee_screen_onFleePressed = function () {
 		::Sound.play("sounds/retreat_01.wav", 0.75);
@@ -796,7 +790,7 @@
 
 			this.updateCurrentEntity();
 		}
-	}
+	};
 
 	local helper_handleContextualKeyInput = o.helper_handleContextualKeyInput;
 	o.helper_handleContextualKeyInput = function (_key) {
@@ -821,7 +815,7 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.setTacticalSpeed <- function (_speed) {
 		if (_speed != ::Const.Tactical.Settings.AnimationSpeed) {
@@ -838,7 +832,7 @@
 				::Time.setVirtualSpeed(::Const.Tactical.Settings.AnimationSpeed);
 			}
 		}
-	}
+	};
 
 	o.spawnEffectOnTile = function (_tile, _effectType, _effect, _particles) {
 		if (_tile.Properties.Effect != null && _tile.Properties.Effect.Type == _effectType) {
@@ -857,7 +851,7 @@
 
 			::Tactical.Entities.addTileEffect(_tile, _tile.Properties.Effect, spawnedParticles);
 		}
-	}
+	};
 
 	o.createEffectParticles <- function (_tile, _particles, _entity = true) {
 		local particles = [];
@@ -876,7 +870,7 @@
 		}
 
 		return particles;
-	}
+	};
 
 	o.spawnHolyFlameOnTile <- function (_tile, _user = null, _applyImmediately = true, _timeout = ::Const.Combat.LegendHolyFlameTimeout) {
 		local effect = {
@@ -887,10 +881,10 @@
 			IsAppliedAtTurnEnd = true,
 			IsAppliedOnMovement = false,
 			IsAppliedOnEnter = true,
-			IsByPlayer = _user != null ? _user.isPlayerControlled(): false,
+			IsByPlayer = _user != null ? _user.isPlayerControlled() : false,
 			Timeout = ::Time.getRound() + _timeout,
 			Callback = @(_tile, _entity) ::Const.Tactical.Common.onApplyHolyFlame(_tile, _entity, _user),
-			Applicable = @(_a)true
+			Applicable = @(_a) true
 		};
 
 		::Tactical.State.spawnEffectOnTile(_tile, effect.Type, effect, this.createEffectParticles(_tile, ::Const.Tactical.HolyFlameParticles));
@@ -898,7 +892,7 @@
 		if (_applyImmediately && _tile.IsOccupiedByActor) {
 			effect.Callback(_tile, _tile.getEntity());
 		}
-	}
+	};
 
 	o.spawnShadowMistOnTile <- function (_tile, _user = null, _applyImmediately = true, _timeout = ::Const.Combat.LegendShadowMistTimeout) {
 		local effect = {
@@ -920,7 +914,7 @@
 		if (_applyImmediately && _tile.IsOccupiedByActor) {
 			effect.Callback(_tile, _tile.getEntity());
 		}
-	}
+	};
 
 	o.spawnMiasmaOnTile = function (_tile, _user = null, _applyImmediately = false, _timeout = ::Const.Combat.MiasmaTimeout) {
 		local effect = {
@@ -931,10 +925,10 @@
 			IsAppliedAtTurnEnd = true,
 			IsAppliedOnMovement = false,
 			IsAppliedOnEnter = false,
-			IsByPlayer = _user != null ? _user.isPlayerControlled(): false,
+			IsByPlayer = _user != null ? _user.isPlayerControlled() : false,
 			Timeout = ::Time.getRound() + _timeout,
 			Callback = @(_tile, _entity) ::Const.Tactical.Common.onApplyMiasma(_tile, _entity, _user),
-			Applicable = @(_a) ! _a.getFlags().has("undead")
+			Applicable = @(_a) !_a.getFlags().has("undead")
 		};
 
 		::Tactical.State.spawnEffectOnTile(_tile, effect.Type, effect, this.createEffectParticles(_tile, ::Const.Tactical.MiasmaParticles));
@@ -942,7 +936,7 @@
 		if (_applyImmediately && _tile.IsOccupiedByActor) {
 			effect.Callback(_tile, _tile.getEntity());
 		}
-	}
+	};
 
 	o.spawnFireFirebombOnTile <- function (_tile, _user = null, _applyImmediately = false, _timeout = ::Const.Combat.FireTimeout, _restrictedTerrain = null) {
 		local effect = {
@@ -953,10 +947,10 @@
 			IsAppliedAtTurnEnd = true,
 			IsAppliedOnMovement = false,
 			IsAppliedOnEnter = false,
-			IsByPlayer = _user != null ? _user.isPlayerControlled(): false,
+			IsByPlayer = _user != null ? _user.isPlayerControlled() : false,
 			Timeout = ::Time.getRound() + _timeout,
 			Callback = @(_tile, _entity) ::Const.Tactical.Common.onApplyFire(_tile, _entity, _user),
-			Applicable = @(_a)true
+			Applicable = @(_a) true
 		};
 
 		local restrictedTerrainSubtypes = _restrictedTerrain != null ? _restrictedTerrain : ::Tactical.Entities.getNonFlammableTileSubtypes();
@@ -969,7 +963,7 @@
 		if (_applyImmediately && _tile.IsOccupiedByActor) {
 			effect.Callback(_tile, _tile.getEntity());
 		}
-	}
+	};
 
 	o.spawnFireRSWBlazingOnTile <- function (_tile, _effect = null, _applyImmediately = true, _timeout = null) {
 		local user = _effect.getContainer().getActor();
@@ -981,11 +975,11 @@
 			IsAppliedAtTurnEnd = true,
 			IsAppliedOnMovement = false,
 			IsAppliedOnEnter = false,
-			IsByPlayer = _effect != null ? user.isPlayerControlled(): false,
+			IsByPlayer = _effect != null ? user.isPlayerControlled() : false,
 			Timeout = ::Time.getRound() + _effect.getItem().getRuneBonus2(),
 			Damage = _effect.getItem().getRuneBonus1(),
 			Callback = @(_tile, _entity) ::Const.Tactical.Common.onApplyFireRune(_tile, _entity, user),
-			Applicable = @(_a)true
+			Applicable = @(_a) true
 		};
 
 		::Tactical.State.spawnEffectOnTile(_tile, effect.Type, effect, this.createEffectParticles(_tile, ::Const.Tactical.FireParticles));
@@ -996,7 +990,7 @@
 		if (_applyImmediately && _tile.IsOccupiedByActor) {
 			effect.Callback(_tile, _tile.getEntity());
 		}
-	}
+	};
 
 	o.spawnFireFirefieldOnTile <- function (_tile, _user = null, _applyImmediately = true, _timeout = 3) {
 		local effect = {
@@ -1007,10 +1001,10 @@
 			IsAppliedAtTurnEnd = true,
 			IsAppliedOnMovement = false,
 			IsAppliedOnEnter = false,
-			IsByPlayer = _user != null ? _user.isPlayerControlled(): false,
+			IsByPlayer = _user != null ? _user.isPlayerControlled() : false,
 			Timeout = ::Time.getRound() + _timeout,
 			Callback = @(_tile, _entity) ::Const.Tactical.Common.onApplyFire(_tile, _entity, _user),
-			Applicable = @(_a)true
+			Applicable = @(_a) true
 		};
 
 		::Tactical.State.spawnEffectOnTile(_tile, effect.Type, effect, this.createEffectParticles(_tile, ::Const.Tactical.FireParticles));
@@ -1026,5 +1020,5 @@
 				}
 			}
 		}
-	}
+	};
 });

@@ -1,5 +1,4 @@
-::Const.World.Spawn.GoblinRoamers =
-{
+::Const.World.Spawn.GoblinRoamers = {
 	Name = "GoblinRoamers",
 	IsDynamic = true,
 	MovementSpeedMult = 1.0,
@@ -112,10 +111,9 @@
 			]
 		}
 	]
-}
+};
 
-::Const.World.Spawn.GoblinScouts =
-{
+::Const.World.Spawn.GoblinScouts = {
 	Name = "GoblinScouts",
 	IsDynamic = true,
 	MovementSpeedMult = 1.0,
@@ -216,10 +214,9 @@
 			]
 		}
 	]
-}
+};
 
-::Const.World.Spawn.GoblinRaiders =
-{
+::Const.World.Spawn.GoblinRaiders = {
 	Name = "GoblinRaiders",
 	IsDynamic = true,
 	MovementSpeedMult = 1.0,
@@ -342,10 +339,9 @@
 			]
 		}
 	]
-}
+};
 
-::Const.World.Spawn.GoblinDefenders =
-{
+::Const.World.Spawn.GoblinDefenders = {
 	Name = "GoblinDefenders",
 	IsDynamic = true,
 	MovementSpeedMult = 1.0,
@@ -475,10 +471,9 @@
 			]
 		}
 	]
-}
+};
 
-::Const.World.Spawn.GoblinBoss =
-{
+::Const.World.Spawn.GoblinBoss = {
 	Name = "GoblinBoss",
 	IsDynamic = true,
 	MovementSpeedMult = 1.0,
@@ -609,4 +604,4 @@
 			]
 		}
 	]
-}
+};

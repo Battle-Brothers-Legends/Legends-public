@@ -4,30 +4,26 @@ this.camp_workshop_dialog_module <- this.inherit("scripts/ui/screens/ui_module",
 		Description = "Salvage equipment to produce tools in order left to right, top to bottom. Assign workers in the commanders tent.",
 		InventoryFilter = ::Const.Items.ItemFilter.All
 	},
-	function create()
-	{
+
+	function create() {
 		this.m.ID = "CampWorkshopDialogModule";
 		this.ui_module.create();
 	}
 
-	function getTent()
-	{
+	function getTent() {
 		return ::World.Camp.getBuildingByID(::Legends.Camp.CampBuildings.Workshop);
 	}
 
-	function destroy()
-	{
+	function destroy() {
 		this.ui_module.destroy();
 	}
 
-	function onShow()
-	{
+	function onShow() {
 		this.getTent().onInit();
 		return this.queryLoad();
 	}
 
-	function queryLoad()
-	{
+	function queryLoad() {
 		local tent = this.getTent();
 		local result = {
 			Title = this.m.Title,
@@ -36,38 +32,32 @@ this.camp_workshop_dialog_module <- this.inherit("scripts/ui/screens/ui_module",
 			Stash = [],
 			Repairs = [],
 			Capacity = tent.getCapacity()
-		}
+		};
 		this.UIDataHelper.convertRepairItemsToUIData(tent.getRepairs(), result.Repairs, ::Const.UI.ItemOwner.Shop);
 		this.UIDataHelper.convertRepairItemsToUIData(tent.getStash(), result.Stash, ::Const.UI.ItemOwner.Stash, this.m.InventoryFilter);
 		return result;
 	}
 
-	function assetsInformation()
-	{
+	function assetsInformation() {
 		local tent = this.getTent();
 		return {
 			Supplies = ::World.Assets.getArmorParts(),
-			SuppliesMax  = ::World.Assets.getMaxArmorParts(),
+			SuppliesMax = ::World.Assets.getMaxArmorParts(),
 			SuppliesRequired = tent.getRequiredSupplies(),
 			Time = tent.getRequiredTime(),
 			Brothers = tent.getAssignedBros()
-		}
+		};
 	}
 
-	function loadStashList()
-	{
+	function loadStashList() {
 		local result = this.queryLoad();
 		this.m.JSHandle.asyncCall("loadFromData", result);
 	}
 
-	function onSortButtonClicked()
-	{
-		if (::Tactical.isActive())
-		{
+	function onSortButtonClicked() {
+		if (::Tactical.isActive()) {
 			this.getroottable().Stash.sort();
-		}
-		else
-		{
+		} else {
 			::World.Assets.getStash().sort();
 		}
 
@@ -95,20 +85,17 @@ this.camp_workshop_dialog_module <- this.inherit("scripts/ui/screens/ui_module",
 		}
 	}
 
-	function onAssignAll()
-	{
+	function onAssignAll() {
 		this.getTent().assignAll(this.m.InventoryFilter);
 		this.loadStashList();
 	}
 
-	function onRemoveAll()
-	{
+	function onRemoveAll() {
 		this.getTent().removeAll();
 		this.loadStashList();
 	}
 
-	function onSwapItem( _data )
-	{
+	function onSwapItem(_data) {
 		local sourceItemIdx = _data[0];
 		local sourceItemOwner = _data[1];
 		local targetItemIdx = _data[2];
@@ -117,13 +104,11 @@ this.camp_workshop_dialog_module <- this.inherit("scripts/ui/screens/ui_module",
 		return this.queryLoad();
 	}
 
-	function onLeaveButtonPressed()
-	{
+	function onLeaveButtonPressed() {
 		this.m.Parent.onModuleClosed();
 	}
 
-	function onBrothersButtonPressed()
-	{
+	function onBrothersButtonPressed() {
 		this.m.Parent.onCommanderButtonPressed();
 	}
 });

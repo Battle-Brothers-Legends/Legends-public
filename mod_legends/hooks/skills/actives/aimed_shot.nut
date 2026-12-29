@@ -1,9 +1,9 @@
-::mods_hookExactClass("skills/actives/aimed_shot", function(o) {	
+::mods_hookExactClass("skills/actives/aimed_shot", function (o) {
 	local create = o.create;
 	o.create = function () {
 		create();
 		this.m.HitChanceBonus = 10;
-	}
+	};
 
 	o.getTooltip = function () {
 		local tooltip = this.getDefaultTooltip();
@@ -18,8 +18,7 @@
 				text = "Has [color=%positive%]%_ammo%[/color] arrows left",
 				param = [["_ammo", ammo]]
 			});
-		}
-		else {
+		} else {
 			tooltip.push({
 				id = 8,
 				type = "text",
@@ -38,21 +37,21 @@
 		}
 
 		return tooltip;
-	}
+	};
 
 	local onAfterUpdate = o.onAfterUpdate;
-	o.onAfterUpdate = function ( _properties ) {
+	o.onAfterUpdate = function (_properties) {
 		onAfterUpdate(_properties);
 		local sharpshooter = this.getContainer().hasPerk(::Legends.Perk.LegendSpecialistSharpshooter);
 		local bonusRange = (_properties.IsSpecializedInBows ? 1 : 0) + (sharpshooter ? 1 : 0);
 		this.m.MaxRange = this.m.Item.getRangeMax() + bonusRange;
-	}
+	};
 
-	o.onAnySkillUsed = function ( _skill, _targetEntity, _properties ) {
+	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		if (_skill == this) {
 			local bonus = this.m.Item.getAdditionalAccuracy();
 			_properties.RangedSkill += this.addHitChanceBonus(bonus);
 			_properties.HitChanceAdditionalWithEachTile -= 2;
 		}
-	}
+	};
 });

@@ -30,7 +30,7 @@
 	local addToBag = o.addToBag;
 	o.addToBag = function (_item, _slot = -1) {
 		return _item == null ? false : addToBag(_item, _slot);
-	}
+	};
 
 	o.drop <- function (item) {
 		if (!this.m.Actor.isPlacedOnMap()) {
@@ -41,7 +41,7 @@
 		item.m.IsDroppedAsLoot = true;
 		item.drop(_tile);
 		_tile.IsContainingItemsFlipped = true;
-	}
+	};
 
 	local equip = o.equip;
 	o.equip = function (_item) {
@@ -95,7 +95,7 @@
 		}
 
 		return result;
-	}
+	};
 
 	local unequip = o.unequip;
 	o.unequip = function (_item) {
@@ -154,7 +154,7 @@
 		}
 
 		return result;
-	}
+	};
 
 	//tbd, remove the useless _actor parameter here on dev and rename to canBeDualWielded
 	o.canDualWield <- @(_actor, _item) !_item.isItemType(::Const.Items.ItemType.RangedWeapon) && (!_item.isItemType(::Const.Items.ItemType.TwoHanded) || _item.getBlockedSlotType() == null);
@@ -179,7 +179,7 @@
 			::Legends.Actives.remove(actor, ::Legends.Active.LegendDoubleSwing);
 			::Legends.Effects.remove(actor, ::Legends.Effect.LegendDualWielding);
 		}
-	}
+	};
 
 	o.swapDualWieldSlots <- function () {
 		local mh = this.getItemAtSlot(::Const.ItemSlot.Mainhand);
@@ -234,7 +234,7 @@
 		}
 
 		return true;
-	}
+	};
 
 	o.unequipNoUpdate <- function (_item) {
 		if (_item == null || _item == -1) {
@@ -266,7 +266,7 @@
 		}
 
 		return false;
-	}
+	};
 
 	o.transferToList <- function (_stash) {
 		for (local i = 0; i < ::Const.ItemSlot.COUNT; i = ++i) {
@@ -303,7 +303,7 @@
 		// 	}
 
 		// }
-	}
+	};
 
 	local canDropItems = o.canDropItems;
 	o.canDropItems = function (_killer) {
@@ -311,7 +311,7 @@
 			return false;
 		}
 		return canDropItems(_killer);
-	}
+	};
 
 	// Needed to properly deserialize offhand weapons
 	o.onDeserialize = function (_in) {
@@ -348,9 +348,9 @@
 		if (needDualWieldUpdate) {
 			this.updateDualWield();
 		}
-	}
+	};
 
-	o.getAllItemsAtSlots <- @(_array) _array.map((@(_itemSlot) this.getAllItemsAtSlot(_itemSlot)).bindenv(this)).reduce(@(p, c)(p.extend(c), p));
+	o.getAllItemsAtSlots <- @(_array) _array.map((@(_itemSlot) this.getAllItemsAtSlot(_itemSlot)).bindenv(this)).reduce(@(p, c) (p.extend(c), p));
 
 	o.getStaminaModifier <- @(_array) this.getAllItemsAtSlots(_array).map(@(_item) _item.getStaminaModifier()).reduce(@(p, c) p + c) || 0;
 });

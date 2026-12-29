@@ -11,13 +11,12 @@ local hookEntry = function (_script, _screenID, _map) {
 
 						::Legends.Maps.markVisited(_map);
 						::Legends.Maps.cleanUp();
-
-					}
+					};
 				}
 			}
-		}
+		};
 	});
-}
+};
 
 foreach (entry in [
 	["events/events/location/abandoned_village_enter_event", "Victory", ::Legends.Map.AbandonedVillage],
@@ -44,7 +43,7 @@ foreach (location in [
 		o.onDropLootForPlayer = function (_lootTable) {
 			_lootTable.push(::new("scripts/items/misc/legend_map_" + (::Legends.Maps.getNotVisitedLegendaryLocations().len() > 0 ? "legendary" : "named") + "_item"));
 			onDropLootForPlayer(_lootTable);
-		}
+		};
 	});
 }
 
@@ -64,6 +63,6 @@ foreach (location in [
 				_lootTable.push(::new("scripts/items/misc/legend_map_named_item"));
 			}
 			onDropLootForPlayer(_lootTable);
-		}
+		};
 	});
 }

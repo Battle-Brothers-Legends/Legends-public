@@ -6,7 +6,7 @@
 			if (this.m.Gender == -1 && !::isKindOf(this, "player")) {
 				this.setGender(this.randomizeEnemyGender());
 			}
-		}
+		};
 	}
 
 	o.randomizeHumanGender <- function () {
@@ -15,7 +15,7 @@
 		} else {
 			return 0;
 		}
-	}
+	};
 
 	o.randomizeEnemyGender <- function () {
 		if (::Math.rand(1, 100) <= ::Legends.Mod.ModSettings.getSetting("EnemyFemaleGenderPercent").getValue()) {
@@ -23,5 +23,5 @@
 		} else {
 			return 0;
 		}
-	}
-})
+	};
+});

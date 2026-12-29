@@ -1,5 +1,4 @@
-::mods_hookExactClass("skills/actives/decapitate", function(o)
-{
+::mods_hookExactClass("skills/actives/decapitate", function (o) {
 	o.m.IsScytheDecapitate <- false;
 	o.m.IsTwoHand <- false;
 
@@ -11,8 +10,7 @@
 			this.m.MaxRange = 2;
 			this.m.ActionPointCost = 6;
 			this.m.FatigueCost = 25;
-		}
-		else if (this.m.IsTwoHand) {
+		} else if (this.m.IsTwoHand) {
 			this.m.ActionPointCost = 6;
 			this.m.DirectDamageMult = 0.30;
 			this.m.FatigueCost = 25;
@@ -39,8 +37,9 @@
 			text = "Inflicts [color=%damage%]%_damage_regular_min%[/color] - [color=%damage%]%_damage_regular_max%[/color] damage depending on how wounded the target already is, of which [color=%damage%]0[/color] - [color=%damage%]%_damage_direct_max%[/color] can ignore armor",
 			param = damageParams
 		});
-		if (!this.m.IsScytheDecapitate)
+		if (!this.m.IsScytheDecapitate) {
 			return ret;
+		}
 		if (!::Legends.Weapons.isCharacterWeaponSpecialized(p, this.getItem())) {
 			ret.push({
 				id = 6,
@@ -50,26 +49,28 @@
 			});
 		}
 		return ret;
-	}
+	};
 
-	o.onAfterUpdate = function ( _properties ) {
+	o.onAfterUpdate = function (_properties) {
 		if (::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) && this.m.IsScytheDecapitate) {
 			this.m.ActionPointCost -= 1;
 		}
 		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
-	}
+	};
 
 	local onAnySkillUsed = o.onAnySkillUsed;
-	o.onAnySkillUsed = function ( _skill, _targetEntity, _properties ) {
+	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		onAnySkillUsed(_skill, _targetEntity, _properties);
 		// only for Decapitate itself, its HitChanceBonus is not reset when another skill is used and would add up
-		if (_skill != this || _targetEntity == null)
+		if (_skill != this || _targetEntity == null) {
 			return;
+		}
 		if (this.m.IsScytheDecapitate && !::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) && this.getContainer().getActor().getTile().getDistanceTo(_targetEntity.getTile()) == 1) {
 			this.m.HitChanceBonus += -15;
 			_properties.MeleeSkill += -15;
 		}
-		if (this.m.IsTwoHand)
+		if (this.m.IsTwoHand) {
 			_properties.HitChance[::Const.BodyPart.Head] += ::Math.floor((1.0 - _targetEntity.getHitpoints() / (_targetEntity.getHitpointsMax() * 1.0)) * 100);
-	}
+		};
+	};
 });

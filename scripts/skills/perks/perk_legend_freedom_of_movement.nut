@@ -48,7 +48,7 @@ this.perk_legend_freedom_of_movement <- this.inherit("scripts/skills/skill", {
 			}
 		}
 
-		foreach (skillDef in this.m.FreeingSkills.filter(@(_, _skillDef)(::Legends.Actives.has(actor, _skillDef)))) {
+		foreach (skillDef in this.m.FreeingSkills.filter(@(_, _skillDef) (::Legends.Actives.has(actor, _skillDef)))) {
 			local skill = ::Legends.Actives.get(actor, skillDef);
 			skill.m.ActionPointCost -= 1;
 			skill.m.FatigueCostMult *= 0.33;
@@ -86,7 +86,7 @@ this.perk_legend_freedom_of_movement <- this.inherit("scripts/skills/skill", {
 
 			row = hasRow ? ::Math.max(0, ::Math.min(row, 6)) : _row;
 			bg.addPerk(_perk, row);
-		}
+		};
 
 		if (!this.getContainer().hasPerk(::Legends.Perk.LegendTacticalManeuvers)) {
 			addPerk(::Const.Perks.PerkDefs.LegendTacticalManeuvers, 5);
