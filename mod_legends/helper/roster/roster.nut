@@ -13,7 +13,7 @@ if (!("Roster" in ::Legends)) {
 	}
 
 	return result;
-}
+};
 
 ::Legends.Roster.getHumans <- function (_returnFullRosterIfEmpty = false) {
 	local result = [];
@@ -30,8 +30,8 @@ if (!("Roster" in ::Legends)) {
 	}
 
 	return result;
-}
+};
 
-::Legends.Roster.isHuman <- @(_bro)(!_bro.getFlags().get("donkey") && !_bro.getFlags().get("PlayerZombie") && !::MSU.isKindOf(_bro, "legend_player_legion"));
+::Legends.Roster.isHuman <- @(_bro) (!_bro.getFlags().get("donkey") && !_bro.getFlags().get("PlayerZombie") && !::MSU.isKindOf(_bro, "legend_player_legion"));
 
-::Legends.Roster.isCultist <- @(_bro)(_bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist | ::Const.BackgroundType.Cultist));
+::Legends.Roster.isCultist <- @(_bro) (_bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist | ::Const.BackgroundType.Cultist));
