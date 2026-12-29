@@ -68,7 +68,11 @@
 		return ::Math.floor(shield.getBlock() * mult + _bonus + proficiencyBonus);
 	}
 
-	o.onDamageReceived <- function (_attacker, _skill, _hitInfo) {
+	o.onBeforeDamageReceived <- function (_attacker, _skill, _hitInfo, _properties) {
+		if (_skill == null || !_skill.isAttack() || _attacker == null || _attacker.getID() == this.getContainer().getActor().getID()) {
+			return;
+		}
+
 		this.m.Stacks -= 1;
 	}
 
