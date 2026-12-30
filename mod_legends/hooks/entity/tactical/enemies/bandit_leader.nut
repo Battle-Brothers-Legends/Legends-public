@@ -9,7 +9,7 @@
 			[0.7, "scripts/items/misc/legend_masterwork_metal"],
 			[0.5, "scripts/items/misc/legend_masterwork_tools"]
 		]);
-	}
+	};
 
 	o.onInit = function () {
 		this.human.onInit();
@@ -55,13 +55,13 @@
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 			::Legends.Actives.grant(this, ::Legends.Active.RallyTheTroops);
 		}
-	}
+	};
 
 	o.onAppearanceChanged = function (_appearance, _setDirty = true) {
 		this.actor.onAppearanceChanged(_appearance, false);
 		//this.setArmorBrightness(0.9);
 		this.setDirty(true);
-	}
+	};
 
 	o.assignRandomEquipment = function () {
 		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null) {
@@ -173,7 +173,7 @@
 				this.m.Items.equip(item);
 			}
 		}
-	}
+	};
 
 	o.makeMiniboss = function () {
 		if (!this.actor.makeMiniboss()) {
@@ -190,8 +190,8 @@
 
 		if (r < 30) {
 			local incompatibleWeapons = ["weapons/named/named_battle_whip", "weapons/named/named_dagger", "weapons/named/named_estoc"];
-			local namedWeaponArray = clone ::Const.Items.NamedMeleeWeapons.filter(@(_, _weapon)(incompatibleWeapons.find(_weapon) == null));  // Temporary solution to prevent these minibosses from spawning with bad or incompatible weapons
-			this.getItems().equip(::Legends.Items.pickItem(namedWeaponArray.map(@(_it)[1, _it]), "scripts/items/"));
+			local namedWeaponArray = clone ::Const.Items.NamedMeleeWeapons.filter(@(_, _weapon) (incompatibleWeapons.find(_weapon) == null));  // Temporary solution to prevent these minibosses from spawning with bad or incompatible weapons
+			this.getItems().equip(::Legends.Items.pickItem(namedWeaponArray.map(@(_it) [1, _it]), "scripts/items/"));
 		} else if (r < 60) {
 			local named = ::Const.Items.NamedArmors;
 			local weightName = ::Legends.Items.convNameToList(named);
@@ -206,5 +206,5 @@
 
 		::Legends.Perks.grant(this, ::Legends.Perk.Underdog);
 		return true;
-	}
+	};
 });

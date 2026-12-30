@@ -13,7 +13,7 @@
 	ContractCategories = "contractCategories",
 	ContractCategoriesVerbose = "contractCategoriesVerbose",
 	WorldEconomy = "worldEconomy",
-}
+};
 
 // An array to centralise the configuration for which debug flag is enabled. MSU Settings will set the default logging value based on this array
 ::Const.LegendMod.Debug.FlagDefs <- [
@@ -32,7 +32,7 @@
 	{
 		ID = ::Const.LegendMod.Debug.Flags.ContractCategoriesVerbose,
 		Name = "Contract Categories (Verbose)",
-		Description = "Addtional logs related to Contract Categories\n\n[color=%negative%]WARNING: Known to cause crashes due to excessive logging[/color]",
+		Description = "Additional logs related to Contract Categories\n\n[color=%negative%]WARNING: Known to cause crashes due to excessive logging[/color]",
 		Value = false
 	},
 	{
@@ -44,9 +44,8 @@
 ];
 
 // Apply the configuration defined in ::Const.LegendMod.Debug.FlagDefs
-foreach (f in ::Const.LegendMod.Debug.FlagDefs)
-{
-	::Legends.Mod.Debug.setFlag(f.ID,f.Value);
+foreach (f in ::Const.LegendMod.Debug.FlagDefs) {
+	::Legends.Mod.Debug.setFlag(f.ID, f.Value);
 }
 
 /*
@@ -85,28 +84,22 @@ To see how the value configured in this script might be contrasted against the v
 */
 
 ::Const.LegendMod.Debug.Utils <- {
-
-	function settlementSummaryStr( _settlement, _showAttached = false, _showHouses = false )
-	{
+	function settlementSummaryStr(_settlement, _showAttached = false, _showHouses = false) {
 		local fort = _settlement.isMilitary() ? "[Fort] " : "";
 		local cityState = _settlement.isSouthern() ? "[City State] " : "";
 		local attached = "";
 		local houses = "";
 		local extra = "";
-		if (_showAttached)
-		{
+		if (_showAttached) {
 			attached = "Attached:  " + _settlement.getActiveAttachedLocations().len() + "/" + _settlement.getAttachedLocations().len() + "/" + _settlement.getAttachedLocationsMax() + " ";
 		}
-		if (_showHouses)
-		{
+		if (_showHouses) {
 			houses = "Houses: " + _settlement.m.HousesTiles.len() + "/" + _settlement.getHousesMax() + " ";
 		}
-		if (_showAttached || _showHouses)
-		{
+		if (_showAttached || _showHouses) {
 			extra = " | " + attached + houses;
 		}
 
 		return fort + cityState + "{" + _settlement.getName() + "} (Tier " + _settlement.getSize() + " " + _settlement.ClassName + extra + ")";
 	},
-
-}
+};

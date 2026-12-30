@@ -25,7 +25,7 @@
 		_caller.onAfterUpdate(ret);
 		_caller.onAnySkillUsed(_caller, _targetEntity, ret);
 		return ret;
-	}
+	};
 
 	o.onShieldHitSkills <- function (_skill, _attacker, _shield) {
 		this.m.IsUpdating = true;
@@ -40,7 +40,7 @@
 
 		this.m.IsUpdating = false;
 		this.update();
-	}
+	};
 
 	// o.buildPropertiesForDefense = function( _attacker, _skill )
 	// {
@@ -98,23 +98,23 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.hasActive <- function (_const) {
 		return ::Legends.Actives.has(this, _const);
-	}
+	};
 
 	o.hasPerk <- function (_const) {
 		return ::Legends.Perks.has(this, _const);
-	}
+	};
 
 	o.hasTrait <- function (_const) {
 		return ::Legends.Traits.has(this, _const);
-	}
+	};
 
 	o.hasEffect <- function (_const) {
 		return ::Legends.Effects.has(this, _const);
-	}
+	};
 
 	local onMovementFinished = o.onMovementFinished;
 	o.onMovementFinished = function () {
@@ -122,5 +122,5 @@
 			return;
 		}
 		onMovementFinished();
-	}
+	};
 });

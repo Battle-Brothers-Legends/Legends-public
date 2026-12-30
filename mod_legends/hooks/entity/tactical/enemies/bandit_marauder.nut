@@ -10,7 +10,7 @@
 			[0.2, "scripts/items/misc/legend_masterwork_tools"]
 		]);
 		this.setGender(this.m.Gender, false);
-	}
+	};
 
 	o.onInit = function () {
 		this.human.onInit();
@@ -56,7 +56,7 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
 			::Legends.Perks.grant(this, ::Legends.Perk.Underdog);
 		}
-	}
+	};
 
 	o.assignRandomEquipment = function () {
 		local weapons = [];
@@ -151,5 +151,5 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.SteelBrow);
 		}
 		this.getItems().equip(::Legends.Items.pickHelmet(helmetList));
-	}
+	};
 });

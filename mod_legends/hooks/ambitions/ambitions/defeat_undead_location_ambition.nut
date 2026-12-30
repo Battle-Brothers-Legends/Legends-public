@@ -1,48 +1,30 @@
-::mods_hookExactClass("ambitions/ambitions/defeat_undead_location_ambition", function(o) 
-{
-	o.onPrepareVariables = function ( _vars )
-	{
+::mods_hookExactClass("ambitions/ambitions/defeat_undead_location_ambition", function (o) {
+	o.onPrepareVariables = function (_vars) {
 		local brothers = ::World.getPlayerRoster().getAll();
 		local fearful = [];
 		local lowborn = [];
 
-		if (brothers.len() > 1)
-		{
-			for( local i = 0; i < brothers.len(); i = ++i )
-			{
-				if (brothers[i].getSkills().hasTrait(::Legends.Trait.Player))
-				{
-					brothers.remove(i);
-					break;
-				}
-			}
-		}
+		local nonPlayerBros = brothers.filter(@(_, _bro) (!::Legends.Traits.has(_bro, ::Legends.Trait.Player)));
+		if (nonPlayerBros.len() > 0) {
+			brothers = nonPlayerBros;
+		};
 
-		foreach( bro in brothers )
-		{
-			if (bro.getSkills().hasTrait(::Legends.Trait.Superstitious))
-			{
+		foreach (bro in brothers) {
+			if (::Legends.Traits.has(bro, ::Legends.Trait.Superstitious)) {
 				fearful.push(bro);
-			}
-			else if (bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn))
-			{
+			} else if (bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn)) {
 				lowborn.push(bro);
 			}
 		}
 
 		local fear;
 
-		if (fearful.len() != 0)
-		{
-			fear = fearful[::Math.rand(0, fearful.len() - 1)];
-		}
-		else if (lowborn.len() != 0)
-		{
-			fear = lowborn[::Math.rand(0, lowborn.len() - 1)];
-		}
-		else
-		{
-			fear = brothers[::Math.rand(0, brothers.len() - 1)];
+		if (fearful.len() != 0) {
+			fear = ::Legends.Array.rand(fearful);
+		} else if (lowborn.len() != 0) {
+			fear = ::Legends.Array.rand(lowborn);
+		} else {
+			fear = ::Legends.Array.rand(brothers);
 		}
 
 		_vars.push([
@@ -53,6 +35,5 @@
 			"recently_destroyed",
 			::World.Statistics.getFlags().get("LastLocationDestroyedName")
 		]);
-	}
-
+	};
 });

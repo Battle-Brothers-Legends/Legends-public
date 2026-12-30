@@ -17,5 +17,5 @@
 		if (oh != null && ::isKindOf(oh, "weapon") && oh.isWeaponType(::Const.Items.WeaponType.Sword)) {
 			_properties.Block += 3;
 		}
-	}
+	};
 });

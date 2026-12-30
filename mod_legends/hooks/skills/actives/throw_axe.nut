@@ -7,7 +7,7 @@
 		this.m.InjuriesOnBody = ::Const.Injury.CuttingAndBluntBody;
 		this.m.InjuriesOnHead = ::Const.Injury.CuttingAndBluntHead;
 		this.m.HitChanceBonus = 20;
-	}
+	};
 
 	o.getTooltip = function () {
 		local tooltip = this.getDefaultTooltip();
@@ -43,7 +43,7 @@
 		}
 
 		return tooltip;
-	}
+	};
 
 	o.getAmmo = function () {
 		local item = this.getItem();
@@ -53,7 +53,7 @@
 		}
 
 		return item.getAmmo();
-	}
+	};
 
 	o.consumeAmmo = function () {
 		local item = this.getItem();
@@ -61,16 +61,16 @@
 		if (item != null) {
 			item.consumeAmmo();
 		}
-	}
+	};
 
 	o.isUsable = function () {
 		local actor = this.getContainer().getActor();
 		return this.skill.isUsable() && this.getAmmo() > 0 && (::Legends.Perks.has(actor, ::Legends.Perk.LegendPointBlank) || !actor.isEngagedInMelee());
-	}
+	};
 
 	o.onAfterUpdate = function (_properties) {
 		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
-	}
+	};
 
 	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		if (_skill == this) {
@@ -78,5 +78,5 @@
 			_properties.RangedSkill += this.addHitChanceBonus(bonus);
 			_properties.HitChanceAdditionalWithEachTile -= 10;
 		}
-	}
+	};
 });

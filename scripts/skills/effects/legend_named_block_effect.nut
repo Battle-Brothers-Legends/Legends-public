@@ -26,12 +26,8 @@ this.legend_named_block_effect <- this.inherit("scripts/skills/skill", {
 		];
 	}
 
-	function onBeingAttacked (_attacker, _skill, _properties) {
-		if (_skill == null) {
-			return;
-		}
-
-		if (_skill.isRanged()) {
+	function onBeingAttacked(_attacker, _skill, _properties) {
+		if (_skill == null || _skill.isRanged()) {
 			return;
 		}
 		_properties.Block += this.m.Bonus;

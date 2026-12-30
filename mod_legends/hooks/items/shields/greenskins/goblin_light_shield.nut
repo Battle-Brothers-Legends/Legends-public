@@ -15,12 +15,12 @@
 		this.m.Condition = 14;
 		this.m.ConditionMax = 14;
 		this.m.Value = 65;
-	}
+	};
 
 	o.getTooltip <- function () {
 		local tooltip = this.shield.getTooltip();
 		local actor = this.getContainer() != null ? this.getContainer().getActor() : ("State" in ::World && ::World.State != null && ::World.State.isInCharacterScreen() ? ::World.State.m.CharacterScreen.getSelectedActor() : null);
-		local bonus = actor != null ? this.getBonus(actor) :  null;
+		local bonus = actor != null ? this.getBonus(actor) : null;
 		tooltip.extend([
 			{
 				id = 11,
@@ -42,7 +42,7 @@
 			}
 		]);
 		return tooltip;
-	}
+	};
 
 	o.getBonus <- @(_actor) ::Math.round(_actor.getInitiative() * 0.01 * this.m.Bonus);
 
@@ -52,10 +52,10 @@
 		_properties.MeleeDefense += bonus;
 		_properties.RangedDefense += ::Math.round(bonus / 2);
 		_properties.Block += bonus;
-	}
+	};
 
 	o.onEquip = function () {
 		this.shield.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBucklerBash);
-	}
+	};
 });

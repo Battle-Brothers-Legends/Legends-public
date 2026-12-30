@@ -17,16 +17,16 @@ this.perk_legend_tumble <- this.inherit("scripts/skills/skill", {
 		this.m.CanTeleport = true;
 		if (::Time.getFrame() != this.m.Frame && ::Const.SkillCounter != this.m.HitSkillCounter) {
 			this.m.Frame = ::Time.getFrame();
-            this.m.HitSkillCounter = ::Const.SkillCounter;
-            this.m.SequenceHit = false;
-        }
+			this.m.HitSkillCounter = ::Const.SkillCounter;
+			this.m.SequenceHit = false;
+		}
 
 		_properties.IsEvadingAllAttacks = false;
 		if (::Const.SkillCounter == this.m.EvadeSkillCounter) {
-            _properties.IsEvadingAllAttacks = true;
-            this.m.CanTeleport = false;
-            return;
-        }
+			_properties.IsEvadingAllAttacks = true;
+			this.m.CanTeleport = false;
+			return;
+		}
 
 		local actor = this.getContainer().getActor();
 		if (this.m.IsTumbling && !::Legends.S.isEntityNullOrDead(actor) && ::Tactical.getNavigator().isTravelling(actor)) {
@@ -121,8 +121,9 @@ this.perk_legend_tumble <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onRepelled(_tag) {
-		if (!::Legends.S.isEntityNullOrDead(_tag.User) && !::Tactical.getNavigator().isTravelling(_tag.User))
+		if (!::Legends.S.isEntityNullOrDead(_tag.User) && !::Tactical.getNavigator().isTravelling(_tag.User)) {
 			::Tactical.getNavigator().teleport(_tag.User, _tag.OldTile, null, null, false);
+		};
 		_tag.Skill.m.IsTumbling = false;
 	}
 
@@ -185,13 +186,13 @@ this.perk_legend_tumble <- this.inherit("scripts/skills/skill", {
 		this.teleport(actor, targetTile, 0);
 	}
 
-	function onCombatStarted()	{
+	function onCombatStarted() {
 		this.m.Frame = 0;
 		this.m.HitSkillCounter = 0;
 		this.m.EvadeSkillCounter = 0;
 	}
 
-	function onCombatFinished()	{
+	function onCombatFinished() {
 		this.skill.onCombatFinished();
 		this.m.Frame = 0;
 		this.m.HitSkillCounter = 0;

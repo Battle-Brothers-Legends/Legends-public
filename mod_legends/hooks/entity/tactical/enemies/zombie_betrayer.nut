@@ -7,7 +7,7 @@
 			[1.5, "scripts/items/misc/legend_masterwork_metal"],
 			[2.5, "scripts/items/misc/legend_masterwork_tools"]
 		]);
-	}
+	};
 
 	local onInit = o.onInit;
 	o.onInit = function () {
@@ -23,7 +23,7 @@
 			b.Armor[::Const.BodyPart.Body] += 100;
 			b.ArmorMax[::Const.BodyPart.Body] += 100;
 		}
-	}
+	};
 
 	o.assignRandomEquipment <- function () {
 		local weapons = [
@@ -76,7 +76,7 @@
 
 			this.m.Items.equip(h);
 		}
-	}
+	};
 
 	o.makeMiniboss <- function () {
 		if (!this.actor.makeMiniboss()) {
@@ -123,5 +123,5 @@
 		::Legends.Perks.grant(this, ::Legends.Perk.SteelBrow);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendBackswing);
 		return true;
-	}
+	};
 });

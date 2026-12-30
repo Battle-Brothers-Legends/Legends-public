@@ -1,4 +1,4 @@
-::mods_hookExactClass("items/weapons/crossbow", function(o) {
+::mods_hookExactClass("items/weapons/crossbow", function (o) {
 
 	local create = o.create;
 	o.create = function () {
@@ -8,28 +8,26 @@
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon | ::Const.Items.ItemType.Defensive | ::Const.Items.ItemType.TwoHanded;
 		this.m.Variants = [0, 1, 2];
 		this.setVariant(::Legends.Array.rand(this.m.Variants));
-	}
+	};
 
-	o.updateVariant <- function() {
+	o.updateVariant <- function () {
 		local v = this.getVariant() == 0 ? "" : "_" + this.getVariant();
 		this.m.Icon = "weapons/ranged/crossbow_01" + v + "_70x70.png";
 		this.m.IconLarge = "weapons/ranged/crossbow_01" + v + ".png";
 		this.m.ArmamentIcon = "icon_crossbow_01" + v;
-	}
+	};
 
 	local onEquip = o.onEquip;
-	o.onEquip = function ()
-	{
+	o.onEquip = function () {
 		onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendPiercingBolt);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendStrafingRun);
 		::Legends.Actives.grant(this, ::Legends.Active.ReloadBolt);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendImprovisedStrike);
-	}
+	};
 
-	o.onCombatFinished = function ()
-	{
+	o.onCombatFinished = function () {
 		this.weapon.onCombatFinished();
 		this.setLoaded(true);
-	}
+	};
 });

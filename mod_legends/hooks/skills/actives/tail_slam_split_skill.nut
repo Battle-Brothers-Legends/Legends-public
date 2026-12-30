@@ -1,40 +1,29 @@
-::mods_hookExactClass("skills/actives/tail_slam_split_skill", function(o)
-{
-	o.applyEffectToTarget = function ( _user, _target, _targetTile )
-	{
+::mods_hookExactClass("skills/actives/tail_slam_split_skill", function (o) {
+	o.applyEffectToTarget = function (_user, _target, _targetTile) {
 		local applyEffect = ::Math.rand(1, 3);
 
-		if (applyEffect == 1)
-		{
-			if (_target.isNonCombatant() || _target.getCurrentProperties().IsImmuneToStun || _target.getCurrentProperties().IsImmuneToDaze)
-			{
+		if (applyEffect == 1) {
+			if (_target.isNonCombatant() || _target.getCurrentProperties().IsImmuneToStun || _target.getCurrentProperties().IsImmuneToDaze) {
 				return;
 			}
 
 			::Legends.Effects.grant(_target, ::Legends.Effect.Dazed);
 
-			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
-			{
+			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer) {
 				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has dazed " + ::Const.UI.getColorizedEntityName(_target) + " for two turns");
 			}
-		}
-		else if (applyEffect == 2)
-		{
+		} else if (applyEffect == 2) {
 			return;
-		}
-		else
-		{
-			if (_target.isNonCombatant() || _target.getCurrentProperties().IsImmuneToStun || _target.getCurrentProperties().IsStunned)
-			{
+		} else {
+			if (_target.isNonCombatant() || _target.getCurrentProperties().IsImmuneToStun || _target.getCurrentProperties().IsStunned) {
 				return;
 			}
 
 			::Legends.Effects.grant(_target, ::Legends.Effect.Stunned);
 
-			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
-			{
+			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer) {
 				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has stunned " + ::Const.UI.getColorizedEntityName(_target) + " for one turn");
 			}
 		}
-	}
+	};
 });

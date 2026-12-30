@@ -1,12 +1,9 @@
-::mods_hookExactClass("entity/tactical/enemies/goblin_fighter_low", function(o)
-{
-	o.assignRandomEquipment = function ()
-	{
+::mods_hookExactClass("entity/tactical/enemies/goblin_fighter_low", function (o) {
+	o.assignRandomEquipment = function () {
 		local r;
 		r = ::Math.rand(1, 4);
 
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null)
-		{
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null) {
 			local weapons = [
 				"weapons/greenskins/goblin_falchion",
 				"weapons/greenskins/goblin_spear",
@@ -17,20 +14,14 @@
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
 		}
 
-
-		if (::Math.rand(1, 100) <= 66 && this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand).getID() != "weapon.goblin_spear")
-		{
+		if (::Math.rand(1, 100) <= 66 && this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand).getID() != "weapon.goblin_spear") {
 			this.m.Items.addToBag(this.new("scripts/items/weapons/greenskins/goblin_spiked_balls"));
 		}
 
-		if (::Math.rand(1, 100) <= 66 && this.m.Items.hasEmptySlot(::Const.ItemSlot.Offhand))
-		{
-			if (::Math.rand(1, 100) <= 50)
-			{
+		if (::Math.rand(1, 100) <= 66 && this.m.Items.hasEmptySlot(::Const.ItemSlot.Offhand)) {
+			if (::Math.rand(1, 100) <= 50) {
 				this.m.Items.equip(this.new("scripts/items/tools/throwing_net"));
-			}
-			else
-			{
+			} else {
 				this.m.Items.equip(this.new("scripts/items/shields/greenskins/goblin_light_shield"));
 			}
 		}
@@ -41,15 +32,13 @@
 		]);
 		this.m.Items.equip(item);
 
-		if (::Math.rand(1, 100) <= 50)
-		{
+		if (::Math.rand(1, 100) <= 50) {
 			local item = ::Legends.Items.pickHelmet([
 				[1, ::Legends.Helmet.Greenskin.goblin_light_helmet]
 			]);
-			if (item != null)
-			{
+			if (item != null) {
 				this.m.Items.equip(item);
 			}
 		}
-	}
+	};
 });

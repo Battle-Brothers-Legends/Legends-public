@@ -1,11 +1,10 @@
-::mods_hookExactClass("ambitions/ambitions/hammer_mastery_ambition", function(o)
-{
-	o.onPrepareVariables = function(_vars) {
+::mods_hookExactClass("ambitions/ambitions/hammer_mastery_ambition", function (o) {
+	o.onPrepareVariables = function (_vars) {
 		local brothers = ::World.getPlayerRoster().getAll();
 		local candidates = [];
 		local not_candidates = [];
 
-		// given how much avatars legends sometimes has, player check should be omited
+		// given how many avatars legends sometimes has, player check should be omitted
 
 		foreach (bro in brothers) {
 			local p = bro.getCurrentProperties();
@@ -26,11 +25,11 @@
 
 		_vars.push([
 			"hammerbrother",
-			candidates[::Math.rand(0, candidates.len() - 1)].getName()
+			::Legends.Array.rand(candidates).getName()
 		]);
 		_vars.push([
 			"nothammerbrother",
-			not_candidates[::Math.rand(0, not_candidates.len() - 1)].getName()
+			::Legends.Array.rand(not_candidates).getName()
 		]);
-	}
+	};
 });

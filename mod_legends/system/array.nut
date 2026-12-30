@@ -11,7 +11,7 @@
 		}
 	}
 	return false;
-}
+};
 
 /**
 * Returns true only if EVERY element matches the predicate
@@ -24,7 +24,7 @@
 		}
 	}
 	return true; // empty array will also be true
-}
+};
 
 ::Legends.Array.extend <- @(_array, _item, _count = 1) _array.extend(array(_count, _item));
 
@@ -46,7 +46,7 @@
 		return 0;
 	});
 	return scored.map(@(_entry) _entry[1]);
-}
+};
 
 ::Legends.Array.rollWeighted <- function (_array) {
 	local candidates = _array.filter(@(_, t) t[0] > 0);
@@ -58,6 +58,6 @@
 	if (!selected.len())
 		return null;
 	return selected[0];
-}
+};
 
 ::Legends.Array.rand <- @(_array) (_array.len() > 0 ? _array[::Math.rand(0, _array.len() - 1)] : null);

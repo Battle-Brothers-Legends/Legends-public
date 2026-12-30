@@ -33,8 +33,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		FatiguePenaltyMultiplier = 0.0,		// The Fatigue cost of the currently equipped body armor is increased or reduced by this value as a fraction
 		Visible = true,
 	},
-	function create()
-	{
+	function create() {
 		this.item.create();
 		this.m.SlotType = ::Const.ItemSlot.Body;
 		this.m.ItemType = ::Const.Items.ItemType.Armor;
@@ -43,78 +42,66 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		this.m.IsUsable = true;
 	}
 
-	function isAmountShown()
-	{
+	function isAmountShown() {
 		return this.m.Condition != this.m.ConditionMax;
 	}
 
-	function getAmountString()
-	{
+	function getAmountString() {
 		return "" + ::Math.floor(this.m.Condition / (this.m.ConditionMax * 1.0) * 100) + "%";
 	}
 
-	function getAmountColor()
-	{
-		if (::Math.floor(this.m.Condition / (this.m.ConditionMax * 1.0) * (::Const.Items.ConditionColor.len() - 1)) > 4)
-		{
+	function getAmountColor() {
+		if (::Math.floor(this.m.Condition / (this.m.ConditionMax * 1.0) * (::Const.Items.ConditionColor.len() - 1)) > 4) {
 			return 4;
 		}
 
 		return ::Const.Items.ConditionColor[::Math.max(0, ::Math.floor(this.m.Condition / (this.m.ConditionMax * 1.0) * (::Const.Items.ConditionColor.len() - 1)))];
 	}
 
-	function getValue()
-	{
+	function getValue() {
 		return ::Math.floor(this.m.Value * (1.0 * this.m.Condition / (1.0 * this.m.ConditionMax)));
 	}
 
-	function getType()
-	{
+	function getType() {
 		return this.m.Type;
 	}
 
-	function getOverlayIcon()
-	{
+	function getOverlayIcon() {
 		return this.m.OverlayIcon;
 	}
 
-	function getOverlayIconLarge()
-	{
+	function getOverlayIconLarge() {
 		return this.m.OverlayIconLarge;
 	}
 
-	function isUsed()
-	{
+	function isUsed() {
 		return this.m.Armor != null;
 	}
 
-	function isDestroyedOnRemove()
-	{
+	function isDestroyedOnRemove() {
 		return this.m.IsDestroyedOnRemove;
 	}
 
-	function getArmor()
-	{
+	function getArmor() {
 		return this.m.Armor;
 	}
 
-	function setArmor( _a )
-	{
+	function setArmor(_a) {
 		this.m.Armor = _a == null ? null : this.WeakTableRef(_a);
 	}
 
-	function getArmorDescription()
-	{
+	function getArmorDescription() {
 		return this.m.ArmorDescription;
 	}
 
-	function getStaminaModifier()
-	{
-		if (this.getContainer() == null)
+	function getStaminaModifier() {
+		if (this.getContainer() == null) {
 			return this.m.StaminaModifier;
+		}
 
-		if (this.getContainer().getActor() == null)
+		if (this.getContainer().getActor() == null) {
 			return this.m.StaminaModifier;
+		}
 
 		local ignoreWeightSources = [::Legends.Perks.get(this, ::Legends.Perk.LegendFashionable), ::Legends.Effects.get(this, ::Legends.Effect.LegendRagingHyenaPotion)];
 		local ignoreWeight = false;
@@ -128,64 +115,62 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		return ignoreWeight ? 0 : this.m.StaminaModifier;
 	}
 
-	function getDirectDamageModifier()
-	{
-		if (this.m.DirectDamageModifier >= 0) return this.m.DirectDamageModifier;
-		if (this.m.Armor == null || this.m.Armor.getContainer() == null || !this.m.Armor.isEquipped()) return this.m.DirectDamageModifier;
+	function getDirectDamageModifier() {
+		if (this.m.DirectDamageModifier >= 0) {
+			return this.m.DirectDamageModifier;
+		}
+		if (this.m.Armor == null || this.m.Armor.getContainer() == null || !this.m.Armor.isEquipped()) {
+			return this.m.DirectDamageModifier;
+		}
 		local percentageRemainingArmor = ::Math.floor(this.m.Armor.getArmor() * 100.0 / this.m.Armor.getArmorMax());
 		return -1 * ::Math.min(percentageRemainingArmor, ::Math.abs(this.m.DirectDamageModifier));
 	}
 
-	function getInitiativeModifier()
-	{
+	function getInitiativeModifier() {
 		return this.m.InitiativeModifier;
 	}
 
-	function getThreatModifier()
-	{
+	function getThreatModifier() {
 		return this.m.ThreatModifier;
 	}
 
-	function getResolveModifier()
-	{
+	function getResolveModifier() {
 		return this.m.ResolveModifier;
 	}
 
-	function getBraveryMult()
-	{
+	function getBraveryMult() {
 		return this.m.BraveryMult;
 	}
 
-	function getDamageReceivedArmorMult()
-	{
+	function getDamageReceivedArmorMult() {
 		return this.m.DamageReceivedArmorMult;
 	}
 
-	function getFatiguePenaltyMultiplier()
-	{
+	function getFatiguePenaltyMultiplier() {
 		return this.m.FatiguePenaltyMultiplier;
 	}
 
-	function getCurrentFatigueModifier()	// a positive value is good and is added to the available stamina of the character
+	function getCurrentFatigueModifier() // a positive value is good and is added to the available stamina of the character
 	{
-		if (this.m.Armor == null) return 0.0;
+		if (this.m.Armor == null) {
+			return 0.0;
+		}
 		return ::Math.floor(1.0 * ::Math.abs(this.m.Armor.getStaminaModifier()) / ((100.0 + getFatiguePenaltyMultiplier()) / 100) - ::Math.abs(this.m.Armor.getStaminaModifier()));
 	}
 
-	function getIconOverlay()
-	{
+	function getIconOverlay() {
 		local L = [];
 		if (this.isNamed()) {
-			if (this.isItemType(::Const.Items.ItemType.Legendary))
+			if (this.isItemType(::Const.Items.ItemType.Legendary)) {
 				L.push("layers/legendary_icon_glow.png");
-			else
+			} else {
 				L.push("layers/named_icon_glow.png");
+			}
 		}
 
 		L.push(this.m.Icon);
 
-		switch (this.m.Type)
-		{
+		switch (this.m.Type) {
 			case ::Const.Items.ArmorUpgrades.Chain:
 				L.push("layers/layer_1.png");
 				break;
@@ -203,19 +188,18 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 				break;
 		}
 
-		if (L.len() == 0)
+		if (L.len() == 0) {
 			return [""];
+		}
 
 		return L;
 	}
 
-	function getIconLargeOverlay()
-	{
+	function getIconLargeOverlay() {
 		return this.getIconOverlay();
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		local result = [
 			{
 				id = 1,
@@ -244,8 +228,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 			style = "armor-body-slim"
 		});
 
-		if (this.getStaminaModifier() != 0)
-		{
+		if (this.getStaminaModifier() != 0) {
 			result.push({
 				id = 5,
 				type = "text",
@@ -254,8 +237,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 			});
 		}
 
-		if ( this.getStaminaModifier() < 0 && ::Legends.Mod.ModSettings.getSetting("ShowArmorPerFatigueValue").getValue() )
-		{
+		if (this.getStaminaModifier() < 0 && ::Legends.Mod.ModSettings.getSetting("ShowArmorPerFatigueValue").getValue()) {
 			result.push({
 				id = 5,
 				type = "text",
@@ -267,17 +249,14 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		// Other common stats found on Attachements:
 		this.applyEffectTooltips(result);
 
-		if (this.getOverlayIconLarge() != null && this.m.Type != ::Const.Items.ArmorUpgrades.Rune)
-		{
+		if (this.getOverlayIconLarge() != null && this.m.Type != ::Const.Items.ArmorUpgrades.Rune) {
 			result.push({
 				id = 3,
 				type = "image",
 				image = this.getOverlayIconLarge(),
 				isLarge = true
 			});
-		}
-		else
-		{
+		} else {
 			result.push({
 				id = 3,
 				type = "image",
@@ -298,8 +277,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		return result;
 	}
 
-	function getArmorTooltip( _result )
-	{
+	function getArmorTooltip(_result) {
 		_result.push({	// An empty line is put in to improve formatting
 			id = 10,
 			type = "text",
@@ -307,16 +285,15 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		});
 
 		_result.push({
-				id = 10,
-				type = "text",
-				text = "[b][u]%name%[/u][/b]",
-				icon = "ui/items/" + this.m.Icon,
-				param = [["name", this.getName()]],
-				isPartialLayer = true
-			});
+			id = 10,
+			type = "text",
+			text = "[b][u]%name%[/u][/b]",
+			icon = "ui/items/" + this.m.Icon,
+			param = [["name", this.getName()]],
+			isPartialLayer = true
+		});
 
-		if ( ::Legends.Mod.ModSettings.getSetting("ShowExpandedArmorLayerTooltip").getValue() )
-		{
+		if (::Legends.Mod.ModSettings.getSetting("ShowExpandedArmorLayerTooltip").getValue()) {
 			_result.push({
 				id = 10,
 				type = "text",
@@ -324,7 +301,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 				text = "Armor: " + this.getConditionMax()
 			});
 
-			if ( this.getStaminaModifier() != 0 ) {
+			if (this.getStaminaModifier() != 0) {
 				_result.push({
 					id = 10,
 					type = "text",
@@ -346,8 +323,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		this.onArmorTooltip(_result);
 	}
 
-	function getCompareTooltip(_section = 1)
-	{
+	function getCompareTooltip(_section = 1) {
 		local result = [];
 		result.push({
 			id = 1,
@@ -359,8 +335,8 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 			],
 			divider = "grandparent-top"
 		});
-		
-		local tooltip =	this.getTooltip(); 
+
+		local tooltip = this.getTooltip();
 		foreach (tt in tooltip) {
 			if ("type" in tt && (tt.type == "text" || tt.type == "image" || tt.type == "progressbar")) {
 				tt.section <- _section;
@@ -371,15 +347,12 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		return result;
 	}
 
-	function playInventorySound( _eventType )
-	{
+	function playInventorySound(_eventType) {
 		::Sound.play(this.m.InventorySound[::Math.rand(0, this.m.InventorySound.len() - 1)], ::Const.Sound.Volume.Inventory);
 	}
 
-	function addArmor( _a)
-	{
-		if (_a + this.m.Condition <= this.m.ConditionMax)
-		{
+	function addArmor(_a) {
+		if (_a + this.m.Condition <= this.m.ConditionMax) {
 			this.m.Condition += _a;
 			return 0;
 		}
@@ -389,10 +362,8 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		return ret;
 	}
 
-	function removeArmor( _a)
-	{
-		if (this.m.Condition - _a >= 0)
-		{
+	function removeArmor(_a) {
+		if (this.m.Condition - _a >= 0) {
 			this.m.Condition -= _a;
 			return 0;
 		}
@@ -401,66 +372,52 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		return delta;
 	}
 
-	function improveCondition( _a )
-	{
+	function improveCondition(_a) {
 		local before = this.m.Condition;
 		this.setCondition(::Math.minf(this.m.ConditionMax, before + _a));
 		return this.m.Condition - before;
 	}
 
-	function onRepair( _a)
-	{
+	function onRepair(_a) {
 		this.setCondition(_a);
 	}
 
-	function setCondition( _a )
-	{
-		if (this.m.Condition <= _a)
-		{
+	function setCondition(_a) {
+		if (this.m.Condition <= _a) {
 			this.addArmor(_a - this.m.Condition);
-		}
-		else
-		{
+		} else {
 			this.removeArmor(this.m.Condition - _a);
 		}
 
-		if (this.m.Armor == null)
-		{
+		if (this.m.Armor == null) {
 			return;
 		}
 
-		if (this.m.Armor.getContainer() != null && this.m.Armor.isEquipped())
-		{
+		if (this.m.Armor.getContainer() != null && this.m.Armor.isEquipped()) {
 			local app = this.m.Armor.getContainer().getAppearance();
 			this.updateAppearance(app);
 		}
 	}
 
-	function getContainer()
-	{
+	function getContainer() {
 		return this.m.Armor == null ? this.item.getContainer() : this.m.Armor.getContainer();
 	}
 
-	function getRepair()
-	{
+	function getRepair() {
 		return ::Math.floor(this.getCondition());
 	}
 
-	function getRepairMax()
-	{
+	function getRepairMax() {
 		return ::Math.floor(this.getConditionMax());
 	}
 
-	function toggleVisible()
-	{
+	function toggleVisible() {
 		return this.setVisible(!this.isVisible());
 	}
 
-	function setVisible(_bool)
-	{
+	function setVisible(_bool) {
 		this.m.Visible = _bool;
-		if (this.m.Armor != null && this.m.Armor.getContainer() != null && this.m.Armor.isEquipped())
-		{
+		if (this.m.Armor != null && this.m.Armor.getContainer() != null && this.m.Armor.isEquipped()) {
 			local app = this.getContainer().getAppearance();
 			this.updateAppearance(app);
 			this.getContainer().updateAppearance();
@@ -468,49 +425,52 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		return _bool;
 	}
 
-	function isVisible()
-	{
+	function isVisible() {
 		return this.m.Visible;
 	}
 
-	function updateAppearance( _app )
-	{
+	function updateAppearance(_app) {
 		local frontSprite = "";
 		local backSprite = "";
 		local frontSpriteCorpse = this.m.SpriteCorpseFront != null ? this.m.SpriteCorpseFront : "";
 		local backSpriteCorpse = this.m.SpriteCorpseBack != null ? this.m.SpriteCorpseBack : "";
-		if (this.isVisible() == false)
-		{
+		if (this.isVisible() == false) {
 			frontSprite = "";
 			backSprite = "";
 			frontSpriteCorpse = "";
 			backSpriteCorpse = "";
-		}
-		else if (this.m.Condition / this.m.ConditionMax <= ::Const.Combat.ShowDamagedArmorThreshold)
-		{
+		} else if (this.m.Condition / this.m.ConditionMax <= ::Const.Combat.ShowDamagedArmorThreshold) {
 			frontSprite = this.m.SpriteDamagedFront != null ? this.m.SpriteDamagedFront : this.m.SpriteFront != null ? this.m.SpriteFront : "";
 			backSprite = this.m.SpriteDamagedBack != null ? this.m.SpriteDamagedBack : this.m.SpriteBack != null ? this.m.SpriteBack : "";
-		}
-		else
-		{
+		} else {
 			frontSprite = this.m.SpriteFront != null ? this.m.SpriteFront : "";
 			backSprite = this.m.SpriteBack != null ? this.m.SpriteBack : "";
 		}
 
-		if (_app == null)
-		{
+		if (_app == null) {
 			return;
 		}
 
 		local key = "";
 		local prefix = "ArmorLayer";
-		
-		switch(this.m.Type) {
-			case ::Const.Items.ArmorUpgrades.Chain:      key = "Chain"; break;
-			case ::Const.Items.ArmorUpgrades.Plate:      key = "Plate"; break;
-			case ::Const.Items.ArmorUpgrades.Tabard:    key = "Tabard"; break;
-			case ::Const.Items.ArmorUpgrades.Cloak:      key = "Cloak"; break;
-			case ::Const.Items.ArmorUpgrades.Attachment: key = "Upgrade"; prefix = "Armor"; break; 
+
+		switch (this.m.Type) {
+			case ::Const.Items.ArmorUpgrades.Chain:
+				key = "Chain";
+				break;
+			case ::Const.Items.ArmorUpgrades.Plate:
+				key = "Plate";
+				break;
+			case ::Const.Items.ArmorUpgrades.Tabard:
+				key = "Tabard";
+				break;
+			case ::Const.Items.ArmorUpgrades.Cloak:
+				key = "Cloak";
+				break;
+			case ::Const.Items.ArmorUpgrades.Attachment:
+				key = "Upgrade";
+				prefix = "Armor";
+				break;
 		}
 
 		if (key != "") {
@@ -528,39 +488,32 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		}
 	}
 
-	function onEquip()
-	{
+	function onEquip() {
 		this.item.onEquip();
 		this.setCurrentSlotType(this.m.SlotType);
 		this.updateAcidImmunity();
 	}
 
-	function onUnequip()
-	{
+	function onUnequip() {
 		this.item.onUnequip();
 		//if (::Legends.Mod.ModSettings.getSetting("AutoRepairLayer").getValue() && this.getCondition() != this.getConditionMax()) this.setToBeRepaired(true, 0);
 		this.setCurrentSlotType(::Const.ItemSlot.None);
 		this.updateAcidImmunity();
 	}
 
-	function updateAcidImmunity()
-	{
-		if (!this.m.IsImmuneToAcid || this.m.Armor == null)
-		{
+	function updateAcidImmunity() {
+		if (!this.m.IsImmuneToAcid || this.m.Armor == null) {
 			return;
 		}
 
 		local c = this.m.Armor.getContainer();
 
-		if (c == null || c.getActor() == null || c.getActor().isNull())
-		{
+		if (c == null || c.getActor() == null || c.getActor().isNull()) {
 			return;
 		}
 
-		foreach (u in this.m.Armor.m.Upgrades)
-		{
-			if (u != null && u.m.IsImmuneToAcid && u.getCurrentSlotType() != ::Const.ItemSlot.None)
-			{
+		foreach (u in this.m.Armor.m.Upgrades) {
+			if (u != null && u.m.IsImmuneToAcid && u.getCurrentSlotType() != ::Const.ItemSlot.None) {
 				c.getActor().getFlags().add("body_immune_to_acid");
 				return;
 			}
@@ -569,42 +522,52 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		c.getActor().getFlags().remove("body_immune_to_acid");
 	}
 
-	function onUse( _actor, _item = null, _playSound = true )
-	{
-		if (this.isUsed()) return false;
+	function onUse(_actor, _item = null, _playSound = true) {
+		if (this.isUsed()) {
+			return false;
+		}
 
 		local armor = _item == null ? _actor.getItems().getItemAtSlot(::Const.ItemSlot.Body) : _item;
 
-		if (armor == null) return false;
+		if (armor == null) {
+			return false;
+		}
 
 		local success = armor.setUpgrade(this);
 
-		if (success && _playSound)
-		{
+		if (success && _playSound) {
 			::Sound.play("sounds/inventory/armor_upgrade_use_01.wav", ::Const.Sound.Volume.Inventory);
 		}
 
 		return success;
 	}
 
-	function onUpdateProperties(_properties)
-	{
-		if (this.getInitiativeModifier() != 0) _properties.Initiative += this.getInitiativeModifier();
-		if (this.getThreatModifier() != 0) _properties.Threat += this.getThreatModifier();
-		if (this.getResolveModifier() != 0) _properties.Bravery += this.getResolveModifier();
-		if (this.getBraveryMult() != 1) _properties.BraveryMult *= this.getBraveryMult();
+	function onUpdateProperties(_properties) {
+		if (this.getInitiativeModifier() != 0) {
+			_properties.Initiative += this.getInitiativeModifier();
+		};
+		if (this.getThreatModifier() != 0) {
+			_properties.Threat += this.getThreatModifier();
+		};
+		if (this.getResolveModifier() != 0) {
+			_properties.Bravery += this.getResolveModifier();
+		};
+		if (this.getBraveryMult() != 1) {
+			_properties.BraveryMult *= this.getBraveryMult();
+		};
 	}
 
-	function onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties )
-	{
-		if (this.getDirectDamageModifier() != 0) _properties.DamageReceivedDirectMult *= 1.0 + (this.getDirectDamageModifier() / 100.0);
-		if (this.getDamageReceivedArmorMult() != 0) _properties.DamageReceivedArmorMult *= 1.0 + (this.getDamageReceivedArmorMult() / 100.0);
+	function onBeforeDamageReceived(_attacker, _skill, _hitInfo, _properties) {
+		if (this.getDirectDamageModifier() != 0) {
+			_properties.DamageReceivedDirectMult *= 1.0 + (this.getDirectDamageModifier() / 100.0);
+		};
+		if (this.getDamageReceivedArmorMult() != 0) {
+			_properties.DamageReceivedArmorMult *= 1.0 + (this.getDamageReceivedArmorMult() / 100.0);
+		};
 	}
 
-	function onDamageReceived( _damage, _fatalityType, _attacker )
-	{
-		if (_damage >= this.m.Condition)
-		{
+	function onDamageReceived(_damage, _fatalityType, _attacker) {
+		if (_damage >= this.m.Condition) {
 			local leftoverDamage = _damage - this.m.Condition;
 			this.m.Condition = 0.0;
 			return leftoverDamage;
@@ -614,24 +577,18 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		return 0.0;
 	}
 
-	function onArmorTooltip( _result )
-	{
+	function onArmorTooltip(_result) {
 		this.applyEffectTooltips(_result);
 	}
 
-	function applyCompareHints ( _tooltipList, _compareLayer)
-	{
+	function applyCompareHints(_tooltipList, _compareLayer) {
 		local compareMath;
 		local compareArmor;
 		local compareWeight;
 		local compareArmorPerWeight;
-		local compareTextArmor = "";
-		local compareTextWeight = "";
-		local compareTextArmorPerWeight = "";
 		local hasStatDiff = false;
 
-		if (_compareLayer != null)
-		{
+		if (_compareLayer != null) {
 			_tooltipList.push({
 				id = 20,
 				type = "hint",
@@ -658,7 +615,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 			// Compare Fatigue Weight Penalty
 			compareMath = this.getStaminaModifier() - _compareLayer.getStaminaModifier();
 			if (compareMath != 0) {
-				hasStatDiff = true;				
+				hasStatDiff = true;
 				compareWeight = {
 					id = 20,
 					type = "hint",
@@ -669,7 +626,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 						["_this_weight", this.getStaminaModifier()],
 						["_compared_weight", _compareLayer.getStaminaModifier()]
 					]
-				}
+				};
 			}
 
 			// Compare Armor per Weight (if applicable)
@@ -691,7 +648,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 							["_this_efficiency", format("%.1f", thisEfficiency)],
 							["_other_efficiency", format("%.1f", otherEfficiency)]
 						]
-					}
+					};
 				}
 			}
 
@@ -712,7 +669,7 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 			::Legends.Items.Effects.applyCompareHints(_tooltipList, this, _compareLayer);
 
 			if (this.getRuneVariant() != null || _compareLayer.getRuneVariant() != null) {
-					::Legends.Runes.applyCompareHints(_tooltipList, this, _compareLayer);
+				::Legends.Runes.applyCompareHints(_tooltipList, this, _compareLayer);
 			}
 
 			if (!hasStatDiff && _tooltipList.len() == length) {
@@ -726,19 +683,16 @@ this.legend_armor_upgrade <- this.inherit("scripts/items/item", {
 		}
 	}
 
-	function applyEffectTooltips( _tooltipList )
-	{
+	function applyEffectTooltips(_tooltipList) {
 		::Legends.Items.Effects.applyEffectTooltips(_tooltipList, this);
 	}
 
-	function onSerialize( _out )
-	{
+	function onSerialize(_out) {
 		this.item.onSerialize(_out);
 		_out.writeBool(this.m.Visible);
 	}
 
-	function onDeserialize( _in )
-	{
+	function onDeserialize(_in) {
 		this.item.onDeserialize(_in);
 		this.m.Visible = _in.readBool();
 	}
