@@ -7,8 +7,6 @@
 				this.Characters.push(_event.m.Cultist.getImagePath());
 				this.Characters.push(_event.m.Uneducated.getImagePath());
 
-				this.List.push(::Legends.EventList.changeMoralReputation(-1));
-
 				_event.m.Uneducated.getBackground().Convert();
 				_event.m.Uneducated.getBackground().m.RawDescription += " " + _event.m.Cultist.getName() + " helped " + _event.m.Uneducated.getName() + " see the darkness.";
 				_event.m.Uneducated.getBackground().buildDescription(true);
@@ -22,10 +20,11 @@
 					}
 				];
 
+				this.List.push(::Legends.EventList.changeMoralReputation(-1));
 				this.List.push(::Legends.EventList.changeResolve(_event.m.Cultist, 2));
 			}
 		});
-		::Legends.Screens.hook(this, "B", function (_screen) {
+		::Legends.Screens.hook(this, "C", function (_screen) {
 			local start = _screen.start;
 			_screen.start <- function (_event) {
 				this.List.push(::Legends.EventList.changeMoralReputation(2));
