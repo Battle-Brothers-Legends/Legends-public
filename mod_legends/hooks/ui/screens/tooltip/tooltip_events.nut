@@ -73,7 +73,7 @@
 		}
 
 		return null;
-	}
+	};
 
 	o.tactical_queryUIItemTooltipData = function (_entityId, _itemId, _itemOwner) {
 		local entity = ::Tactical.getEntityByID(_entityId);
@@ -153,7 +153,7 @@
 		}
 
 		return null;
-	}
+	};
 
 	o.tactical_helper_getEntityTooltip = function (_targetedEntity, _activeEntity, _isTileEntity) {
 		if (::Tactical.State != null && ::Tactical.State.getCurrentActionState() == ::Const.Tactical.ActionState.SkillSelected) {
@@ -173,7 +173,7 @@
 		}
 
 		return null;
-	}
+	};
 
 	o.helper_addCraftsToItemTooltip <- function (_item, _tooltip) {
 		if (!::Legends.Mod.ModSettings.getSetting("ShowItemCrafts").getValue()) {
@@ -204,7 +204,7 @@
 			icon = "ui/icons/plus.png",
 			text = text
 		});
-	}
+	};
 
 	o.tactical_helper_addHintsToTooltip = function (_activeEntity, _entity, _item, _itemOwner, _ignoreStashLocked = false) {
 		local stashLocked = true;
@@ -300,16 +300,12 @@
 				return tooltip;
 			}
 
-			if (_activeEntity != null && _activeEntity.getItems().isActionAffordable([
-				_item
-			]) == false) {
+			if (_activeEntity != null && _activeEntity.getItems().isActionAffordable([_item]) == false) {
 				tooltip.push({
 					id = 1,
 					type = "hint",
 					icon = "ui/tooltips/warning.png",
-					text = "Not enough Action Points to change items ([b][color=%negative%]" + _activeEntity.getItems().getActionCost([
-						_item
-					]) + "[/color][/b] required)"
+					text = "Not enough Action Points to change items ([b][color=%negative%]" + _activeEntity.getItems().getActionCost([_item]) + "[/color][/b] required)"
 				});
 				return tooltip;
 			}
@@ -339,11 +335,7 @@
 								id = 1,
 								type = "hint",
 								icon = "ui/icons/mouse_right_button.png",
-								text = "Equip item ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([
-									_item,
-									_entity.getItems().getItemAtSlot(_item.getSlotType()),
-									_entity.getItems().getItemAtSlot(_item.getBlockedSlotType())
-								]) + "[/color][/b] AP)"
+								text = "Equip item ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([_item, _entity.getItems().getItemAtSlot(_item.getSlotType()), _entity.getItems().getItemAtSlot(_item.getBlockedSlotType())]) + "[/color][/b] AP)"
 							});
 						}
 
@@ -351,9 +343,7 @@
 							id = 2,
 							type = "hint",
 							icon = "ui/icons/mouse_right_button_ctrl.png",
-							text = "Drop item on ground ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([
-								_item
-							]) + "[/color][/b] AP)"
+							text = "Drop item on ground ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([_item]) + "[/color][/b] AP)"
 						});
 					} else {
 						if (_item.getSlotType() != ::Const.ItemSlot.Bag && (_entity.getItems().getItemAtSlot(_item.getSlotType()) == null || _entity.getItems().getItemAtSlot(_item.getSlotType()) == "-1" || _entity.getItems().getItemAtSlot(_item.getSlotType()).isAllowedInBag())) {
@@ -387,9 +377,7 @@
 							id = 1,
 							type = "hint",
 							icon = "ui/icons/mouse_right_button.png",
-							text = "Place item in bag ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([
-								_item
-							]) + "[/color][/b] AP)"
+							text = "Place item in bag ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([_item]) + "[/color][/b] AP)"
 						});
 					}
 
@@ -397,9 +385,7 @@
 						id = 2,
 						type = "hint",
 						icon = "ui/icons/mouse_right_button_ctrl.png",
-						text = "Drop item on ground ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([
-							_item
-						]) + "[/color][/b] AP)"
+						text = "Drop item on ground ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([_item]) + "[/color][/b] AP)"
 					});
 				} else {
 					if (_item.isChangeableInBattle() && _item.isAllowedInBag() && _entity.getItems().hasEmptySlot(::Const.ItemSlot.Bag) && ::Legends.Items.isWarhoundAllowedIntoBags(_item, _entity)) {
@@ -429,11 +415,7 @@
 							id = 1,
 							type = "hint",
 							icon = "ui/icons/mouse_right_button.png",
-							text = "Equip item ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([
-								_item,
-								_entity.getItems().getItemAtSlot(_item.getSlotType()),
-								_entity.getItems().getItemAtSlot(_item.getBlockedSlotType())
-							]) + "[/color][/b] AP)"
+							text = "Equip item ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([_item, _entity.getItems().getItemAtSlot(_item.getSlotType()), _entity.getItems().getItemAtSlot(_item.getBlockedSlotType())]) + "[/color][/b] AP)"
 						});
 					}
 
@@ -442,9 +424,7 @@
 							id = 2,
 							type = "hint",
 							icon = "ui/icons/mouse_right_button_ctrl.png",
-							text = "Place item in bag ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([
-								_item
-							]) + "[/color][/b] AP)"
+							text = "Place item in bag ([b][color=%positive%]" + _activeEntity.getItems().getActionCost([_item]) + "[/color][/b] AP)"
 						});
 					}
 				}
@@ -694,13 +674,13 @@
 		}
 
 		return tooltip;
-	}
+	};
 
 	local strategic_queryTileTooltipData = o.strategic_queryTileTooltipData;
 	o.strategic_queryTileTooltipData = function () {
 		::World.Assets.m.IsShowingExtendedFootprints = ::World.Assets.m.ProfessionEffect.LegendLookout > 0; // no need to reset as its the only thing determining that
 		return strategic_queryTileTooltipData();
-	}
+	};
 
 	o.strategic_queryUIItemTooltipData = function (_entityId, _itemId, _itemOwner) {
 		local entity = _entityId != null ? ::Tactical.getEntityByID(_entityId) : null;
@@ -801,7 +781,7 @@
 		}
 
 		return null;
-	}
+	};
 
 	o.general_queryUIPerkTooltipData = function (_entityId, _perkId) {
 		local player = ::Tactical.getEntityByID(_entityId);
@@ -865,7 +845,7 @@
 		}
 
 		return null;
-	}
+	};
 
 	local general_queryUIElementTooltipData = o.general_queryUIElementTooltipData;
 	o.general_queryUIElementTooltipData = function (_entityId, _elementId, _elementOwner) {
@@ -1860,7 +1840,6 @@
 				return tooltip;
 
 			case "character-stats.RangeDefense":
-
 				local tooltip = [
 					{
 						id = 1,
@@ -1944,7 +1923,7 @@
 				];
 
 			case "character-stats.Block":
-				return [
+				local tooltip = [
 					{
 						id = 1,
 						type = "title",
@@ -1956,6 +1935,16 @@
 						text = "The damage that is taken off every hit this character receives, before armor and hitpoints are damaged. A hit that loses all of its damage this way is blocked. Mostly granted by shields, and doubled for them by Shield Mastery. Some attacks ignore part of it."
 					}
 				];
+				if (selectedEntity != null) {
+					tooltip.extend([
+						{
+							id = 3,
+							type = "text",
+							text = "Melee Block: " + ::Legends.Text.addSignAndColorize(c.BlockMelee)
+						}
+					]);
+				}
+				return tooltip;
 
 			case "character-stats.ChanceToHitHead":
 				return [
@@ -4355,7 +4344,6 @@
 				];
 
 			case "world-town-screen.main-dialog-module.Contract":
-
 				local contract = ::World.Contracts.getContractByID(_elementOwner);
 
 				local ret = [
@@ -4380,7 +4368,6 @@
 				return ret;
 
 			case "world-town-screen.main-dialog-module.ContractNegotiated":
-
 				local contract = ::World.Contracts.getContractByID(_elementOwner);
 
 				local ret = [
@@ -4411,7 +4398,6 @@
 				return ret;
 
 			case "world-town-screen.main-dialog-module.ContractDisabled":
-
 				local contract = ::World.Contracts.getContractByID(_elementOwner);
 
 				local ret = [
@@ -4594,7 +4580,6 @@
 				];
 
 			case "world-town-screen.main-dialog-module.Arena":
-
 				local ret = [
 					{
 						id = 1,
@@ -5611,19 +5596,14 @@
 					{
 						id = 3,
 						type = "text",
-						text = "Costs [b][color=%positive%] " + entity.getItems().getActionCost(currentItem != null ? [
-							currentItem,
-							item
-						] : [
-							item
-						]) + "[/color][/b] AP to switch"
+						text = "Costs [b][color=%positive%] " + entity.getItems().getActionCost(currentItem != null ? [currentItem, item] : [item]) + "[/color][/b] AP to switch"
 					}
 				];
 			}
 		}
 
 		return patchTooltip(tooltip);
-	}
+	};
 
 	local onQueryStatusEffectTooltipData = o.onQueryStatusEffectTooltipData;
 	o.onQueryStatusEffectTooltipData = function (_entityId, _statusEffectId) {
@@ -5675,9 +5655,9 @@
 			local p = ::World.Retinue.getFollower(_followerID);
 			return patchTooltip(p.getTooltip());
 		}
-	}
+	};
 
 	o.onQueryUIProfessionTooltipData <- function (_entityId, _professionId) {
 		return patchTooltip(::TooltipEvents.general_queryUIProfessionTooltipData(_entityId, _professionId));
-	}
+	};
 });
