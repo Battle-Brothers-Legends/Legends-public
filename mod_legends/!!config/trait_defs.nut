@@ -351,9 +351,6 @@ if (!("Traits" in ::Legends)) {
 		Name = "Invictus"
 	},
 	LegendCannibalistic = {},
-	LegendDeathlySpectre = {
-		Icon = "ui/perks/legend_raise_undead.png"
-	},
 	LegendDiscipleOfTheInquisition = {
 		Icon = "ui/traits/trait_icon_67.png"
 	},
@@ -400,9 +397,6 @@ if (!("Traits" in ::Legends)) {
 	},
 	LegendUnitedInChains = {
 		Icon = "ui/settlement_status/settlement_effect_40.png"
-	},
-	LegendWitheringAura = {
-		Icon = "ui/perks/rust56_circle.png" //placeholder for now
 	},
 	// racials start here
 	RacialAlp = {

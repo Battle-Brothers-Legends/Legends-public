@@ -6,7 +6,7 @@
 	}
 
 	o.onUpdateDraftList <- function (_draftList) {
-		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_solo_necro")) {
+		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_necromancer")) {
 			_draftList.push(::Legends.Background.LegendPuppet);
 		}
 	}

@@ -11,7 +11,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 8],
 	RangedDefense = [-5, -10],
 	Initiative = [-2, -7]
-}
+};
 
 ::Legends.BackgroundsStats.Anatomist <- {
 	Hitpoints = [-2, 0],
@@ -22,7 +22,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 1],
 	RangedDefense = [0, 1],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Apprentice <- {
 	Hitpoints = [0, 0],
@@ -33,7 +33,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Assassin <- {
 	Hitpoints = [-3, -0],
@@ -44,7 +44,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [0, 0],
 	Initiative = [20, 30]
-}
+};
 
 ::Legends.BackgroundsStats.AssassinSouthern <- {
 	Hitpoints = [-5, -5],
@@ -55,7 +55,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 5],
 	RangedDefense = [2, 5],
 	Initiative = [20, 30]
-}
+};
 
 ::Legends.BackgroundsStats.Barbarian <- {
 	Hitpoints = [5, 10],
@@ -66,7 +66,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [5, 10]
-}
+};
 
 ::Legends.BackgroundsStats.Bastard <- {
 	Hitpoints = [0, 0],
@@ -77,7 +77,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 5],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.BeastSlayer <- {
 	Hitpoints = [3, 5],
@@ -88,7 +88,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [1, 4],
 	RangedDefense = [1, 2],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.Beggar <- {
 	Hitpoints = [-4, -2],
@@ -99,7 +99,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [1, 4]
-}
+};
 
 ::Legends.BackgroundsStats.BeggarSouthern <- clone ::Legends.BackgroundsStats.Beggar;
 
@@ -112,7 +112,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 10],
 	RangedDefense = [5, 10],
 	Initiative = [10, 20]
-}
+};
 
 ::Legends.BackgroundsStats.Bowyer <- {
 	Hitpoints = [0, 0],
@@ -123,7 +123,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-2, 0],
 	RangedDefense = [2, 3],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Brawler <- {
 	Hitpoints = [6, 10],
@@ -134,7 +134,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [1, 2],
 	RangedDefense = [-3, 0],
 	Initiative = [5, 15]
-}
+};
 
 ::Legends.BackgroundsStats.Butcher <- {
 	Hitpoints = [0, 4],
@@ -145,7 +145,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.ButcherSouthern <- clone ::Legends.BackgroundsStats.Butcher;
 
@@ -158,7 +158,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [1, 3],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.CaravanHandSouthern <- clone ::Legends.BackgroundsStats.CaravanHand;
 
@@ -171,7 +171,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 5],
 	RangedDefense = [5, 5],
 	Initiative = [-5, 0]
-}
+};
 
 ::Legends.BackgroundsStats.CompanionSouthern <- clone ::Legends.BackgroundsStats.Companion;
 
@@ -184,7 +184,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 5],
 	RangedDefense = [0, 2],
 	Initiative = [-5, 0]
-}
+};
 
 ::Legends.BackgroundsStats.CompanionSouthern2h <- clone ::Legends.BackgroundsStats.Companion2h;
 
@@ -197,7 +197,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [1, 2],
 	RangedDefense = [3, 6],
 	Initiative = [12, 15]
-}
+};
 
 ::Legends.BackgroundsStats.CompanionSouthernRanged <- clone ::Legends.BackgroundsStats.CompanionRanged;
 
@@ -210,7 +210,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [-15, -10]
-}
+};
 
 ::Legends.BackgroundsStats.CrippleSouthern <- clone ::Legends.BackgroundsStats.Cripple;
 
@@ -223,7 +223,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 5],
 	RangedDefense = [5, 5],
 	Initiative = [5, 5]
-}
+};
 
 ::Legends.BackgroundsStats.Crusader <- {
 	Hitpoints = [10, 10],
@@ -234,7 +234,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [2, 4],
 	RangedDefense = [-5, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Cultist <- {
 	Hitpoints = [-3, 5],
@@ -245,7 +245,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 5],
 	RangedDefense = [-5, 5],
 	Initiative = [0, 5]
-}
+};
 
 ::Legends.BackgroundsStats.ConvertedCultist <- clone ::Legends.BackgroundsStats.Cultist;
 
@@ -258,7 +258,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.DaytalerSouthern <- clone ::Legends.BackgroundsStats.Daytaler;
 
@@ -271,7 +271,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 5],
 	RangedDefense = [3, 5],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.DisownedNoble <- {
 	Hitpoints = [-2, 3],
@@ -282,7 +282,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-1, 4],
 	RangedDefense = [-2, 3],
 	Initiative = [-5, 5]
-}
+};
 
 ::Legends.BackgroundsStats.Eunuch <- {
 	Hitpoints = [0, 0],
@@ -293,7 +293,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.EunuchSouthern <- clone ::Legends.BackgroundsStats.Eunuch;
 
@@ -306,7 +306,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 0],
 	RangedDefense = [-5, -5],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.ExecutionerSouthern <- clone ::Legends.BackgroundsStats.Executioner;
 
@@ -319,7 +319,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 4]
-}
+};
 
 ::Legends.BackgroundsStats.Fisherman <- {
 	Hitpoints = [3, 5],
@@ -330,7 +330,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 2],
 	RangedDefense = [0, 1],
 	Initiative = [5, 10]
-}
+};
 
 ::Legends.BackgroundsStats.FishermanSouthern <- clone ::Legends.BackgroundsStats.Fisherman;
 
@@ -343,7 +343,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Gambler <- {
 	Hitpoints = [-2, -2],
@@ -354,7 +354,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 2],
 	RangedDefense = [2, 8],
 	Initiative = [10, 12]
-}
+};
 
 ::Legends.BackgroundsStats.GamblerSouthern <- clone ::Legends.BackgroundsStats.Gambler;
 
@@ -367,7 +367,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [5, 8],
 	Initiative = [3, 8]
-}
+};
 
 ::Legends.BackgroundsStats.GladiatorOrigin <- clone ::Legends.BackgroundsStats.Gladiator;
 
@@ -380,7 +380,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [-5, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Graverobber <- {
 	Hitpoints = [0, 0],
@@ -391,7 +391,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 1],
 	RangedDefense = [0, 1],
 	Initiative = [0, 4]
-}
+};
 
 ::Legends.BackgroundsStats.HedgeKnight <- {
 	Hitpoints = [12, 13],
@@ -402,7 +402,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [9, 12],
 	RangedDefense = [0, 0],
 	Initiative = [-14, -7]
-}
+};
 
 ::Legends.BackgroundsStats.Historian <- {
 	Hitpoints = [-5, -2],
@@ -413,7 +413,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [5, 8]
-}
+};
 
 ::Legends.BackgroundsStats.HistorianSouthern <- clone ::Legends.BackgroundsStats.Historian;
 
@@ -426,7 +426,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 3],
 	RangedDefense = [1, 2],
 	Initiative = [12, 18]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHouseGuard <- {
 	Hitpoints = [5, 10],
@@ -437,7 +437,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 6],
 	RangedDefense = [2, 4],
 	Initiative = [-5, -10]
-}
+};
 
 ::Legends.BackgroundsStats.Hunter <- {
 	Hitpoints = [0, 0],
@@ -448,7 +448,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 3],
 	Initiative = [0, 5]
-}
+};
 
 ::Legends.BackgroundsStats.Juggler <- {
 	Hitpoints = [-6, 3],
@@ -459,7 +459,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-3, 1],
 	RangedDefense = [3, 5],
 	Initiative = [10, 12]
-}
+};
 
 ::Legends.BackgroundsStats.JugglerSouthern <- clone ::Legends.BackgroundsStats.Juggler;
 
@@ -472,7 +472,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [1, 3],
 	RangedDefense = [-3, 0],
 	Initiative = [0, 5]
-}
+};
 
 ::Legends.BackgroundsStats.KingsGuard <- clone ::Legends.BackgroundsStats.Beggar;
 
@@ -485,7 +485,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 4],
 	RangedDefense = [-3, -3],
 	Initiative = [8, 12]
-}
+};
 
 ::Legends.BackgroundsStats.Lumberjack <- {
 	Hitpoints = [10, 10],
@@ -496,7 +496,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Manhunter <- {
 	Hitpoints = [3, 6],
@@ -507,7 +507,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [4, 8],
 	RangedDefense = [-1, -1],
 	Initiative = [5, 12]
-}
+};
 
 ::Legends.BackgroundsStats.Mason <- {
 	Hitpoints = [0, 0],
@@ -518,7 +518,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Messenger <- {
 	Hitpoints = [0, 0],
@@ -529,7 +529,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 2],
 	RangedDefense = [3, 3],
 	Initiative = [15, 21]
-}
+};
 
 ::Legends.BackgroundsStats.Militia <- {
 	Hitpoints = [4, 8],
@@ -540,7 +540,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [2, 2],
 	RangedDefense = [2, 2],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.Miller <- {
 	Hitpoints = [-1, 4],
@@ -551,7 +551,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Miner <- {
 	Hitpoints = [10, 10],
@@ -562,7 +562,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Minstrel <- {
 	Hitpoints = [-5, -5],
@@ -573,7 +573,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 6],
 	RangedDefense = [0, 3],
 	Initiative = [5, 5]
-}
+};
 
 ::Legends.BackgroundsStats.Monk <- {
 	Hitpoints = [0, 0],
@@ -584,7 +584,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.MonkTurnedFlagellant <- clone ::Legends.BackgroundsStats.Monk;
 
@@ -597,7 +597,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 6],
 	RangedDefense = [5, 6],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.NomadRanged <- {
 	Hitpoints = [0, 0],
@@ -608,7 +608,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 5],
 	RangedDefense = [5, 6],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.OrcSlayer <- {
 	Hitpoints = [10, 10],
@@ -619,7 +619,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [-5, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.PacifiedFlagellant <- clone ::Legends.BackgroundsStats.Flagellant;
 
@@ -645,7 +645,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [2, 7],
 	RangedDefense = [2, 7],
 	Initiative = [0, 7]
-}
+};
 
 ::Legends.BackgroundsStats.PeddlerSouthern <- clone ::Legends.BackgroundsStats.Peddler;
 
@@ -658,7 +658,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [2, 7],
 	RangedDefense = [2, 7],
 	Initiative = [0, 7]
-}
+};
 
 ::Legends.BackgroundsStats.Poacher <- {
 	Hitpoints = [0, 0],
@@ -669,7 +669,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 4]
-}
+};
 
 ::Legends.BackgroundsStats.Raider <- {
 	Hitpoints = [0, 0],
@@ -680,7 +680,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 6],
 	RangedDefense = [5, 6],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Ratcatcher <- {
 	Hitpoints = [-5, -5],
@@ -691,7 +691,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [3, 8],
 	Initiative = [15, 18]
-}
+};
 
 ::Legends.BackgroundsStats.Refugee <- {
 	Hitpoints = [-8, 8],
@@ -702,7 +702,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 1],
 	RangedDefense = [0, 1],
 	Initiative = [-5, 12]
-}
+};
 
 ::Legends.BackgroundsStats.RegentInAbsentia <- {
 	Hitpoints = [3, -2],
@@ -713,7 +713,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [1, 8],
 	RangedDefense = [1, 8],
 	Initiative = [1, 15]
-}
+};
 
 ::Legends.BackgroundsStats.RetiredSoldier <- {
 	Hitpoints = [-15, -10],
@@ -724,7 +724,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [5, 8],
 	Initiative = [-10, -5]
-}
+};
 
 ::Legends.BackgroundsStats.Sellsword <- {
 	Hitpoints = [0, 0],
@@ -735,7 +735,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [5, 8],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Servant <- {
 	Hitpoints = [-7, -2],
@@ -746,7 +746,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [2, 0],
 	Initiative = [5, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Shepherd <- {
 	Hitpoints = [0, 0],
@@ -757,7 +757,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [2, 5]
-}
+};
 
 ::Legends.BackgroundsStats.ShepherdSouthern <- clone ::Legends.BackgroundsStats.Shepherd;
 
@@ -770,7 +770,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.SlaveBarbarian <- {
 	Hitpoints = [8, 12],
@@ -781,7 +781,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.SlaveSouthern <- {
 	Hitpoints = [5, 10],
@@ -792,7 +792,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.Squire <- {
 	Hitpoints = [2, 5],
@@ -803,7 +803,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [1, 3],
 	RangedDefense = [1, 3],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.Swordmaster <- {
 	Hitpoints = [-12, -12],
@@ -814,7 +814,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [10, 15],
 	RangedDefense = [0, 0],
 	Initiative = [-10, -10]
-}
+};
 
 ::Legends.BackgroundsStats.Tailor <- {
 	Hitpoints = [-2, 2],
@@ -825,7 +825,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 5]
-}
+};
 
 ::Legends.BackgroundsStats.TailorSouthern <- clone ::Legends.BackgroundsStats.Tailor;
 
@@ -838,7 +838,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [5, 8],
 	Initiative = [10, 12]
-}
+};
 
 ::Legends.BackgroundsStats.ThiefSouthern <- clone ::Legends.BackgroundsStats.Thief;
 
@@ -851,7 +851,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 5],
 	RangedDefense = [-5, 8],
 	Initiative = [0, 20]
-}
+};
 
 ::Legends.BackgroundsStats.Wildman <- {
 	Hitpoints = [10, 12],
@@ -862,7 +862,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 0],
 	RangedDefense = [-5, -5],
 	Initiative = [-5, 8]
-}
+};
 
 ::Legends.BackgroundsStats.Witchhunter <- {
 	Hitpoints = [0, 0],
@@ -873,7 +873,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [5, 12]
-}
+};
 
 ::Legends.BackgroundsStats.LegendAdventurousNobleRanged <- {
 	Hitpoints = [-1, 4],
@@ -884,7 +884,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 3],
 	RangedDefense = [2, 5],
 	Initiative = [-2, 3]
-}
+};
 
 ::Legends.BackgroundsStats.LegendAlchemist <- {
 	Hitpoints = [-5, -5],
@@ -895,7 +895,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [1, 3],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendArbalester <- {
 	Hitpoints = [-5, 0],
@@ -906,7 +906,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 6],
 	RangedDefense = [8, 12],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendBattleSister <- {
 	Hitpoints = [5, 7],
@@ -917,7 +917,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 5],
 	RangedDefense = [-5, 0],
 	Initiative = [5, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendBellyDancer <- {
 	Hitpoints = [-5, -5],
@@ -928,7 +928,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendBerserker <- {
 	Hitpoints = [15, 15],
@@ -939,7 +939,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [10, 10],
 	RangedDefense = [-5, -5],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendBlacksmith <- {
 	Hitpoints = [5, 9],
@@ -950,7 +950,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 3],
 	RangedDefense = [-5, -5],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendBladedancer <- {
 	Hitpoints = [3, 7],
@@ -961,7 +961,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [4, 6],
 	RangedDefense = [0, 1],
 	Initiative = [15, 25]
-}
+};
 
 ::Legends.BackgroundsStats.LegendBountyHunter <- {
 	Hitpoints = [5, 7],
@@ -972,7 +972,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 9],
 	RangedDefense = [5, 5],
 	Initiative = [20, 20]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderAssassin <- {
 	Hitpoints = [5, 10],
@@ -983,7 +983,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [8, 12],
 	RangedDefense = [8, 12],
 	Initiative = [15, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderBeggar <- {
 	Hitpoints = [-20, -20],
@@ -994,7 +994,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, -5],
 	RangedDefense = [-5, -5],
 	Initiative = [20, 20]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderBerserker <- {
 	Hitpoints = [20, 25],
@@ -1005,7 +1005,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [10, 10],
 	RangedDefense = [-5, -5],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderCrusader <- {
 	Hitpoints = [10, 10],
@@ -1016,7 +1016,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [15, 15],
 	RangedDefense = [0, 0],
 	Initiative = [-20, -20]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderNecro <- {
 	Hitpoints = [20, 25],
@@ -1027,7 +1027,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [2, 5],
 	RangedDefense = [3, 6],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderNoble <- {
 	Hitpoints = [-15, -15],
@@ -1038,7 +1038,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 5],
 	RangedDefense = [15, 15],
 	Initiative = [-20, -20]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderPeddler <- {
 	Hitpoints = [-8, -5],
@@ -1049,7 +1049,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [4, 8],
 	RangedDefense = [3, 9],
 	Initiative = [0, 7]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCommanderRanger <- {
 	Hitpoints = [-5, -5],
@@ -1060,7 +1060,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 0],
 	RangedDefense = [5, 5],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCompanionMelee <- {
 	Hitpoints = [5, 5],
@@ -1071,7 +1071,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 3],
 	RangedDefense = [-4, 0],
 	Initiative = [-5, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendCompanionRanged <- {
 	Hitpoints = [3, 0],
@@ -1082,7 +1082,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-3, 0],
 	RangedDefense = [4, 5],
 	Initiative = [9, 5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendConscript <- {
 	Hitpoints = [8, 8],
@@ -1093,7 +1093,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 10],
 	RangedDefense = [5, 2],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendConscriptRanged <- {
 	Hitpoints = [8, 8],
@@ -1104,7 +1104,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [2, 0],
 	RangedDefense = [6, 8],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendDisownedNobleRanged <- {
 	Hitpoints = [-2, 3],
@@ -1115,7 +1115,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-3, 2],
 	RangedDefense = [0, 5],
 	Initiative = [5, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendDervish <- {
 	Hitpoints = [15, 25],
@@ -1126,7 +1126,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-3, 2],
 	RangedDefense = [-2, -2],
 	Initiative = [10, 16]
-}
+};
 
 ::Legends.BackgroundsStats.LegendDonkey <- {
 	Hitpoints = [95, 125],
@@ -1137,7 +1137,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-7, -2],
 	RangedDefense = [-5, -1],
 	Initiative = [-15, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendDruid <- {
 	Hitpoints = [0, 0],
@@ -1148,7 +1148,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendFootSoldier <- {
 	Hitpoints = [5, 5],
@@ -1159,7 +1159,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 10],
 	RangedDefense = [5, 5],
 	Initiative = [-5, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendGladiatorPrizefighter <- {
 	Hitpoints = [14, 15],
@@ -1170,7 +1170,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [0, 3],
 	Initiative = [5, 8]
-}
+};
 
 ::Legends.BackgroundsStats.LegendGuildMaster <- {
 	Hitpoints = [-5, 0],
@@ -1181,7 +1181,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [3, 4],
 	RangedDefense = [2, 4],
 	Initiative = [5, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHerbalist <- {
 	Hitpoints = [-5, -5],
@@ -1192,7 +1192,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHorse <- {
 	Hitpoints = [100, 120],
@@ -1203,7 +1203,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHorseCourser <- {
 	Hitpoints = [100, 120],
@@ -1214,7 +1214,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHorseDestrier <- {
 	Hitpoints = [125, 145],
@@ -1225,7 +1225,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [10, 10],
 	RangedDefense = [0, 0],
 	Initiative = [-5, -10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHorseRouncey <- {
 	Hitpoints = [100, 120],
@@ -1236,7 +1236,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [-10, -10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHorserider <- {
 	Hitpoints = [100, 120],
@@ -1247,7 +1247,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendHusk <- {
 	Hitpoints = [10, 14],
@@ -1258,7 +1258,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 3],
 	RangedDefense = [0, 1],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendIllusionist <- {
 	Hitpoints = [-15, -20],
@@ -1269,7 +1269,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendInventor <- {
 	Hitpoints = [0, 0],
@@ -1280,7 +1280,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendIronmonger <- {
 	Hitpoints = [3, 5],
@@ -1291,7 +1291,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLeechPeddler <- {
 	Hitpoints = [0, 5],
@@ -1302,7 +1302,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionAuxiliary <- {
 	Hitpoints = [-1, 4],
@@ -1313,7 +1313,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 2],
 	RangedDefense = [1, 4],
 	Initiative = [20, 30]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionCenturion <- {
 	Hitpoints = [10, 12],
@@ -1324,7 +1324,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [3, 6],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionGladiator <- {
 	Hitpoints = [20, 30],
@@ -1335,7 +1335,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [4, 7],
 	Initiative = [20, 30]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionHonourGuard <- {
 	Hitpoints = [3, 6],
@@ -1346,7 +1346,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [4, 7],
 	RangedDefense = [1, 2],
 	Initiative = [-2, 1]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionLegate <- {
 	Hitpoints = [12, 16],
@@ -1357,7 +1357,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [9, 15],
 	RangedDefense = [3, 6],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionLegionary <- {
 	Hitpoints = [1, 3],
@@ -1368,7 +1368,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [2, 4],
 	RangedDefense = [3, 6],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionPrefect <- {
 	Hitpoints = [5, 10],
@@ -1379,7 +1379,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [3, 6],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLegionSlave <- {
 	Hitpoints = [-3, 7],
@@ -1390,7 +1390,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-1, 2],
 	RangedDefense = [0, 2],
 	Initiative = [-4, 3]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLoneWolf <- {
 	Hitpoints = [12, 16],
@@ -1401,7 +1401,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [6, 9], // nice
 	RangedDefense = [6, 7],
 	Initiative = [5, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendLurker <- {
 	Hitpoints = [-5, -3],
@@ -1412,7 +1412,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 2],
 	RangedDefense = [1, 3],
 	Initiative = [8, 16]
-}
+};
 
 ::Legends.BackgroundsStats.LegendMagister <- {
 	Hitpoints = [-5, 5],
@@ -1423,7 +1423,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-2, 5],
 	RangedDefense = [2, 5],
 	Initiative = [-5, 5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendManAtArms <- {
 	Hitpoints = [0, 0],
@@ -1434,7 +1434,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [5, 8],
 	RangedDefense = [2, 4],
 	Initiative = [-10, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendMasterArcher <- {
 	Hitpoints = [0, 0],
@@ -1445,7 +1445,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-6, -3],
 	RangedDefense = [6, 10],
 	Initiative = [8, 14]
-}
+};
 
 ::Legends.BackgroundsStats.LegendMuladi <- {
 	Hitpoints = [0, 0],
@@ -1456,7 +1456,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [2, 5],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendNecromancer <- {
 	Hitpoints = [15, 20],
@@ -1467,7 +1467,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, -5],
 	RangedDefense = [-10, -5],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendNecrosavant <- {
 	Hitpoints = [15, 20],
@@ -1478,7 +1478,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, -5],
 	RangedDefense = [-10, -5],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendNightwatch <- {
 	Hitpoints = [4, 8],
@@ -1489,7 +1489,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendPilgrim <- {
 	Hitpoints = [-8, 8],
@@ -1500,7 +1500,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 5],
 	RangedDefense = [-5, 5],
 	Initiative = [-6, 12]
-}
+};
 
 ::Legends.BackgroundsStats.LegendPreserver <- {
 	Hitpoints = [-5, -5],
@@ -1511,7 +1511,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [10, 20]
-}
+};
 
 ::Legends.BackgroundsStats.LegendPuppet <- {
 	Hitpoints = [5, 15],
@@ -1522,7 +1522,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 2],
 	RangedDefense = [-5, -5],
 	Initiative = [-10, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendPuppetMaster <- {
 	Hitpoints = [5, 5],
@@ -1533,7 +1533,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 0],
 	RangedDefense = [-5, 0],
 	Initiative = [5, 5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendReanimator <- {
 	Hitpoints = [-10, -5],
@@ -1544,7 +1544,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [4, 6],
 	RangedDefense = [5, 7],
 	Initiative = [-15, -5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendSeer <- {
 	Hitpoints = [-10, -10],
@@ -1555,7 +1555,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-10, -10],
 	RangedDefense = [-5, -5],
 	Initiative = [20, 25]
-}
+};
 
 ::Legends.BackgroundsStats.LegendShieldmaiden <- {
 	Hitpoints = [7, 10],
@@ -1566,7 +1566,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [8, 12],
 	RangedDefense = [4, 7],
 	Initiative = [-15, -7]
-}
+};
 
 ::Legends.BackgroundsStats.LegendSurgeon <- {
 	Hitpoints = [-5, 0],
@@ -1577,7 +1577,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-3, -3],
 	RangedDefense = [0, 0],
 	Initiative = [0, 0]
-}
+};
 
 ::Legends.BackgroundsStats.LegendTaxidermist <- {
 	Hitpoints = [-3, 0],
@@ -1588,7 +1588,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 0],
 	RangedDefense = [0, 0],
 	Initiative = [0, 5]
-}
+};
 
 ::Legends.BackgroundsStats.LegendVala <- {
 	Hitpoints = [-1, 2],
@@ -1599,7 +1599,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-1, 3],
 	RangedDefense = [-2, 4],
 	Initiative = [10, 15]
-}
+};
 
 ::Legends.BackgroundsStats.LegendWarden <- {
 	Hitpoints = [-5, -5],
@@ -1610,7 +1610,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, 0],
 	RangedDefense = [3, 6],
 	Initiative = [15, 20]
-}
+};
 
 ::Legends.BackgroundsStats.LegendWarlock <- {
 	Hitpoints = [15, 20],
@@ -1621,7 +1621,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [-5, -5],
 	RangedDefense = [-10, -5],
 	Initiative = [10, 10]
-}
+};
 
 ::Legends.BackgroundsStats.LegendYoungblood <- {
 	Hitpoints = [4, 4],
@@ -1632,4 +1632,4 @@ if (!("BackgroundsStats" in ::Legends)) {
 	MeleeDefense = [0, 4],
 	RangedDefense = [0, 4],
 	Initiative = [5, 8]
-}
+};

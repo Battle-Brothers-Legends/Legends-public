@@ -3,11 +3,11 @@
 	o.onAdded = function (_settlement) {
 		_settlement.setResources(_settlement.getResources() * 0.95);
 		onAdded(_settlement);
-	}
+	};
 
 	o.onUpdateDraftList <- function (_draftList) {
-		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_solo_necro")) {
+		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_necromancer")) {
 			::Legends.Array.extend(_draftList, ::Legends.Background.LegendPuppet, 2);
 		}
-	}
+	};
 });

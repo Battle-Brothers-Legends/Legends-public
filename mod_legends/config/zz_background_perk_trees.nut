@@ -1126,8 +1126,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.IndestructibleTree,
 		::Const.Perks.InspirationalTree
 	],
-	Class = [
-	],
+	Class = [],
 	Magic = [
 		::Const.Perks.FaithMagicTree
 	]
@@ -1731,7 +1730,8 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Defense = [
 		::Const.Perks.ClothArmorTree
 	],
-	Traits = [ //lf 5
+	Traits = [
+		//lf 5
 		::Const.Perks.TrainedTree,
 		::Const.Perks.DeviousTree,
 		::Const.Perks.IntelligentTree,
@@ -1923,7 +1923,6 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.CalmTree,
 		::Const.Perks.MartyrTree,
 		::Const.Perks.LargeTree
-
 	],
 	Class = [
 		::Const.Perks.JugglerClassTree,
@@ -2206,7 +2205,8 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.LightArmorTree,
 		::Const.Perks.ClothArmorTree
 	],
-	Traits = [ //lf 5
+	Traits = [
+		//lf 5
 		::Const.Perks.IndestructibleTree,
 		::Const.Perks.InspirationalTree,
 		::Const.Perks.IntelligentTree
@@ -2568,7 +2568,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 		::Const.Perks.JugglerClassTree
 	],
 	Magic = []
-}
+};
 
 ::Legends.BackgroundPerkTrees.LegendLegionHonourGuard <- {
 	Weapon = [
@@ -2592,7 +2592,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	],
 	Class = [],
 	Magic = []
-}
+};
 
 ::Legends.BackgroundPerkTrees.LegendLegionLegate <- {
 	Weapon = [
@@ -3159,7 +3159,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Traits = [],
 	Class = [],
 	Magic = []
-}
+};
 
 ::Legends.BackgroundPerkTrees.LegendHorseCourser <- {
 	Weapon = [],
@@ -3167,7 +3167,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Traits = [],
 	Class = [],
 	Magic = []
-}
+};
 
 ::Legends.BackgroundPerkTrees.LegendHorseDestrier <- {
 	Weapon = [],
@@ -3175,7 +3175,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Traits = [],
 	Class = [],
 	Magic = []
-}
+};
 
 ::Legends.BackgroundPerkTrees.LegendHorseRouncey <- {
 	Weapon = [],
@@ -3183,7 +3183,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Traits = [],
 	Class = [],
 	Magic = []
-}
+};
 
 ::Legends.BackgroundPerkTrees.LegendHorserider <- {
 	Weapon = [],
@@ -3191,4 +3191,4 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	Traits = [],
 	Class = [],
 	Magic = []
-}
+};

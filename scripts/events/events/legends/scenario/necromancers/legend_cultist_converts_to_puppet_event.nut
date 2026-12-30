@@ -104,7 +104,7 @@ this.legend_cultist_converts_to_puppet_event <- this.inherit("scripts/events/eve
 	}
 
 	function onUpdateScore() {
-		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_solo_necro")) {
+		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_necromancer")) {
 			return;
 		}
 

@@ -110,7 +110,7 @@ this.legends_necromancer_origins_grave_recruit_event <- this.inherit("scripts/ev
 	}
 
 	function onUpdateScore() {
-		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_solo_necro")) {
+		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_necromancer")) {
 			return;
 		}
 

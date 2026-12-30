@@ -16,8 +16,8 @@ if (!("Backgrounds" in ::Legends)) {
         Icon = ::format("ui/backgrounds/%s.png", snakeCase),
         HiringCost = 0,
         DailyCost = 0
-    }
-}
+    };
+};
 
 ::Legends.Backgrounds.transformDef <- function (_def) {
     local defaultDef = ::Legends.Backgrounds.defaultDef(_def);
@@ -49,12 +49,12 @@ if (!("Backgrounds" in ::Legends)) {
         ::Legends.Backgrounds.BackgroundDefs[def.Const] <- hash;
         ::Legends.Backgrounds.LookupMap[def.ID] <- def;
     }
-}
+};
 
 // need the ID getter earlier in this case, for config functions
 ::Legends.Backgrounds.getID <- function (_def) {
     return ::Legends.Backgrounds.BackgroundDefObjects[_def].ID;
-}
+};
 
 ::Legends.Backgrounds.findById <- function (_backgroundID) {
     if (_backgroundID != null && _backgroundID in ::Legends.Backgrounds.LookupMap) {

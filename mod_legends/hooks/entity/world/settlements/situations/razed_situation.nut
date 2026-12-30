@@ -11,7 +11,7 @@
 		_draftList.push(::Legends.Background.Graverobber);
 		_draftList.push(::Legends.Background.Raider);
 
-		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_solo_necro")) {
+		if (::Legends.S.oneOf(::World.Assets.getOrigin().getID(), "scenario.legends_necro", "scenario.legends_necromancer")) {
 			::Legends.Array.extend(_draftList, ::Legends.Background.LegendPuppet, 9);
 		} else if (::World.Assets.getOrigin().getID() == "scenario.legends_berserker") {
 			_draftList.push(::Legends.Background.LegendBerserker);

@@ -40,7 +40,6 @@ this.legends_necro_scenario <- this.inherit("scripts/scenarios/world/starting_sc
 		bros[0].getFlags().set("IsPlayerCharacter", true); //player character
 		::Legends.Traits.grant(bros[0], ::Legends.Trait.Player);
 		bros[0].getItems().setUnlockedBagSlots(4);
-		::Legends.Traits.grant(bros[0], ::Legends.Trait.LegendDeathlySpectre);
 
 		bros[1].setStartValuesEx([::Legends.Background.LegendReanimator]); //sickly but good def. summons.
 		bros[1].setPlaceInFormation(4);
@@ -50,7 +49,6 @@ this.legends_necro_scenario <- this.inherit("scripts/scenarios/world/starting_sc
 		bros[1].getFlags().set("IsPlayerCharacter", true); //player character
 		::Legends.Traits.grant(bros[1], ::Legends.Trait.Player);
 		::Legends.Perks.grant(bros[1], ::Legends.Perk.NineLives);
-		::Legends.Traits.grant(bros[1], ::Legends.Trait.LegendDeathlySpectre);
 
 		bros[2].setStartValuesEx([::Legends.Background.LegendPuppetMaster]); //strong but slow tank
 		bros[2].setPlaceInFormation(5);
@@ -58,8 +56,6 @@ this.legends_necro_scenario <- this.inherit("scripts/scenarios/world/starting_sc
 		bros[2].getSprite("miniboss").setBrush("bust_miniboss_undead");
 		bros[2].getFlags().set("IsPlayerCharacter", true); //player character
 		::Legends.Traits.grant(bros[2], ::Legends.Trait.Player);
-		::Legends.Perks.grant(bros[2], ::Legends.Perk.LegendPossession);
-		::Legends.Traits.grant(bros[2], ::Legends.Trait.LegendDeathlySpectre);
 
 		bros[3].setStartValuesEx([::Legends.Background.LegendPuppet]); //poor fucking infantry (tm)
 		bros[3].getBackground().m.RawDescription = "Once a proud necromancer, %name% took three pupils under their wing to train the next generation of great necromancers. What %name% did not seeing coming is a heart attack - one that left them like a corpse like they used to command. With this macabre irony in mind, they now serve their students in unlife as little more than fodder.";
@@ -75,7 +71,6 @@ this.legends_necro_scenario <- this.inherit("scripts/scenarios/world/starting_sc
 		::World.Assets.getStash().add(this.new("scripts/items/supplies/strange_meat_item"));
 		::World.Assets.getStash().add(this.new("scripts/items/supplies/strange_meat_item"));
 		::World.Assets.getStash().add(this.new("scripts/items/supplies/black_marsh_stew_item"));
-		::World.Flags.set("IsLegendNecroOrigin", true);
 	}
 
 	function onSpawnPlayer() {
@@ -169,11 +164,9 @@ this.legends_necro_scenario <- this.inherit("scripts/scenarios/world/starting_sc
 		if (::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Graverobber, ::Legends.Background.Gravedigger, ::Legends.Background.Cultist, ::Legends.Background.ConvertedCultist)) {
 			_bro.improveMood(1.5, "These people really understand me!");
 			_bro.getSprite("socket").setBrush("bust_base_undead");
-			::Legends.Traits.grant(_bro, ::Legends.Trait.LegendDeathlySpectre);
 		} else if (::Legends.Backgrounds.has(_bro, ::Legends.Background.LegendPuppet)) {
 			_bro.getSprite("socket").setBrush("bust_base_undead");
 		} else if (!_bro.isStabled()) {
-			::Legends.Traits.grant(_bro, ::Legends.Trait.LegendDeathlySpectre);
 			_bro.worsenMood(2.0, "Something doesn't feel right here...");
 		}
 	}

@@ -93,10 +93,10 @@
 						this.List.push(c);
 					}
 
-				}
+				};
 			}
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.getTime().Days <= 5 || ::World.Assets.getOrigin().getID() != "scenario.cultists") {
@@ -119,5 +119,5 @@
 		candidates.remove(r);
 		this.m.Sacrifice2 = candidates[::Math.rand(0, ::Math.min(2, candidates.len() - 1))];
 		this.m.Score = 50 + (::World.getTime().Days - this.m.LastTriggeredOnDay);
-	}
-})
+	};
+});

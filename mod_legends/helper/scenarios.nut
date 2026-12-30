@@ -37,13 +37,13 @@
 	["scenario.legends_seer"] = 401,
 	["scenario.legends_necro"] = 402,
 	["scenario.legends_risen_legion"] = 403,
-	["scenario.legends_solo_necro"] = 404,
+	["scenario.legends_necromancer"] = 404,
 	//random
 	["scenario.legends_random_3"] = 9900,
 	["scenario.legends_random_party"] = 9901,
 	["scenario.legends_random_solo"] = 9902,
 	["scenario.random"] = 9903,
-}
+};
 
 ::Legends.Scenarios.Groups <- [];
 
@@ -53,4 +53,4 @@
 	foreach (id, i in _scenarioIDs) {
 		::Legends.Scenarios.Order[id] <- (4 + ::Legends.Scenarios.Groups.len()) * 100 + i;
 	}
-}
+};
