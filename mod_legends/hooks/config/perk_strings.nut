@@ -1,5 +1,5 @@
 ::Const.Strings.PerkDescription.Adrenaline <- @"
-Seize the Initiative!
+A rush of blood. Yours and theirs.
 
 [color=%passive%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Adrenaline[/color] skill which puts you first in the turn order for the next round, allowing you another turn before your enemies.
@@ -29,7 +29,7 @@ Honor doesn't win you fights, stabbing the enemy where it hurts does.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Backstabber].Tooltip = ::Const.Strings.PerkDescription.Backstabber;
 
 ::Const.Strings.PerkDescription.BagsAndBelts <- @"
-Extra pockets.
+A row of extra pockets.
 
 [color=%passive%][u]Passive:[/u][/color]
 •Unlocks two extra bag slots to carry all your favorite things.
@@ -63,7 +63,7 @@ Glide through battle like a leaf in a stream.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.BattleFlow].Tooltip = ::Const.Strings.PerkDescription.BattleFlow;
 
 ::Const.Strings.PerkDescription.BattleForged <- @"
-Specialize in heavy armor!
+Know thy armor and its limits and you need not fear the result of a hundred battles.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Armor damage taken is reduced by a percentage equal to 5% of the current total armor value of both body and head armor.
@@ -84,9 +84,8 @@ RAAARGH!
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Berserk].Tooltip = ::Const.Strings.PerkDescription.Berserk;
 
-
 ::Const.Strings.PerkDescription.Bullseye <- @"
-Nailed it!
+Right between the eyes!
 
 [color=%passive%][u]Passive:[/u][/color]
 • The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=%negative%]75%[/color] to [color=%negative%]25%[/color] for any ranged weapons and [color=%skill%]Aimed Shot[/color] will not have a penalty at all.
@@ -96,7 +95,7 @@ Nailed it!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Bullseye].Tooltip = ::Const.Strings.PerkDescription.Bullseye;
 
 ::Const.Strings.PerkDescription.Brawny <- @"
-All this exercise has you in great shape.
+Beauty, brains, and now brawn.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Fatigue is increased by [color=%positive%]25%[/color] of your Base Fatigue.
@@ -118,7 +117,7 @@ All this exercise has you in great shape.
 //::Const.Perks.PerkDefObjects[::Legends.Perk.Captain].Tooltip = ::Const.Strings.PerkDescription.Captain;
 
 ::Const.Strings.PerkDescription.Colossus <- @"
-Bring it on!
+In the end - size does matter.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Hitpoints are increased by [color=%positive%]25%[/color], which reduces the chance to sustain debilitating [color=%status%]Injuries[/color] on hit.
@@ -126,7 +125,7 @@ Bring it on!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Colossus].Tooltip = ::Const.Strings.PerkDescription.Colossus;
 
 ::Const.Strings.PerkDescription.CoupDeGrace <- @"
-Like a beast of prey, you hunt the weak.
+Cull the meek.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Inflict an additional [color=%positive%]20%[/color] damage against targets that are [color=%status%]Debilitated[/color], [color=%status%]Knocked Over[/color] or have sustained any injury effects, like a broken arm.
@@ -136,7 +135,7 @@ Like a beast of prey, you hunt the weak.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.CoupDeGrace].Tooltip = ::Const.Strings.PerkDescription.CoupDeGrace;
 
 ::Const.Strings.PerkDescription.CripplingStrikes <- @"
-Cripple your enemies!
+Take a hand when they give you a finger.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Lowers the threshold to inflict [color=%status%]Injuries[/color] by [color=%negative%]33%[/color] for both melee and ranged attacks.
@@ -154,7 +153,7 @@ What could stand before you now?
 ::Const.Perks.PerkDefObjects[::Legends.Perk.DevastatingStrikes].Tooltip = ::Const.Strings.PerkDescription.DevastatingStrikes;
 
 ::Const.Strings.PerkDescription.Dodge <- @"
-Too fast for you!
+Not today.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Gain [color=%positive%]15%[/color] of this character's current Initiative as a bonus to Melee and Ranged Defense.
@@ -164,7 +163,7 @@ Too fast for you!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Dodge].Tooltip = ::Const.Strings.PerkDescription.Dodge;
 
 ::Const.Strings.PerkDescription.Duelist <- @"
-Become one with your weapon and go for the weak spots!
+To the perfectionist, there are no half measures.
 
 [color=%passive%][u]Passive:[/u][/color]
 • When holding a Buckler in your offhand an extra [color=%positive%]+25%[/color] of damage ignores armor on Melee Attacks.
@@ -174,7 +173,7 @@ Become one with your weapon and go for the weak spots!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Duelist].Tooltip = ::Const.Strings.PerkDescription.Duelist;
 
 ::Const.Strings.PerkDescription.FastAdaption <- @"
-Adapt to your opponent's moves!
+One can only learn so much. The rest is done on the fly.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Gain an additional stacking [color=%positive%]+10%[/color] chance to hit with each attack that misses an opponent.
@@ -184,7 +183,7 @@ Adapt to your opponent's moves!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.FastAdaption].Tooltip = ::Const.Strings.PerkDescription.FastAdaption;
 
 ::Const.Strings.PerkDescription.Fearsome <- @"
-Make them scatter and flee!
+The sword is mainly for rattling, not for drawing.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of your current Resolve.
@@ -194,7 +193,7 @@ Make them scatter and flee!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Fearsome].Tooltip = ::Const.Strings.PerkDescription.Fearsome;
 
 ::Const.Strings.PerkDescription.Footwork <- @"
-You've learned how to escape from sticky situations.
+Just one foot in front of the other.
 
 [color=%passive%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Footwork[/color] skill which allows you to leave a Zone of Control without triggering free attacks.
@@ -204,7 +203,7 @@ You've learned how to escape from sticky situations.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Footwork].Tooltip = ::Const.Strings.PerkDescription.Footwork;
 
 ::Const.Strings.PerkDescription.FortifiedMind <- @"
-An iron will is not swayed from the true path easily.
+An iron will is not easily swayed from the true path.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Resolve is increased by [color=%positive%]25%[/color].
@@ -212,7 +211,7 @@ An iron will is not swayed from the true path easily.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.FortifiedMind].Tooltip = ::Const.Strings.PerkDescription.FortifiedMind;
 
 ::Const.Strings.PerkDescription.Gifted <- @"
-Mercenary life comes easy when you're naturally gifted.
+Some people simply do not have to work for it.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Instantly gain a levelup to increase this character's attributes with maximum rolls, but without talents.
@@ -220,7 +219,7 @@ Mercenary life comes easy when you're naturally gifted.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Gifted].Tooltip = ::Const.Strings.PerkDescription.Gifted;
 
 ::Const.Strings.PerkDescription.HeadHunter <- @"
-Go for the head!
+Don't let it go to your head.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Hitting the head of a target will give you a guaranteed hit to the head with your next attack.
@@ -230,7 +229,7 @@ Go for the head!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.HeadHunter].Tooltip = ::Const.Strings.PerkDescription.HeadHunter;
 
 ::Const.Strings.PerkDescription.HoldOut <- @"
-Keep it together!
+Clench your teeth, little brother, and hold out!
 
 [color=%passive%][u]Passive:[/u][/color]
 • Grants [color=%positive%]+8[/color] Hitpoints.
@@ -244,7 +243,7 @@ Keep it together!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.HoldOut].Tooltip = ::Const.Strings.PerkDescription.HoldOut;
 
 ::Const.Strings.PerkDescription.Indomitable <- @"
-In the face of insurmountable odds, you stand firm.
+Stand firm in the face of insurmountable odds.
 
 [color=%passive%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Indomitable[/color] skill which grants a [color=%negative%]50%[/color] damage reduction and immunity to being [color=%status%]Stunned[/color], [color=%status%]Knocked Back[/color], [color=%status%]Grabbed[/color] or [color=%status%]Swallowed[/color] for one turn.
@@ -254,7 +253,7 @@ In the face of insurmountable odds, you stand firm.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Indomitable].Tooltip = ::Const.Strings.PerkDescription.Indomitable;
 
 ::Const.Strings.PerkDescription.InspiringPresence <- @"
-A rousing speech at the start of every battle inspires your allies.
+A towering bastion of inspiration... or a silly man dressed in bright colors.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Grants [color=%damage%]+10[/color] damage while wielding a battle standard.
@@ -276,7 +275,7 @@ A rousing speech at the start of every battle inspires your allies.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.KillingFrenzy].Tooltip = ::Const.Strings.PerkDescription.KillingFrenzy;
 
 ::Const.Strings.PerkDescription.LoneWolf <- @"
-I work best alone.
+Stay out of sunshine and away from people as much as possible.
 
 [color=%passive%][u]Passive:[/u][/color]
 • With no ally within two tiles, gain a [color=%positive%]15%[/color] bonus to Melee Skill, Ranged Skill, Melee Defense, Ranged Defense, and Resolve. Additionally gets a free move each turn if starting the turn engaged.
@@ -284,7 +283,7 @@ I work best alone.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.LoneWolf].Tooltip = ::Const.Strings.PerkDescription.LoneWolf;
 
 ::Const.Strings.PerkDescription.Nimble <- @"
-Specialize in light armor!
+Be quick or be dead.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Hitpoint damage taken is reduced by up to [color=%negative%]60%[/color]. If you also have [color=%perk%]Relentless[/color], damage done to armor is reduced by [color=%negative%]33%[/color] of your Nimble damage reduction.
@@ -296,7 +295,7 @@ Specialize in light armor!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Nimble].Tooltip = ::Const.Strings.PerkDescription.Nimble;
 
 ::Const.Strings.PerkDescription.NineLives <- @"
-Not done yet!
+'I've lived nine lives... and this one is the worst.'
 
 [color=%passive%][u]Passive:[/u][/color]
 • Once per battle, upon receiving a killing blow, survive instead with a few Hitpoints left.
@@ -308,7 +307,7 @@ Not done yet!
 ::Const.Perks.PerkDefObjects[::Legends.Perk.NineLives].Tooltip = ::Const.Strings.PerkDescription.NineLives;
 
 ::Const.Strings.PerkDescription.Overwhelm <- @"
-Learn to take advantage of your high Initiative and prevent the enemy from attacking effectively by overwhelming them with your attacks!
+Give them more than they can handle.
 
 [color=%passive%][u]Passive:[/u][/color]
 • With every attack, hit or miss, against an opponent that acts after you in the current round, inflict the [color=%status%]Overwhelmed[/color] status effect.
@@ -320,7 +319,7 @@ Learn to take advantage of your high Initiative and prevent the enemy from attac
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Overwhelm].Tooltip = ::Const.Strings.PerkDescription.Overwhelm;
 
 ::Const.Strings.PerkDescription.Pathfinder <- @"
-Learn to move on difficult terrain.
+Do you choose the path, or does the path choose you?
 
 [color=%passive%][u]Passive:[/u][/color]
 • Action Point costs for movement on all terrain is reduced by [color=%negative%]-1[/color] to a minimum of [color=%negative%]2[/color] Action Points per tile.
@@ -338,7 +337,7 @@ Learn to move on difficult terrain.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Pathfinder].Tooltip = ::Const.Strings.PerkDescription.Pathfinder;
 
 ::Const.Strings.PerkDescription.QuickHands <- @"
-Looking for this?
+A full bag of tools is only as good as the hands that operate them.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Swapping an item in battle becomes a free action with no Action Point cost once per turn.
@@ -360,7 +359,7 @@ Looking for this?
 ::Const.Perks.PerkDefObjects[::Legends.Perk.RallyTheTroops].Tooltip = ::Const.Strings.PerkDescription.RallyTheTroops;
 
 ::Const.Strings.PerkDescription.ReachAdvantage <- @"
-Learn to use the superior reach of large weapons to keep the enemy from getting close enough to land a good hit.
+Call it keeping a healthy distance.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Each hit with a Two-Handed melee weapon adds a stack of [color=%status%]Reach Advantage[/color] which increases your Melee Defense by [color=%positive%]+5[/color], up to a maximum of 5 stacks. Lose up to [color=%negative%]2[/color] stacks at the start of your turn.
@@ -374,7 +373,7 @@ Learn to use the superior reach of large weapons to keep the enemy from getting 
 ::Const.Perks.PerkDefObjects[::Legends.Perk.ReachAdvantage].Tooltip = ::Const.Strings.PerkDescription.ReachAdvantage;
 
 ::Const.Strings.PerkDescription.Recover <- @"
-Take a deep breath, rest for a turn.
+Take a deep breath, pick yourself up, dust yourself off and start all over again.
 
 [color=%passive%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Recover[/color] skill which allows you to reduce accumulated Fatigue by [color=%negative%]8%[/color] of your maximum Fatigue per Action Point.
@@ -382,7 +381,7 @@ Take a deep breath, rest for a turn.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Recover].Tooltip = ::Const.Strings.PerkDescription.Recover;
 
 ::Const.Strings.PerkDescription.Relentless <- @"
-Don't slow down!
+Life's picking up speed.
 
 [color=%passive%][u]Passive:[/u][/color]
 • At all times your Initiative is reduced only by [color=%negative%]50%[/color] of your accumulated Fatigue, instead of all of it.
@@ -409,16 +408,14 @@ Just like dancing with your nan when you were young.
 'Tell me how the grass tastes, little man!'
 
 [color=%passive%][u]Passive:[/u][/color]
-• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deals an additional [color=%positive%]50%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.
+• The [color=%skill%]Knock Back[/color] and [color=%skill%]Buckler Bash[/color] now deals an additional [color=%positive%]25%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.
 
 • [color=%skill%]Knock Back[/color], [color=%skill%]Hook[/color] and [color=%skill%]Repel[/color] now have a [color=%positive%]100%[/color] chance to apply [color=%status%]Knocked Over[/color] against targets that are [color=%status%]Netted[/color], [color=%status%]Rooted[/color] or [color=%status%]Webbed[/color].
-
-• Reduces the Action Point cost of [color=%skill%]Buckler Bash[/color] by [color=%negative%]2[/color].
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.ShieldBash].Tooltip = ::Const.Strings.PerkDescription.ShieldBash;
 
 ::Const.Strings.PerkDescription.ShieldExpert <- @"
-Learn to better deflect hits to the side instead of blocking them head on.
+For some, a piece of wood; for others - a trusted friend.
 
 [color=%passive%][u]Passive:[/u][/color]
 • The shield defense bonus is increased by [color=%positive%]25%[/color] and shield's Block value is increased by [color=%positive%]100%[/color].
@@ -433,8 +430,22 @@ Learn to better deflect hits to the side instead of blocking them head on.
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.ShieldExpert].Tooltip = ::Const.Strings.PerkDescription.ShieldExpert;
 
+::Const.Strings.PerkDescription.SpecAxe <- @"
+There is no letting go when there's an axe to grind.
+
+[color=%passive%][u]Passive:[/u][/color]
+• Skills build up [color=%negative%]25%[/color] less Fatigue.
+
+• [color=%skill%]Split Shield[/color] damage is increased by [color=%positive%]50%[/color] when used with axes.
+
+• [color=%skill%]Round Swing[/color] gains [color=%positive%]+5%[/color] chance to hit.
+
+• Other hybrid polearm skills have their Action Point cost reduced by [color=%negative%]1[/color] and no longer have a penalty for attacking targets directly adjacent.
+";
+::Const.Perks.PerkDefObjects[::Legends.Perk.SpecAxe].Tooltip = ::Const.Strings.PerkDescription.SpecAxe;
+
 ::Const.Strings.PerkDescription.SpecBow <- @"
-Master the art of archery and pelting your opponents with arrows from afar.
+The art of solving problems before they reach you.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -449,22 +460,8 @@ Master the art of archery and pelting your opponents with arrows from afar.
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecBow].Tooltip = ::Const.Strings.PerkDescription.SpecBow;
 
-::Const.Strings.PerkDescription.SpecAxe <- @"
-Master combat with axes and destroying shields.
-
-[color=%passive%][u]Passive:[/u][/color]
-• Skills build up [color=%negative%]25%[/color] less Fatigue.
-
-• [color=%skill%]Split Shield[/color] damage is increased by [color=%positive%]50%[/color] when used with axes.
-
-• [color=%skill%]Round Swing[/color] gains [color=%positive%]+5%[/color] chance to hit.
-
-• Other hybrid polearm skills have their Action Point cost reduced by [color=%negative%]1[/color] and no longer have a penalty for attacking targets directly adjacent.
-";
-::Const.Perks.PerkDefObjects[::Legends.Perk.SpecAxe].Tooltip = ::Const.Strings.PerkDescription.SpecAxe;
-
 ::Const.Strings.PerkDescription.SpecCleaver <- @"
-Master cleavers to inflict gruesome wounds.
+Let marrow bone and cleaver choose, while making feet for children's shoes.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -482,7 +479,7 @@ Master cleavers to inflict gruesome wounds.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecCleaver].Tooltip = ::Const.Strings.PerkDescription.SpecCleaver;
 
 ::Const.Strings.PerkDescription.SpecCrossbow <- @"
-Master crossbows and firearms, and learn where to aim best.
+For when you need to put a pin in somebody.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -494,7 +491,7 @@ Master crossbows and firearms, and learn where to aim best.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecCrossbow].Tooltip = ::Const.Strings.PerkDescription.SpecCrossbow;
 
 ::Const.Strings.PerkDescription.SpecDagger <- @"
-Master swift and deadly daggers.
+The milk of human kindness.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -512,7 +509,7 @@ Master swift and deadly daggers.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecDagger].Tooltip = ::Const.Strings.PerkDescription.SpecDagger;
 
 ::Const.Strings.PerkDescription.SpecFlail <- @"
-Master flails and circumvent your opponent's shield.
+It isn't half so bad to be someone's ball and chain.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -531,7 +528,7 @@ Master flails and circumvent your opponent's shield.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecFlail].Tooltip = ::Const.Strings.PerkDescription.SpecFlail;
 
 ::Const.Strings.PerkDescription.SpecHammer <- @"
-Master hammers and fighting against heavily armored opponents.
+'There's no justice. Just me.'
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -550,7 +547,7 @@ Master hammers and fighting against heavily armored opponents.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecHammer].Tooltip = ::Const.Strings.PerkDescription.SpecHammer;
 
 ::Const.Strings.PerkDescription.SpecMace <- @"
-Master maces to beat your opponents into submission, armored or not.
+Give them a kiss and shower them with stars.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -567,7 +564,7 @@ Master maces to beat your opponents into submission, armored or not.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecMace].Tooltip = ::Const.Strings.PerkDescription.SpecMace;
 
 ::Const.Strings.PerkDescription.SpecPolearm <- @"
-Master polearms and keeping the enemy at bay.
+Reaching beyond where you are can be really important.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Affects both polearms and staves.
@@ -584,7 +581,7 @@ Master polearms and keeping the enemy at bay.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecPolearm].Tooltip = ::Const.Strings.PerkDescription.SpecPolearm;
 
 ::Const.Strings.PerkDescription.SpecSpear <- @"
-Master fighting with spears and keeping the enemy at bay.
+You might just have a point there.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -598,7 +595,7 @@ Master fighting with spears and keeping the enemy at bay.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecSpear].Tooltip = ::Const.Strings.PerkDescription.SpecSpear;
 
 ::Const.Strings.PerkDescription.SpecSword <- @"
-Master the art of swordfighting and using your opponent's mistakes to your advantage.
+The sword is the axis of the world and its power is absolute.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -621,7 +618,7 @@ Master the art of swordfighting and using your opponent's mistakes to your advan
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SpecSword].Tooltip = ::Const.Strings.PerkDescription.SpecSword;
 
 ::Const.Strings.PerkDescription.SpecThrowing <- @"
-Master throwing weapons to wound or kill the enemy before they even get close.
+There's no joy like throwing something and seeing it stick.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
@@ -640,17 +637,17 @@ Unyielding in the face of adversity, the stalwart warrior stands firm against al
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Stalwart].Tooltip = ::Const.Strings.PerkDescription.Stalwart;
 
 ::Const.Strings.PerkDescription.Steadfast <- @"
-Firm and resolute.
+Firm and resolute. The type to put trust in, if necessary.
 
 [color=%passive%][u]Passive:[/u][/color]
 • The Fatigue cost of getting hit or missed by regular attacks is reduced by [color=%negative%]90%[/color]. Attacks that specifically target Fatigue are unaffected.
 
-• Additionally for every 10 points of gear weight from all slots, gain [color=%positive%]1[/color] melee defense.
+• [color=%positive%]+1[/color] Melee Defense for every 10 points of equipped weight (all slots).
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Steadfast].Tooltip = ::Const.Strings.PerkDescription.Steadfast;
 
 ::Const.Strings.PerkDescription.SteelBrow <- @"
-Mother always said you had a hard head.
+Mother always said you were hardheaded.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Regular hits to the head no longer cause critical damage and their damage will be reduced to normal, significantly lowering the risk of receiving debilitating head [color=%status%]Injuries[/color].
@@ -676,7 +673,7 @@ Everything can be learned if you put your mind to it.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Student].Tooltip = ::Const.Strings.PerkDescription.Student;
 
 ::Const.Strings.PerkDescription.SunderingStrikes <- @"
-Knights would do well to fear your heavy blows.
+'This armor will serve as your coffin.'
 
 [color=%passive%][u]Passive:[/u][/color]
 • Effectiveness vs Armor is increased by [color=%positive%]+20%[/color] for any weapon used.
@@ -684,10 +681,10 @@ Knights would do well to fear your heavy blows.
 ::Const.Perks.PerkDefObjects[::Legends.Perk.SunderingStrikes].Tooltip = ::Const.Strings.PerkDescription.SunderingStrikes;
 
 ::Const.Strings.PerkDescription.Taunt <- @"
-'Being aware of your surroundings can make or break a fight.'
+A true leader knows when to simply help out and when to be the center of attention.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Has a [color=%positive%]50%[/color] lower chance to inflict friendly fire. Stacks with 'Team Player'.
+• Has a [color=%positive%]50%[/color] lower chance to inflict friendly fire. Stacks with the 'Team Player' Trait.
 
 • [color=%skill%]Knock Back[/color] will now apply [color=%status%]Taunt effect[/color].
 
@@ -702,8 +699,9 @@ Knights would do well to fear your heavy blows.
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Taunt].Tooltip = ::Const.Strings.PerkDescription.Taunt;
 
+//Ironside
 ::Const.Strings.PerkDescription.Underdog <- @"
-Steel your heart and dodge blades from the front, behind and above in the thick of battle.
+Let them come in numbers.
 
 [color=%passive%][u]Passive:[/u][/color]
 • The defense malus due to being surrounded by opponents is reduced by [color=%negative%]5[/color].

@@ -837,7 +837,7 @@ Push your body beyond what is humanly possible through the sheer force of will.
 ";
 
 ::Const.Strings.PerkDescription.LegendMinnesanger <- @"
-'Step outside mine walls, wearing an expensive tunic. Thee sayeth thou art highborn, but I heareth thou art eunuch.'
+A heavy heart bears not a nimble tongue.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Fatigue cost for Song skills is reduced by [color=%negative%]25%[/color] and AP cost by [color=%negative%]1[/color].
