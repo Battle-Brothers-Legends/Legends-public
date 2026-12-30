@@ -12,7 +12,7 @@
 		local stacks += ::Legends.Perks.has(this.getContainer().getActor(), ::Legends.Perk.LegendPoisoner) ? 6 : 4;
 		foreach (tooltip in ret) {
 			if (tooltip.text.find("The next") != null) {
-				tooltip.text = "The next [color=%positive%]%_stacks%[/color] attacks will apply the Poisoned status effect.",
+				tooltip.text = "The next [color=%positive%]%_stacks%[/color] attacks will apply the Poisoned status effect.";
 				tooltip.param <- [["_stacks", stacks]]
 			}
 		}
