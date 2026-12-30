@@ -5,9 +5,10 @@
 		local b = this.m.BaseProperties;
 		b.SurroundedBonus = 5; // resetting from vanilla
 		b.IsImmuneToTaunt = true;
+		b.IsImmuneToInsects = true;
 		::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
 		this.m.Skills.update();
-	}
+	};
 
 	o.assignRandomEquipment = function () {
 		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null) {
@@ -36,5 +37,5 @@
 			[1, ::Legends.Helmet.Southern.nomad_head_wrap]
 		];
 		this.m.Items.equip(::Legends.Items.pickHelmet(helmet));
-	}
+	};
 });

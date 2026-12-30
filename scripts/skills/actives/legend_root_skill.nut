@@ -43,20 +43,13 @@ this.legend_root_skill <- this.inherit("scripts/skills/skill", {
 		return tooltip;
 	}
 
-	function isViableTarget(_user, _target) {
-		if (_target.isAlliedWith(_user)) {
+	function onVerifyTarget(_originTile, _targetTile) {
+		if (!_targetTile.IsOccupiedByActor) {
 			return false;
 		}
-
-		if (_target.getCurrentProperties().IsRooted) {
-			return false;
-		}
-
-		if (_target.getCurrentProperties().IsImmuneToRoot) {
-			return false;
-		}
-
-		return true;
+		local target = _targetTile.getEntity();
+		local properties = target.getCurrentProperties();
+		return !target.isAlliedWith(_originTile.getEntity()) && !properties.IsRooted && !properties.IsImmuneToRoot;
 	}
 
 	function onAfterUpdate(_properties) {
@@ -71,7 +64,6 @@ this.legend_root_skill <- this.inherit("scripts/skills/skill", {
 			this.m.FatigueCost -= 10;
 			this.m.ActionPointCost -= 1;
 		}
-
 	}
 
 	function isUsable() {
@@ -81,27 +73,25 @@ this.legend_root_skill <- this.inherit("scripts/skills/skill", {
 	function onUse(_user, _targetTile) {
 		local target = _targetTile.getEntity();
 
-		if (this.isViableTarget(_user, target)) {
-			local item = _user.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
-			local hasStaff = item != null && item.getID() == "weapon.legend_named_goblin_staff";
-			if (!hasStaff) {
-				::Legends.Effects.grant(target, ::Legends.Effect.Rooted);
-			} else {
-				::Legends.Effects.grant(target, ::Legends.Effect.Rooted, function (_effect) {
-					_effect.setDamage(10, 20);
-				}.bindenv(this));
-			}
-			::Legends.Actives.grant(target, ::Legends.Active.BreakFree, function (_skill) {
-				_skill.setDecal("roots_destroyed");
-				_skill.m.Icon = "skills/active_75.png";
-				_skill.m.IconDisabled = "skills/active_75_sw.png";
-				_skill.m.Overlay = "active_75";
-				_skill.m.SoundOnUse = this.m.SoundOnHitHitpoints;
+		local item = _user.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
+		local hasStaff = item != null && item.getID() == "weapon.legend_named_goblin_staff";
+		if (!hasStaff) {
+			::Legends.Effects.grant(target, ::Legends.Effect.Rooted);
+		} else {
+			::Legends.Effects.grant(target, ::Legends.Effect.Rooted, function (_effect) {
+				_effect.setDamage(10, 20);
 			}.bindenv(this));
-			target.raiseRootsFromGround("bust_roots", "bust_roots_back");
-
-			::Sound.play(this.m.SoundOnHitHitpoints[::Math.rand(0, this.m.SoundOnHitHitpoints.len() - 1)], ::Const.Sound.Volume.Skill, target.getPos());
 		}
+		::Legends.Actives.grant(target, ::Legends.Active.BreakFree, function (_skill) {
+			_skill.setDecal("roots_destroyed");
+			_skill.m.Icon = "skills/active_75.png";
+			_skill.m.IconDisabled = "skills/active_75_sw.png";
+			_skill.m.Overlay = "active_75";
+			_skill.m.SoundOnUse = this.m.SoundOnHitHitpoints;
+		}.bindenv(this));
+		target.raiseRootsFromGround("bust_roots", "bust_roots_back");
+
+		::Sound.play(this.m.SoundOnHitHitpoints[::Math.rand(0, this.m.SoundOnHitHitpoints.len() - 1)], ::Const.Sound.Volume.Skill, target.getPos());
 
 		return true;
 	}

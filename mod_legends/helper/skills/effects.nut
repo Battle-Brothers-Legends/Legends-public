@@ -25,7 +25,7 @@ if (!("Effects" in ::Legends)) {
 	}
 	::logError("Unsupported _target class " + _onError);
 	throw "Unsupported _target class";
-}
+};
 
 /**
  * Helper function, that checks existence of effect on _target, adds it if needed,
@@ -68,11 +68,11 @@ if (!("Effects" in ::Legends)) {
 		container.add(skill);
 	}
 	return skill;
-}
+};
 
 ::Legends.Effects.getID <- function (_def) {
 	return ::Legends.Effects.EffectDefObjects[_def].ID;
-}
+};
 
 ::Legends.Effects.get <- function (_target, _def) {
 	local container = ::Legends.Effects.getContainer(_target, "on get");
@@ -81,11 +81,11 @@ if (!("Effects" in ::Legends)) {
 		return container.getSkillByID(id);
 	}
 	return null;
-}
+};
 
 ::Legends.Effects.has <- function (_target, _def) {
 	return ::Legends.Effects.getContainer(_target, "on has").hasSkill(::Legends.Effects.getID(_def));
-}
+};
 
 ::Legends.Effects.hasAny <- function (_target, ...) {
 	local arr = vargv;
@@ -93,16 +93,16 @@ if (!("Effects" in ::Legends)) {
 		arr = vargv[0];
 	}
 	return ::Legends.Array.any(arr, @(_def) ::Legends.Effects.has(_target, _def));
-}
+};
 
 ::Legends.Effects.remove <- function (_target, _def) {
 	local container = ::Legends.Effects.getContainer(_target, "on remove");
 	container.removeByID(::Legends.Effects.getID(_def));
-}
+};
 
 ::Legends.Effects.new <- function (_def) {
 	return ::new(::Legends.Effects.EffectDefObjects[_def].Script);
-}
+};
 
 ::Legends.Effects.onCreate <- function (_target, _def) {
 	local defs = ::Legends.Effects.EffectDefObjects[_def];
@@ -112,7 +112,7 @@ if (!("Effects" in ::Legends)) {
 	_target.m.IconMini = defs.IconMini;
 	_target.m.Overlay = defs.Overlay;
 	_target.m.Type = ::Const.SkillType.StatusEffect;
-}
+};
 
 ::Legends.Effects.Immunities <- {
 	IsImmuneToBleeding = "Bleeding",
@@ -121,6 +121,7 @@ if (!("Effects" in ::Legends)) {
 	IsImmuneToDisarm = "Disarm",
 	IsImmuneToFire = "Fire",
 	IsImmuneToHeadshots = "Headshots",
+	IsImmuneToInsects = "Insects",
 	IsImmuneToKnockBackAndGrab = "Knockback",
 	IsImmuneToOverwhelm = "Overwhelm",
 	IsImmuneToPoison = "Poison",
@@ -129,7 +130,7 @@ if (!("Effects" in ::Legends)) {
 	IsImmuneToStun = "Stun",
 	IsImmuneToSurrounding = "Surrounding",
 	IsImmuneToTaunt = "Taunt",
-}
+};
 
 ::Legends.Effects.applyAuras <- function (_actor) {
 	// currently just placed into a simple config here, perhaps could be normalized later so they aren't half perks half effects
@@ -154,4 +155,4 @@ if (!("Effects" in ::Legends)) {
 	foreach (aura in auras.filter(@(_, _aura)(_aura.Container.has(_actor, _aura.Source)))) {
 		aura.Container.get(_actor, aura.Source).applyAura();
 	}
-}
+};

@@ -1,4 +1,14 @@
-20.1.0 - Name Pending
+20.1.0 - Beauty and the Beasts
+
+## Enemies
+### Beasts
+- Wurms are now immune to Insect Swarm
+
+### Occult
+- Schrats are now immune to Insect Swarm
+
+### Undead
+- Ghosts, Skeletons and Zombies are now Immune to Insect Swarm
 
 ## Perks
 - `Bard Tree` moved from magic to class
@@ -6,6 +16,9 @@
 - `Overwhelm` has been removed from trees
 - `Relentless` - now reduces initiative build up from fatigue by 50% and grants `Overwhelm` on hit or miss
 - `Swagger` - now increases armor with your resolve increasing by up to 30% depending on mood
+
+## Effects
+- `Insect Swarm` - effect lowered to 25%
 
 ## Items
 
@@ -16,10 +29,14 @@
 **Scythes**
 - loses `Decapitate` and gains `Debilitate`
 
+## Bug Fixes
+- zombie betrayers, knights and boss are now properly immune to taunt
 
 ## For modders
 
 - `starting_scenario` `getRosterTierCombat` and `m.RosterTierCombat` removed
+- added a new character property - `IsImmuneToInsects`
+- moved a few helpers from system/config to the helper directory (static functions, array, text and event_list)
 
 ### Spawnlist
 

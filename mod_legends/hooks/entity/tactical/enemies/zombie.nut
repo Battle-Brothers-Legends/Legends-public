@@ -9,6 +9,7 @@
 		b.IsImmuneToBleeding = true;
 		b.IsImmuneToPoison = true;
 		b.IsImmuneToTaunt = true;
+		b.IsImmuneToInsects = true;
 
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Undead.WiedergangerDamageIncreaseDay) {
 			b.DamageTotalMult += 0.1;
@@ -128,7 +129,7 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
 			::Legends.Perks.grant(this, ::Legends.Perk.Colossus);
 		}
-	}
+	};
 
 	o.assignRandomEquipment = function () {
 
@@ -181,7 +182,7 @@
 
 			this.m.Items.equip(item);
 		}
-	}
+	};
 
 	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
 		local appearance = this.getItems().getAppearance();
@@ -470,7 +471,7 @@
 		}
 
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
-	}
+	};
 
 	o.onFactionChanged = function () {
 		this.actor.onFactionChanged();
@@ -503,5 +504,5 @@
 			}
 			this.getSprite(a).setHorizontalFlipping(flip);
 		}
-	}
+	};
 });

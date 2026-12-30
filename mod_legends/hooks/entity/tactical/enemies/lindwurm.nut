@@ -5,7 +5,6 @@
 	];
 	o.m.EffectsSharedWithTail <- [
 		::Legends.Effect.Dazed,
-		::Legends.Effect.InsectSwarm,
 		::Legends.Effect.Staggered,
 		::Legends.Effect.Taunted,
 		::Legends.Effect.Withered,
@@ -34,13 +33,14 @@
 		foreach (def in this.m.EffectsSharedWithTail) {
 			this.m.EffectsSharedWithTailLookup[::Legends.Effects.getID(def)] <- def;
 		}
-	}
+	};
 
 	local onInit = o.onInit;
 	o.onInit = function () {
 		onInit();
 		local b = this.m.BaseProperties;
 		b.IsAffectedByRain = false;
+		b.IsImmuneToInsects = true;
 		::Legends.Perks.remove(this, ::Legends.Perk.HoldOut);
 		if (::Legends.isLegendaryDifficulty()) {
 			b.Hitpoints *= 1.5;
@@ -49,7 +49,6 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);
 			::Legends.Perks.grant(this, ::Legends.Perk.KillingFrenzy);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
-
 		}
 		local skills = this.getSkills();
 		local skills_add = skills.add;
@@ -66,15 +65,15 @@
 				});
 			}
 		}.bindenv(skills);
-	}
+	};
 
 	o.getLootForTile = function (_killer, _loot) {
 		return this.actor.getLootForTile(_killer, _loot);
-	}
+	};
 
 	local kill = o.kill;
 	o.kill = function (_killer = null, _skill = null, _fatalityType = ::Const.FatalityType.None, _silent = false) {
 		kill(_killer, _skill, _fatalityType, _silent);
 		::Tactical.TurnSequenceBar.ForceRecheckNextTurnCondition();
-	}
+	};
 });

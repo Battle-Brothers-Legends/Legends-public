@@ -14,6 +14,8 @@
 		onInit();
 		local b = this.m.BaseProperties;
 		b.SurroundedBonus = 5; // resetting from vanilla
+		b.IsImmuneToTaunt = true;
+		b.IsImmuneToInsects = true;
 		::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
 		if (::Legends.isLegendaryDifficulty()) {
 			b.MeleeSkill += 10;

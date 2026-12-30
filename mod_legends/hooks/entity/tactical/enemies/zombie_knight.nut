@@ -7,13 +7,15 @@
 			[0.5, "scripts/items/misc/legend_masterwork_metal"],
 			[0.5, "scripts/items/misc/legend_masterwork_tools"]
 		]);
-	}
+	};
 
 	local onInit = o.onInit;
 	o.onInit = function () {
 		onInit();
 		local b = this.m.BaseProperties;
 		b.SurroundedBonus = 5; // resetting from vanilla
+		b.IsImmuneToTaunt = true;
+		b.IsImmuneToInsects = true;
 		if (::Legends.isLegendaryDifficulty()) {
 			b.Hitpoints *= 1.5;
 			::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
@@ -23,7 +25,7 @@
 		}
 		::Legends.S.scaleBaseProperties(b);
 		::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
-	}
+	};
 
 	local onResurrected = o.onResurrected;
 	o.onResurrected = function (_info) {
@@ -32,7 +34,7 @@
 			this.m.Skills.removeByID(::Legends.Actives.getID(::Legends.Active.ZombieBite));
 			this.m.Skills.add(this.new("scripts/skills/actives/hand_to_hand"));
 		}
-	}
+	};
 
 	o.assignRandomEquipment = function () {
 		local weapons = [
@@ -87,7 +89,7 @@
 
 			this.m.Items.equip(h);
 		}
-	}
+	};
 
 	o.makeMiniboss = function () {
 		if (!this.actor.makeMiniboss()) {
@@ -131,5 +133,5 @@
 		::Legends.Perks.grant(this, ::Legends.Perk.NineLives);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendMuscularity);
 		return true;
-	}
+	};
 });

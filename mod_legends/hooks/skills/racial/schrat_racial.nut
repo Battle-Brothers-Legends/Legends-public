@@ -1,8 +1,16 @@
-::mods_hookExactClass("skills/racial/schrat_racial", function(o) {
+::mods_hookExactClass("skills/racial/schrat_racial", function (o) {
 	o.m.SpawnSchratling <- true;
-	o.onBeforeDamageReceived = function(_attacker, _skill, _hitInfo, _properties) {
-		if (_skill == null)
+
+	local onUpdate = o.onUpdate;
+	o.onUpdate = function (_properties) {
+		onUpdate(_properties);
+		_properties.IsImmuneToInsects = true;
+	};
+
+	o.onBeforeDamageReceived = function (_attacker, _skill, _hitInfo, _properties) {
+		if (_skill == null) {
 			return;
+		}
 
 		switch (_hitInfo.DamageType) {
 			case ::Const.Damage.DamageType.Piercing:
@@ -30,22 +38,25 @@
 				_properties.DamageReceivedRegularMult *= 1.33;
 				break;
 		}
-	}
+	};
 
-	o.onDamageReceived = function(_attacker, _damageHitpoints, _damageArmor) {
-		if (!this.m.SpawnSchratling)
+	o.onDamageReceived = function (_attacker, _damageHitpoints, _damageArmor) {
+		if (!this.m.SpawnSchratling) {
 			return;
+		}
 
 		local actor = this.getContainer().getActor();
-		if (_damageHitpoints < actor.getHitpointsMax() * 0.1)
+		if (_damageHitpoints < actor.getHitpointsMax() * 0.1) {
 			return;
+		}
 
 		local candidates = [];
 		local myTile = actor.getTile();
 
 		for (local i = 0; i < 6; i = ++i) {
-			if (!myTile.hasNextTile(i))
+			if (!myTile.hasNextTile(i)) {
 				continue;
+			}
 			local nextTile = myTile.getNextTile(i);
 			if (nextTile.IsEmpty && ::Math.abs(myTile.Level - nextTile.Level) <= 1) {
 				candidates.push(nextTile);
@@ -58,5 +69,5 @@
 			sapling.setFaction((actor.getFaction() == ::Const.Faction.Player ? ::Const.Faction.PlayerAnimals : actor.getFaction()));
 			sapling.riseFromGround();
 		}
-	}
+	};
 });

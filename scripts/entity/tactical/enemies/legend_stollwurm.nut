@@ -9,7 +9,6 @@ this.legend_stollwurm <- this.inherit("scripts/entity/tactical/actor", {
 		MovementAPSpent = 0,
 		EffectsSharedWithTail = [
 			::Legends.Effect.Dazed,
-			::Legends.Effect.InsectSwarm,
 			::Legends.Effect.Staggered,
 			::Legends.Effect.Taunted,
 			::Legends.Effect.Withered,
@@ -225,6 +224,7 @@ this.legend_stollwurm <- this.inherit("scripts/entity/tactical/actor", {
 		b.IsImmuneToStun = true;
 		b.IsImmuneToKnockBackAndGrab = true;
 		b.IsAffectedByRain = false;
+		b.IsImmuneToInsects = true;
 
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Beasts.LegendsStollwurmStatIncreaseDay) {
 			b.MeleeSkill += 10;
@@ -347,5 +347,4 @@ this.legend_stollwurm <- this.inherit("scripts/entity/tactical/actor", {
 		this.actor.onPlacedOnMap();
 		this.onUpdateInjuryLayer();
 	}
-
 });

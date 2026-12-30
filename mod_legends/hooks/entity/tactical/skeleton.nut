@@ -1,14 +1,12 @@
-::mods_hookExactClass("entity/tactical/skeleton", function(o)
-{
+::mods_hookExactClass("entity/tactical/skeleton", function (o) {
 	local generateCorpse = o.generateCorpse;
 	o.generateCorpse = function (_tile, _fatalityType, _killer) {
 		local corpse = generateCorpse(_tile, _fatalityType, _killer);
 		corpse.IsResurrectable = _fatalityType != ::Const.FatalityType.Decapitated && this.m.IsResurrectable;
 		return corpse;
-	}
+	};
 
-	o.onFactionChanged = function ()
-	{
+	o.onFactionChanged = function () {
 		this.actor.onFactionChanged();
 		local flip = !this.isAlliedWithPlayer();
 		this.getSprite("body").setHorizontalFlipping(flip);
@@ -26,43 +24,34 @@
 		this.getSprite("beard_top").setHorizontalFlipping(flip);
 		this.getSprite("body_blood").setHorizontalFlipping(flip);
 		this.getSprite("dirt").setHorizontalFlipping(flip);
-		foreach (a in ::Const.CharacterSprites.Helmets)
-		{
-			if (!this.hasSprite(a))
-			{
+		foreach (a in ::Const.CharacterSprites.Helmets) {
+			if (!this.hasSprite(a)) {
 				continue;
 			}
 			this.getSprite(a).setHorizontalFlipping(flip);
 		}
+	};
 
-	}
-
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		this.actor.onInit();
 		local hairColor = ::Const.HairColors.Zombie[::Math.rand(0, ::Const.HairColors.Zombie.len() - 1)];
 		this.addSprite("socket").setBrush("bust_base_undead");
 		local body = this.addSprite("body");
 
-		if (::Math.rand(1, 2) == 1)
-		{
+		if (::Math.rand(1, 2) == 1) {
 			body.setBrush("bust_skeleton_body_0" + ::Math.rand(1, 2));
-		}
-		else
-		{
+		} else {
 			body.setBrush("bust_skeleton_body_01");
 		}
 
 		body.setHorizontalFlipping(true);
 		body.Saturation = 0.8;
 
-		if (::Math.rand(0, 100) < 75)
-		{
+		if (::Math.rand(0, 100) < 75) {
 			body.varySaturation(0.2);
 		}
 
-		if (::Math.rand(0, 100) < 90)
-		{
+		if (::Math.rand(0, 100) < 90) {
 			body.varyColor(0.025, 0.025, 0.025);
 		}
 
@@ -85,8 +74,7 @@
 		local beard = this.addSprite("beard");
 		beard.varyColor(0.02, 0.02, 0.02);
 
-		if (::Math.rand(1, 100) <= 25)
-		{
+		if (::Math.rand(1, 100) <= 25) {
 			beard.setBrush("beard_" + hairColor + "_" + ::Const.Beards.ZombieOnly[::Math.rand(0, ::Const.Beards.ZombieOnly.len() - 1)]);
 		}
 
@@ -96,20 +84,17 @@
 		hair.setHorizontalFlipping(true);
 		hair.Color = beard.Color;
 
-		if (::Math.rand(1, 100) <= 50)
-		{
+		if (::Math.rand(1, 100) <= 50) {
 			hair.setBrush("hair_" + hairColor + "_" + ::Const.Hair.ZombieOnly[::Math.rand(0, ::Const.Hair.ZombieOnly.len() - 1)]);
 		}
 
 		this.setSpriteOffset("hair", this.createVec(0, -3));
-		foreach (a in ::Const.CharacterSprites.Helmets)
-		{
+		foreach (a in ::Const.CharacterSprites.Helmets) {
 			this.addSprite(a);
 		}
 		local beard_top = this.addSprite("beard_top");
 
-		if (beard.HasBrush && this.doesBrushExist(beard.getBrush().Name + "_top"))
-		{
+		if (beard.HasBrush && this.doesBrushExist(beard.getBrush().Name + "_top")) {
 			beard_top.setBrush(beard.getBrush().Name + "_top");
 			beard_top.Color = beard.Color;
 		}
@@ -132,9 +117,9 @@
 		::Legends.Perks.grant(this, ::Legends.Perk.SteelBrow);
 		::Legends.Perks.grant(this, ::Legends.Perk.Fearsome);
 		::Legends.Perks.remove(this, ::Legends.Perk.ShieldExpert);
-	}
+	};
 
-	o.onDeath = function ( _killer, _skill, _tile, _fatalityType ) {
+	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
 		local appearance = this.getItems().getAppearance();
 		local targetScale = 0.9;
 		local flip = ::Math.rand(1, 100) < 50;
@@ -152,16 +137,12 @@
 			decal.Saturation = sprite_body.Saturation;
 			decal.Scale = targetScale;
 
-			if (appearance.CorpseArmor != "")
-			{
+			if (appearance.CorpseArmor != "") {
 				local armorDecal;
 
-				if (this.doesBrushExist(appearance.CorpseArmor + "_skeleton"))
-				{
+				if (this.doesBrushExist(appearance.CorpseArmor + "_skeleton")) {
 					armorDecal = appearance.CorpseArmor + "_skeleton";
-				}
-				else
-				{
+				} else {
 					armorDecal = appearance.CorpseArmor;
 				}
 
@@ -170,21 +151,20 @@
 			}
 
 			local helmetLowerLayers = [
-					"HelmetLayerVanityLowerCorpse",
-					"HelmetLayerVanity2LowerCorpse"
+				"HelmetLayerVanityLowerCorpse",
+				"HelmetLayerVanity2LowerCorpse"
 			];
 			local helmetLayers = [
-					"HelmetCorpse",
-					"HelmetLayerHelmLowerCorpse",
-					"HelmetLayerTopLowerCorpse",
-					"HelmetLayerHelmCorpse",
-					"HelmetLayerTopCorpse",
-					"HelmetLayerVanityCorpse",
-					"HelmetLayerVanity2Corpse"
+				"HelmetCorpse",
+				"HelmetLayerHelmLowerCorpse",
+				"HelmetLayerTopLowerCorpse",
+				"HelmetLayerHelmCorpse",
+				"HelmetLayerTopCorpse",
+				"HelmetLayerVanityCorpse",
+				"HelmetLayerVanity2Corpse"
 			];
 
-			if (_fatalityType != ::Const.FatalityType.Decapitated)
-			{
+			if (_fatalityType != ::Const.FatalityType.Decapitated) {
 				foreach (layer in helmetLowerLayers) {
 					if (appearance[layer] != "") {
 						local decal = _tile.spawnDetail(appearance[layer], ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
@@ -192,23 +172,20 @@
 					}
 				}
 
-				if (!appearance.HideCorpseHead)
-				{
+				if (!appearance.HideCorpseHead) {
 					local decal = _tile.spawnDetail(sprite_head.getBrush().Name + "_dead", ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 					decal.Color = sprite_head.Color;
 					decal.Saturation = sprite_head.Saturation;
 					decal.Scale = targetScale;
 				}
 
-				if (!appearance.HideBeard && !appearance.HideCorpseHead && sprite_beard.HasBrush)
-				{
+				if (!appearance.HideBeard && !appearance.HideCorpseHead && sprite_beard.HasBrush) {
 					local decal = _tile.spawnDetail(sprite_beard.getBrush().Name + "_dead", ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 					decal.Color = sprite_beard.Color;
 					decal.Saturation = sprite_beard.Saturation;
 					decal.Scale = targetScale;
 
-					if (sprite_beard_top.HasBrush)
-					{
+					if (sprite_beard_top.HasBrush) {
 						local decal = _tile.spawnDetail(sprite_beard_top.getBrush().Name + "_dead", ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 						decal.Color = sprite_beard.Color;
 						decal.Saturation = sprite_beard.Saturation;
@@ -216,16 +193,14 @@
 					}
 				}
 
-				if (!appearance.HideCorpseHead)
-				{
+				if (!appearance.HideCorpseHead) {
 					local decal = _tile.spawnDetail(sprite_face.getBrush().Name + "_dead", ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 					decal.Color = sprite_face.Color;
 					decal.Saturation = sprite_face.Saturation;
 					decal.Scale = targetScale;
 				}
 
-				if (!appearance.HideHair && !appearance.HideCorpseHead && sprite_hair.HasBrush)
-				{
+				if (!appearance.HideHair && !appearance.HideCorpseHead && sprite_hair.HasBrush) {
 					local decal = _tile.spawnDetail(sprite_hair.getBrush().Name + "_dead", ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 					decal.Color = sprite_hair.Color;
 					decal.Saturation = sprite_hair.Saturation;
@@ -238,9 +213,7 @@
 						decal.Scale = targetScale;
 					}
 				}
-			}
-			else if (_fatalityType == ::Const.FatalityType.Decapitated)
-			{
+			} else if (_fatalityType == ::Const.FatalityType.Decapitated) {
 				local layers = [];
 
 				//uncomment this and the one lower if we ever fix offsets on helms to accommodate decap heads having hats
@@ -250,23 +223,19 @@
 				//	}
 				//}
 
-				if (!appearance.HideCorpseHead)
-				{
+				if (!appearance.HideCorpseHead) {
 					layers.push(sprite_head.getBrush().Name + "_dead");
 				}
 
-				if (!appearance.HideBeard && sprite_beard.HasBrush)
-				{
+				if (!appearance.HideBeard && sprite_beard.HasBrush) {
 					layers.push(sprite_beard.getBrush().Name + "_dead");
 				}
 
-				if (!appearance.HideCorpseHead)
-				{
+				if (!appearance.HideCorpseHead) {
 					layers.push(sprite_face.getBrush().Name + "_dead");
 				}
 
-				if (!appearance.HideHair && sprite_hair.HasBrush)
-				{
+				if (!appearance.HideHair && sprite_hair.HasBrush) {
 					layers.push(sprite_hair.getBrush().Name + "_dead");
 				}
 
@@ -276,8 +245,7 @@
 				//	}
 				//}
 
-				if (!appearance.HideBeard && sprite_beard_top.HasBrush)
-				{
+				if (!appearance.HideBeard && sprite_beard_top.HasBrush) {
 					layers.push(sprite_beard_top.getBrush().Name + "_dead");
 				}
 
@@ -290,7 +258,7 @@
 				//	}
 				//}
 
-				if (!appearance.HideCorpseHead)	{
+				if (!appearance.HideCorpseHead) {
 					decap[idx].Color = sprite_head.Color;
 					decap[idx].Saturation = sprite_head.Saturation;
 					decap[idx].Scale = targetScale;
@@ -298,8 +266,7 @@
 					idx = ++idx;
 				}
 
-				if (!appearance.HideBeard && sprite_beard.HasBrush)
-				{
+				if (!appearance.HideBeard && sprite_beard.HasBrush) {
 					decap[idx].Color = sprite_beard.Color;
 					decap[idx].Saturation = sprite_beard.Saturation;
 					decap[idx].Scale = targetScale;
@@ -307,15 +274,13 @@
 					idx = ++idx;
 				}
 
-				if (!appearance.HideCorpseHead)
-				{
+				if (!appearance.HideCorpseHead) {
 					decap[idx].Scale = targetScale;
 					decap[idx].setHorizontalFlipping(true);
 					idx = ++idx;
 				}
 
-				if (!appearance.HideHair && sprite_hair.HasBrush)
-				{
+				if (!appearance.HideHair && sprite_hair.HasBrush) {
 					decap[idx].Color = sprite_hair.Color;
 					decap[idx].Saturation = sprite_hair.Saturation;
 					decap[idx].Scale = targetScale;
@@ -330,8 +295,7 @@
 				//	}
 				//}
 
-				if (!appearance.HideBeard && sprite_beard_top.HasBrush)
-				{
+				if (!appearance.HideBeard && sprite_beard_top.HasBrush) {
 					decap[idx].Color = sprite_beard.Color;
 					decap[idx].Saturation = sprite_beard.Saturation;
 					decap[idx].Scale = targetScale;
@@ -339,48 +303,33 @@
 				}
 			}
 
-			if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Arrow)
-			{
+			if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Arrow) {
 				local armorDecal;
 
-				if (appearance.CorpseArmor != "" && this.doesBrushExist(appearance.CorpseArmor + "_skeleton"))
-				{
+				if (appearance.CorpseArmor != "" && this.doesBrushExist(appearance.CorpseArmor + "_skeleton")) {
 					armorDecal = appearance.CorpseArmor + "_skeleton_arrows";
-				}
-				else if (appearance.CorpseArmor != "")
-				{
+				} else if (appearance.CorpseArmor != "") {
 					armorDecal = appearance.CorpseArmor + "_arrows";
-				}
-				else
-				{
+				} else {
 					armorDecal = appearance.Corpse + "_arrows";
 				}
 
-				if (this.doesBrushExist(armorDecal))
-				{
+				if (this.doesBrushExist(armorDecal)) {
 					decal = _tile.spawnDetail(armorDecal, ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 					decal.Saturation = 0.85;
 				}
-			}
-			else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Javelin)
-			{
+			} else if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Javelin) {
 				local armorDecal;
 
-				if (appearance.CorpseArmor != "" && this.doesBrushExist(appearance.CorpseArmor + "_skeleton"))
-				{
+				if (appearance.CorpseArmor != "" && this.doesBrushExist(appearance.CorpseArmor + "_skeleton")) {
 					armorDecal = appearance.CorpseArmor + "_skeleton_javelin";
-				}
-				else if (appearance.CorpseArmor != "")
-				{
+				} else if (appearance.CorpseArmor != "") {
 					armorDecal = appearance.CorpseArmor + "_javelin";
-				}
-				else
-				{
+				} else {
 					armorDecal = appearance.Corpse + "_javelin";
 				}
 
-				if (this.doesBrushExist(armorDecal))
-				{
+				if (this.doesBrushExist(armorDecal)) {
 					decal = _tile.spawnDetail(armorDecal, ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 					decal.Saturation = 0.85;
 				}
@@ -394,16 +343,13 @@
 		this.dropLoot(_tile, tileLoot, !flip);
 		local corpse = this.generateCorpse(_tile, _fatalityType, _killer);
 
-		if (_tile == null)
-		{
+		if (_tile == null) {
 			::Tactical.Entities.addUnplacedCorpse(corpse);
-		}
-		else
-		{
+		} else {
 			_tile.Properties.set("Corpse", corpse);
 			::Tactical.Entities.addCorpse(_tile);
 		}
 
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
-	}
+	};
 });

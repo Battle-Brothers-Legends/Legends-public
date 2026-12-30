@@ -4,6 +4,8 @@
 		onInit();
 		local b = this.m.BaseProperties;
 		b.SurroundedBonus = 5; // resetting from vanilla
+		b.IsImmuneToTaunt = true;
+		b.IsImmuneToInsects = true;
 		::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
 		if (::Legends.isLegendaryDifficulty()) {
 			b.Hitpoints *= 1.5;
@@ -13,7 +15,7 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendTerrifyingVisage);
 			::Legends.Perks.grant(this, ::Legends.Perk.SteelBrow);
 		}
-	}
+	};
 
 	local onDeath = o.onDeath;
 	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
@@ -48,5 +50,5 @@
 		}
 
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
-	}
+	};
 });

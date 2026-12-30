@@ -7,11 +7,11 @@
 		this.m.MaxLevelDifference = 8;
 		this.m.IsRanged = true;
 		this.m.IsShowingBlockedTiles = false;
-	}
+	};
 
 	o.getDescription <- function () {
 		return "Conjure a cloud of a thousand black flies to swarm an enemy. The insects seek to crawl into every crack in the armor and every bodily orifice, almost completely overwhelming the target's ability to fight for [color=" + ::Const.UI.Color.NegativeValue + "]" + 3 + "[/color] turns.";
-	}
+	};
 
 	o.getTooltip <- function () {
 		local ret = [
@@ -67,7 +67,7 @@
 				text = "[color=%negative%]-50%[/color] Block"
 			}
 		];
-		if (this.getContainer().getActor().isEngagedInMelee())	{
+		if (this.getContainer().getActor().isEngagedInMelee()) {
 			ret.push({
 				id = 15,
 				type = "text",
@@ -76,11 +76,13 @@
 			});
 		}
 		return ret;
-	}
+	};
 
 	o.isUsable <- function () {
 		return this.skill.isUsable() && !this.getContainer().getActor().isEngagedInMelee();
-	}
+	};
+
+	o.onVerifyTarget <- @(_originTile, _targetTile) _targetTile.IsOccupiedByActor && !_targetTile.getEntity().isAlliedWith(_originTile.getEntity()) && !_targetTile.getEntity().getCurrentProperties().IsImmuneToInsects;
 
 	o.onAfterUpdate <- function (_properties) {
 		if (_properties.IsSpecializedInStaves) {
@@ -88,5 +90,19 @@
 			this.m.ActionPointCost -= 1;
 			this.m.MaxRange += 1;
 		}
-	}
+	};
+
+	o.onUse = function (_user, _targetTile) {
+		local target = _targetTile.getEntity();
+
+		local effect = ::Legends.Effects.get(target, ::Legends.Effect.InsectSwarm);
+
+		if (effect != null) {
+			effect.resetTime();
+		} else {
+			::Legends.Effects.grant(target, ::Legends.Effect.InsectSwarm);
+		}
+
+		return true;
+	};
 });
