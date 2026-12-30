@@ -733,15 +733,3 @@ if (!("Perks" in ::Legends)) {
 
 ::Legends.Perks.addPerkDefObjects(clone ::Legends.Perk);
 ::Legends.Perks.validate(::Legends.Perk);
-
-::Const.Perks.addPerkDefObjects <- function (_perkDefObjects, _container = ::Legends.Perk) {
-	// TODO remove with 19.6
-	::logWarning("::Const.Perks.addPerkDefObjects deprecated, will be removed in 19.6, use ::Legends.Perks.addPerkDefObjects instead, it uses tables instead of arrays, check the impl before changing");
-	local defs = {};
-	foreach (perkDefObject in _perkDefObjects) {
-		local def = clone perkDefObject;
-		delete def.Const;
-		defs[perkDefObject.Const] <- def;
-	}
-	::Legends.Perks.addPerkDefObjects(defs, _container);
-};

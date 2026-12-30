@@ -2,7 +2,7 @@
 
 ::Legends.S.isNull <- ::MSU.isNull;
 
-::Legends.S.randomizeFractionToInt <- @(_value, _randomValue = null)((_value * 100).tointeger() + (_randomValue == null ? ::Math.rand(0, 99) : _randomValue)) / 100;
+::Legends.S.randomizeFractionToInt <- @(_value, _randomValue = null) ((_value * 100).tointeger() + (_randomValue == null ? ::Math.rand(0, 99) : _randomValue)) / 100;
 
 ::Legends.S.getClosestSettlement <- function (_predicate = @(_, _town)true) {
 	local towns = ::World.EntityManager.getSettlements().filter(_predicate);
@@ -113,7 +113,7 @@
 
 // it's intended to use with .pop() when filling, so the sort is opposite of what it would normally be
 ::Legends.S.getEmptySlotsInFormation <- function () {
-	local formation = ::World.getPlayerRoster().getAll().filter(@(_, _bro) ! _bro.isInReserves()).map(@(_bro) _bro.getPlaceInFormation());
+	local formation = ::World.getPlayerRoster().getAll().filter(@(_, _bro) !_bro.isInReserves()).map(@(_bro) _bro.getPlaceInFormation());
 	local ret = [];
 	for (local i = 0; i < 27; i++) {
 		if (formation.find(i) == null) {
@@ -186,63 +186,3 @@
 	}
 	return true;
 }*/
-
-// TODO remove with 19.6 tbd
-::Legends.S.fadeForDarkBackground <- function (_text) {
-	::logWarning("Legends.S.fadeForDarkBackground deprecated, will be removed in 19.6");
-	return ::Const.UI.getColorized(_text, ::Const.UI.Color.getFadeDarkBackgroundValue());
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.getChangingWord <- function (_value) {
-	::logWarning("Legends.S.getChangingWord deprecated, will be removed in 19.6");
-	return (_value >= 0 ? "increase" : "decrease");
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.hasItemFlag <- function (_text, _flag) {
-	::logWarning("Legends.S.hasItemFlag deprecated, will be removed in 19.6, use ::Legends.Items.hasItemFlag instead");
-	return ::Legends.Items.hasItemFlag(_text, _flag);
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.logArmor <- function (_armor) {
-	::logWarning("Legends.S.logArmor deprecated, will be removed in 19.6, use ::Legends.Items.logArmor instead");
-	return ::Legends.Items.logArmor(_armor);
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.logHelmet <- function (_helmet) {
-	::logWarning("Legends.S.logHelmet deprecated, will be removed in 19.6, use ::Legends.Items.logHelmet instead");
-	return ::Legends.Items.logHelmet(_helmet);
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.skillEntityAliveCheck <- function (_entity, _otherEntity = 0) {
-	::logWarning("Legends.S.skillEntityAliveCheck deprecated, will be removed in 19.6, use ::Legends.S.isEntityNullOrDead instead");
-	return ::Legends.S.isEntityNullOrDead(_entity, _otherEntity);
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.isCharacterWeaponSpecialized <- function (_properties, _weapon) {
-	::logWarning("Legends.S.isCharacterWeaponSpecialized deprecated, will be removed in 19.6, use ::Legends.Weapons.isCharacterWeaponSpecialized instead");
-	return ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, _weapon);
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.patternIsInText <- function (pattern, text) {
-	::logWarning("Legends.S.patternIsInText deprecated, will be removed in 19.6, use ::Legends.Text.isPatternInText instead");
-	return ::Legends.Text.isPatternInText(pattern, text);
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.getSign <- function (_value) {
-	::logWarning("Legends.S.getSign deprecated, will be removed in 19.6, use ::Legends.Text.getSign instead");
-	return ::Legends.Text.getSign(_value);
-};
-
-// TODO remove with 19.6 tbd
-::Legends.S.colorize <- function (_valueString, _value, _threshold = 0) {
-	::logWarning("Legends.S.colorize deprecated, will be removed in 19.6, use ::Legends.Text.colorize instead");
-	return ::Legends.Text.colorize(_valueString, _value, _threshold = 0);
-};
