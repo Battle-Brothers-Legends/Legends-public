@@ -94,7 +94,7 @@ this.legend_reanimator_background <- this.inherit("scripts/skills/backgrounds/ch
 				::Legends.Perk.LegendPerfectFocus,
 				::Legends.Perk.LegendManipulative,
 				::Legends.Perk.LegendRemakeMan,
-				::Legends.Perk.LegendExtendedAura,
+				::Legends.Perk.LegendExtendedControl,
 				::Legends.Perk.LegendInTheZone
 			],
 			[],

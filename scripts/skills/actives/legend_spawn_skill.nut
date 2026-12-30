@@ -47,13 +47,7 @@ this.legend_spawn_skill <- this.inherit("scripts/skills/skill", {
 			return ::Math.ceil(this.m.FatigueCost * this.m.Container.getActor().getCurrentProperties().FatigueEffectMult);
 		}
 
-		local perkMult = 1.0;
-		local skill = ::Legends.Perks.get(this, ::Legends.Perk.LegendChanneledPower);
-		if (skill != null)
-		{
-			perkMult = skill.m.FatigueMult;
-		}
-		return ::Math.round(::Math.ceil(this.m.FatigueCost * perkMult * this.m.FatigueCostMult * this.m.Container.getActor().getCurrentProperties().FatigueEffectMult) + this.m.Container.getActor().getCurrentProperties().FatigueOnSkillUse);
+		return ::Math.round(::Math.ceil(this.m.FatigueCost * this.m.FatigueCostMult * this.m.Container.getActor().getCurrentProperties().FatigueEffectMult) + this.m.Container.getActor().getCurrentProperties().FatigueOnSkillUse);
 	}
 
 	function getCostString() {

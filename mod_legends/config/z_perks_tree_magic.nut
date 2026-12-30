@@ -235,23 +235,21 @@ if (!("Perks" in ::Const)) {
 	]
 };
 
-::Const.Perks.ZombieMagicTree <- {
-	ID = "ZombieMagicTree",
-	Name = "Zombie",
+::Const.Perks.FleshShapingMagicTree <- {
+	ID = "FleshShapingMagicTree",
+	Name = "Flesh Shaping",
 	Icon = "ui/perks/legend_remake_man.png",
 	Descriptions = [
-		"weidergangers"
+		"summoning"
 	],
 	Tree = [
-		[
-			::Legends.Perk.LegendMoldCarrion,
-		],
+		[::Legends.Perk.LegendMoldCarrion],
 		[],
 		[::Legends.Perk.LegendFashionBody],
-		[::Legends.Perk.LegendExtendedAura],
-		[::Legends.Perk.LegendReclamation],
-		[::Legends.Perk.LegendViolentDecomposition],
-		[::Legends.Perk.LegendRemakeMan]
+		[::Legends.Perk.LegendExtendedControl],
+		[::Legends.Perk.LegendCorpseExplosion],
+		[::Legends.Perk.LegendRemakeMan],
+		[]
 	]
 };
 
@@ -405,7 +403,7 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.RangerHuntMagicTree,
 		::Const.Perks.DreadTouchMagicTree,
 		::Const.Perks.VampireMagicTree,
-		::Const.Perks.ZombieMagicTree,
+		::Const.Perks.FleshShapingMagicTree,
 		::Const.Perks.BerserkerMagicTree,
 		::Const.Perks.DruidMagicTree,
 		::Const.Perks.CaptainMagicTree,

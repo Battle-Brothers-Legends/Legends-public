@@ -52,8 +52,7 @@ this.legend_puppet_master_background <- this.inherit("scripts/skills/backgrounds
 				::Legends.Perk.Student,
 				::Legends.Perk.Recover,
 				::Legends.Perk.LegendBalance,
-				::Legends.Perk.LegendSpecialistReaper,
-				::Legends.Perk.LegendPossession
+				::Legends.Perk.LegendSpecialistReaper
 			],
 			[
 				::Legends.Perk.CoupDeGrace,
@@ -92,7 +91,7 @@ this.legend_puppet_master_background <- this.inherit("scripts/skills/backgrounds
 				::Legends.Perk.LegendClarity,
 				//::Legends.Perk.LegendFavouredEnemyOccult,
 				::Legends.Perk.Taunt,
-				::Legends.Perk.LegendViolentDecomposition,
+				::Legends.Perk.LegendCorpseExplosion,
 				::Legends.Perk.LegendDrainingTouch,
 				::Legends.Perk.BattleForged
 			],
@@ -101,7 +100,6 @@ this.legend_puppet_master_background <- this.inherit("scripts/skills/backgrounds
 				::Legends.Perk.LegendPerfectFocus,
 				::Legends.Perk.LegendImmovableObject,
 				::Legends.Perk.BattleFlow,
-				::Legends.Perk.LegendMiasma,
 				::Legends.Perk.LegendInTheZone,
 				::Legends.Perk.LegendDeathTouch
 			],

@@ -13,8 +13,8 @@ if (!("Effects" in ::Legends)) {
 		IconMini = ::format("%s_effect_mini", snakeCase),
 		Overlay = ::format("%s_effect", snakeCase),
 		Type = _def.Type
-	}
-}
+	};
+};
 
 ::Legends.Effects.transformDef <- function (_def) {
 	local defaultDef = ::Legends.Effects.defaultDef(_def);
@@ -55,7 +55,7 @@ if (!("Effects" in ::Legends)) {
 			::Legends.Effect[def.Const] <- hash;
 		}
 	}
-}
+};
 
 /**
 * Provide non-standard slot overwrites here
@@ -1031,11 +1031,6 @@ if (!("Effects" in ::Legends)) {
 	},
 	LegendVengeance = {
 		Name = "Vengeance!",
-		Overlay = ""
-	},
-	LegendViolentDecomposition = {
-		Icon = "skills/status_effect_78.png", // lindwurm acid again...
-		IconMini = "status_effect_78_mini",
 		Overlay = ""
 	},
 	LegendWarChant = {},

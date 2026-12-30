@@ -166,8 +166,6 @@ if (!("Actives" in ::Legends)) {
 		Overlay = "active_139"
 	},
 	CorpseExplosion = {
-		Icon = "skills/active_234.png",
-		IconDisabled = "skills/active_234.png",
 		Overlay = "active_234"
 	},
 	CorpseHurl = {
@@ -1451,27 +1449,6 @@ if (!("Actives" in ::Legends)) {
 		Overlay = "active_12"
 	},
 	LegendSongOfLife = {},
-	LegendSpawnZombieHigh = {
-		//to be remade
-		Name = "Summon Heavy Zombie",
-		Icon = "skills/remake_man.png",
-		IconDisabled = "skills/remake_man_bw.png",
-		Overlay = "remake_man"
-	},
-	LegendSpawnZombieLow = {
-		//to be remade
-		Name = "Summon Light Zombie",
-		Icon = "skills/mold_carrion.png",
-		IconDisabled = "skills/mold_carrion_bw.png",
-		Overlay = "mold_carrion"
-	},
-	LegendSpawnZombieMed = {
-		//to be remade
-		Name = "Summon Medium Zombie",
-		Icon = "skills/fashion_body.png",
-		IconDisabled = "skills/fashion_body_bw.png",
-		Overlay = "fashion_body"
-	},
 	LegendStollwurmMove = {
 		Name = "Burrow",
 		Icon = "skills/active_109.png",
@@ -1543,7 +1520,6 @@ if (!("Actives" in ::Legends)) {
 		IconDisabled = "skills/active_41.png",
 		Overlay = "active_41"
 	},
-	LegendViolentDecomposition = {},
 	LegendVolley = {},
 	LegendWarChant = {},
 	LegendWarforkDisarm = {},

@@ -396,6 +396,7 @@ if (!("Perks" in ::Legends)) {
 	LegendCheerOn = {},
 	LegendClarity = {},
 	LegendCoordinatedVolleys = {},
+	LegendCorpseExplosion = {},
 	LegendDarkflight = {},
 	LegendDeathTouch = {},
 	LegendDedication = {},
@@ -405,6 +406,7 @@ if (!("Perks" in ::Legends)) {
 	LegendDrainingTouch = {},
 	LegendExtendedAura = {},
 	LegendEscapeArtist = {},
+	LegendExtendedControl = {},
 	LegendEvasion = {},
 	LegendFashionable = {},
 	LegendFashionBody = {},
@@ -486,7 +488,6 @@ if (!("Perks" in ::Legends)) {
 	LegendPerfectFocus = {},
 	LegendPointBlank = {},
 	LegendPoisoner = {},
-	LegendPossession = {},
 	LegendPrayerOfFaith = {},
 	LegendPrayerOfHope = {},
 	LegendPrepared = {
@@ -636,7 +637,6 @@ if (!("Perks" in ::Legends)) {
 	},
 	LegendVengeance = {},
 	LegendVersatile = {},
-	LegendViolentDecomposition = {},
 	LegendWideSwings = {
 		Icon = "ui/perks/legend_feint.png", //todo
 		IconDisabled = "ui/perks/legend_feint_bw.png",
@@ -653,20 +653,10 @@ if (!("Perks" in ::Legends)) {
 		Icon = "ui/perks/rust56_circle.png",
 		IconDisabled = "ui/perks/rust56_circle_bw.png",
 	},
-	// necro, to be decided
-	LegendMiasma = {
-		Icon = "ui/perks/miasma_circle.png",
-		IconDisabled = "ui/perks/miasma_circle_bw.png",
-	},
 	// unused other than donkeys, to be deleted but might be harvested for the effect before?
 	LegendPacifist = {
 		Icon = "ui/perks/pacifist_circle.png",
 		IconDisabled = "ui/perks/pacifist_circle_bw.png"
-	},
-	//to be deleted once its merged into summon mastery
-	LegendChanneledPower = {
-		Icon = "ui/perks/channeled_power_circle.png",
-		IconDisabled = "ui/perks/channeled_power_circle_bw.png"
 	},
 	//to be moved into necro professions
 	LegendReclamation = {
@@ -754,4 +744,4 @@ if (!("Perks" in ::Legends)) {
 		defs[perkDefObject.Const] <- def;
 	}
 	::Legends.Perks.addPerkDefObjects(defs, _container);
-}
+};

@@ -619,48 +619,6 @@
 		// return this array back to normal
 		::Const.Injury.Permanent = original;
 
-		if (this.getCurrentProperties().SurvivesAsUndead // i'm back as undead baby
-		 && !this.isStabled() // isn't donkey
-		 && !this.getFlags().has("undead") // isn't undead already
-		 && !::Tactical.State.isScenarioMode() // not real run
-		 && !::Tactical.State.isAutoRetreat() // left behind
-		 && !this.isGuest() // not player
-		)
-		{
-			this.getFlags().add("undead");
-			this.getFlags().add("zombie_minion");
-			this.getFlags().add("PlayerZombie");
-			this.improveMood(1.0, "Reborn to live again");
-			this.setMoraleState(::Const.MoraleState.Ignore);
-
-			::Legends.Traits.grant(this, ::Legends.Trait.LegendRottingFlesh);
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendZombieBite, function (perk) {
-				if (!this.getBackground().addPerk(::Legends.Perk.LegendZombieBite, 0, false)) {
-					this.getBackground().m.PerkTreeMap[perk.getID()].IsRefundable = false;
-				}
-			}.bindenv(this));
-
-			local has9L = this.getSkills().hasPerk(::Legends.Perk.NineLives);
-			::Legends.Perks.grant(this, ::Legends.Perk.NineLives, function (perk) {
-				if (has9L && perk.getID() in this.getBackground().m.PerkTreeMap && this.getBackground().m.PerkTreeMap[perk.getID()].IsRefundable) {
-					this.m.PerkPoints += 1;
-					this.m.PerkPointsSpent -= 1;
-				}
-
-				if (!this.getBackground().addPerk(::Legends.Perk.NineLives, 0, false)) {
-					this.getBackground().m.PerkTreeMap[perk.getID()].IsRefundable = false;
-				}
-			}.bindenv(this));
-
-			if (result) {
-				this.m.IsDying = false;
-				::updateAchievement("ScarsForLife", 1, 1);
-				::Tactical.getSurvivorRoster().add(this);
-			}
-
-			return false;
-		}
-
 		return result;
 	};
 
@@ -1616,7 +1574,7 @@
 	// Means repair efficiency
 	o.getToolEfficiencyModifier <- function () {
 		return this.getCurrentProperties().Modifiers.ToolConsumption * 100;
-	}
+	};
 
 	o.getMedsModifier <- function () {
 		return this.getCurrentProperties().Modifiers.Meds;

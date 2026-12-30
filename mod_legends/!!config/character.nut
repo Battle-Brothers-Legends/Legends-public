@@ -191,7 +191,6 @@
 ::Const.CharacterProperties.IsParrying <- false;
 ::Const.CharacterProperties.IsEvadingAllAttacks <- false;
 ::Const.CharacterProperties.IsAffectedByRain <- true;
-::Const.CharacterProperties.SurvivesAsUndead <- false;
 ::Const.CharacterProperties.IsAffectedByMovementMorale <- true;
 ::Const.CharacterProperties.IsSpecializedInNets <- false;
 ::Const.CharacterProperties.IsSpecializedInNetCasting <- false;

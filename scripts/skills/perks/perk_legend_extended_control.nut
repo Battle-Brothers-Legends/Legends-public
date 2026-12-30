@@ -1,10 +1,8 @@
-this.perk_legend_possession <- this.inherit("scripts/skills/skill", {
+this.perk_legend_extended_control <- this.inherit("scripts/skills/skill", {
 	m = {},
 
 	function create() {
-		::Legends.Perks.onCreate(this, ::Legends.Perk.LegendPossession);
-		this.m.Icon = "ui/perks/possess56.png";
-		this.m.IconDisabled = "ui/perks/possess56_bw.png";
+		::Legends.Perks.onCreate(this, ::Legends.Perk.LegendExtendedControl);
 	}
 
 	function onAdded() {
@@ -15,5 +13,9 @@ this.perk_legend_possession <- this.inherit("scripts/skills/skill", {
 
 	function onRemoved() {
 		::Legends.Actives.remove(this, ::Legends.Active.LegendPossessUndead);
+	}
+
+	function onUpdate(_properties) {
+		_properties.IsSpecializedInSummons = true;
 	}
 });

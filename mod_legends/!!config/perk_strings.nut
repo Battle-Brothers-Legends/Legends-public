@@ -216,13 +216,6 @@ Maybe lightning strikes thrice.
 • Costs [color=%negative%]6[/color] AP and [color=%negative%]50[/color] Fatigue.
 ";
 
-::Const.Strings.PerkDescription.LegendChanneledPower <- @"
-Learn to better focus your art so it is less draining on your body.
-
-[color=%passive%][u]Passive:[/u][/color]
-• All skills that raise dead build up [color=%negative%]30%[/color] less Fatigue.
-";
-
 ::Const.Strings.PerkDescription.LegendCheerOn <- @"
 A good word at the right moment can make all the difference.
 
@@ -257,6 +250,17 @@ Conduct profane rituals meant to stave off the passage of time, further preservi
 • Grants the [color=%skill%]Coordinated Volleys[/color] skill which grants[color=%positive%]+10[/color] ranged attack to all allies within [color=%positive%]4[/color] tiles for one turn.
 
 • Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.
+";
+
+::Const.Strings.PerkDescription.LegendCorpseExplosion <- @"
+May they suffer from your death as they suffered from your living.
+
+[color=%active%][u]Active:[/u][/color]
+• Unlocks the [color=%skill%]Corpse Explosion[/color] skill which causes a corpse to detonate, dealing damage and releasing poisonous Miasma in one tile radius.
+
+• Has a range of eight tiles.
+
+• Costs [color=%negative%]5[/color] AP and [color=%negative%]25[/color] Fatigue.
 ";
 
 ::Const.Strings.PerkDescription.LegendDarkflight <- @"
@@ -810,17 +814,6 @@ You have stepped up above playing shameful songs, ridiculing nobles and are a mu
 • [color=%negative%]Requires an instrument equipped to use.[/color]
 ";
 
-::Const.Strings.PerkDescription.LegendMiasma <- @"
-Release a cloud of noxious gasses that are harmful to any living being.
-
-[color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Miasma[/color] skill which targets an enemy imbuing the surrounding tiles with noxious ground.
-
-• Noxious ground lasts for four turns proccing when an enemy ends their turn in the miasma, dealing [color=%damage%]5-10[/color] damage per turn.
-
-• Costs [color=%negative%]8[/color] AP and [color=%negative%]40[/color] Fatigue.
-";
-
 ::Const.Strings.PerkDescription.LegendMindOverBody <- @"
 Push your body beyond what is humanly possible through the sheer force of will.
 
@@ -1021,15 +1014,6 @@ Intimate familiarity with poisonous substances allows applying just the right am
 • Renders the character immune to poison.
 
 • Increases the number of charges applied while coating a weapon in poison by 2.
-";
-
-::Const.Strings.PerkDescription.LegendPossession <- @"
-Enter the mind of a thrall and lend it your power for one turn.
-
-[color=%active%][u]Active:[/u][/color]
-• Increases thralls combat prowess. Only works on allied undead. Possessing a thrall makes them immune to being [color=%status%]Charmed[/color] for the duration of the possession.
-
-• Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.
 ";
 
 ::Const.Strings.PerkDescription.LegendPrayerOfFaith <- @"
@@ -1860,17 +1844,6 @@ Oftentimes better than a master of one.
 • Passively gain [color=%positive%]10%[/color] of your base Ranged Skill as Melee Skill and [color=%positive%]10%[/color] of your base Melee Skill as Ranged Skill.
 ";
 
-::Const.Strings.PerkDescription.LegendViolentDecomposition <- @"
-Corrupt the force sustaining one of your fashioned thralls
-
-[color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Violent Decomposition[/color] skill which causes a thrall to detonate destructively after the corruption has time to build. Affected dead explode at the end of their turn next round, dealing damage in a one tile radius. The less HP they have, the more damage the explosion inflicts. If they are killed before they explode, the effect no longer triggers.
-
-• Only works on minions fashioned from corpses.
-
-• Costs [color=%negative%]5[/color] AP and [color=%negative%]25[/color] Fatigue.
-";
-
 ::Const.Strings.PerkDescription.LegendWideSwings <- @"
 Be broad enough and it will stick eventually.
 
@@ -1893,9 +1866,11 @@ Complain about the wind, hope for it to change, but most importantly - adjust to
 A revelation of what is yet to come.
 
 [color=%active%][u]Active:[/u][/color]
-• Unlocks the [color=%skill%]Wither[/color] skill which ages a target for three turns, reducing their Damage, Initiative and Fatigue by [color=%negative%]-30%[/color].
+• Unlocks the [color=%skill%]Wither[/color] skill which ages a target, applying the [color=%status%]Withered[/color] effect for the next 3 turns.
 
-• This effect is reduced by [color=%negative%]10%[/color] each turn.
+• Has a range of six tiles.
+
+• [color=%status%]Withered[/color] enemies have their their Damage, Initiative and Fatigue reduced by the remaining duration multiplied by [color=%negative%]-10%[/color].
 
 • Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.
 ";

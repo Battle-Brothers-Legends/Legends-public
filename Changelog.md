@@ -1,5 +1,11 @@
 20.1.0 - Beauty and the Beasts
 
+## Origins
+
+### Necromancer
+- new origin replacing Master Necromancer
+- play as a necromancer and hide your powers until you grow strong enough to raise a self-sufficient army that has no need of civilization
+
 ## Enemies
 ### Beasts
 - Wurms are now immune to Insect Swarm
@@ -16,6 +22,11 @@
 - `Overwhelm` has been removed from trees
 - `Relentless` - now reduces initiative build up from fatigue by 50% and grants `Overwhelm` on hit or miss
 - `Swagger` - now increases armor with your resolve increasing by up to 30% depending on mood
+- `Violent Decomposition` - removed, replaced with Corpse Explosion
+- `Corpse Explosion` - new perk and active, similar to the Vanilla Flesh Cultist spell, scales with Resolve
+- `Extended Control` - renamed from Extended Aura, now increases the range of Necromancer's control aura and grants Possession
+- `Possession` - removed, active moved to Extended Control
+- `Channeled Power` - removed
 
 ## Effects
 - `Insect Swarm` - effect lowered to 25%
@@ -38,6 +49,10 @@
 - `starting_scenario` `getRosterTierCombat` and `m.RosterTierCombat` removed
 - added a new character property - `IsImmuneToInsects`
 - moved a few helpers from system/config to the helper directory (static functions, array, text and event_list)
+- `legend_violent_decomposition_skill`, `legend_violent_decomposition_effect`, `perk_legend_violent_decomposition` - removed
+- `legend_miasma_skill`, `perk_legend_miasma` - removed
+- `legend_spawn_zombie_high_skill`, `legend_spawn_zombie_medium_skill`, `legend_spawn_zombie_low_skill` - removed
+- `perk_legend_channeled_power` - removed
 
 ### Spawnlist
 
