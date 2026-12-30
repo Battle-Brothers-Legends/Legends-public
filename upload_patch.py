@@ -1,5 +1,6 @@
 from pathlib import Path
-from buildscript.lib import VersionExtractor, load_config
+from buildscript.lib import load_config
+from buildscript.python.utils.version_extractor import VersionExtractor
 from buildscript.python.upload import NexusUploadTask, GithubUploadTask, ApiError
 import subprocess
 import build_patch
