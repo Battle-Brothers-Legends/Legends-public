@@ -1011,7 +1011,7 @@ Don't fire until you see the whites of their eyes!
 
 • When using Throwing Weapons additionally inflict additional damage [color=%positive%]30%[/color] of Melee Skill and [color=%positive%]50%[/color] of Ranged Defense combined.
 
-• Allows you to use Throwing Weapons in melee.
+• Allows you to use Throwing Weapons in melee and fire Handgonnes while engaged in melee.
 ";
 
 ::Const.Strings.PerkDescription.LegendPoisoner <- @"

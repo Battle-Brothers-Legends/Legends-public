@@ -46,7 +46,8 @@ this.legend_line_them_up_skill <- this.inherit("scripts/skills/skill", {
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Can hit up to [color=%positive%]" + targets + "[/color] targets in a straight line"
+			text = "Can hit up to [color=%positive%]%_targets%[/color] targets in a straight line",
+			param = [["_targets", targets]]
 		});
 		local ammo = this.getAmmo();
 
@@ -55,7 +56,8 @@ this.legend_line_them_up_skill <- this.inherit("scripts/skills/skill", {
 				id = 8,
 				type = "text",
 				icon = "ui/icons/ammo.png",
-				text = "Has [color=%positive%]" + ammo + "[/color] shots left"
+				text = "Has [color=%positive%]%_ammo%[/color] shots left",
+				param = [["_ammo", ammo]]
 			});
 		} else {
 			tooltip.push({
@@ -75,7 +77,7 @@ this.legend_line_them_up_skill <- this.inherit("scripts/skills/skill", {
 			});
 		}
 
-		if (this.getContainer().getActor().isEngagedInMelee()) {
+		if (this.getContainer().getActor().isEngagedInMelee() && !this.getContainer().hasPerk(::Legends.Perk.LegendPointBlank)) {
 			tooltip.push({
 				id = 9,
 				type = "text",

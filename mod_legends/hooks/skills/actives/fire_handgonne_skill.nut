@@ -38,7 +38,7 @@
 			});
 		}
 
-		if (this.getContainer().getActor().isEngagedInMelee()) {
+		if (this.getContainer().getActor().isEngagedInMelee() && !this.getContainer().hasPerk(::Legends.Perk.LegendPointBlank)) {
 			tooltip.push({
 				id = 9,
 				type = "text",
@@ -67,5 +67,10 @@
 		}
 
 		return tooltip;
+	}
+
+	function isUsable() {
+		local actor = this.getContainer().getActor();
+		return this.skill.isUsable() && this.getItem().isLoaded() && (!actor.getTile().hasZoneOfControlOtherThan(actor.getAlliedFactions()) || this.getContainer().hasPerk(::Legends.Perk.LegendPointBlank));
 	}
 });
