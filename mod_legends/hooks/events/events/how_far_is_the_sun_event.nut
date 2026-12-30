@@ -14,40 +14,40 @@
 					if (_event.m.Dervish != null && this.Options.len() < 6) {
 						this.Options.insert(this.Options.len() - 1, {
 							Text = "Our southern ascetic has lived %their_dervish% life under %their_dervish% Gilder\'s embrace, surely %they_dervish% have an idea",
-							getResult = @(_event)"Dervish"
+							getResult = @(_event) "Dervish"
 						});
 					}
 					if (_event.m.Southerner != null && this.Options.len() < 6) {
 						this.Options.insert(this.Options.len() - 1, {
 							Text = "Our %southerner% from the learned south must surely have gleamed the truth of this?",
-							getResult = @(_event)"Southerner"
+							getResult = @(_event) "Southerner"
 						});
 					}
-				}
+				};
 			}
 			if (s.ID == "Historian") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%historian% the historian starts in on the conversation.%SPEECH_ON%I doubt the veracity of that claim about shooting it with a bow. Here\'s a much more truthful tale I\'ve read of: there are men in the mountains of the east who have big spyglasses to stare up at the night sky. They think the sun is quite far away. At least ten thousand miles, even. They also think the nightlights are other suns and not the souls of dead heroes.%SPEECH_OFF%%otherbrother% gets up.%SPEECH_ON%Watch yer mouth, fool, and don\'t speak ill of our ancestors.%SPEECH_OFF%The historian nods.%SPEECH_ON%Of course! It was only an idea.%SPEECH_OFF%What hogwash. Pretty dumb shite for a supposed \'smart\' %person_historian% like %historian%. A few of the brothers have a laugh at the historian\'s silly notions.";
 				s.start <- function (_event) {
 					this.Characters.push(_event.m.Historian.getImagePath());
 
-					foreach (uneducated in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getID() != _event.m.Historian.getID() && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer) && !::Legends.Traits.has(_bro, ::Legends.Trait.Bright)))) {
+					foreach (uneducated in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getID() != _event.m.Historian.getID() && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer) && !::Legends.Traits.has(_bro, ::Legends.Trait.Bright)))) {
 						if (::Math.rand(1, 100) <= 33) {
 							this.List.push(::Legends.EventList.changeMood(uneducated, 0.5, "Entertained by " + _event.m.Historian.getName() + "\'s silly notions about the sun"));
 						}
 					}
-				}
+				};
 			}
 			if (s.ID == "Monk") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%monk% the cleric starts in on the conversation.%SPEECH_ON%The sun is neither far nor close. It is the eye of many of the gods, the scope through which they use to watch over us.%SPEECH_OFF%%otherbrother% nods, but then, curious, asks about the moon. The holy %person_monk% smiles confidently.%SPEECH_ON%Do you think the gods would shine upon us for all hours? Of course they dim the lights a bit, to give us mortals a nice night to sleep in.%SPEECH_OFF%You nod. Truly the old gods are always looking out for us.";
 				s.start <- function (_event) {
 					this.Characters.push(_event.m.Monk.getImagePath());
 
-					foreach (churchgoer in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Monk.getID() && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer, ::Legends.Background.LegendCommanderNecro)))) {
+					foreach (churchgoer in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Monk.getID() && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer, ::Legends.Background.LegendCommanderNecro)))) {
 						if (::Math.rand(1, 100) <= 33) {
 							this.List.push(::Legends.EventList.changeMood(churchgoer, 0.5, "Encouraged by " + _event.m.Monk.getName() + "\'s preaching"));
 						}
 					}
-				}
+				};
 			}
 			if (s.ID == "Cultist") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%cultist% the cultist gets up and looks at the sun. As %they_cultist% continues to stare at it, a shadow slowly emerges over %their_cultist% face, as though some entity were shielding %them_cultist% from the light. Suddenly, %they_cultist% raises a hand and starts drawing some aerial rites with %their_cultist% hand. You swear the darkness on %their_cultist% face is moving as though an imprint of %their_cultist% drawings, a sort of shifting tattoo. When %they're_cultist% finished, %they_cultist% takes a seat.%SPEECH_ON%The sun is dying.%SPEECH_OFF%The men look concerned. One interjects.%SPEECH_ON%Dying? What do you mean?%SPEECH_OFF%%cultist% stares at him.%SPEECH_ON%Davkul wills it that all may die.%SPEECH_OFF%One man asks if this supposed \'Davkul\' will die too. The cultist nods.%SPEECH_ON%When there is nothing left to die, Davkul may finally rest. A crueler god would have departed already. It is by Davkul\'s good graces that he will go last, and for that we praise him.%SPEECH_OFF%";
@@ -65,7 +65,7 @@
 							this.List.push(::Legends.EventList.changeMood(bro, -1.0, "Terrified at the prospect of a dying sun"));
 						}
 					}
-				}
+				};
 			}
 			if (s.ID == "Archer") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%archer% takes the challenge, grabbing %their_archer% bow and a couple of arrows. %They_archer% licks %their_archer% finger and holds it up.%SPEECH_ON%Wind\'s right for a good star shootin\'.%SPEECH_OFF%The archer nocks an arrow, draws, and takes aim. The blistering light is instantly blinding.%SPEECH_ON%Fark, I can\'t see shit.%SPEECH_OFF%%Their_archer% aim wobbles as dark spots take over %their_archer% vision. The arrow is loosed and sails wide of the sun. Real wide. %They_archer% looks at the company, eyes dimmed, hands out as %they_archer% tries to steady %themselves_archer% while %their_archer% sight returns.%SPEECH_ON%Did I hit it?%SPEECH_OFF%%otherbrother% hides %their_other% chuckling.%SPEECH_ON%Right on the button!%SPEECH_OFF%The men burst into laughter.";
@@ -81,7 +81,7 @@
 			Options = [
 				{
 					Text = "All those tomes, yet so few answers...",
-					getResult = @(_event)0
+					getResult = @(_event) 0
 				}
 			],
 
@@ -90,7 +90,7 @@
 
 				this.List.push(::Legends.EventList.changeMood(_event.m.Southerner, 1.0, "Happy to share tales of southern beliefs"));
 
-				foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Southerner.getID()))) {
+				foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Southerner.getID()))) {
 					if (::Math.rand(1, 100) <= 50) {
 						this.List.push(::Legends.EventList.changeMood(bro, 1.5, "Amused by tales of southern indecision"));
 					}
@@ -107,7 +107,7 @@
 			Options = [
 				{
 					Text = "It is a rather hot day, isn\'t it?",
-					getResult = @(_event)0
+					getResult = @(_event) 0
 				}
 			],
 
@@ -118,7 +118,7 @@
 				this.List.push(::Legends.EventList.changeMood(_event.m.Dervish, 2.0, "Bathed in the Gilder\'s resplendent light"));
 			}
 		});
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (!::World.getTime().IsDaytime) {
@@ -181,7 +181,7 @@
 		this.m.Dervish = ::Legends.Array.rand(candidate_dervish);
 		this.m.Other = ::Legends.Array.rand(candidate_other);
 		this.m.Score = options * 3;
-	}
+	};
 
 	local onPrepareVariables = o.onPrepareVariables;
 	o.onPrepareVariables = function (_vars) {
@@ -192,12 +192,12 @@
 		if (this.m.Southerner != null) {
 			_vars.push(["southerner", this.m.Southerner.getNameOnly()]);
 		}
-	}
+	};
 
 	local onClear = o.onClear;
 	o.onClear = function () {
 		onClear();
 		this.m.Dervish = null;
 		this.m.Southerner = null;
-	}
+	};
 });

@@ -45,7 +45,7 @@
 						this.List.push(::Legends.EventList.changeMood(bro, 1.0, "Saved a woman from being burned at the stake"));
 					}
 				}
-			}
+			};
 		});
 		::Legends.Screens.hook(this, "Bad", function (_screen) {
 			_screen.List.push(::Legends.EventList.changeMoralReputation(3, false));
@@ -64,7 +64,7 @@
 						this.List.push(::Legends.EventList.changeMood(bro, 1.0, "Saw an evil spirit meet its end"));
 					}
 				}
-			}
+			};
 		});
 		::Legends.Screens.hook(this, "Monk", function (_screen) {
 			_screen.Text = "[img]gfx/ui/events/event_79.png[/img]The holy one, %monk%, sits with the town\'s own friar and talks for a time. When they are done, a nod is given to the torchman who sets the wooden pallets aflame. The woman screams for mercy, but the flames have none for her, slowly working up feet first. It is a horrific sight and only when the smoke is a choking cloud does the dying woman go silent. The fire consumes her entirely as the rest of the town claps and cheers. %monk% states that she was clearly a witch and had to be done away with. You\'re not sure. All you saw was a woman burned alive, but you trust that they know more than you about the war between the old gods and the evils of sorcery.";
@@ -79,7 +79,7 @@
 				foreach (righteous in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getID() != _event.m.Monk.getID() && (::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Witchhunter, ::Legends.Background.Monk) || ::Legends.Traits.has(_bro, ::Legends.Trait.Superstitious))))) {
 					this.List.push(::Legends.EventList.changeMood(righteous, 1.0, "Saw a witch burning at the stake"));
 				}
-			}
+			};
 		});
 		::Legends.Screens.hook(this, "Cultist", function (_screen) {
 			_screen.Text = "[img]gfx/ui/events/event_79.png[/img]%cultist% steps forward and looks the villagers up and down, with a slowing shaking head.%SPEECH_ON%You all should kill yourselves.%SPEECH_OFF%The town monk rustles up his cloak.%SPEECH_ON%E-excuse me?%SPEECH_OFF%The cultist starts to cut the woman down. A few of your mercenaries step forward to stop anyone from protesting. When she\'s free and sent running for her own safety, %cultist% speaks again.%SPEECH_ON%Kill yourselves. Each of you. Tonight. You\'ve angered Davkul and his rage is a debt you\'d do best to pay yourself.%SPEECH_OFF%The monk opens his mouth to say something, but his nose cracks as though indented by an invisible stone. He lurches, blood spewing from his nostrils. %cultist% nods.%SPEECH_ON%Hmm, he is angrier than I had thought. Davkul awaits us all, but he is now on your doorstep.%SPEECH_OFF%Screaming, the monk falls to the ground as his jaw sickeningly cracks open, his mouth left permanently ajar. The villagers scream and disperse like rabbits beneath the shadow of a hawk.";
@@ -97,9 +97,9 @@
 						this.List.push(::Legends.EventList.changeMood(bro, -1.0, _event.m.Cultist.getName() + " freed a witch"));
 					}
 				}
-			}
+			};
 		});
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.getPlayerRoster().getSize() >= ::World.Assets.getBrothersMax() || ::World.getTime().Days <= 15 || !::World.getTime().IsDaytime) {
@@ -116,11 +116,11 @@
 		this.m.Cultist = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro))));
 
 		this.m.Score = 5;
-	}
+	};
 
 	local onClear = o.onClear;
 	o.onClear = function () {
 		this.m.Dude = null;
 		onClear();
-	}
-})
+	};
+});

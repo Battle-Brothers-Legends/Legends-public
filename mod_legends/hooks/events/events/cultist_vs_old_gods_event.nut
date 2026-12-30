@@ -11,7 +11,7 @@
 				s.Text = "[img]gfx/ui/events/event_03.png[/img] The way things are going, you\'ve hardly a mercenary to spare. Just as fists are about to start flying, you step in between the two and put an end to it. You tell %oldgods% they are better than this, and you tell %cultist% nothing, for the cultist is almost bowled over in fits of laughter. Pointing, grinning madly.%SPEECH_ON%The light steps in, but darkness is patient. Davkul awaits you all.%SPEECH_OFF%";
 			}
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.Assets.getOrigin().getID() == "scenario.cultists") {
@@ -23,13 +23,13 @@
 			return;
 		}
 
-		local cultist_candidates = brothers.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)));
-		local oldgods_candidates = brothers.filter(@(_, _bro)(::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Monk, ::Legends.Background.Flagellant, ::Legends.Background.PacifiedFlagellant, ::Legends.Background.MonkTurnedFlagellant)));
+		local cultist_candidates = brothers.filter(@(_, _bro) (::Legends.Roster.isCultist(_bro)));
+		local oldgods_candidates = brothers.filter(@(_, _bro) (::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Monk, ::Legends.Background.Flagellant, ::Legends.Background.PacifiedFlagellant, ::Legends.Background.MonkTurnedFlagellant)));
 		this.m.Cultist = ::Legends.Array.rand(cultist_candidates);
 		this.m.OldGods = ::Legends.Array.rand(oldgods_candidates);
 
 		if (this.m.Cultist != null && this.m.OldGods != null) {
 			this.m.Score = (cultist_candidates.len() + oldgods_candidates.len()) * 5;
 		}
-	}
-})
+	};
+});

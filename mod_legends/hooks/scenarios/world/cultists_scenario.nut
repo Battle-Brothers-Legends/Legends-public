@@ -7,7 +7,7 @@
 		this.m.IsFixedLook = true;
 		this.m.StartingRosterTier = ::Const.Roster.getTierForSize(8);
 		this.starting_scenario.create();
-	}
+	};
 
 	o.onSpawnAssets = function () {
 		local roster = ::World.getPlayerRoster();
@@ -95,14 +95,14 @@
 		::World.Assets.getStash().add(this.new("scripts/items/supplies/ground_grains_item"));
 		::World.Assets.getStash().add(this.new("scripts/items/supplies/ground_grains_item"));
 		::World.Assets.m.Money = ::World.Assets.m.Money + 300;
-	}
+	};
 
 	o.onUpdateHiringRoster <- function (_roster) {
 		this.addBroToRoster(_roster, ::Legends.Background.Cultist, 3);
 		this.addBroToRoster(_roster, ::Legends.Background.LegendHusk, 6);
 		this.addBroToRoster(_roster, ::Legends.Background.LegendLurker, 4);
 		this.addBroToRoster(_roster, ::Legends.Background.LegendMagister, 8);
-	}
+	};
 
 	o.onHiredByScenario <- function (_bro) //cultist hire
 	{
@@ -115,7 +115,7 @@
 		} else {
 			_bro.worsenMood(2.0, "What madness have I walked into!?");
 		}
-	}
+	};
 
 	o.onGenerateBro <- function (bro) {
 		if (bro.isStabled()) {
@@ -141,7 +141,7 @@
 			bro.getBaseProperties().DailyWageMult *= 1.25;
 			bro.getSkills().update();
 		}
-	}
+	};
 
 	o.onGetBackgroundTooltip <- function (_background, _tooltip) {
 		if (_background.getID() == ::Legends.Backgrounds.getID(::Legends.Background.Cultist) || _background.getID() == ::Legends.Backgrounds.getID(::Legends.Background.ConvertedCultist) || _background.getID() == ::Legends.Backgrounds.getID(::Legends.Background.LegendLurker)) // Removed husk and magister from this if
@@ -164,12 +164,12 @@
 				text = "[color=%positive%]+10[/color] Melee Skill from being a cultist in a cultist mercenary company and will never be offered up to be sacrificed"
 			});
 		}
-	}
+	};
 
 	o.onBuildPerkTree <- function (_background) //give true believer
 	{
 		if (_background.isBackgroundType(::Const.BackgroundType.ConvertedCultist | ::Const.BackgroundType.Cultist)) {
 			this.addScenarioPerk(_background, ::Const.Perks.PerkDefs.LegendTrueBeliever);
 		}
-	}
+	};
 });

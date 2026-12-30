@@ -23,10 +23,10 @@
 					local item = this.new("scripts/items/legend_armor/legendary/legend_davkul_armor");
 					item.m.Description = "A grisly aspect of Davkul, an ancient power not from this world, and the last remnants of " + _event.m.Sacrifice.getName() + " from whose body it has been fashioned. It shall never break, but instead keep regrowing its scarred skin on the spot.";
 					this.List.push(::Legends.EventList.addItems([item], ::World.Assets.getStash()));
-					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Roster.isCultist(_bro)))) {
+					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Roster.isCultist(_bro) || ::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)))) {
 						this.List.push(::Legends.EventList.changeMood(cultist, 2.0, "Appeased Davkul"));
 					}
-					foreach (nonCultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (!::Legends.Roster.isCultist(_bro)))) {
+					foreach (nonCultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (!::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)))) {
 						this.List.push(::Legends.EventList.changeMood(nonCultist, -3.0, "Horrified by the death of " + _event.m.Sacrifice.getName()));
 					}
 				};

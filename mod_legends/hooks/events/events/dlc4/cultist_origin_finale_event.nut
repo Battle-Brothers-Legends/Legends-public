@@ -29,25 +29,25 @@
 					local item = this.new("scripts/items/legend_armor/legendary/legend_davkul_armor");
 					item.m.Description = "A grisly aspect of Davkul, an ancient power not from this world, and the last remnants of " + _event.m.Sacrifice.getName() + " from whose body it has been fashioned. It shall never break, but instead keep regrowing its scarred skin on the spot.";
 					this.List.push(::Legends.EventList.addItems([item], ::World.Assets.getStash()));
-					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)))) {
+					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Roster.isCultist(_bro) || ::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)))) {
 						this.List.push(::Legends.EventList.changeMood(cultist, 2.0, "Appeased Davkul"));
 					}
-					foreach (nonCultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro)))) {
+					foreach (nonCultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (!::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)))) {
 						this.List.push(::Legends.EventList.changeMood(nonCultist, -3.0, "Horrified by the death of " + _event.m.Sacrifice.getName()));
 					}
-				}
+				};
 			}
 			if (s.ID == "D") {
 				s.Text = "[img]gfx/ui/events/event_33.png[/img]You feel this is a test. Not one to pass by sacrificing one of your men, but quite the opposite. Davkul may have sent false believers to see if you would do all that they say, simply because they say it. You do not know how you know this, you just know, which is the very sort of certainty one should follow most. Just as you stand to go tell %cultist% of your decision, half the candles in the room suddenly blow out. Tendrils of smoke waft in the remaining gloom, a twisting haze through which, for but a moment, you swear you see a blackened visage fade out the tent\'s opening. You get the feeling that %cultist% already knows what choice you\'ve made. You stay in the tent and await Davkul\'s presence. When it is not felt, you simply light the candles again and speak to the emptied room.%SPEECH_ON%Davkul awaits us all.%SPEECH_OFF%";
 				s.start <- function (_event) {
 					this.Characters.push(_event.m.Cultist.getImagePath());
-					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)))) {
+					foreach (cultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Roster.isCultist(_bro)))) {
 						this.List.push(::Legends.EventList.changeMood(cultist, -2.0, "Was denied the chance to appease Davkul"));
 					}
-				}
+				};
 			}
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.getTime().IsDaytime || ::World.getTime().Days <= 150 || ::World.Assets.getOrigin().getID() != "scenario.cultists" || !::World.Assets.getStash().hasEmptySlot()) {
@@ -60,7 +60,7 @@
 		}
 
 		local cultist_candidates = brothers.filter(@(_, _bro) ::Legends.Roster.isCultist(_bro));
-		foreach (cultist in cultist_candidates.filter(@(_, _bro)(::Legends.Backgrounds.has(_bro, ::Legends.Background.Cultist)))) {
+		foreach (cultist in cultist_candidates.filter(@(_, _bro) (::Legends.Backgrounds.has(_bro, ::Legends.Background.Cultist)))) {
 			// This requires a Cultist, that isn't a convert.
 			if ((this.m.Cultist == null || cultist.getLevel() > this.m.Cultist.getLevel())) {
 				this.m.Cultist = cultist;
@@ -75,5 +75,5 @@
 		}
 
 		this.m.Score = cultist_candidates.len();
-	}
-})
+	};
+});

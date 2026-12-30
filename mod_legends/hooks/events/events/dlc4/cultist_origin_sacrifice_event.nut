@@ -28,14 +28,14 @@
 					::World.getPlayerRoster().remove(_event.m.Sacrifice);
 					::Legends.Professions.recalculateAllProfessions();
 					local brothers = ::World.getPlayerRoster().getAll();
-					local hasProphet = brothers.filter(@(_, _bro)(::Legends.Traits.has(_bro, _event.m.CultistProgression[0]))).len() > 0;
+					local hasProphet = brothers.filter(@(_, _bro) (::Legends.Traits.has(_bro, _event.m.CultistProgression[0]))).len() > 0;
 
 					// Keep two separate lists so candle changes can be displayed first
 					local moodChanges = [];
 					local candleChanges = [];
 
 					foreach (bro in brothers) {
-						if (::Legends.Roster.isCultist(bro)) {
+						if (::Legends.Roster.isCultist(bro) || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)) {
 							moodChanges.push(::Legends.EventList.changeMood(bro, 3.0, "Appeased Davkul"));
 
 							if (::Math.rand(0, 1)) {
@@ -92,11 +92,10 @@
 					foreach (_, c in moodChanges) {
 						this.List.push(c);
 					}
-
-				}
+				};
 			}
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.getTime().Days <= 5 || ::World.Assets.getOrigin().getID() != "scenario.cultists") {
@@ -108,16 +107,16 @@
 			return;
 		}
 
-		local candidates = brothers.filter(@(_, _bro)(!::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendHusk, ::Legends.Background.LegendMagister)));
+		local candidates = brothers.filter(@(_, _bro) (!::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendHusk, ::Legends.Background.LegendMagister)));
 		if (candidates.len() < 3) {
 			return;
 		}
 
-		candidates.sort(@(_a,_b) _a.getXP() <=> _b.getXP());
+		candidates.sort(@(_a, _b) _a.getXP() <=> _b.getXP());
 		local r = ::Math.rand(0, ::Math.min(2, candidates.len() - 1));
 		this.m.Sacrifice1 = candidates[r];
 		candidates.remove(r);
 		this.m.Sacrifice2 = candidates[::Math.rand(0, ::Math.min(2, candidates.len() - 1))];
 		this.m.Score = 50 + (::World.getTime().Days - this.m.LastTriggeredOnDay);
-	}
-})
+	};
+});
