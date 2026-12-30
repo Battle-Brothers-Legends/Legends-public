@@ -1,16 +1,17 @@
 ::mods_hookExactClass("entity/world/location", function (o) {
 	o.m.IsContractOnly <- false;
 	o.m.WasAlreadyRumoured <- false;
+	o.m.RevealedByLayOfTheLand <- false;
 
 	o.isShowingDefenders = function () {
 		return this.m.IsShowingDefenders || ::World.Assets.getOrigin().getID() == "scenario.rangers" || ::World.Assets.getOrigin().getID() == "scenario.legends_rangers";
-	}
+	};
 
 	local getTooltip = o.getTooltip;
 	o.getTooltip = function () {
 		local ret = getTooltip();
 
-		if (this.getFlags().has("RevealedByLayOfTheLand")) {
+		if (this.m.RevealedByLayOfTheLand) {
 			local loot = this.getLoot().getItems();
 
 			if (loot.len() == 0) {
@@ -63,7 +64,7 @@
 		}
 
 		return ret;
-	}
+	};
 
 	// named item chances:
 	// 10% shield
@@ -85,7 +86,7 @@
 		if (!this.isLocationType(::Const.World.LocationType.Unique)) {
 			local num = 0;
 
-			for (local chance = (this.m.Resources + nearestSettlement * 4) / 5.0 - 37.0; num < 2; ) {
+			for (local chance = (this.m.Resources + nearestSettlement * 4) / 5.0 - 37.0; num < 2;) {
 				local r = ::Math.rand(1, 100);
 
 				if (r <= chance) {
@@ -134,7 +135,7 @@
 				}
 			}
 		}
-	}
+	};
 
 	o.onDiscovered = function () {
 		this.world_entity.onDiscovered();
@@ -167,7 +168,7 @@
 		if (this.m.OnDiscovered != null) {
 			::World.Events.fire(this.m.OnDiscovered);
 		}
-	}
+	};
 
 	o.calculateResources <- function () {
 		local resources = this.m.Resources;
@@ -184,14 +185,14 @@
 			resources *= 0.75;
 		}
 		return resources;
-	}
+	};
 
 	o.createDefenders = function () {
 		local resources = this.calculateResources();
 
 		local best = {
 			Troops = []
-		}
+		};
 
 		if (this.m.DefenderSpawnList && ("Name" in this.m.DefenderSpawnList)) {
 			best = ::Legends.DynamicTroops.buildDynamicTroopList(this.m.DefenderSpawnList, resources);
@@ -262,32 +263,36 @@
 		}
 
 		this.updateStrength();
-	}
+	};
 
 	local onCombatLost = o.onCombatLost;
 	o.onCombatLost = function () {
 		::Legends.Maps.cleanUpOnLocationDestroyed(this);
 		onCombatLost();
-	}
+	};
 
 	local setResources = o.setResources;
 	o.setResources <- function (_v) {
 		setResources(::Math.max(0, ::Math.round(_v)));
-	}
+	};
 
 	o.getNewResources <- function () {
 		return 0;
-	}
+	};
 
 	local onSerialize = o.onSerialize;
 	o.onSerialize = function (_out) {
 		onSerialize(_out);
 		_out.writeBool(this.m.IsShowingDefenders);
-	}
+		_out.writeBool(this.m.WasAlreadyRumoured);
+		_out.writeBool(this.m.RevealedByLayOfTheLand);
+	};
 
 	local onDeserialize = o.onDeserialize;
 	o.onDeserialize = function (_in) {
 		onDeserialize(_in);
 		this.m.IsShowingDefenders = _in.readBool();
-	}
+		this.m.WasAlreadyRumoured = _in.readBool();
+		this.m.RevealedByLayOfTheLand = _in.readBool();
+	};
 });

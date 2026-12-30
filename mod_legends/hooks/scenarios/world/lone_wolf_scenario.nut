@@ -11,7 +11,7 @@
 		this.setRosterReputationTiers(::Const.Roster.createReputationTiers(this.m.StartingBusinessReputation));
 		this.m.BrotherScaling = 1.66;
 		this.starting_scenario.create();
-	}
+	};
 
 	o.onSpawnAssets = function () {
 		local roster = ::World.getPlayerRoster();
@@ -51,7 +51,7 @@
 		::World.Assets.m.ArmorParts = ::World.Assets.m.ArmorParts / 2;
 		::World.Assets.m.Medicine = ::World.Assets.m.Medicine / 3;
 		::World.Assets.m.Ammo = 0;
-	}
+	};
 
 	o.onSpawnPlayer = function () {
 		local randomVillage;
@@ -93,11 +93,11 @@
 			], ::Const.Music.CrossFadeTime);
 			::World.Events.fire("event.lone_wolf_scenario_intro");
 		}, null);
-	}
+	};
 
 	o.onInit = function () {
 		this.starting_scenario.onInit();
-	}
+	};
 
 	o.onCombatFinished <- function () {
 		local roster = ::World.getPlayerRoster().getAll();
@@ -109,7 +109,7 @@
 		}
 
 		return false;
-	}
+	};
 
 	o.onUpdateHiringRoster <- function (_roster) {
 		local garbage = [];
@@ -118,7 +118,8 @@
 		local renown = ::World.Assets.getBusinessReputation();
 
 		// Define tier thresholds of allowed backgrounds
-		local tier1 = [ // >1500
+		local tier1 = [
+			// >1500
 			::Legends.Backgrounds.getID(::Legends.Background.Apprentice),
 			::Legends.Backgrounds.getID(::Legends.Background.Beggar),
 			::Legends.Backgrounds.getID(::Legends.Background.Bowyer),
@@ -147,7 +148,8 @@
 			::Legends.Backgrounds.getID(::Legends.Background.LegendIronmonger)
 		];
 
-		local tier2 = [ // >2000
+		local tier2 = [
+			// >2000
 			::Legends.Backgrounds.getID(::Legends.Background.Barbarian),
 			::Legends.Backgrounds.getID(::Legends.Background.Bastard),
 			::Legends.Backgrounds.getID(::Legends.Background.Cultist),
@@ -161,7 +163,8 @@
 			::Legends.Backgrounds.getID(::Legends.Background.LegendBlacksmith)
 		];
 
-		local tier3 = [ // >2650
+		local tier3 = [
+			// >2650
 			::Legends.Backgrounds.getID(::Legends.Background.AdventurousNoble),
 			::Legends.Backgrounds.getID(::Legends.Background.LegendAdventurousNobleRanged),
 			::Legends.Backgrounds.getID(::Legends.Background.BeastSlayer),
@@ -184,7 +187,8 @@
 			::Legends.Backgrounds.getID(::Legends.Background.LegendMasterArcher)
 		];
 
-		local tier5 = [ // >4500
+		local tier5 = [
+			// >4500
 			::Legends.Backgrounds.getID(::Legends.Background.Assassin),
 			::Legends.Backgrounds.getID(::Legends.Background.Paladin),
 			::Legends.Backgrounds.getID(::Legends.Background.LegendBerserker),
@@ -213,7 +217,7 @@
 		}
 
 		// Now process roster
-		foreach (i, bro in bros) {
+		foreach (_, bro in bros) {
 			local bgID = bro.getBackground().getID();
 
 			// Always keep donkey
@@ -234,12 +238,12 @@
 		foreach (g in garbage) {
 			_roster.remove(g);
 		}
-	}
+	};
 
 	o.onHiredByScenario <- function (_bro) //recruits via events
 	{
 		::Legends.Traits.grant(_bro, ::Legends.Trait.LegendLoneWolfRelationship);
-	}
+	};
 
 	// o.onGenerateBro <- function (bro) //companions free everyone else normal. //Removed 14/6/26 due to all recuits being zero. Code is unnecessary now as I have just changed all companons to 0 and now everyone else should force defult as defined by vanilla logic - Luft.
 	// {
@@ -259,5 +263,5 @@
 
 	o.setupBro <- function (_bro) {
 		::Legends.Traits.grant(_bro, ::Legends.Trait.LegendLoneWolfRelationship);
-	}
+	};
 });

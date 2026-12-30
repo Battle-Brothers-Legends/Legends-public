@@ -1,5 +1,7 @@
 ::mods_hookBaseClass("skills/skill", function (o) {
-	while (!("m" in o && "ID" in o.m)) o = o[o.SuperName];
+	while (!("m" in o && "ID" in o.m)) {
+		o = o[o.SuperName];
+	};
 
 	o.m.Sound <- [];
 	o.m.AdditionalTooltip <- [];
@@ -7,6 +9,7 @@
 	o.m.IsExecutingOffhand <- false;
 	o.m.BlockBypass <- 0.0; // you add it forward - ie 25% is means block on target is 75%
 	o.m.IsShowingBlockedTiles <- true;
+	o.m.isRefundable <- true;
 
 	// For onAnySkillUsed of an attack skill: adds _bonus to the HitChanceBonus of this skill and returns its own hit chance bonus,
 	// which is the one it was created with plus _bonus, to add to MeleeSkill or RangedSkill of the properties.
@@ -14,7 +17,7 @@
 	o.addHitChanceBonus <- function (_bonus = 0) {
 		this.m.HitChanceBonus += _bonus;
 		return (this.m.IsBaseValuesSaved ? this.getBaseValue("HitChanceBonus") : 0) + _bonus;
-	}
+	};
 
 	o.getTooltip = function () {
 		local tooltip = [
@@ -41,11 +44,11 @@
 			]);
 		}
 		return tooltip;
-	}
+	};
 
 	o.getDescription = function () {
 		return this.resolveDescription(this.m.Description);
-	}
+	};
 
 	o.resolveDescription <- function (_description) {
 		local vars = [];
@@ -69,7 +72,7 @@
 			::Const.LegendMod.extendVarsWithPronouns(vars, actor);
 		}
 		return this.buildTextFromTemplate(_description, vars);
-	}
+	};
 
 	local getActionPointCost = o.getActionPointCost;
 	o.getActionPointCost = function () {
@@ -77,7 +80,7 @@
 			return 0;
 		}
 		return ::Math.floor(getActionPointCost());
-	}
+	};
 
 	local getDefaultUtilityTooltip = o.getDefaultUtilityTooltip;
 	o.getDefaultUtilityTooltip = function () {
@@ -109,7 +112,7 @@
 			});
 		}
 		return ret;
-	}
+	};
 
 	o.getDefaultTooltip = function () {
 		local p = this.factoringOffhand(this.m.Container.buildPropertiesForUse(this, null));
@@ -233,7 +236,7 @@
 				id = 7,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = adjustedHitChanceBonus > 0 ? "Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit": "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit",
+				text = adjustedHitChanceBonus > 0 ? "Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit" : "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit",
 				param = hitChanceBonus
 			});
 		}
@@ -354,11 +357,11 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
 		return null;
-	}
+	};
 
 	o.getExpectedDamage = function (_target) {
 		local actor = this.m.Container.getActor();
@@ -392,7 +395,7 @@
 			TotalDamage = hitpointDamage + armorDamage + directDamage
 		};
 		return ret;
-	}
+	};
 
 	o.getForcedMovementDestinationTile <- function (_userTile, _targetTile, _push = true, _distance = 1) {
 		local dir = _targetTile.getDirectionTo(_userTile);
@@ -426,9 +429,9 @@
 		}
 
 		return result;
-	}
+	};
 
-	o.onUnlocked <- function () {}
+	o.onUnlocked <- function () {};
 
 	o.factoringOffhand <- function (_properties) {
 		if (this.m.Item == null || this.m.Item.isNull()) {
@@ -446,7 +449,7 @@
 		this.removeMainhandBonuses(_properties);
 		this.addOffhandBonuses(this.m.Item, _properties);
 		return _properties;
-	}
+	};
 
 	o.removeMainhandBonuses <- function (_properties) {
 		local mainhand = this.getContainer().getActor().getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);
@@ -460,7 +463,7 @@
 		_properties.DamageArmorMult /= mainhand.m.ArmorDamageMult;
 		_properties.DamageDirectAdd -= mainhand.m.DirectDamageAdd;
 		_properties.HitChance[::Const.BodyPart.Head] -= mainhand.m.ChanceToHitHead;
-	}
+	};
 
 	o.addOffhandBonuses <- function (_offhand, _properties) {
 		_properties.DamageRegularMin += _offhand.m.RegularDamage;
@@ -468,7 +471,7 @@
 		_properties.DamageArmorMult *= _offhand.m.ArmorDamageMult;
 		_properties.DamageDirectAdd += _offhand.m.DirectDamageAdd;
 		_properties.HitChance[::Const.BodyPart.Head] += _offhand.m.ChanceToHitHead;
-	}
+	};
 
 	local use = o.use;
 	o.use = function (_targetTile, _forFree = false) {
@@ -477,7 +480,7 @@
 		}
 
 		return use(_targetTile, _forFree);
-	}
+	};
 
 	o.onVerifyTarget = function (_originTile, _targetTile) {
 		if (this.m.IsTargetingActor && (_targetTile.IsEmpty || !_targetTile.getEntity().isAttackable() || !_targetTile.getEntity().isAlive() || _targetTile.getEntity().isDying())) {
@@ -516,7 +519,7 @@
 		}
 
 		return true;
-	}
+	};
 
 	o.getHitFactors = function (_targetTile) {
 		local ret = [];
@@ -628,7 +631,7 @@
 		if (this.m.IsRanged && myTile.getDistanceTo(_targetTile) > ::Math.min(this.m.MinRange, this.m.MinRangeForPerTile)) {
 			if (_targetTile.IsOccupiedByActor && ("AdditionalHitChance" in this.m)) {
 				ret.push({
-					icon = this.m.AdditionalHitChance > 0 ? "ui/tooltips/positive.png": "ui/tooltips/negative.png",
+					icon = this.m.AdditionalHitChance > 0 ? "ui/tooltips/positive.png" : "ui/tooltips/negative.png",
 					text = "Distance of " + _targetTile.getDistanceTo(user.getTile())
 				});
 			}
@@ -695,7 +698,7 @@
 		}
 
 		return this.modGetHitFactors(ret, _targetTile);
-	}
+	};
 
 	o.modGetHitFactors <- function (ret, _targetTile) {
 		if (!ret) {
@@ -762,7 +765,7 @@
 		local skillName = this.getName();
 		local p = attackingEntity.getCurrentProperties();
 		local skillHitChanceBonus = ::Math.floor(this.m.HitChanceBonus * (this.m.IsRanged ? p.RangedSkillMult : p.MeleeSkillMult));
-		;
+
 		modifier[skillName] <- function (row, description) {
 			if (!("icon" in row)) {
 				return;
@@ -1029,7 +1032,7 @@
 		addLungeDamageRow();
 		addShieldDamageRow();
 		return ret;
-	}
+	};
 
 	o.getHitchance = function (_targetEntity) {
 		if (!_targetEntity.isAttackable() && !_targetEntity.isRock() && !_targetEntity.isTree() && !_targetEntity.isBush() && !_targetEntity.isSupplies()) {
@@ -1087,7 +1090,7 @@
 		}
 
 		return ::Math.max(minimumHitChance, ::Math.min(maximumHitChance, toHit));
-	}
+	};
 
 	o.attackEntity = function (_user, _targetEntity, _allowDiversion = true) {
 		// the target can be gone by the time a delayed attack lands, such as during the lunge animation
@@ -1554,9 +1557,9 @@
 
 			return false;
 		}
-	}
+	};
 
-	o.onShieldHitSkills <- function (_skill, _attacker, _shield) {}
+	o.onShieldHitSkills <- function (_skill, _attacker, _shield) {};
 
 	o.onShieldHit = function (_info) {
 		local shield = _info.Shield;
@@ -1588,7 +1591,7 @@
 
 		_info.TargetEntity.getItems().onShieldHit(_info.User, this);
 		_info.TargetEntity.m.Skills.onShieldHitSkills(this, _info.User, _info.Shield);
-	}
+	};
 
 	o.onScheduledTargetHit = function (_info) {
 		_info.Container.setBusy(false);
@@ -1742,11 +1745,11 @@
 				item.setBloodied(true);
 			}
 		}
-	}
+	};
 
 	o.playSound <- function () {
 		::Sound.play(::Legends.Array.rand(this.m.Sound), ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
-	}
+	};
 
 	local setItem = o.setItem;
 	o.setItem = function (_i) {
@@ -1755,11 +1758,11 @@
 		if (this.m.Item != null) {
 			this.m.IsSerialized = false;
 		}
-	}
+	};
 
 	o.getEffectOwner <- function () {
 		return ((!::Legends.S.isEntityNullOrDead(this.m.Actor) && this.m.Actor.isPlacedOnMap()) ? this.m.Actor : this.getContainer().getActor());
-	}
+	};
 
 	o.onTargetSelected = function (_targetTile) {
 		local userTile = this.m.Container.getActor().getTile();
@@ -1770,7 +1773,7 @@
 				::Tactical.getHighlighter().addOverlayIcon(::Const.Tactical.Settings.RangedSkillBlockedIcon, tile, tile.Pos.X, tile.Pos.Y);
 			}
 		}
-	}
+	};
 
 	o.noDescriptionDefaultTooltip <- function (startID) {
 		local ret = [], p = this.factoringOffhand(this.m.Container.buildPropertiesForUse(this, null));
@@ -1841,9 +1844,15 @@
 		}
 
 		return ret;
-	}
+	};
+
+	o.onSerialize = function (_out) {
+		_out.writeBool(this.m.IsNew);
+		_out.writeBool(this.m.isRefundable);
+	};
 
 	o.onDeserialize = function (_in) {
 		this.m.IsNew = _in.readBool();
-	}
+		this.m.isRefundable = _in.readBool();
+	};
 });

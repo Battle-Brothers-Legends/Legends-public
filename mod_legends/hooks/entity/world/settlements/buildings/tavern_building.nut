@@ -1,9 +1,7 @@
-::mods_hookExactClass("entity/world/settlements/buildings/tavern_building", function(o)
-{
+::mods_hookExactClass("entity/world/settlements/buildings/tavern_building", function (o) {
 	o.m.ShowingPinpointText <- false;
 	local create = o.create;
-	o.create = function()
-	{
+	o.create = function () {
 		create();
 		this.m.Name = ::Legends.Array.rand([
 			"The Catchpole",
@@ -40,36 +38,34 @@
 			"Lilac Donkey Inn",
 			"The Huntsmarshal"
 		]);
-	}
+	};
 
 	local getRumorPrice = o.getRumorPrice;
-	o.getRumorPrice = function()
-	{
+	o.getRumorPrice = function () {
 		local price = getRumorPrice();
 
-		if (::World.Assets.getOrigin().getID() == "scenario.legends_troupe")
+		if (::World.Assets.getOrigin().getID() == "scenario.legends_troupe") {
 			price = ::Math.round(price * 0.5);
+		};
 
 		return price;
-	}
+	};
 
 	local getDrinkPrice = o.getDrinkPrice;
-	o.getDrinkPrice = function()
-	{
+	o.getDrinkPrice = function () {
 		local price = getDrinkPrice();
 
-		if (::World.Assets.getOrigin().getID() == "scenario.legends_troupe")
+		if (::World.Assets.getOrigin().getID() == "scenario.legends_troupe") {
 			price = ::Math.round(price * 0.5);
+		};
 
 		return price;
-	}
+	};
 
-	o.getDrinkResult = function ()
-	{
+	o.getDrinkResult = function () {
 		local bros = ::World.getPlayerRoster().getAll();
 
-		if (::World.Assets.getMoney() < ::Math.round(bros.len() * 5 * this.m.Settlement.getBuyPriceMult()))
-		{
+		if (::World.Assets.getMoney() < ::Math.round(bros.len() * 5 * this.m.Settlement.getBuyPriceMult())) {
 			return null;
 		}
 
@@ -82,63 +78,47 @@
 			Result = []
 		};
 
-		foreach( b in bros )
-		{
-			if (result.Result.len() >= 5)
-			{
+		foreach (b in bros) {
+			if (result.Result.len() >= 5) {
 				break;
 			}
 
 			local drunkChance = (this.m.RoundsGiven - 1) * 10;
-			if (::World.Assets.getOrigin().getID() == "scenario.legends_troupe")
-			{
-			drunkChance = drunkChance * 0.5;
+			if (::World.Assets.getOrigin().getID() == "scenario.legends_troupe") {
+				drunkChance = drunkChance * 0.5;
 			}
 
-			if (!b.getSkills().hasEffect(::Legends.Effect.Drunk))
-			{
-				if (b.getSkills().hasTrait(::Legends.Trait.Drunkard))
-				{
+			if (!b.getSkills().hasEffect(::Legends.Effect.Drunk)) {
+				if (b.getSkills().hasTrait(::Legends.Trait.Drunkard)) {
 					drunkChance = drunkChance + 20;
 				}
 
-				if (b.getSkills().hasTrait(::Legends.Trait.Strong))
-				{
+				if (b.getSkills().hasTrait(::Legends.Trait.Strong)) {
 					drunkChance = drunkChance - 10;
 				}
 
-				if (b.getSkills().hasTrait(::Legends.Trait.Tough))
-				{
+				if (b.getSkills().hasTrait(::Legends.Trait.Tough)) {
 					drunkChance = drunkChance - 10;
 				}
 
-				if (b.getSkills().hasTrait(::Legends.Trait.Fragile))
-				{
+				if (b.getSkills().hasTrait(::Legends.Trait.Fragile)) {
 					drunkChance = drunkChance + 10;
 				}
 
-				if (b.getSkills().hasTrait(::Legends.Trait.Tiny))
-				{
+				if (b.getSkills().hasTrait(::Legends.Trait.Tiny)) {
 					drunkChance = drunkChance + 10;
 				}
 
-				if (b.getSkills().hasTrait(::Legends.Trait.Bright))
-				{
+				if (b.getSkills().hasTrait(::Legends.Trait.Bright)) {
 					drunkChance = drunkChance - 10;
-				}
-				else if (b.getSkills().hasTrait(::Legends.Trait.Dumb))
-				{
+				} else if (b.getSkills().hasTrait(::Legends.Trait.Dumb)) {
 					drunkChance = drunkChance + 10;
 				}
-			}
-			else
-			{
+			} else {
 				drunkChance = 0;
-				if (!b.getSkills().hasTrait(::Legends.Trait.Drunkard))
-				{
-					if (::Math.rand(1, 100) <= this.m.RoundsGiven + 5)
-					{
-						::Legends.Traits.grant(b, ::Legends.Trait.Drunkard, function(_trait) {
+				if (!b.getSkills().hasTrait(::Legends.Trait.Drunkard)) {
+					if (::Math.rand(1, 100) <= this.m.RoundsGiven + 5) {
+						::Legends.Traits.grant(b, ::Legends.Trait.Drunkard, function (_trait) {
 							result.Result.push({
 								Icon = _trait.getIcon(),
 								Text = b.getName() + " is now a drunkard."
@@ -148,9 +128,8 @@
 				}
 			}
 
-			if (::Math.rand(1, 100) <= drunkChance)
-			{
-				::Legends.Effects.grant(b, ::Legends.Effect.Drunk, function(_effect) {
+			if (::Math.rand(1, 100) <= drunkChance) {
+				::Legends.Effects.grant(b, ::Legends.Effect.Drunk, function (_effect) {
 					result.Result.push({
 						Icon = _effect.getIcon(),
 						Text = b.getName() + " is now drunk."
@@ -158,8 +137,7 @@
 				}.bindenv(this));
 			}
 
-			if ((b.getLastDrinkTime() == 0 || ::Time.getVirtualTimeF() - b.getLastDrinkTime() > ::World.getTime().SecondsPerDay) && ::Math.rand(1, 100) <= 35)
-			{
+			if ((b.getLastDrinkTime() == 0 || ::Time.getVirtualTimeF() - b.getLastDrinkTime() > ::World.getTime().SecondsPerDay) && ::Math.rand(1, 100) <= 35) {
 				b.setLastDrinkTime(::Time.getVirtualTimeF());
 				b.improveMood(::Const.MoodChange.DrunkAtTavern, "Got drunk with the company");
 				result.Result.push({
@@ -170,7 +148,7 @@
 		}
 
 		return result;
-	}
+	};
 
 	o.getRumor = function (_isPaidFor = false) {
 		if (_isPaidFor) {
@@ -245,7 +223,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer() || s.m.IsContractOnly || s.m.WasAlreadyRumoured)	{
+					if (s.isLocationType(::Const.World.LocationType.AttachedLocation) || s.isLocationType(::Const.World.LocationType.Unique) || s.isAlliedWithPlayer() || s.m.IsContractOnly || s.m.WasAlreadyRumoured) {
 						continue;
 					}
 
@@ -270,7 +248,7 @@
 				local bestDist = 9000;
 
 				foreach (s in ::World.EntityManager.getLocations()) {
-					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly || s.getFlags().get("RevealedByLayOfTheLand")) {
+					if (s.isAlliedWithPlayer() || s.getLoot().isEmpty() || s.m.IsContractOnly || s.m.RevealedByLayOfTheLand) {
 						continue;
 					}
 
@@ -300,8 +278,7 @@
 						candidates.extend(::Const.Strings.RumorsItemsOrcs[category]);
 					} else if (f.getType() == ::Const.FactionType.Goblins) {
 						candidates.extend(::Const.Strings.RumorsItemsGoblins[category]);
-					} else if (f.getType() == ::Const.FactionType.Undead || f.getType() == ::Const.FactionType.Zombies)
-					{
+					} else if (f.getType() == ::Const.FactionType.Undead || f.getType() == ::Const.FactionType.Zombies) {
 						candidates.extend(::Const.Strings.RumorsItemsUndead[category]);
 					} else if (f.getType() == ::Const.FactionType.Barbarians) {
 						candidates.extend(::Const.Strings.RumorsItemsBarbarians[category]);
@@ -359,15 +336,15 @@
 					this.m.Location.onDiscovered();
 				}
 				::World.uncoverFogOfWar(this.m.Location.getPos(), 400.0);
-				this.m.Location.getFlags().set("RevealedByLayOfTheLand", true);
+				this.m.Location.m.RevealedByLayOfTheLand = true;
 				rumor += "You pinpoint the location on your map.\n\n";
-            }
+			}
 
 			rumor = this.buildText(rumor);
 			this.m.LastRumor = rumor;
 			return rumor;
 		}
-	}
+	};
 
 	o.getGeneralRumors <- function () {
 		local ret = [];
@@ -375,7 +352,7 @@
 		ret.extend(this.m.Settlement.isMilitary() ? ::Const.Strings.RumorsMilitary : ::Const.Strings.RumorsCivilian);
 		ret.extend(this.m.Settlement.getRumors());
 		return ret;
-	}
+	};
 
 	local buildText = o.buildText;
 	o.buildText = function (_text) {
@@ -391,5 +368,5 @@
 		];
 		_text = this.buildTextFromTemplate(_text, vars);
 		return buildText(_text);
-	}
+	};
 });

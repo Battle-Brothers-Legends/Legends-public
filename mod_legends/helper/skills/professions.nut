@@ -24,7 +24,7 @@ if (!("Professions" in ::Legends)) {
 	}
 	::logError("Unsupported _target class " + _onError);
 	throw "Unsupported _target class";
-}
+};
 
 /**
  * Helper function, that checks existence of profession on _target, adds it if needed,
@@ -61,11 +61,11 @@ if (!("Professions" in ::Legends)) {
 	}
 	container.add(skill);
 	return skill;
-}
+};
 
 ::Legends.Professions.getID <- function (_def) {
 	return ::Legends.Professions.ProfessionDefObjects[_def].ID;
-}
+};
 
 ::Legends.Professions.get <- function (_target, _def) {
 	local container = ::Legends.Professions.getContainer(_target, "on get");
@@ -73,7 +73,7 @@ if (!("Professions" in ::Legends)) {
 		return container.getSkillByID(::Legends.Professions.getID(_def));
 	}
 	return null;
-}
+};
 
 ::Legends.Professions.findById <- function (_professionID) {
 	if (_professionID != null && _professionID in ::Legends.Professions.LookupMap) {
@@ -85,18 +85,18 @@ if (!("Professions" in ::Legends)) {
 
 ::Legends.Professions.has <- function (_target, _def) {
 	return ::Legends.Professions.getContainer(_target, "on get").hasSkill(::Legends.Professions.getID(_def));
-}
+};
 
 ::Legends.Professions.remove <- function (_target, _def) {
 	local container = ::Legends.Professions.getContainer(_target, "on remove");
 	if (container.hasSkill(::Legends.Professions.getID(_def))) {
 		container.removeByID(::Legends.Professions.getID(_def));
 	}
-}
+};
 
 ::Legends.Professions.new <- function (_def) {
 	return ::new(::Legends.Professions.ProfessionDefObjects[_def].Script);
-}
+};
 
 ::Legends.Professions.onCreate <- function (_profession, _professionDef) {
 	local def = ::Legends.Professions.ProfessionDefObjects[_professionDef];
@@ -110,7 +110,7 @@ if (!("Professions" in ::Legends)) {
 	_profession.m.IsActive = false;
 	_profession.m.IsStacking = false;
 	_profession.m.IsHidden = false;
-}
+};
 
 ::Legends.Professions.getCurrentProfessionLevel <- @(_def, _excludedBro = null) ::World.getPlayerRoster().getAll().filter(@(_, _bro) _bro.getSkills().hasSkill(_def.ID) && (_excludedBro == null || _bro.getID() != _excludedBro.getID())).len();
 
@@ -124,11 +124,11 @@ if (!("Professions" in ::Legends)) {
 		effect = count > end ? _def.ScalingArray[end] * (1.0 + ((count - end) * _def.ScalingFactor)) : _def.ScalingArray[count];
 	}
 	return effect;
-}
+};
 
 ::Legends.Professions.setProfessionEffect <- function (_def, _excludedBro = null) {
 	::World.Assets.m.ProfessionEffect[_def.Const] = ::Legends.Professions.getProfessionEffect(_def, 0, _excludedBro);
-}
+};
 
 ::Legends.Professions.recalculateAllProfessions <- function () {
 	foreach (prof in ::Legends.Professions.ProfessionDefObjects) {
@@ -136,7 +136,7 @@ if (!("Professions" in ::Legends)) {
 			::Legends.Professions.setProfessionEffect(prof);
 		}
 	}
-}
+};
 
 ::Legends.Professions.DogBreederHitpoints <- 0.2;
 
@@ -148,7 +148,7 @@ if (!("Professions" in ::Legends)) {
 		ScalingArray = barber.ScalingArray,
 		ScalingFactor = barber.ScalingFactor
 	}, _additionalBros);
-}
+};
 
 // Called when an animal is unleashed from the item of its handler
 ::Legends.Professions.onAnimalDeployed <- function (_animal, _item) {
@@ -166,7 +166,7 @@ if (!("Professions" in ::Legends)) {
 	properties.Hitpoints = ::Math.round(properties.Hitpoints * mult);
 	_animal.getSkills().update();
 	_animal.setHitpoints(::Math.round(_animal.getHitpoints() * mult));
-}
+};
 
 // Called before an unleashed animal dies. Without a fatality it has a chance to live
 ::Legends.Professions.onAnimalDowned <- function (_animal, _fatalityType) {
@@ -181,7 +181,7 @@ if (!("Professions" in ::Legends)) {
 	// the item still counts the animal as unleashed until the battle is over, so it can not be sent out again
 	_animal.m.Item = null;
 	::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_animal) + " is down, but will live");
-}
+};
 
 // The camp station a character is at. On the march it is the one they would be at when making camp now, the Secondary when there is nothing to do at the Primary
 ::Legends.Professions.getCampStation <- function (_bro) {
@@ -192,7 +192,7 @@ if (!("Professions" in ::Legends)) {
 
 	local secondary = _bro.getSecondaryCampAssignment();
 	return secondary != null && camp.getActiveAssignment(_bro, false) == secondary ? secondary : _bro.getPrimaryCampAssignment();
-}
+};
 
 // Called every hour. Each worker of a camp station adds 100% plus their working speed, the sum is split evenly between them
 ::Legends.Professions.updateExp <- function () {
@@ -218,4 +218,4 @@ if (!("Professions" in ::Legends)) {
 			bro.addProfessionExp(::Legends.Professions.has(bro, ::Legends.Profession.LegendScholar) ? share * exp.ScholarMult : share);
 		}
 	}
-}
+};

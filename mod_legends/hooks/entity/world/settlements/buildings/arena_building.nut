@@ -1,5 +1,4 @@
-::mods_hookExactClass("entity/world/settlements/buildings/arena_building", function(o)
-{
+::mods_hookExactClass("entity/world/settlements/buildings/arena_building", function (o) {
 	o.m.Attempts <- [];
 
 	o.m.AttemptsRoll <- 0;
@@ -12,63 +11,40 @@
 			this.m.AttemptsRoll = ::Math.rand(0, 99);
 		}
 		return (1 + ::Legends.S.randomizeFractionToInt(::World.Assets.m.ProfessionEffect.LegendBreadAndGames, this.m.AttemptsRoll));
-	}
+	};
 
 	o.getCurrentAttempts <- @() this.m.Attempts.len();
 
-	o.registerAttempt <- function() {
+	o.registerAttempt <- function () {
 		this.m.Attempts.push(::World.getTime().Days);
-	}
+	};
 
 	o.refreshTooltip <- function () {
 		this.m.Attempts = this.m.Attempts.filter(@(_, _it) _it == ::World.getTime().Days);
-	}
+	};
 
 	local refreshCooldown = o.refreshCooldown;
 	o.refreshCooldown = function () {
 		this.m.Attempts = this.m.Attempts.filter(@(_, _it) _it == ::World.getTime().Days);
-		if (this.getCurrentAttempts() >= this.getMaxAttempts())
+		if (this.getCurrentAttempts() >= this.getMaxAttempts()) {
 			refreshCooldown();
-	}
+		};
+	};
 
 	o.getAttempts <- function () { // for tooltip
 		local maxAttempts = this.getMaxAttempts();
-		if(this.isClosed())
+		if (this.isClosed()) {
 			return [0, maxAttempts];
+		}
 		return [maxAttempts - this.getCurrentAttempts(), maxAttempts];
-	}
-
-	local onSerialize = o.onSerialize;
-	o.onSerialize = function ( _out){
-		onSerialize(_out);
-		_out.writeU8(this.m.Attempts.len());
-		foreach (a in this.m.Attempts) {
-			_out.writeU32(a);
-		}
-		_out.writeI8(this.m.AttemptsRoll);
-		_out.writeU8(this.m.AttemptsRollDay);
-	}
-
-	local onDeserialize = o.onDeserialize;
-	o.onDeserialize = function (_in){
-		onDeserialize(_in);
-		local attempts = _in.readU8();
-		this.m.Attempts = [];
-		for (local i = 0; i < attempts; i++) {
-			this.m.Attempts.push(_in.readU32());
-		}
-		this.m.AttemptsRoll = _in.readI8();
-		this.m.AttemptsRollDay = _in.readU8();
-	}
-
+	};
 
 	local onUpdateDraftList = o.onUpdateDraftList;
-	o.onUpdateDraftList = function ( _list)
-	{
+	o.onUpdateDraftList = function (_list) {
 		onUpdateDraftList(_list);
 		_list.push(::Legends.Background.LegendGladiatorPrizefighter);
 		_list.push(::Legends.Background.LegendGladiatorPrizefighter);
-	}
+	};
 
 	local onClicked = o.onClicked;
 	o.onClicked = function (_townScreen) {
@@ -81,7 +57,7 @@
 			return;
 		}
 
-		if ((::World.Contracts.getActiveContract() == null || ::World.Contracts.getActiveContract().getType() == "contract.arena" || ::World.Contracts.getActiveContract().getType() == "contract.arena_tournament") && ::World.getTime().Days >= this.m.CooldownUntil)	{
+		if ((::World.Contracts.getActiveContract() == null || ::World.Contracts.getActiveContract().getType() == "contract.arena" || ::World.Contracts.getActiveContract().getType() == "contract.arena_tournament") && ::World.getTime().Days >= this.m.CooldownUntil) {
 			local f = ::World.FactionManager.getFactionOfType(::Const.Faction.Arena);
 			local contracts = f.getContracts();
 			local c;
@@ -112,5 +88,28 @@
 			c.setScreenForArena();
 			::World.Contracts.showContract(c);
 		}
-	}
+	};
+
+	local onSerialize = o.onSerialize;
+	o.onSerialize = function (_out) {
+		onSerialize(_out);
+		_out.writeU8(this.m.Attempts.len());
+		foreach (a in this.m.Attempts) {
+			_out.writeU32(a);
+		}
+		_out.writeI8(this.m.AttemptsRoll);
+		_out.writeU32(this.m.AttemptsRollDay);
+	};
+
+	local onDeserialize = o.onDeserialize;
+	o.onDeserialize = function (_in) {
+		onDeserialize(_in);
+		local attempts = _in.readU8();
+		this.m.Attempts = [];
+		for (local i = 0; i < attempts; i++) {
+			this.m.Attempts.push(_in.readU32());
+		}
+		this.m.AttemptsRoll = _in.readI8();
+		this.m.AttemptsRollDay = _in.readU32();
+	};
 });
