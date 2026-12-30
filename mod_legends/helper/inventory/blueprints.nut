@@ -4,11 +4,11 @@ if (!("Blueprints" in ::Legends)) {
 
 ::Legends.Blueprints.getID <- function (_def) {
 	return ::Legends.Blueprints.BlueprintDefObjects[_def].ID;
-}
+};
 
 ::Legends.Blueprints.new <- function (_def) {
 	return ::new(::Legends.Blueprints.BlueprintDefObjects[_def].Script);
-}
+};
 
 ::Legends.Blueprints.onCreate <- function (_blueprint, _blueprintDef) {
 	local def = ::Legends.Blueprints.BlueprintDefObjects[_blueprintDef];
@@ -25,4 +25,4 @@ if (!("Blueprints" in ::Legends)) {
 	if (_blueprint.m.BlueprintType == "Enchanting") {
 		_blueprint.m.Rune <- ::Legends.Rune[def.Const];
 	}
-}
+};

@@ -29,7 +29,7 @@
 ::Legends.Array.extend <- @(_array, _item, _count = 1) _array.extend(array(_count, _item));
 
 /**
-* Shuffles array with weights in mind using Efraimidis–Spirakis random weight sort,
+* Shuffles array with weights in mind using Efraimidis-Spirakis random weight sort,
 * @param _array [[weight, item], ...], where `weigth` > 0
 * @return [item0, item1, ...]
 */
