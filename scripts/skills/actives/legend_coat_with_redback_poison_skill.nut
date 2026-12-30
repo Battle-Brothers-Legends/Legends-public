@@ -21,7 +21,7 @@ this.legend_coat_with_redback_poison_skill <- this.inherit("scripts/skills/skill
 	}
 
 	function getTooltip() {
-		local stacks += ::Legends.Perks.has(this.getContainer().getActor(), ::Legends.Perk.LegendPoisoner) ? 6 : 4;
+		local stacks = ::Legends.Perks.has(this.getContainer().getActor(), ::Legends.Perk.LegendPoisoner) ? 6 : 4;
 		local ret = [
 			{
 				id = 1,
@@ -63,7 +63,7 @@ this.legend_coat_with_redback_poison_skill <- this.inherit("scripts/skills/skill
 		// search for more poison bottles if the one under this.m.Item is empty
 		if (this.m.Item.m.Ammo <= 0) {
 			local self = this;
-			local filledPoisons = this.getContainer().getActor().getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag).filter(@(_, _item)(_item.getID() == self.m.Item.getID() && _item.m.Ammo > 0));
+			local filledPoisons = this.getContainer().getActor().getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag).filter(@(_, _item) (_item.getID() == self.m.Item.getID() && _item.m.Ammo > 0));
 			foreach (item in filledPoisons) {
 				this.setItem(item);
 				return item;
