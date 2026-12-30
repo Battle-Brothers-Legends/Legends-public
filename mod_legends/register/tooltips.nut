@@ -108,7 +108,7 @@
 		Auto = ::MSU.Class.BasicTooltip("All", "All brothers are treated intensively automatically whenever required.")
 	},
 	CampGatheringMode = {
-		Foraging = ::MSU.Class.BasicTooltip("Foraging",	"Allow your gatherers to Forage supplies."),
+		Foraging = ::MSU.Class.BasicTooltip("Foraging",	"Allow your gatherers to Forage supplies. Time spent Foraging also adds to your medicine supply."),
 		Hunting = ::MSU.Class.BasicTooltip("Hunting", "Allow your gatherers to Hunt for meat and trophies."),
 		Mining = ::MSU.Class.BasicTooltip("Mining", "Allow your gatherers to Mine for ores and gemstones."),
 		Woodcutting = ::MSU.Class.BasicTooltip("Woodcutting", "Allow your gatherers to cut trees down to procure wood.")

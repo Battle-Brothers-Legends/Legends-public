@@ -4,6 +4,8 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 		Items = [],
 		Points = 0,
 		Craft = 0,
+		MedsAdded = 0,
+		MedsPartial = 0.0,
 		CurrentTarget = null,
 		PreviousTarget = null,
 		TargetStartTime = 0,
@@ -93,6 +95,8 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 	function init() {
 		this.m.Items = [];
 		this.m.Points = 0;
+		this.m.MedsAdded = 0;
+		this.m.MedsPartial = 0.0;
 		this.m.CurrentTarget = null;
 		this.m.PreviousTarget = null;
 		this.m.LootGenerator = ::Legends.GatheringLoot.getGenerator(::World.Camp.getCampingTerrain());
@@ -107,6 +111,16 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 	function getResults() {
 		local res = [];
 		local id = 60;
+
+		if (this.m.MedsAdded > 0) {
+			res.push({
+				id = id,
+				icon = "ui/buttons/asset_medicine_up.png",
+				text = "The gatherers brought " + ::Legends.Text.colorizeAndPluralize(this.m.MedsAdded, "positiveEvent", "unit") + " of medicine."
+			});
+			id = ++id;
+		}
+
 		foreach (loot in this.m.Items) {
 			local item = ::new(loot);
 			res.push({
@@ -137,7 +151,7 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 			return null;
 		}
 
-		local text = ["Gathered ... " + this.m.Items.len() + " items"];
+		local text = ["Gathered ... " + this.m.Items.len() + " items" + (this.m.MedsAdded > 0 ? " and " + this.m.MedsAdded + " " + ::Legends.Text.pluralize(this.m.MedsAdded, "unit") + " of medicine" : "")];
 		if (::Stash.getNumberOfEmptySlots() == 0) {
 			return [text[0] + " (Inventory is full!)"];
 		}
@@ -156,6 +170,22 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 
 	function calcTargetDifficulty(_profession, _difficulty) {
 		return _difficulty / (1 + ::World.Assets.m.ProfessionEffect[::Legends.Professions.ProfessionDefObjects[_profession].Const]);
+	}
+
+	function getMedicinePerHour(_craft) {
+		return _craft / 6.0;
+	}
+
+	function gatherMedicine() {
+		this.m.MedsPartial += this.getMedicinePerHour(this.m.Craft);
+		local whole = ::Math.floor(this.m.MedsPartial);
+		this.m.MedsPartial -= whole;
+		local amount = ::Math.min(whole, ::Math.floor(::World.Assets.getMaxMedicine() - ::World.Assets.getMedicine()));
+
+		if (amount > 0) {
+			::World.Assets.addMedicine(amount);
+			this.m.MedsAdded += amount;
+		}
 	}
 
 	// To get a sense of scale for values for hunting/foraging, see https://docs.google.com/spreadsheets/d/1PaYY4woUIxKwOCHK_O6whWq60KYmDoAZaQqJp7AIeao/edit?usp=sharing
@@ -179,6 +209,10 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 			} else {
 				return this.getUpdateText();
 			}
+		}
+
+		if (this.m.CurrentTarget.Profession == ::Legends.Profession.LegendForaging) {
+			this.gatherMedicine();
 		}
 
 		if (::Math.rand(1, 100) <= ::Math.ceil(100.0 * this.m.Points / calcTargetDifficulty(this.m.CurrentTarget.Profession, this.m.CurrentTarget.Difficulty))) {
@@ -239,6 +273,7 @@ this.gatherer_building <- this.inherit("scripts/entity/world/camp/camp_building"
 	function getInfo() {
 		local mod = this.getModifiers();
 		local ret = ["Gathering points per hour: " + (::Math.floor(mod.Craft * 100) / 100.0)];
+		ret.push("Medicine per hour while Foraging: " + (::Math.floor(this.getMedicinePerHour(mod.Craft) * 100) / 100.0));
 
 		local huntLevel = this.getHuntingLevel();
 		ret.push("Hunting Tier: " + (huntLevel != null ? (::Math.min(3, ::Math.floor(huntLevel / 7))) : 0));
