@@ -26,11 +26,8 @@ this.legend_named_block_effect <- this.inherit("scripts/skills/skill", {
 		];
 	}
 
-	function onBeingAttacked(_attacker, _skill, _properties) {
-		if (_skill == null || _skill.isRanged()) {
-			return;
-		}
-		_properties.Block += this.m.Bonus;
+	function onUpdate(_properties) {
+		_properties.BlockMelee += this.m.Bonus;
 	}
 
 	function setBonus(_bonus) {

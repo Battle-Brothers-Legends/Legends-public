@@ -42,20 +42,21 @@
 		this.update();
 	};
 
-	// o.buildPropertiesForDefense = function( _attacker, _skill )
-	// {
-	// 	local superCurrent = this.m.Actor.getCurrentProperties().getClone();
-	// 	local updating = this.m.IsUpdating;
-	// 	this.m.IsUpdating = true;
+	o.buildPropertiesForDefense = function (_attacker, _skill) {
+		local superCurrent = this.m.Actor.getCurrentProperties().getClone();
+		this.m.IsUpdating = true;
 
-	// 	foreach( i, skill in this.m.Skills )
-	// 	{
-	// 		skill.onBeingAttacked(_attacker, _skill, superCurrent);
-	// 	}
+		foreach (_, skill in this.m.Skills) {
+			skill.onBeingAttacked(_attacker, _skill, superCurrent);
+		}
 
-	// 	this.m.IsUpdating = updating;
-	// 	return superCurrent;
-	// }
+		if (_skill != null && !_skill.isRanged()) {
+			superCurrent.Block += superCurrent.BlockMelee;
+		}
+
+		this.m.IsUpdating = false;
+		return superCurrent;
+	};
 
 	// o.buildPropertiesForBeingHit = function( _attacker, _skill, _hitInfo )
 	// {
