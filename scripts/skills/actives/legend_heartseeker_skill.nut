@@ -5,7 +5,7 @@ this.legend_heartseeker_skill <- this.inherit("scripts/skills/skill", {
 	},
 	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendHeartseeker);
-		this.m.Description = "Put your full weight in a thrust, targetting the enemy\'s weakpoints and inflicting terrible injuries.";
+		this.m.Description = "Put your full weight in a thrust, targeting the enemy\'s weak points and inflicting terrible injuries.";
 		this.m.KilledString = "Pierced";
 		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/combat/impale", 3);
 		this.m.SoundOnHit = ::Legends.S.setSounds("sounds/combat/impale_hit", 3);

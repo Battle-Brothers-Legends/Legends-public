@@ -9,7 +9,7 @@
 	o.m.IsExecutingOffhand <- false;
 	o.m.BlockBypass <- 0.0; // you add it forward - ie 25% is means block on target is 75%
 	o.m.IsShowingBlockedTiles <- true;
-	o.m.isRefundable <- true;
+	o.m.IsRefundable <- true;
 
 	// For onAnySkillUsed of an attack skill: adds _bonus to the HitChanceBonus of this skill and returns its own hit chance bonus,
 	// which is the one it was created with plus _bonus, to add to MeleeSkill or RangedSkill of the properties.
@@ -1848,11 +1848,11 @@
 
 	o.onSerialize = function (_out) {
 		_out.writeBool(this.m.IsNew);
-		_out.writeBool(this.m.isRefundable);
+		_out.writeBool(this.m.IsRefundable);
 	};
 
 	o.onDeserialize = function (_in) {
 		this.m.IsNew = _in.readBool();
-		this.m.isRefundable = _in.readBool();
+		this.m.IsRefundable = _in.readBool();
 	};
 });

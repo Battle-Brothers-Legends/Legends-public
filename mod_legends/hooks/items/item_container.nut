@@ -58,7 +58,7 @@
 				if (_item.getCurrentSlotType() != ::Const.ItemSlot.None) {
 					return false;
 				}
-				if (!this.canDualWield(this.m.Actor, _item)) {
+				if (!this.canBeDualWielded(_item)) {
 					return false;
 				}
 
@@ -156,8 +156,13 @@
 		return result;
 	};
 
-	//tbd, remove the useless _actor parameter here on dev and rename to canBeDualWielded
-	o.canDualWield <- @(_actor, _item) !_item.isItemType(::Const.Items.ItemType.RangedWeapon) && (!_item.isItemType(::Const.Items.ItemType.TwoHanded) || _item.getBlockedSlotType() == null);
+	//tbd, to be removed in 20.2
+	o.canDualWield <- function (_actor, _item) {
+		::logWarning("Item container's canDualWield(_actor, _item) deprecated, will be removed in 20.2, use canBeDualWielded(_item) instead - just one argument");
+		return this.canBeDualWielded(_item);
+	};
+
+	o.canBeDualWielded <- @(_item) !_item.isItemType(::Const.Items.ItemType.RangedWeapon) && (!_item.isItemType(::Const.Items.ItemType.TwoHanded) || _item.getBlockedSlotType() == null);
 
 	o.updateDualWield <- function () {
 		local actor = this.m.Actor;
@@ -167,7 +172,7 @@
 		local items = actor.getItems();
 		local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
 		local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
-		local dw = ::Legends.Weapons.isDualWielding(actor) && this.canDualWield(actor, mh) && this.canDualWield(actor, oh);
+		local dw = ::Legends.Weapons.isDualWielding(actor) && this.canBeDualWielded(mh) && this.canBeDualWielded(oh);
 		/* if (dw) { used to have applicable items but now unnecessary?
 			local ambidextrous = ::Legends.Perks.get(actor, ::Legends.Perk.LegendAmbidextrous);
 			dw = ambidextrous == null; // || ambidextrous.m.ApplicableItems.find(oh.getID()) == null;
@@ -197,7 +202,7 @@
 			}
 		}
 		if (mh != null) {
-			if (!this.canDualWield(this.m.Actor, mh)) {
+			if (!this.canBeDualWielded(mh)) {
 				return false;
 			}
 		}

@@ -27,7 +27,7 @@
 			_count + 2 * _broLevel,
 			_count + ((_broLevel / 2) + (pow(_broLevel, 1.2))),
 			_count + (_broLevel + (pow(_broLevel, 1.2)))
-		][::World.Assets.getCombatDifficulty()] * ::World.Assets.getOrigin().getBrotherScaling();
+		][::World.Assets.getCombatDifficulty()] * ("getBrotherScaling" in ::World.Assets.getOrigin() ? ::World.Assets.getOrigin().getBrotherScaling() : 1.0);
 	},
 	BroItemScaling = function(_items) {
 		local itemValue = 0;

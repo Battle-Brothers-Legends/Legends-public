@@ -369,7 +369,7 @@
 		}
 
 		::Math.seedRandom(::Time.getRealTime());
-	}
+	};
 
 	o.placePlayersAtBorder = function (_players) {
 		for (local x = 9; x <= 23; x = ++x) {
@@ -410,7 +410,7 @@
 				::Legends.Effects.grant(e, ::Legends.Effect.LegendRain);
 			}
 		}
-	}
+	};
 
 	o.placePlayersInFormation = function (_players, _offsetX = 0, _offsetY = 0) {
 		for (local x = 11 + _offsetX; x <= 14 + _offsetX; x = ++x) {
@@ -460,7 +460,7 @@
 				::Legends.Effects.grant(e, ::Legends.Effect.LegendRain);
 			}
 		}
-	}
+	};
 
 	o.spawnEntitiesInCircleDistant <- function (_entities) {
 		foreach (e in _entities) {
@@ -512,7 +512,7 @@
 			local entity = ::Tactical.spawnEntity(e.Script, tile.Coords.X, tile.Coords.Y);
 			this.setupEntity(entity, e);
 		}
-	}
+	};
 
 	o.isTileIsolated = function (_tile) {
 		local isCompletelyIsolated = true;
@@ -557,7 +557,7 @@
 		}
 
 		return false;
-	}
+	};
 
 	o.resurrect = function (_info, _delay = 0) {
 		if (_info.Type == "") {
@@ -578,7 +578,7 @@
 				::Tactical.TurnSequenceBar.getActiveEntity().setDirty(true);
 			}
 		}
-	}
+	};
 
 	local onResurrect = o.onResurrect;
 	o.onResurrect = function (_info, _force = false) {
@@ -592,7 +592,7 @@
 		}
 
 		return onResurrect(_info, _force);
-	}
+	};
 
 	o.isAllowedToDualWield <- function (_entity) {
 		local faction = _entity.getFaction();
@@ -611,7 +611,7 @@
 			return false;
 		}
 		return true;
-	}
+	};
 
 	local setupEntity = o.setupEntity;
 	o.setupEntity = function (_e, _t) {
@@ -634,7 +634,7 @@
 		local items = _e.getItems();
 		local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
 		local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
-		if (mh == null || oh != null || !mh.isItemType(::Const.Items.ItemType.Weapon) || !items.canDualWield(_e, mh)) {
+		if (mh == null || oh != null || !mh.isItemType(::Const.Items.ItemType.Weapon) || !items.canBeDualWielded(mh)) {
 			return;
 		}
 
@@ -642,7 +642,7 @@
 			items.equip(::new(::IO.scriptFilenameByHash(mh.ClassNameHash)));
 			items.updateDualWield();
 		}
-	}
+	};
 
 	local setupAmbience = o.setupAmbience;
 	o.setupAmbience = function (_worldTile) {
@@ -668,7 +668,7 @@
 				}
 			}
 		}
-	}
+	};
 
 	local getHostilesNum = o.getHostilesNum;
 	o.getHostilesNum = function () {
@@ -686,5 +686,5 @@
 			}
 		}
 		return count;
-	}
+	};
 });

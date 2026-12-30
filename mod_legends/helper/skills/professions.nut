@@ -51,11 +51,7 @@ if (!("Professions" in ::Legends)) {
 	} else {
 		skill = ::new(effectDef.Script);
 	}
-	skill.isRefundable <- _isRefundable;
-	if (!_isRefundable) {
-		//tbd serialize this on skill on dev
-		container.getActor().getFlags().set("Legends_" + skill.getID() + "_notRefundable", true);
-	}
+	skill.m.IsRefundable = _isRefundable;
 	if (_applyFn != null) {
 		_applyFn(skill);
 	}

@@ -825,7 +825,7 @@
 				continue;
 			}
 
-			if (keepScholar && skill.getID() == ::Legends.Professions.getID(::Legends.Profession.LegendScholar) || this.getFlags().get("Legends_" + skill.getID() + "_notRefundable") /*(::MSU.isIn("isRefundable", skill, true) && !skill.isRefundable) tbd serialize this on skill*/) {
+			if (keepScholar && skill.getID() == ::Legends.Professions.getID(::Legends.Profession.LegendScholar) || !skill.m.IsRefundable) {
 				continue;
 			}
 

@@ -6,13 +6,13 @@
 	o.create = function () {
 		create();
 		this.m.ProfessionTreesLoaded = false;
-	}
+	};
 
 	o.loadProfessionsTrees <- function () {
 		if (this.m.JSDataSourceHandle != null) {
 			this.m.JSDataSourceHandle.asyncCall("loadProfessionTrees", this.onQueryProfessionTrees);
 		}
-	}
+	};
 
 	o.onApplyArmorFilter <- function (_filter) {
 		// used by armor filter
@@ -29,7 +29,7 @@
 			::UIDataHelper.m.ArmorFilter = _filter;
 			this.m.JSDataSourceHandle.asyncCall("loadStashList", ::UIDataHelper.filterArmorFromStashToUIData());
 		}
-	}
+	};
 
 	o.show = function () {
 		this.setRosterLimit();
@@ -38,18 +38,18 @@
 			::Tooltip.hide();
 			this.m.JSHandle.asyncCall("show", this.queryData());
 		}
-	}
+	};
 
 	o.toggleBrotherReserves <- function () {
 		::Tooltip.hide();
 		this.m.JSDataSourceHandle.asyncCall("toggleBrotherReserves", null);
-	}
+	};
 
 	o.setRosterLimit = function (_shake = false) {
 		if (this.m.JSDataSourceHandle != null) {
 			this.m.JSDataSourceHandle.asyncCall("setRosterLimit", this.queryRosterSizeData(_shake));
 		}
-	}
+	};
 
 	o.onDismissCharacter = function (_data) {
 		local bro = ::Tactical.getEntityByID(_data[0]);
@@ -67,7 +67,7 @@
 				::World.Assets.addMoney(-10 * ::Math.max(1, bro.getDaysWithCompany()));
 
 				if (bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.Slave)) {
-					foreach (otherSlave in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getID() != bro.getID() && _bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.Slave)))) {
+					foreach (otherSlave in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getID() != bro.getID() && _bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.Slave)))) {
 						otherSlave.improveMood(::Const.MoodChange.SlaveCompensated, "Glad to see " + bro.getName() + " get reparations for his time");
 					}
 				}
@@ -88,14 +88,14 @@
 					news.set("Name", bro.getName());
 					::World.Statistics.addNews(dismissNews, news);
 				} else if (bro.getDaysWithCompany() >= 7) {
-					foreach (otherBro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getID() != bro.getID()))) {
+					foreach (otherBro in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getID() != bro.getID()))) {
 						otherBro.worsenMood(bro.getDaysWithCompany() >= 50 ? ::Const.MoodChange.VeteranDismissed : ::Const.MoodChange.BrotherDismissed, "Dismissed " + bro.getName());
 					}
 				}
 			}
 
 			if (("State" in ::World) && ::World.State != null && ::World.Assets.getOrigin().getID() == "scenario.manhunters") {
-				local numberOfIndebted = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.Slave))).len();
+				local numberOfIndebted = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getBackground().getID() == ::Legends.Backgrounds.getID(::Legends.Background.Slave))).len();
 				::World.Statistics.getFlags().set("ManhunterIndebted", numberOfIndebted);
 				::World.Statistics.getFlags().set("ManhunterNonIndebted", ::World.getPlayerRoster().getAll().len() - numberOfIndebted);
 			}
@@ -117,7 +117,7 @@
 				::Legends.addFallen(bro, (useBackgroundSpecificMessage ? (::Legends.Obituary.FateText.BackgroundMessages[backgroundID][type]) : (genericMessages[::Math.rand(0, genericMessages.len() - 1)])));
 			}
 		}
-	}
+	};
 
 	o.onToggleReserveCharacter <- function (_id) {
 		local bro = ::Tactical.getEntityByID(_id);
@@ -128,7 +128,7 @@
 			this.setRosterLimit(true);
 		}
 		return this.UIDataHelper.convertEntityToUIData(bro, null);
-	}
+	};
 
 	o.queryRosterSizeData <- function (_shake = false) {
 		local brosInCombat = ("State" in ::World && ::World.State != null) ? ::World.State.getBrothersInFrontline() : 18;
@@ -146,7 +146,7 @@
 		}
 
 		return result;
-	}
+	};
 
 	o.queryData = function () {
 		local result = {
@@ -191,7 +191,7 @@
 		}
 
 		return result;
-	}
+	};
 
 	o.onSwapInventoryItem = function (_data) {
 		if (this.m.InventoryMode != ::Const.CharacterScreen.InventoryMode.Ground && ::Legends.Essence.onDropInStash(::Stash, _data[0], _data[1])) {
@@ -202,7 +202,7 @@
 			return this.general_onUpgradeInventoryItem(_data);
 		}
 		return this.general_onSwapInventoryItem(_data);
-	}
+	};
 
 	o.general_onUpgradeInventoryItem <- function (_data) {
 		local data = ::Legends.Inventory.queryStashItemDataByIndex(_data[0], _data[1]);
@@ -217,7 +217,7 @@
 		}
 
 		return this.UIDataHelper.convertStashAndEntityToUIData(null, null, false, this.m.InventoryFilter);
-	}
+	};
 
 	o.getInventoryItemAndIndex <- function (_data) {
 		local itemId = _data[0];
@@ -225,7 +225,7 @@
 		local result = {
 			item = null,
 			index = 0
-		}
+		};
 
 		if (::Tactical.isActive()) {
 			return result;
@@ -245,7 +245,7 @@
 			}
 		}
 		return result;
-	}
+	};
 
 	o.onToggleInventoryItem <- function (_data) {
 		local result = {
@@ -270,7 +270,6 @@
 			} else if (item.canBeSalvaged()) {
 				item.setToBeSalvaged(true, index);
 			}
-
 		} else if (item.isToBeRepaired() && item.canBeSalvaged()) {
 			item.setToBeRepaired(false, 0);
 			item.setToBeSalvaged(true, index);
@@ -283,7 +282,7 @@
 			repair = item.isToBeRepaired(),
 			salvage = item.isToBeSalvaged()
 		};
-	}
+	};
 
 	o.onToggleAutomationInventoryItem <- function (_data) {
 		local result = {
@@ -360,7 +359,7 @@
 
 		result.automationState = nextState;
 		return result;
-	}
+	};
 
 	o.onGetCompositeAutomationDisplayStates <- function (_ids) {
 		local result = {};
@@ -373,22 +372,22 @@
 					state = ::Legends.Inventory.getCompositeAutomationState(item),
 					repair = item.isToBeRepaired(),
 					salvage = item.isToBeSalvaged()
-				}
+				};
 			}
 		}
 
 		return result;
-	}
+	};
 
-	o.onRepairInventoryItem = function (_data) {}
+	o.onRepairInventoryItem = function (_data) {};
 
 	o.general_onQueryPerkInformation = function (_data) {
 		return ::UIDataHelper.convertPerkToUIData(_data[0], _data[1]);
-	}
+	};
 
 	o.general_onQueryProfessionInformation <- function (_data) {
 		return ::UIDataHelper.convertProfessionToUIData(_data[0], _data[1]);
-	}
+	};
 
 	o.general_onUnlockProfession <- function (_data) {
 		local entity = ::Tactical.getEntityByID(_data[0]);
@@ -406,7 +405,7 @@
 		} else {
 			return this.UIDataHelper.convertEntityToUIData(entity, null);
 		}
-	}
+	};
 
 	o.general_onEquipStashItem = function (_data) {
 		local data = this.helper_queryStashItemData(_data);
@@ -542,7 +541,7 @@
 		} else {
 			return this.UIDataHelper.convertStashAndEntityToUIData(data.entity, null, false, this.m.InventoryFilter);
 		}
-	}
+	};
 
 	o.helper_dropItemIntoStash = function (_data) {
 
@@ -625,7 +624,7 @@
 			_data.targetItem
 		]);
 		return null;
-	}
+	};
 
 	o.tactical_onQueryBrothersList = function () {
 		local entities = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player);
@@ -645,19 +644,19 @@
 		}
 
 		return null;
-	}
+	};
 
 	o.onQueryProfessionTrees <- function () {
 		return this.UIDataHelper.convertProfessionsToUIData();
-	}
+	};
 
 	o.onQueryProfessionInformation <- function (_data) {
 		return this.general_onQueryProfessionInformation(_data);
-	}
+	};
 
 	o.onUnlockProfession <- function (_data) {
 		return this.general_onUnlockProfession(_data);
-	}
+	};
 
 	o.onCyclePerkPlan <- function (_data) {
 		local bro = ::Tactical.getEntityByID(_data[0]);
@@ -674,7 +673,7 @@
 		}
 
 		return ::UIDataHelper.convertEntityToUIData(bro, null);
-	}
+	};
 
 	o.onCycleProfessionPlan <- function (_data) {
 		local bro = ::Tactical.getEntityByID(_data[0]);
@@ -693,29 +692,29 @@
 		::Legends.Professions.Branches.prunePlan(bro);
 
 		return ::UIDataHelper.convertEntityToUIData(bro, null);
-	}
+	};
 
 	o.onFormationChanged <- function (_data) {
 		local index = _data[0];
 		::World.Assets.changeFormation(index);
 		this.loadData();
-	}
+	};
 
 	o.onFormationClear <- function (_data) {
 		::World.Assets.clearFormation();
 		this.loadData();
-	}
+	};
 
 	o.removeInventoryItemUpgrades <- function (_data) {
 		local armor = ::Stash.getItemAtIndex(_data[0]).item;
 		return this.removeAllUpgradesFromItem(armor);
-	}
+	};
 
 	o.removePaperdollItemUpgrades <- function (_data) {
 		local bro = ::Tactical.getEntityByID(_data[0]);
 		local item = bro.m.Items.getItemByInstanceID(_data[1]);
 		return this.removeAllUpgradesFromItem(item, bro);
-	}
+	};
 
 	o.removeAllUpgradesFromItem <- function (_item, _entity = null) {
 		local isErrored = ::Legends.Inventory.removeAllUpgradesFromItem(_item, _entity);
@@ -723,7 +722,7 @@
 			return isErrored;
 		}
 		return this.UIDataHelper.convertStashAndEntityToUIData(_entity, null, false, this.m.InventoryFilter);
-	}
+	};
 
 	o.onRemoveUpgrade <- function (_data) {
 		if (::Stash.getNumberOfEmptySlots() <= 0) {
@@ -739,7 +738,7 @@
 			bro.getSkills().update();
 			return this.UIDataHelper.convertStashAndEntityToUIData(bro, null, false, this.m.InventoryFilter);
 		}
-	}
+	};
 
 	o.onToggleUpgradeVisibility <- function (_data) {
 		local bro = ::Tactical.getEntityByID(_data[1]);
@@ -770,17 +769,17 @@
 			local result = upgrade.toggleVisible();
 		}
 		return this.UIDataHelper.convertStashAndEntityToUIData(bro, null, false, this.m.InventoryFilter);
-	}
+	};
 
 	o.onUpdateFormationName <- function (_data) {
 		local name = _data[0];
 		::World.Assets.changeFormationName(name);
 		return ::World.Assets.getFormationName();
-	}
+	};
 
 	o.onBrotherSelected <- function (_data) {
 		this.m.SelectedBrotherID = _data;
-	}
+	};
 
 	o.getSelectedActor <- function () {
 		if (this.m.SelectedBrotherID == null) {
@@ -795,7 +794,7 @@
 			}
 		}
 		return null;
-	}
+	};
 
 	local general_onEquipStashItem = o.general_onEquipStashItem;
 	o.general_onEquipStashItem = function (_data) {
@@ -836,7 +835,7 @@
 		}
 
 		// Equipping to offhand
-		if (targetSlot == ::Const.ItemSlot.Offhand && !ohBlocked && inventory.canDualWield(entity, sourceItem)) {
+		if (targetSlot == ::Const.ItemSlot.Offhand && !ohBlocked && inventory.canBeDualWielded(sourceItem)) {
 
 			local originalSlotType = sourceItem.m.SlotType;
 			sourceItem.m.SlotType = ::Const.ItemSlot.Offhand;
@@ -856,7 +855,7 @@
 		}
 
 		return general_onEquipStashItem(_data);
-	}
+	};
 
 	local general_onEquipBagItem = o.general_onEquipBagItem;
 	o.general_onEquipBagItem = function (_data) {
@@ -876,7 +875,7 @@
 		}
 
 		return this.onEquipDualWieldBagItem(_data, data);
-	}
+	};
 
 	o.onEquipDualWieldBagItem <- function (_data, _entityItemData) {
 		local result;
@@ -904,7 +903,7 @@
 		}
 
 		return general_onEquipBagItem(_data);
-	}
+	};
 
 	o.onSwapDualWieldSlots <- function (_data) {
 		local entity = ::Tactical.getEntityByID(_data[0]);
@@ -918,7 +917,7 @@
 		}
 
 		return this.UIDataHelper.convertStashAndEntityToUIData(entity, null, false, this.m.InventoryFilter);
-	}
+	};
 
 	local helper_isActionAllowed = o.helper_isActionAllowed;
 	o.helper_isActionAllowed = function (_entity, _items, _putIntoBags) {
@@ -933,7 +932,7 @@
 			}
 		}
 		return helper_isActionAllowed(_entity, _items, _putIntoBags);
-	}
+	};
 
 	o.general_onDropPaperdollItemIntoBag = function (_data) {
 		local data = this.helper_queryEntityItemData(_data, true);
@@ -1017,7 +1016,7 @@
 		} else {
 			return this.UIDataHelper.convertStashAndEntityToUIData(data.entity, null, true, this.m.InventoryFilter);
 		}
-	}
+	};
 
 	o.onOrganizeLayeredItems <- function (_stripMismatched) {
 		::Legends.Inventory.organizeLayeredItems(_stripMismatched);
@@ -1027,7 +1026,7 @@
 			stashSpaceUsed = ::Stash.getNumberOfFilledSlots(),
 			stashSpaceMax = ::Stash.getCapacity()
 		};
-	}
+	};
 
 	o.onMarkForRepair <- function () {
 		::Sound.play("sounds/inventory/armor_upgrade_use_01.wav", ::Const.Sound.Volume.Inventory);
@@ -1046,7 +1045,7 @@
 		return {
 			stash = ::UIDataHelper.convertStashToUIData(false, this.m.InventoryFilter),
 		};
-	}
+	};
 
 	o.onMarkForSalvage <- function () {
 		::Sound.play("sounds/inventory/armor_upgrade_use_01.wav", ::Const.Sound.Volume.Inventory);
@@ -1065,22 +1064,22 @@
 		return {
 			stash = ::UIDataHelper.convertStashToUIData(false, this.m.InventoryFilter),
 		};
-	}
+	};
 
 	o.onApplyRepairCostThreshold <- function (_value) {
 		::World.Assets.m.RepairPotentialValue = _value;
-	}
+	};
 
 	o.onApplySalvageCostThreshold <- function (_value) {
 		::World.Assets.m.SalvagePotentialValue = _value;
-	}
+	};
 
 	o.onChoicePopupDialogButtonPressed <- function (_result) {
 		if (_result) {
 			::Legends.S.ChoicePopupDialogState.Callback(::Legends.S.ChoicePopupDialogState.Context);
 		}
 		::Legends.S.ChoicePopupDialogState = null;
-	}
+	};
 
 	// horse
 	o.onAssignRider <- function (_data) {
@@ -1112,5 +1111,5 @@
 		}
 
 		return this.onQueryBrothersList();
-	}
+	};
 });

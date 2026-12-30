@@ -3,7 +3,7 @@ this.legend_rock_unhold_potion_item <- this.inherit("scripts/items/misc/anatomis
 
 	function create() {
 		this.anatomist_potion_item.create();
-		this.m.ID = "misc.legend_rock_unhold_potion_item"; //tbd fix id
+		this.m.ID = "misc.legend_rock_unhold_potion";
 		this.m.Name = "Potion of Imperviousness";
 		this.m.Description = "Mountains stand there through wind, rain and those greedy enough to take them on. Imbibing this dense concoction makes you hard as a rock!";
 		this.m.IconLarge = "";
