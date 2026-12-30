@@ -11,7 +11,7 @@
 		minibossChanceMap[troop.Type.ID] <- chance;
 	}
 	return minibossChanceMap;
-}
+};
 
 local vanillaAssignTroops = ::Const.World.Common.assignTroops;
 ::Const.World.Common.assignTroops = function(_party, _partyList, _resources, _minibossify = 0, _weightMode = 1) {
@@ -34,7 +34,7 @@ local vanillaAssignTroops = ::Const.World.Common.assignTroops;
 		return p;
 	}
 	return vanillaAssignTroops(_party, _partyList, _resources, _minibossify, _weightMode);
-}
+};
 
 local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 ::Const.World.Common.addUnitsToCombat = function(_into, _partyList, _resources, _faction, _minibossify = 0) {
@@ -64,9 +64,9 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 			}
 		}
 	} else {
-		vanillaAddUnitsToCombat(_into, _partyList, _resources, _faction, _minibossify)
+		vanillaAddUnitsToCombat(_into, _partyList, _resources, _faction, _minibossify);
 	}
-}
+};
 
 ::Const.World.Common.addTroop = function(_party, _troop, _updateStrength = true, _minibossify = 0) {
 	local troop = clone _troop.Type;
@@ -97,7 +97,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 	}
 
 	return troop;
-}
+};
 
 
 /*
@@ -265,11 +265,11 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 			_map[_key] <- {
 				Type = _type,
 				Num = 0
-			}
+			};
 		}
 		return _map[_key];
 	},
-}
+};
 
 /**
 * Spawns troops with `TroopFixed` pattern
@@ -303,7 +303,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 
 				local weight = 100;
 				if ("Weight" in troop) {
-					weight = this.get_value(troop.Weight, _scale)
+					weight = this.get_value(troop.Weight, _scale);
 				}
 				if (::Math.rand(0, 99) < weight) {
 					_credits -= troop.Cost;
@@ -312,10 +312,10 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 			}
 		}
 
-		_credits = this.applyTemplates(troop, _map, _resources, _scale, _credits)
+		_credits = this.applyTemplates(troop, _map, _resources, _scale, _credits);
 	}
-	return _credits
-}
+	return _credits;
+};
 
 /**
 * Spawns guards
@@ -336,11 +336,11 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 		return _credits;
 	}
 
-	local maxCount = "MaxGuards" in troop ? troop.MaxGuards : 1;
-	local minCount = "MinGuards" in troop ? troop.MinGuards : 1;
+	local maxCount = "MaxGuards" in _troop ? _troop.MaxGuards : 1;
+	local minCount = "MinGuards" in _troop ? _troop.MinGuards : 1;
 	for (local i = 0; i < maxCount; i = ++i) {
 		local weight = 100;
-		if ("MaxGuardsWeight" in troop) {
+		if ("MaxGuardsWeight" in _troop) {
 			weight = _troop.MaxGuardsWeight;
 		}
 
@@ -376,7 +376,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 
 					local weight = 100;
 					if ("Weight" in troop) {
-						weight = this.get_value(troop.Weight, _scale)
+						weight = this.get_value(troop.Weight, _scale);
 					}
 					if (::Math.rand(0, 99) < weight) {
 						_credits -= troop.Cost;
@@ -390,8 +390,8 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 			break;
 		}
 	}
-	return _credits
-}
+	return _credits;
+};
 
 /**
 * Spawns troops with `TroopDynamic` pattern
@@ -436,7 +436,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 
 			local entry = this.ensureTroopInMap(_map, troop_type.Type.Script, troop_type.Type);
 
-			if ("MaxCount" in troop_type && entry.Num >= get_value(troop_type.MaxCount)) {
+			if ("MaxCount" in troop_type && entry.Num >= ::Legends.DynamicTroops.get_value(troop_type.MaxCount)) {
 				continue;
 			}
 
@@ -458,8 +458,8 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 			return _credits;
 		}
 	}
-	return _credits
-}
+	return _credits;
+};
 
 /**
 * Expandable list of fixed field templates,
@@ -481,7 +481,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 		}
 	}
 	return _credits;
-}
+};
 
 /**
 * Creates party from template
@@ -516,15 +516,15 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 		VisionMult = _template.VisionMult,
 		Body = _template.Body,
 		Troops = T
-	}
-}
+	};
+};
 
 ::Const.World.Common.getArenaBros <- function() {
 	return ::World.getPlayerRoster().getAll().filter(function(bro) {
 		local item = bro.getItems().getItemAtSlot(::Const.ItemSlot.Accessory);
 		return item != null && item.getID() == "accessory.legend_arena_collar";
 	});
-}
+};
 
 ::Legends.DynamicTroops.addHostileUnitsToCombat <- function(_into, _partyList, _resources, _faction, _minibossify = 0) {
 	local fact = _faction;
@@ -532,7 +532,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 		fact = ::World.FactionManager.getFactionOfType(::Const.FactionType.DummyFaction).getID();
 	}
 	::Const.World.Common.addUnitsToCombat(_into, _partyList, _resources, fact, _minibossify);
-}
+};
 
 //Perks array is [weight, perk name, cost]
 //Returns array of perks
@@ -572,7 +572,7 @@ local vanillaAddUnitsToCombat = ::Const.World.Common.addUnitsToCombat;
 		candidates = candidates.filter(@(idx, t) t[2] <= _power);
 	}
 	return ret;
-}
+};
 
 //testing for perk selector
 // local testArray = [
