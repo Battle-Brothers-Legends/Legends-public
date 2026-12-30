@@ -6,6 +6,19 @@
 		this.m.Description = "Coat your weapons and arrowtips with poison. Can not be used while engaged in melee.";
 	}
 
+	local getTooltip = o.getTooltip;
+	o.getTooltip = function () {
+		local ret = getTooltip();
+		local stacks += ::Legends.Perks.has(this.getContainer().getActor(), ::Legends.Perk.LegendPoisoner) ? 6 : 4;
+		foreach (tooltip in ret) {
+			if (tooltip.text.find("The next") != null) {
+				tooltip.text = "The next [color=%positive%]%_stacks%[/color] attacks will apply the Poisoned status effect.",
+				tooltip.param <- [["_stacks", stacks]]
+			}
+		}
+
+	}
+
 	o.onAfterUpdate <- function (_properties) {
 		if (::Legends.Perks.has(this.getContainer().getActor(), ::Legends.Perk.LegendPrepared) && ::Time.getRound() == 1) {
 			this.m.ActionPointCost = 0;

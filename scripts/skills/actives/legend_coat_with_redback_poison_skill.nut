@@ -21,6 +21,7 @@ this.legend_coat_with_redback_poison_skill <- this.inherit("scripts/skills/skill
 	}
 
 	function getTooltip() {
+		local stacks += ::Legends.Perks.has(this.getContainer().getActor(), ::Legends.Perk.LegendPoisoner) ? 6 : 4;
 		local ret = [
 			{
 				id = 1,
@@ -41,7 +42,8 @@ this.legend_coat_with_redback_poison_skill <- this.inherit("scripts/skills/skill
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "The next [color=%positive%]4[/color] attacks will apply the Poisoned status effect."
+				text = "The next [color=%positive%]4[/color] attacks will apply the Poisoned status effect.",
+				param = [["_stacks", stacks]]
 			}
 		];
 
@@ -50,7 +52,7 @@ this.legend_coat_with_redback_poison_skill <- this.inherit("scripts/skills/skill
 				id = 5,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + ::Const.UI.Color.NegativeValue + "]Can not be used because this character is engaged in melee[/color]"
+				text = "[color=%negative%]Can not be used because this character is engaged in melee[/color]"
 			});
 		}
 
