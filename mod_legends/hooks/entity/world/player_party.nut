@@ -47,16 +47,6 @@
 		if (roster.len() < ::World.Assets.getBrothersScaleMin()) {
 			this.m.Strength += 10.0 * roster.len();
 		}
-
-		if (::World.Assets.getOrigin() == null)
-		{
-			this.m.Strength * 0.8;
-			return;
-		}
-
-		local zombieSummonLevel = 0;
-		local skeletonSummonLevel = 0;
-
 		local count = 0;
 		foreach (i, bro in roster) {
 			if (i >= 25) {
@@ -70,95 +60,10 @@
 			this.m.Strength += ::Legends.Difficulty.BroStrengthScaling(bro.getLevel(), count);
 			this.m.Strength += ::Legends.Difficulty.BroItemScaling(bro.getItems().getAllItems());
 			count++;
-
-			
-			// this is flawed because it sets zombie summon level rather than adding it
-			// if we have a low level bro with SpawnZombieLow he'll override the bro with higher level and summon zombie high
-			if (bro.getSkills().hasPerk(::Legends.Perk.LegendRemakeMan)) {
-				zombieSummonLevel = 7;
-			} else if (bro.getSkills().hasPerk(::Legends.Perk.LegendFashionBody)) {
-				zombieSummonLevel = 5;
-			} else if (bro.getSkills().hasPerk(::Legends.Perk.LegendMoldCarrion)) {
-				zombieSummonLevel = 2;
-			}
-		}
-
-		if  (zombieSummonLevel == 0 && skeletonSummonLevel == 0) {
-			return;
-		}
-
-		//  Scaling based on money and stash - was controversial
-		//	if (::Legends.isLegendaryDifficulty())
-		//	{
-		//		local items = ::World.Assets.getStash().getItems();
-		//
-		//		local itemsvalue = 0;
-		//		foreach( item in items )
-		//		{
-		//			if (item != null)
-		//			{
-		//				itemsvalue += item.getSellPrice();
-		//			}
-		//		}
-		//		this.m.Strength += itemsvalue / 1000;
-		//		this.logInfo("Item power " + itemsvalue);
-		//		local cashvalue = ::World.Assets.getMoney();
-		//		this.logInfo("Gear power " + cashvalue);
-		//		this.m.Strength += cashvalue / 750;
-		//	}
-
-		//When playing a warlock build, we need to account for the summons he can add
-		local stash = ::World.Assets.getStash().getItems();
-
-		local zCount = 0;
-		local sCount = 0;
-		foreach (item in stash)
-		{
-			if (item == null)
-			{
-				continue;
-			}
-
-			switch( item.getID())
-			{
-				case "spawns.zombie":
-					if (zombieSummonLevel == 0)
-					{
-						continue;
-					}
-					++zCount;
-
-					break;
-				case "spawns.skeleton":
-					if (skeletonSummonLevel == 0)
-					{
-						continue;
-					}
-					++sCount;
-					break;
-			}
-		}
-
-		if (zCount > 1)
-		{
-			zCount = ::Math.floor(zCount / 2.0);
-			for (local i = 0; i < zCount; i = ++i)
-			{
-				this.m.Strength += 3 + (((zombieSummonLevel / 2) + (zombieSummonLevel - 1)) * 2.0);
-			}
-		}
-		if (sCount > 1)
-		{
-			sCount = ::Math.floor(sCount / 2.0);
-			for (local i = 0; i < sCount; i = ++i)
-			{
-				this.m.Strength += 3 + (((skeletonSummonLevel / 2) + (skeletonSummonLevel - 1)) * 2.0);
-			}
 		}
 	}
 
-	o.getStrength = function ()
-	{
+	o.getStrength = function () {
 		this.updateStrength();
 		return this.m.Strength;
 	};
