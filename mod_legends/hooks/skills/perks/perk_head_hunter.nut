@@ -7,7 +7,7 @@
 		this.m.Description = "Huntin' 'eads.";
 		this.m.Type = ::Const.SkillType.Perk | ::Const.SkillType.StatusEffect;
 		this.m.Order = ::Const.SkillOrder.Perk | ::Const.SkillOrder.Any;
-	}
+	};
 
 	o.getTooltip <- function () {
 		local tooltip = this.skill.getTooltip();
@@ -31,18 +31,17 @@
 			});
 		}
 		return tooltip;
-	}
+	};
 
 	o.isHidden <- function () {
 		return !this.m.NextHead && this.m.Stacks == 0;
-	}
+	};
 
 	o.onUpdate = function (_properties) {
-		if (this.m.NextHead) {
-			_properties.HitChance[::Const.BodyPart.Head] = 100.0;
-		}
 		this.m.Stacks = ::Math.min(this.m.Stacks, 5);
-	}
+		_properties.DamageAgainstMult[::Const.BodyPart.Head] += this.m.Stacks * 0.5;
+		_properties.HitChance[::Const.BodyPart.Head] += this.m.NextHead ? 100.0 : this.m.Stacks * 5;
+	};
 
 	o.onTargetHit = function (_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {};
 
@@ -59,35 +58,33 @@
 		} else {
 			this.m.HeadHit = false;
 		}
-	}
+	};
 
 	o.onTargetKilled <- function (_targetEntity, _skill) {
 		if (this.m.HeadHit) {
 			this.m.Stacks += 1;
 		}
-	}
+	};
 
 	o.onCombatFinished = function () {
 		this.m.NextHead = false;
 		this.m.SkillCount = 0;
 		this.m.Stacks = 0;
-	}
+	};
 
 	o.onCombatStarted = function () {
 		this.m.NextHead = false;
 		this.m.SkillCount = 0;
 		this.m.Stacks = 0;
-	}
+	};
 
 	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		if (_skill.isAttack() && this.m.NextHead) {
 			_properties.HitChanceMult[::Const.BodyPart.Body] = 0.0;
 		}
-		_properties.DamageAgainstMult[::Const.BodyPart.Head] += this.m.Stacks * 0.5;
-		_properties.HitChance[::Const.BodyPart.Head] += this.m.Stacks * 5;
-	}
+	};
 
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
 		return "[color=%positive%]+" + (this.m.Stacks * 5) + "%[/color] " + ::Legends.Text.inlineIcons("chance_to_hit_head") + ", " + ::Legends.Text.inlineIcons("damage_dealt") + "on hits to the head. Guaranteed to hit the head if possible";
-	}
+	};
 });
