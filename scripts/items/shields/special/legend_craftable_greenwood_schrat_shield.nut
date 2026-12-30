@@ -67,37 +67,6 @@ this.legend_craftable_greenwood_schrat_shield <- this.inherit("scripts/items/shi
 		this.setCondition(this.shield.getConditionMax());	// To discourage the player stalling battles to fully repair this shield
 	}
 
-	function applyShieldDamage( _damage, _playHitSound = true ) {
-		if (!this.m.Stack) {
-			return this.shield.applyShieldDamage(_damage, _playHitSound);
-		}
-		if (this.m.Condition == 0) {
-			return;
-		}
-		local actor = this.getContainer().getActor();
-		if (actor.getCurrentProperties().IsSpecializedInShields) {
-			_damage = ::Math.max(1, ::Math.ceil(_damage * 0.5));
-		}
-
-		local Condition = this.m.Condition;
-		Condition = ::Math.maxf(0.0, this.m.Condition - _damage);
-
-		if (Condition == 0) {
-			if (this.m.SoundOnDestroyed.len() != 0) {
-				::Sound.play(this.m.SoundOnDestroyed[::Math.rand(0, this.m.SoundOnDestroyed.len() - 1)], ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
-			}
-			this.setCondition(this.getConditionMax());
-
-			actor.setDirty(true);
-
-			if (!actor.isHiddenToPlayer()) {
-				::Tactical.spawnIconEffect("status_effect_79", actor.getTile(), ::Const.Tactical.Settings.SkillIconOffsetX, ::Const.Tactical.Settings.SkillIconOffsetY, ::Const.Tactical.Settings.SkillIconScale, ::Const.Tactical.Settings.SkillIconFadeInDuration, ::Const.Tactical.Settings.SkillIconStayDuration, ::Const.Tactical.Settings.SkillIconFadeOutDuration, ::Const.Tactical.Settings.SkillIconMovement);
-				::Sound.play("sounds/enemies/unhold_regenerate_01.wav", ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + "\'s shield regrows to full durability");
-			}
-		}
-	}
-
 	function onCombatStarted () {
 		this.m.Stack = 2;
 	}
