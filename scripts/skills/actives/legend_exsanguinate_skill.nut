@@ -25,7 +25,7 @@ this.legend_exsanguinate_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsWeaponSkill = true;
 		this.m.InjuriesOnBody = ::Const.Injury.CuttingBody;
 		this.m.InjuriesOnHead = ::Const.Injury.CuttingHead;
-		this.m.DirectDamageMult = 0.35;
+		this.m.DirectDamageMult = 0.30;
 		this.m.ActionPointCost = 5;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;

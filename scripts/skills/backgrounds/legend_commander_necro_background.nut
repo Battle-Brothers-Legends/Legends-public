@@ -46,7 +46,7 @@ this.legend_commander_necro_background <- this.inherit("scripts/skills/backgroun
 		];
 
 		this.m.Level = 3;
-		this.m.BackgroundType = ::Const.BackgroundType.Untalented | ::Const.BackgroundType.Outlaw;
+		this.m.BackgroundType = ::Const.BackgroundType.Untalented | ::Const.BackgroundType.Outlaw | ::Const.BackgroundType.Cultist;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Merciless;
 		this.m.ExcludedTalents = [

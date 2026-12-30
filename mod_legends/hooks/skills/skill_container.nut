@@ -1,4 +1,12 @@
 ::mods_hookNewObject("skills/skill_container", function (o) {
+	local add = o.add;
+	o.add = function (_skill, _order = 0) {
+		if (_skill.getItem() != null && _skill.getItem().getCurrentSlotType() == ::Const.ItemSlot.Offhand) {
+			_order += 100;
+		}
+		add(_skill, _order);
+	}
+
 	local buildPropertiesForUse = o.buildPropertiesForUse;
 	o.buildPropertiesForUse = function (_caller, _targetEntity) {
 		local ret = buildPropertiesForUse(_caller, _targetEntity);
@@ -17,7 +25,7 @@
 		_caller.onAfterUpdate(ret);
 		_caller.onAnySkillUsed(_caller, _targetEntity, ret);
 		return ret;
-	}
+	};
 
 	o.onShieldHitSkills <- function (_skill, _attacker, _shield) {
 		this.m.IsUpdating = true;
@@ -32,22 +40,23 @@
 
 		this.m.IsUpdating = false;
 		this.update();
-	}
+	};
 
-	// o.buildPropertiesForDefense = function( _attacker, _skill )
-	// {
-	// 	local superCurrent = this.m.Actor.getCurrentProperties().getClone();
-	// 	local updating = this.m.IsUpdating;
-	// 	this.m.IsUpdating = true;
+	o.buildPropertiesForDefense = function (_attacker, _skill) {
+		local superCurrent = this.m.Actor.getCurrentProperties().getClone();
+		this.m.IsUpdating = true;
 
-	// 	foreach( i, skill in this.m.Skills )
-	// 	{
-	// 		skill.onBeingAttacked(_attacker, _skill, superCurrent);
-	// 	}
+		foreach (_, skill in this.m.Skills) {
+			skill.onBeingAttacked(_attacker, _skill, superCurrent);
+		}
 
-	// 	this.m.IsUpdating = updating;
-	// 	return superCurrent;
-	// }
+		if (_skill != null && !_skill.isRanged()) {
+			superCurrent.Block += superCurrent.BlockMelee;
+		}
+
+		this.m.IsUpdating = false;
+		return superCurrent;
+	};
 
 	// o.buildPropertiesForBeingHit = function( _attacker, _skill, _hitInfo )
 	// {
@@ -90,23 +99,23 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.hasActive <- function (_const) {
 		return ::Legends.Actives.has(this, _const);
-	}
+	};
 
 	o.hasPerk <- function (_const) {
 		return ::Legends.Perks.has(this, _const);
-	}
+	};
 
 	o.hasTrait <- function (_const) {
 		return ::Legends.Traits.has(this, _const);
-	}
+	};
 
 	o.hasEffect <- function (_const) {
 		return ::Legends.Effects.has(this, _const);
-	}
+	};
 
 	local onMovementFinished = o.onMovementFinished;
 	o.onMovementFinished = function () {
@@ -114,5 +123,5 @@
 			return;
 		}
 		onMovementFinished();
-	}
+	};
 });

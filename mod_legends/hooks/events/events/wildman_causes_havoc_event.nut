@@ -53,9 +53,9 @@
 						function getResult( _event )
 						{
 							if (_event.m.Berserker != null)
-								_event.m.Compensation = ::Math.round(_event.m.Town.getWealth() * _event.m.Town.getSize() * 3);
+								_event.m.Compensation = ::Math.round(_event.m.Town.getSize() * 300);
 							else
-								_event.m.Compensation = ::Math.round(_event.m.Town.getWealth() * _event.m.Town.getSize() * 1.5);
+								_event.m.Compensation = ::Math.round(_event.m.Town.getSize() * 150);
 							return "T";
 						}
 
@@ -328,13 +328,13 @@
 
 		if (hasBerserker)
 		{
-			this.m.Compensation = ::Math.round(town.getWealth() * town.getSize() * 6);
+			this.m.Compensation = ::Math.round(town.getSize() * 600);
 			this.m.Berserker = candidates_berserkers[::Math.rand(0, candidates_berserkers.len() - 1)];
 		}
 
 		if (hasWildman)
 		{
-			this.m.Compensation = ::Math.round(town.getWealth() * town.getSize() * 3);
+			this.m.Compensation = ::Math.round(town.getSize() * 300);
 			this.m.Wildman = candidates_wildchars[::Math.rand(0, candidates_wildchars.len() - 1)];
 		}
 

@@ -1,5 +1,7 @@
 ::mods_hookBaseClass("contracts/contract", function (o) {
-	while (!("ID" in o.m)) o = o[o.SuperName];
+	while (!("ID" in o.m)) {
+		o = o[o.SuperName];
+	};
 
 	o.m.Category <- "";
 	o.m.Description <- "";
@@ -36,11 +38,11 @@
 		this.m.TempFlags = this.new("scripts/tools/tag_collection");
 		this.createStates();
 		this.createScreens();
-	}
+	};
 
 	o.getDescription <- function () {
 		return this.m.Description;
-	}
+	};
 
 	o.formatDescription <- function () {
 		if (this.m.DescriptionTemplates.len() == 0) {
@@ -48,31 +50,31 @@
 		}
 
 		this.m.Description = ::Legends.Array.rand(this.m.DescriptionTemplates);
-	}
+	};
 
 	local getOnCompletion = o.m.Payment.getOnCompletion;
 	o.m.Payment.getOnCompletion = function () {
 		local val = getOnCompletion();
 		return ::Math.max(::Const.Difficulty.MinPayments[::World.Assets.getEconomicDifficulty()], val);
-	}
+	};
 
 	local getPerCount = o.m.Payment.getPerCount;
 	o.m.Payment.getPerCount = function () {
 		local val = getPerCount();
 		return ::Math.max(::Const.Difficulty.MinHeadPayments[::World.Assets.getEconomicDifficulty()], val);
-	}
+	};
 
 	o.getScaledDifficultyMult = function () {
 		local s = ::Math.maxf(0.75, 0.94 * ::Math.pow(0.01 * ::World.State.getPlayer().getStrength(), 0.89));
 		local d = ::Math.minf(5.0, s);
 		return d * ::Const.Difficulty.EnemyMult[::World.Assets.getCombatDifficulty()];
-	}
+	};
 
 	o.getPaymentMult = function () {
 		local repDiffMult = ::Math.pow(this.getScaledDifficultyMult(), 0.5);
 		local broMult = ::World.State.getPlayer().getHaggleMult();
 		return (this.m.PaymentMult + broMult) * (this.m.DifficultyMult * repDiffMult) * ::World.Assets.m.ContractPaymentMult;
-	}
+	};
 
 	o.getPaymentItems <- function () {
 		local grouped = {};
@@ -96,7 +98,7 @@
 			});
 		}
 		return list;
-	}
+	};
 
 	o.addUnitsToEntity = function (_entity, _partyList, _resources) {
 		local p;
@@ -180,7 +182,7 @@
 		}
 
 		_entity.updateStrength();
-	}
+	};
 
 	o.getUIMiddleOverlay = function () {
 		if (("ShowDifficulty" in this.m.ActiveScreen) && this.m.ActiveScreen.ShowDifficulty) {
@@ -208,7 +210,7 @@
 		} else {
 			return null;
 		}
-	}
+	};
 
 	o.getUIDifficultySmall = function () {
 		switch (this.getDifficulty()) {
@@ -221,7 +223,7 @@
 			default:
 				return "ui/icons/difficulty_legend";
 		}
-	}
+	};
 
 	o.getDifficulty <- function () {
 		if (this.m.DifficultyMult < 0.9) {
@@ -234,7 +236,7 @@
 			return 3;
 		}
 		return 4;
-	}
+	};
 
 	o.resolveSituation = function (_situationInstance, _settlement, _list = null) {
 		if (_situationInstance == 0 || _settlement == null || typeof _settlement == "instance" && _settlement.isNull()) {
@@ -257,10 +259,11 @@
 		}
 
 		return ret;
-	}
+	};
 
 	o.buildText <- function (_text) {
 		local brothers = ::Legends.Roster.getHumans(true);
+
 		local brother1 = ::Math.rand(0, brothers.len() - 1);
 		local brother2 = ::Math.rand(0, brothers.len() - 1);
 
@@ -344,6 +347,11 @@
 			]
 		];
 
+		// edge case, win fight while your last bro dies to bleeding on a contract fight that triggers a screen, blocks game losing screen as it runs before other checks
+		if (brothers.len() == 0) {
+			return this.buildTextFromTemplate(_text, vars);
+		}
+
 		if (this.m.Origin != null) {
 			vars.push([
 				"origin",
@@ -385,12 +393,12 @@
 			}
 		}
 		return this.buildTextFromTemplate(_text, vars);
-	}
+	};
 
 	o.getUICategoryIcon <- function () {
 		local c = this.getCategory();
 		return c == "" ? "" : ::Const.Contracts.ContractCategoryIconMap[c];
-	}
+	};
 
 	o.getCategory <- function () {
 		if (this.getFaction() > 0 && ::World.FactionManager.getFaction(this.getFaction()).getType() == ::Const.FactionType.Settlement && (this.m.Category == "" || this.m.Category == null)) {
@@ -398,15 +406,15 @@
 			::Legends.Mod.Debug.printWarning("Contract Overhaul: Missing Category for settlement contract: " + this.getName(), ::Const.LegendMod.Debug.Flags.ContractCategories);
 		}
 		return this.m.Category;
-	}
+	};
 
 	o.setCategory <- function (_c) {
 		this.m.Category = _c;
-	}
+	};
 
 	o.getRecipient <- function () {
 		return ::Tactical.getEntityByID(this.m.RecipientID);
-	}
+	};
 
 	local getUIBulletpoints = o.getUIBulletpoints;
 	o.getUIBulletpoints = function (_objectives = true, _payment = true) {
@@ -441,7 +449,7 @@
 			}
 		}
 		return ret;
-	}
+	};
 
 	local onSerialize = o.onSerialize;
 	o.onSerialize = function (_out) {
@@ -452,7 +460,7 @@
 			item.onSerialize(_out);
 		}
 		_out.writeBool(false);
-	}
+	};
 
 	local onDeserialize = o.onDeserialize;
 	o.onDeserialize = function (_in) {
@@ -479,5 +487,5 @@
 			}
 			::World.State.getWorldScreen().updateContract(this);
 		}
-	}
+	};
 });

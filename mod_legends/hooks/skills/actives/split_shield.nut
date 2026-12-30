@@ -1,6 +1,7 @@
 ::mods_hookExactClass("skills/actives/split_shield", function (o) {
 	o.m.IsHammer <- false;
 	o.m.OverflowDamage <- 0;
+	o.m.IsInfantryAxe <- false;
 
 	local create = o.create;
 	o.create = function () {
@@ -156,6 +157,9 @@
 		this.m.FatigueCostMult = ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 		if (::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem()) && this.m.MaxRange == 2) {
 			this.m.ActionPointCost -= 1;
+		}
+		if (this.m.IsInfantryAxe) {
+			this.m.ActionPointCost = 4;
 		}
 	}
 

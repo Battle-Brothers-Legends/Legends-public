@@ -23,14 +23,14 @@ this.legend_sighthound_bite_skill <- this.inherit("scripts/skills/skill", {
 		this.m.MaxRange = 1;
 	}
 
-	function onUpdate(_properties) {
-		_properties.DamageRegularMin += 30;
-		_properties.DamageRegularMax += 45;
-		_properties.DamageArmorMult *= 0.4;
+	function onScheduledTargetHit(_info) {
+		_info.Properties.DamageRegularMin += 30;
+		_info.Properties.DamageRegularMax += 45;
+		_info.Properties.DamageArmorMult *= 0.4;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
 	function onUse(_user, _targetTile) {
 		return this.attackEntity(_user, _targetTile.getEntity());
 	}
-
 });

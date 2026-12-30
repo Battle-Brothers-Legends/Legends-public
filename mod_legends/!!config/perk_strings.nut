@@ -11,6 +11,10 @@ There are always two sides to every story.
 [color=%passive%][u]Passive:[/u][/color]
 • When your offhand is free, follow up attacks with [color=%skill%]Hand to Hand[/color]. Gain [color=%positive%]+5[/color] Melee Skill and [color=%positive%]+10[/color] Melee Defense if both hands are free.
 
+• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deal [color=%positive%]+5[/color] Damage.
+
+• When armed with a shield, gain [color=%positive%]+5[/color] Block.
+
 • When dual wielding other weapons, the weight penalty is reduced by [color=%positive%]33%[/color].
 ";
 
@@ -475,7 +479,9 @@ Who would have thought that hitting the head would feel better than hitting the 
 Onward unto death! Die like a nail hammered into a coffin.
 
 [color=%passive%][u]Passive:[/u][/color]
-• Grants a stacking [color=%positive%]+5%[/color] to hit as long as you attack the same tile. The bonus is capped at [color=%positive%]10%[/color].
+• Grants a stacking [color=%positive%]+5%[/color] to hit as long as you attack the same tile. The bonus is capped at [color=%positive%]4[/color] stacks or [color=%positive%]20%[/color].
+
+• Additionally each stack grants [color=%positive%]25%[/color] of the weapon's weight as a flat damage bonus. If the attack isn't from a weapon or the weapon has 0 weight, the bonus damage will be capped at 1.
 
 • The bonus only works on attacks that are not AOE.
 ";
@@ -831,7 +837,7 @@ Push your body beyond what is humanly possible through the sheer force of will.
 ";
 
 ::Const.Strings.PerkDescription.LegendMinnesanger <- @"
-'Step outside mine walls, wearing an expensive tunic. Thee sayeth thou art highborn, but I heareth thou art eunuch.'
+A heavy heart bears not a nimble tongue.
 
 [color=%passive%][u]Passive:[/u][/color]
 • Fatigue cost for Song skills is reduced by [color=%negative%]25%[/color] and AP cost by [color=%negative%]1[/color].
@@ -1032,7 +1038,7 @@ Nothing gets the blood going like a stern declaration of faith.
 [color=%active%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Prayer of Faith[/color] skill.
 
-• When activated adjacent allies gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.
+• When activated adjacent non-cultist brothers gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.
 
 • Adjacent cultists and undead are [color=%status%]Baffled[/color].
 
@@ -1047,7 +1053,7 @@ Pray for hope, pray for love, pray for gifts from gods above.
 [color=%active%][u]Active:[/u][/color]
 • Unlocks the [color=%skill%]Prayer of Hope[/color] skill.
 
-• When activated adjacent allies gain [color=%positive%]+20%[/color] of your current Resolve as Hitpoints spread out over several turns. Can not heal more than 10 Hitpoints per turn.
+• When activated adjacent allies restore [color=%positive%]+20%[/color] of your current Resolve as Hitpoints (10 maximum).
 
 • Inflicts a disintegrating ailment on each adjacent undead dealing [color=%damage%]10[/color] damage per turn for two turns.
 

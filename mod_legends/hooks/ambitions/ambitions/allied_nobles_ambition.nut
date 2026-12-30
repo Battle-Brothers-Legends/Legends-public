@@ -1,5 +1,20 @@
-::mods_hookExactClass("ambitions/ambitions/allied_nobles_ambition", function(o)
-{
+::mods_hookExactClass("ambitions/ambitions/allied_nobles_ambition", function(o) {
+	o.m.NamedItems <- [
+		"named_axe",
+		"named_crossbow",
+		"named_flail",
+		"named_fencing_sword",
+		"named_greatsword",
+		"named_mace",
+		"named_sword",
+		"named_warbow",
+		"named_warhammer",
+		"legend_named_flamberge",
+		"legend_named_glaive",
+		"legend_named_northern_sling",
+		"legend_named_swordstaff",
+	];
+
 	o.onReward = function ()
 	{
 		local allies = ::World.FactionManager.getAlliedFactions(::Const.Faction.Player);
@@ -18,53 +33,7 @@
 
 		local item;
 		local stash = ::World.Assets.getStash();
-		local i = ::Math.rand(1, 11); //No shields or daggers. Also no potentially overpowered weapons at this stage in the game like greatswords, 2h cleavers, 2h hammers, throwing weapons, etc.
-
-		if (i == 1)
-		{
-			item = this.new("scripts/items/weapons/named/named_axe");
-		}
-		else if (i == 2)
-		{
-			item = this.new("scripts/items/weapons/named/named_warhammer");
-		}
-		else if (i == 3)
-		{
-			item = this.new("scripts/items/weapons/named/named_cleaver");
-		}
-		else if (i == 4)
-		{
-			item = this.new("scripts/items/weapons/named/named_crossbow");
-		}
-		else if (i == 5)
-		{
-			item = this.new("scripts/items/weapons/named/named_flail");
-		}
-		else if (i == 6)
-		{
-			item = this.new("scripts/items/weapons/named/named_warbrand");
-		}
-		else if (i == 7)
-		{
-			item = this.new("scripts/items/weapons/named/named_greatsword");
-		}
-		else if (i == 8)
-		{
-			item = this.new("scripts/items/weapons/named/named_mace");
-		}
-		else if (i == 9)
-		{
-			item = this.new("scripts/items/weapons/named/named_spear");
-		}
-		else if (i == 10)
-		{
-			item = this.new("scripts/items/weapons/named/named_sword");
-		}
-		else if (i == 11)
-		{
-			item = this.new("scripts/items/weapons/named/named_warbow");
-		}
-
+		item = this.new("scripts/items/weapons/named/" + ::Legends.Array.rand(this.m.NamedItems));
 		stash.add(item);
 		this.m.SuccessList.push({
 			id = 10,

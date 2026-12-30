@@ -6,8 +6,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		Poacher = null,
 		ExpertHunter = null,
 	},
-	function create()
-	{
+	function create() {
 		this.contract.create();
 		this.m.Type = "contract.legend_preemptive_beasts";
 		this.m.Name = "Taking Action";
@@ -22,58 +21,44 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		];
 	}
 
-	function onImportIntro()
-	{
+	function onImportIntro() {
 		this.importSettlementIntro();
 	}
 
-	function start()
-	{
+	function start() {
 		this.m.Payment.Pool = 400 * this.getPaymentMult() * ::Math.pow(this.getDifficultyMult(), ::Const.World.Assets.ContractRewardPOW) * this.getReputationToPaymentMult();
 
-		if (::Math.rand(1, 100) <= 33)
-		{
+		if (::Math.rand(1, 100) <= 33) {
 			this.m.Payment.Completion = 0.75;
 			this.m.Payment.Advance = 0.25;
-		}
-		else
-		{
+		} else {
 			this.m.Payment.Completion = 1.0;
 		}
 
 		this.contract.start();
 	}
 
-	function createStates()
-	{
+	function createStates() {
 		this.m.States.push({
 			ID = "Offer",
-			function start()
-			{
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Raid the beast den near " + this.Contract.m.Home.getName()
 				];
 
-				if (::Math.rand(1, 100) <= ::Const.Contracts.Settings.IntroChance)
-				{
+				if (::Math.rand(1, 100) <= ::Const.Contracts.Settings.IntroChance) {
 					this.Contract.setScreen("Intro");
-				}
-				else
-				{
+				} else {
 					this.Contract.setScreen("Task");
 				}
 			}
 
-			function end()
-			{
+			function end() {
 				::World.Assets.addMoney(this.Contract.m.Payment.getInAdvance());
 				local r = ::Math.rand(1, 100);
-				if (r <= 5 && ::World.Assets.getBusinessReputation() > 500)
-				{
+				if (r <= 5 && ::World.Assets.getBusinessReputation() > 500) {
 					this.Flags.set("IsHumans", true);
-				}
-				else
-				{
+				} else {
 					// Use our own settlement-based randomization system because the Vanilla approach was bugged and overly favoured Ghouls
 					this.Flags.set(::RoamingBeastsContractWeights.rollEnemyBySettlement(this.Contract.getHome().get()), true);
 				}
@@ -83,167 +68,118 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 				this.Flags.set("Cut", this.Contract.beautifyNumber(this.Contract.m.Payment.getOnCompletion() * ::Math.rand(10, 25) * 0.01));
 				::World.Contracts.setActiveContract(this.Contract);
 			}
-
 		});
 		this.m.States.push({
 			ID = "Running",
-			function start()
-			{
-				if (this.Contract.m.Target != null && !this.Contract.m.Target.isNull())
-				{
+			function start() {
+				if (this.Contract.m.Target != null && !this.Contract.m.Target.isNull()) {
 					this.Contract.m.Target.getSprite("selection").Visible = true;
 
-					if (this.Contract.m.Target.isLocation())
-					{
+					if (this.Contract.m.Target.isLocation()) {
 						this.Contract.m.Target.setAttackable(false);
 						this.Contract.m.Target.setOnEnterCallback(this.onTargetAttacked.bindenv(this));
-					}
-					else
-					{
+					} else {
 						this.Contract.m.Target.setOnCombatWithPlayerCallback(this.onTargetAttacked.bindenv(this));
 					}
 				}
 			}
 
-			function update()
-			{
-				if (!this.Flags.get("IsPoachersDialogShown") && !::World.Camp.isCamping())
-				{
+			function update() {
+				if (!this.Flags.get("IsPoachersDialogShown") && !::World.Camp.isCamping()) {
 					this.Flags.set("IsPoachersDialogShown", true);
 					this.Contract.setScreen("Poachers1");
 					::World.Contracts.showActiveContract();
 				}
 
-				if (this.Contract.m.Target == null || this.Contract.m.Target.isNull() || !this.Contract.m.Target.isAlive())
-				{
-					if (this.Flags.get("IsHumans"))
-					{
+				if (this.Contract.m.Target == null || this.Contract.m.Target.isNull() || !this.Contract.m.Target.isAlive()) {
+					if (this.Flags.get("IsHumans")) {
 						this.Contract.setScreen("CollectingProof");
 						::World.Contracts.showActiveContract();
-					}
-					else if (this.Flags.get("IsGhouls"))
-					{
+					} else if (this.Flags.get("IsGhouls")) {
 						this.Contract.setScreen("CollectingGhouls");
 						::World.Contracts.showActiveContract();
-					}
-					else if (this.Flags.get("IsSpiders"))
-					{
+					} else if (this.Flags.get("IsSpiders")) {
 						this.Contract.setScreen("CollectingSpiders");
 						::World.Contracts.showActiveContract();
-					}
-					else
-					{
+					} else {
 						this.Contract.setScreen("CollectingPelts");
 						::World.Contracts.showActiveContract();
 					}
 
 					this.Contract.setState("Return");
-				}
-				else if (!this.Flags.get("IsTrackingBeastsShown") && this.Contract.m.Target.isHiddenToPlayer() && ::Math.rand(1, 3000) <= 1)
-				{
+				} else if (!this.Flags.get("IsTrackingBeastsShown") && this.Contract.m.Target.isHiddenToPlayer() && ::Math.rand(1, 3000) <= 1) {
 					this.Flags.set("IsTrackingBeastsShown", true);
 					this.Contract.setScreen("TrackingBeasts");
 					::World.Contracts.showActiveContract();
 				}
 			}
 
-			function onTargetAttacked( _dest, _isPlayerAttacking = true )
-			{
-				if (this.Flags.get("IsHumans") && !this.Flags.get("IsAttackDialogTriggered"))
-				{
+			function onTargetAttacked(_dest, _isPlayerAttacking = true) {
+				if (this.Flags.get("IsHumans") && !this.Flags.get("IsAttackDialogTriggered")) {
 					this.Flags.set("IsAttackDialogTriggered", true);
 					this.Contract.m.IsPlayerAttacking = _isPlayerAttacking;
 					this.Contract.setScreen("Humans");
 					::World.Contracts.showActiveContract();
-				}
-				else
-				{
+				} else {
 					this.Contract.startDenFight(_isPlayerAttacking);
 				}
 			}
 
-			function onCombatVictory( _combatID )
-			{
-				if (_combatID == "BeastDen" && this.Contract.m.Target != null && !this.Contract.m.Target.isNull())
-				{
+			function onCombatVictory(_combatID) {
+				if (_combatID == "BeastDen" && this.Contract.m.Target != null && !this.Contract.m.Target.isNull()) {
 					this.Contract.m.Target.die();
 					this.Contract.m.Target = null;
 				}
 			}
 
-			function onActorKilled( _actor, _killer, _combatID )
-			{
-				if (this.Flags.has("NumPoachers"))
-				{
+			function onActorKilled(_actor, _killer, _combatID) {
+				if (this.Flags.has("NumPoachers")) {
 					// check if the guests are still alive
-					for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-					{
-						if (_actor.getID() == this.Flags.get("Poacher" + i))
-						{
+					for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
+						if (_actor.getID() == this.Flags.get("Poacher" + i)) {
 							::World.getGuestRoster().remove(_actor);
 						}
 					}
 				}
 			}
-
 		});
 		this.m.States.push({
 			ID = "Return",
-			function start()
-			{
+			function start() {
 				this.Contract.m.BulletpointsObjectives = [
 					"Return to " + this.Contract.m.Home.getName()
 				];
 				this.Contract.m.Home.getSprite("selection").Visible = true;
 			}
 
-			function update()
-			{
-				if (this.Contract.isPlayerAt(this.Contract.m.Home))
-				{
-					if (this.Flags.has("NumPoachers"))
-					{
+			function update() {
+				if (this.Contract.isPlayerAt(this.Contract.m.Home)) {
+					if (this.Flags.has("NumPoachers")) {
 						// check if the guests are still alive
 						local survivors = 0;
 						local poachers = [];
-						for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-						{
-							if(!::Legends.S.isNull(::Tactical.getEntityByID(this.Flags.get("Poacher" + i))))
-							{
+						for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
+							if (!::Legends.S.isNull(::Tactical.getEntityByID(this.Flags.get("Poacher" + i)))) {
 								survivors++;
 							}
 						}
 
-						if (survivors == this.Flags.get("NumPoachers"))
-						{
+						if (survivors == this.Flags.get("NumPoachers")) {
 							this.Contract.setScreen("PoacherSurvival1");
-						}
-						else if (survivors > 0)
-						{
+						} else if (survivors > 0) {
 							this.Contract.setScreen("PoacherSurvival2");
-						}
-						else
-						{
+						} else {
 							this.Contract.setScreen("PoacherSurvival3");
 						}
-					}
-					else
-					{
+					} else {
 						// Go straight to success screen if we didn't hire the poachers
-						if (this.Flags.get("IsHumans"))
-						{
+						if (this.Flags.get("IsHumans")) {
 							this.Contract.setScreen("Success2");
-						}
-						else if (this.Flags.get("IsGhouls"))
-						{
+						} else if (this.Flags.get("IsGhouls")) {
 							this.Contract.setScreen("Success3");
-						}
-						else if (this.Flags.get("IsSpiders"))
-						{
+						} else if (this.Flags.get("IsSpiders")) {
 							this.Contract.setScreen("Success4");
-						}
-						else
-						{
+						} else {
 							this.Contract.setScreen("Success1");
 						}
 					}
@@ -252,26 +188,20 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 				}
 			}
 
-			function onActorKilled( _actor, _killer, _combatID )
-			{
-				if (this.Flags.has("NumPoachers"))
-				{
+			function onActorKilled(_actor, _killer, _combatID) {
+				if (this.Flags.has("NumPoachers")) {
 					// check if the guests are still alive
-					for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-					{
-						if (_actor.getID() == this.Flags.get("Poacher" + i))
-						{
+					for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
+						if (_actor.getID() == this.Flags.get("Poacher" + i)) {
 							::World.getGuestRoster().remove(_actor);
 						}
 					}
 				}
 			}
-
 		});
 	}
 
-	function createScreens()
-	{
+	function createScreens() {
 		this.importScreens(::Const.Contracts.NegotiationDefault);
 		this.importScreens(::Const.Contracts.Overview);
 		this.m.Screens.push({
@@ -285,26 +215,17 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "{What\'s this worth to you? | What is %townname% prepared to pay? | Let\'s talk pay.}",
-					function getResult()
-					{
-						return "Negotiation";
-					}
-
+					getResult = @() "Negotiation"
 				},
 				{
 					Text = "{This doesn\'t sound like our kind of work. | I wish you luck, but we\'ll not be part of this.}",
-					function getResult()
-					{
+					function getResult() {
 						::World.Contracts.removeContract(this.Contract);
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
-			}
-
+			function start() {}
 		});
 		this.m.Screens.push({
 			ID = "Humans",
@@ -315,12 +236,10 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Prepare the attack!",
-					function getResult()
-					{
+					function getResult() {
 						this.Contract.getActiveState().onTargetAttacked(this.Contract.m.Target, this.Contract.m.IsPlayerAttacking);
 						return 0;
 					}
-
 				}
 			]
 		});
@@ -333,56 +252,41 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "{Be on your guard. It could be anything. | We\'ll find out what these beasts are soon enough. | Whatever these beasts are, they will meet their end soon.}",
-					function getResult()
-					{
-						return 0;
-					}
+					getResult = @() 0
 				}
 			],
-			function start()
-			{
-				if (this.Flags.has("NumPoachers"))
-				{
+			function start() {
+				if (this.Flags.has("NumPoachers")) {
 					local poacher = null;
-					for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-					{
+					for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
 						local p = ::Tactical.getEntityByID(this.Flags.get("Poacher" + i));
-						if (!::Legends.S.isNull(p))
-						{
+						if (!::Legends.S.isNull(p)) {
 							poacher = p;
 							break;
 						}
 					}
-					if (!::Legends.S.isNull(poacher))
-					{
+					if (!::Legends.S.isNull(poacher)) {
 						this.Contract.m.Poacher = ::WeakTableRef(poacher);
 						this.Options.push({
 							Text = "(Poacher) " + poacher.getName() + " can help us.",
-							function getResult()
-							{
-								return "TrackingBeastsPoacher";
-							}
+							getResult = @() "TrackingBeastsPoacher"
 						});
 					}
 				}
 
 				local roster = ::World.getPlayerRoster().getAll();
 				local candidates = [];
-				foreach (c in roster)
-				{
-					if(c.getBackground().isBackgroundType(::Const.BackgroundType.ExpertHunter))
-					{
+				foreach (c in roster) {
+					if (c.getBackground().isBackgroundType(::Const.BackgroundType.ExpertHunter)) {
 						candidates.push(c);
 					}
 				}
 				local expert = ::Legends.Array.rand(candidates);
-				if (candidates.len() > 0)
-				{
+				if (candidates.len() > 0) {
 					this.Contract.m.ExpertHunter = ::WeakTableRef(expert);
 					this.Options.push({
 						Text = "(Expert Hunter) " + expert.getName() + " has something to say.",
-						function getResult()
-						{
+						function getResult() {
 							return "TrackingBeastsExpert";
 						}
 					});
@@ -399,14 +303,10 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "{Let\'s get moving then. | Be careful, %beasts% are dangerous. | We\'re not paid by the hour. Get moving! | These %beasts% are in for a nasty surprise.}",
-					function getResult()
-					{
-						return 0;
-					}
+					getResult = @() 0
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.Characters.push(this.Contract.m.Poacher.getImagePath());
 			}
 		});
@@ -420,18 +320,13 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "{Let\'s go. | Good job. | Keep your eyes peeled.}",
-					function getResult()
-					{
-						return 0;
-					}
+					getResult = @() 0
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.Characters.push(this.Contract.m.ExpertHunter.getImagePath());
 				this.Contract.m.ExpertHunter.improveMood(::Const.MoodState.Eager - ::Math.minf(this.Contract.m.ExpertHunter.getMood(), ::Const.MoodState.Eager), "Experienced the thrill of the hunt");
-				if (this.Contract.m.ExpertHunter.getMoodState() >= ::Const.MoodState.Neutral)
-				{
+				if (this.Contract.m.ExpertHunter.getMoodState() >= ::Const.MoodState.Neutral) {
 					this.List.push({
 						id = 10,
 						icon = ::Const.MoodStateIcon[this.Contract.m.ExpertHunter.getMoodState()],
@@ -440,7 +335,6 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 				}
 			}
 		});
-
 
 		this.m.Screens.push({
 			ID = "CollectingPelts",
@@ -451,11 +345,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Let\'s be done with this, we have crowns to collect.",
-					function getResult()
-					{
-						return 0;
-					}
-
+					getResult = @() 0
 				}
 			]
 		});
@@ -468,11 +358,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Back to %townname%!",
-					function getResult()
-					{
-						return 0;
-					}
-
+					getResult = @() 0
 				}
 			]
 		});
@@ -485,11 +371,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Back to %townname%!",
-					function getResult()
-					{
-						return 0;
-					}
-
+					getResult = @() 0
 				}
 			]
 		});
@@ -502,11 +384,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Back to %townname%!",
-					function getResult()
-					{
-						return 0;
-					}
-
+					getResult = @() 0
 				}
 			]
 		});
@@ -521,26 +399,22 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "A successful hunt.",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(this.Contract.m.Payment.getOnCompletion());
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess, "Rid the town of direwolves");
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/asset_money.png",
 					text = "You gain [color=" + ::Const.UI.Color.PositiveEventValue + "]" + this.Contract.m.Payment.getOnCompletion() + "[/color] Crowns"
 				});
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Success2",
@@ -552,26 +426,22 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Beast, men... what matters is the crowns.",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(this.Contract.m.Payment.getOnCompletion());
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess, "Rid the town of brigands masquerading as direwolves");
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/asset_money.png",
 					text = "You gain [color=" + ::Const.UI.Color.PositiveEventValue + "]" + this.Contract.m.Payment.getOnCompletion() + "[/color] Crowns"
 				});
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Success3",
@@ -583,26 +453,22 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "A successful hunt.",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(this.Contract.m.Payment.getOnCompletion());
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess, "Rid the town of nachzehrers");
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/asset_money.png",
 					text = "You gain [color=" + ::Const.UI.Color.PositiveEventValue + "]" + this.Contract.m.Payment.getOnCompletion() + "[/color] Crowns"
 				});
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Success4",
@@ -614,26 +480,22 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "A successful hunt.",
-					function getResult()
-					{
+					function getResult() {
 						::World.Assets.addBusinessReputation(::Const.World.Assets.ReputationOnContractSuccess);
 						::World.Assets.addMoney(this.Contract.m.Payment.getOnCompletion());
 						::World.FactionManager.getFaction(this.Contract.getFaction()).addPlayerRelation(::Const.World.Assets.RelationCivilianContractSuccess, "Rid the town of webknechts");
 						::World.Contracts.finishActiveContract();
 						return 0;
 					}
-
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/asset_money.png",
 					text = "You gain [color=" + ::Const.UI.Color.PositiveEventValue + "]" + this.Contract.m.Payment.getOnCompletion() + "[/color] Crowns"
 				});
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Poachers1",
@@ -644,42 +506,27 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Deal.",
-					function getResult()
-					{
-						return "Poachers2";
-					}
-
+					getResult = @() "Poachers2"
 				},
 				{
 					Text = "Leave it to the professionals.",
-					function getResult()
-					{
-						return 0;
-					}
-
+					getResult = @() 0
 				}
 			],
-			function start()
-			{
+			function start() {
 				local brothers = ::World.getPlayerRoster().getAll();
-				local peddlerBackgrounds = [::Legends.Backgrounds.getID(::Legends.Background.Peddler),::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderPeddler)];
-				foreach( bro in brothers )
-				{
-					if (peddlerBackgrounds.find(bro.getBackground().getID()) != null)
-					{
+				local peddlerBackgrounds = [::Legends.Backgrounds.getID(::Legends.Background.Peddler), ::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderPeddler)];
+				foreach (bro in brothers) {
+					if (peddlerBackgrounds.find(bro.getBackground().getID()) != null) {
 						this.Contract.m.Peddler = ::WeakTableRef(bro);
 						// this.Contract.m.Peddler = bro;
 						break;
 					}
 				}
-				if (!::Legends.S.isNull(this.Contract.m.Peddler))
-				{
+				if (!::Legends.S.isNull(this.Contract.m.Peddler)) {
 					Options.push({
 						Text = "%peddler% has a business proposal",
-						function getResult()
-						{
-							return "Peddler1";
-						}
+						getResult = @() "Peddler1"
 					});
 				}
 			}
@@ -693,23 +540,17 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "This better be worth it.",
-					function getResult()
-					{
-						return 0;
-					}
-
+					getResult = @() 0
 				}
 			],
-			function start()
-			{
+			function start() {
 				// Pay their price
 				::World.Assets.addMoney(this.Flags.get("Cut") * -1);
 
 				// Add 2 poachers to the guest roster
 				local numPoachers = 2;
 				local freeSlots = ::Legends.S.getEmptySlotsInFormation();
-				for( local i = 0; i != numPoachers; i = ++i )
-				{
+				for (local i = 0; i != numPoachers; i++) {
 					local poacher = ::World.getGuestRoster().create("scripts/entity/tactical/humans/legend_poacher_guest"); // Test character based off of legend_peasant_poacher stats & perks
 					poacher.setFaction(1);
 					poacher.setPlaceInFormation(freeSlots.pop());
@@ -725,8 +566,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 				});
 
 				local poachers = [];
-				for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-				{
+				for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
 					poachers.push(::Tactical.getEntityByID(this.Flags.get("Poacher" + i)).getName());
 				}
 				this.List.push({
@@ -748,38 +588,29 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "{How about it? | Deal?}",
-					function getResult()
-					{
-						local r = ::Math.rand(1,100);
+					function getResult() {
+						local r = ::Math.rand(1, 100);
 						r = ::Math.min(100, r + (this.Contract.m.Peddler.getLevel() * 5));
-						if (r > 90)
-						{
+						if (r > 90) {
 							// Poachers pay you upfront
-							this.Flags.set("PeddlerPayUpfront",true);
+							this.Flags.set("PeddlerPayUpfront", true);
 							return "Peddler2";
-						}
-						else if (r > 70)
-						{
+						} else if (r > 70) {
 							// Poachers will pay you when the contract is successful
-							this.Flags.set("PeddlerPayLater",true);
+							this.Flags.set("PeddlerPayLater", true);
 							return "Peddler2";
-						}
-						else if (r > 25)
-						{
+						} else if (r > 25) {
 							// Poachers will join you for free
-							this.Flags.set("PeddlerFree",true);
+							this.Flags.set("PeddlerFree", true);
 							return "Peddler2";
-						}
-						else
-						{
+						} else {
 							// Poachers will insist on payment
 							return "Peddler3";
 						}
 					}
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.Characters.push(this.Contract.m.Peddler.getImagePath());
 			}
 		});
@@ -791,12 +622,10 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Characters = [],
 			List = [],
 			Options = [],
-			function start()
-			{
+			function start() {
 				this.Characters.push(this.Contract.m.Peddler.getImagePath());
 
-				if (this.Flags.get("PeddlerPayUpfront"))
-				{
+				if (this.Flags.get("PeddlerPayUpfront")) {
 					this.Text += "{Say what you want about %peddler%, but %they_peddler% somehow managed to pull it off. You quickly pick the coins off the outstretched palms of the very confused-looking poachers before they change their minds. | As the befuddled-looking poachers hand over their precious crowns, you wonder why %peddler% even needed to turn to a life of mercenary work. | To the astonishment of everyone except %peddler%, the poachers hand over a bag of crowns and eagerly fall in line with the %companyname%.}";
 					// Profit
 					::World.Assets.addMoney(this.Flags.get("Cut"));
@@ -807,8 +636,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 					});
 
 					this.Contract.m.Peddler.improveMood(::Const.MoodState.Euphoric - ::Math.minf(this.Contract.m.Peddler.getMood(), ::Const.MoodState.Euphoric), "Bamboozled some poachers");
-					if (this.Contract.m.Peddler.getMoodState() >= ::Const.MoodState.Neutral)
-					{
+					if (this.Contract.m.Peddler.getMoodState() >= ::Const.MoodState.Neutral) {
 						this.List.push({
 							id = 10,
 							icon = ::Const.MoodStateIcon[this.Contract.m.Peddler.getMoodState()],
@@ -819,20 +647,14 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 					this.Options = [
 						{
 							Text = "{Welcome to the experience of a lifetime. | I\'m beginning to question who the real danger is...}",
-							function getResult()
-							{
-								return 0;
-							}
+							getResult = @() 0
 						}
 					];
-				}
-				else if (this.Flags.get("PeddlerPayLater"))
-				{
+				} else if (this.Flags.get("PeddlerPayLater")) {
 					this.Text += "{The poachers look to each other as they consider %peddler%\'s offer. Out of the corner of your eye you see %peddler% licking %their_peddler% lips in anticipation. They eventually come to a decision.%SPEECH_ON%Fine, we will pay you, but only after the contract is completed, so you better make sure we make it back safely!%SPEECH_OFF%}";
 
 					this.Contract.m.Peddler.improveMood(::Const.MoodState.Eager - ::Math.minf(this.Contract.m.Peddler.getMood(), ::Const.MoodState.Eager), "Bamboozled some poachers");
-					if (this.Contract.m.Peddler.getMoodState() >= ::Const.MoodState.Neutral)
-					{
+					if (this.Contract.m.Peddler.getMoodState() >= ::Const.MoodState.Neutral) {
 						this.List.push({
 							id = 10,
 							icon = ::Const.MoodStateIcon[this.Contract.m.Peddler.getMoodState()],
@@ -843,20 +665,14 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 					this.Options = [
 						{
 							Text = "{No promises. | Watch your step.}",
-							function getResult()
-							{
-								return 0;
-							}
+							getResult = @() 0
 						}
 					];
-				}
-				else if (this.Flags.get("PeddlerFree"))
-				{
+				} else if (this.Flags.get("PeddlerFree")) {
 					this.Text += "{You rub your temples as the poachers end up haggling with %peddler%. After an eternity and no shortage of groans from various members of the company, %peddler% walks back over cheerfully and announces that they have arrived at a suitable compromise - the poachers will join your hunt for free.\n\nYou turn to the poachers and are met with faces of sheer exhaustion and weariness.}";
 
 					this.Contract.m.Peddler.improveMood(::Const.MoodState.Eager - ::Math.minf(this.Contract.m.Peddler.getMood(), ::Const.MoodState.Eager), "Bamboozled some poachers");
-					if (this.Contract.m.Peddler.getMoodState() >= ::Const.MoodState.Neutral)
-					{
+					if (this.Contract.m.Peddler.getMoodState() >= ::Const.MoodState.Neutral) {
 						this.List.push({
 							id = 10,
 							icon = ::Const.MoodStateIcon[this.Contract.m.Peddler.getMoodState()],
@@ -867,10 +683,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 					this.Options = [
 						{
 							Text = "{How did we end up here? | I\'m beginning to question who the real danger is... | Remember, you approached us first.}",
-							function getResult()
-							{
-								return 0;
-							}
+							getResult = @() 0
 						}
 					];
 				}
@@ -878,8 +691,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 				// Add 2 poachers to the guest roster
 				local numPoachers = 2;
 				local freeSlots = ::Legends.S.getEmptySlotsInFormation();
-				for( local i = 0; i != numPoachers; i = ++i )
-				{
+				for (local i = 0; i != numPoachers; i++) {
 					local poacher = ::World.getGuestRoster().create("scripts/entity/tactical/humans/legend_poacher_guest"); // Test character based off of legend_peasant_poacher stats & perks
 					poacher.setFaction(1);
 					poacher.setPlaceInFormation(freeSlots.pop());
@@ -888,8 +700,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 				}
 				this.Flags.set("NumPoachers", numPoachers);
 				local poachers = [];
-				for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-				{
+				for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
 					poachers.push(::Tactical.getEntityByID(this.Flags.get("Poacher" + i)).getName());
 				}
 				this.List.push({
@@ -897,7 +708,6 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 					icon = "ui/icons/asset_brothers.png",
 					text = ::Const.LegendMod.Language.arrayToText(poachers, "and", ::Const.UI.Color.getHighlightDarkBackgroundValue()) + " temporarily " + ::Const.LegendMod.Language.pluralize(poachers.len(), "joins", "join") + " your party",
 				});
-
 			}
 		});
 		this.m.Screens.push({
@@ -910,21 +720,14 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Very well.",
-					function getResult()
-					{
-						return "Poachers2";
-					}
+					getResult = @() "Poachers2"
 				},
 				{
 					Text = "Forget it.",
-					function getResult()
-					{
-						return 0;
-					}
+					getResult = @() 0
 				}
 			],
-			function start()
-			{
+			function start() {
 				this.Characters.push(this.Contract.m.Peddler.getImagePath());
 			}
 		});
@@ -939,31 +742,21 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Pleasure working with you.",
-					function getResult()
-					{
-						if (this.Flags.get("IsHumans"))
-						{
+					function getResult() {
+						if (this.Flags.get("IsHumans")) {
 							return "Success2";
-						}
-						else if (this.Flags.get("IsGhouls"))
-						{
+						} else if (this.Flags.get("IsGhouls")) {
 							return "Success3";
-						}
-						else if (this.Flags.get("IsSpiders"))
-						{
+						} else if (this.Flags.get("IsSpiders")) {
 							return "Success4";
-						}
-						else
-						{
+						} else {
 							return "Success1";
 						}
 					}
 				}
 			],
-			function start()
-			{
-				if (this.Flags.get("PeddlerPayLater"))
-				{
+			function start() {
+				if (this.Flags.get("PeddlerPayLater")) {
 					this.Text = "[img]gfx/ui/events/event_10.png[/img]{The poachers excitedly recount to each other the adventure they\'d had, happily handing over a bag of crowns to you before parting ways.}";
 					::World.Assets.addMoney(this.Flags.get("Cut"));
 					this.List.push({
@@ -973,21 +766,19 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 					});
 				}
 
-				if (::Math.rand(1, 100) <= 50)
-				{
+				if (::Math.rand(1, 100) <= 50) {
 					this.Text += "{%SPEECH_ON%We'll be sure to let the town know of the good work you\'ve done.%SPEECH_OFF%}";
 					this.Contract.addSituation(this.new("scripts/entity/world/settlements/situations/legend_word_of_mouth_situation"), 3, this.Contract.m.Home, this.List);
 				}
 
 				local poachers = [];
-				for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-				{
+				for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
 					poachers.push(::Tactical.getEntityByID(this.Flags.get("Poacher" + i)).getName());
 				}
 				this.List.push({
 					id = 11,
 					icon = "ui/icons/asset_brothers_bw.png",
-					text = ::Const.LegendMod.Language.arrayToText(poachers, "and", ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len()," leaves", " leave") + " your party",
+					text = ::Const.LegendMod.Language.arrayToText(poachers, "and", ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len(), " leaves", " leave") + " your party",
 				});
 			}
 		});
@@ -1001,39 +792,30 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Mercenary work is dangerous.",
-					function getResult()
-					{
-						if (this.Flags.get("IsHumans"))
-						{
+					function getResult() {
+						if (this.Flags.get("IsHumans")) {
 							return "Success2";
-						}
-						else if (this.Flags.get("IsGhouls"))
-						{
+						} else if (this.Flags.get("IsGhouls")) {
 							return "Success3";
-						}
-						else if (this.Flags.get("IsSpiders"))
-						{
+						} else if (this.Flags.get("IsSpiders")) {
 							return "Success4";
-						}
-						else
-						{
+						} else {
 							return "Success1";
 						}
 					}
 				}
 			],
-			function start()
-			{
+			function start() {
 				local poachers = [];
-				for( local i = 0; i < this.Flags.get("NumPoachers"); i++ )
-				{
+				for (local i = 0; i < this.Flags.get("NumPoachers"); i++) {
 					local p = ::Tactical.getEntityByID(this.Flags.get("Poacher" + i));
-					if (!::Legends.S.isNull(p)) poachers.push(p.getName());
+					if (!::Legends.S.isNull(p)) {
+						poachers.push(p.getName());
+					};
 				}
 
-				if (this.Flags.get("PeddlerPayLater"))
-				{
-					this.Text = "[img]gfx/ui/events/event_10.png[/img]{" + format("The remaining %s %s over their share of the payment promised for the \"once-in-a-lifetime\" experience. For some, the experience did live up to its name.",::Const.LegendMod.Language.pluralize(poachers.len(),"poacher", "poachers"),::Const.LegendMod.Language.pluralize(poachers.len(),"hands", "hand")) + "}";
+				if (this.Flags.get("PeddlerPayLater")) {
+					this.Text = "[img]gfx/ui/events/event_10.png[/img]{" + format("The remaining %s %s over their share of the payment promised for the \"once-in-a-lifetime\" experience. For some, the experience did live up to its name.", ::Const.LegendMod.Language.pluralize(poachers.len(), "poacher", "poachers"), ::Const.LegendMod.Language.pluralize(poachers.len(), "hands", "hand")) + "}";
 					::World.Assets.addMoney(::Math.ceil(this.Flags.get("Cut") * 1.0 * poachers.len() / this.Flags.get("NumPoachers")));
 					this.List.push({
 						id = 10,
@@ -1042,11 +824,10 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 					});
 				}
 
-
 				this.List.push({
 					id = 11,
 					icon = "ui/icons/asset_brothers_bw.png",
-					text = ::Const.LegendMod.Language.arrayToText(poachers, "and", ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len()," leaves", " leave") + " your party",
+					text = ::Const.LegendMod.Language.arrayToText(poachers, "and", ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len(), " leaves", " leave") + " your party",
 				});
 			}
 		});
@@ -1060,52 +841,37 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 			Options = [
 				{
 					Text = "Whoops.",
-					function getResult()
-					{
-						if (this.Flags.get("IsHumans"))
-						{
+					function getResult() {
+						if (this.Flags.get("IsHumans")) {
 							return "Success2";
-						}
-						else if (this.Flags.get("IsGhouls"))
-						{
+						} else if (this.Flags.get("IsGhouls")) {
 							return "Success3";
-						}
-						else if (this.Flags.get("IsSpiders"))
-						{
+						} else if (this.Flags.get("IsSpiders")) {
 							return "Success4";
-						}
-						else
-						{
+						} else {
 							return "Success1";
 						}
 					}
 				}
 			],
-			function start()
-			{
-			}
+			function start() {}
 		});
-
 	}
 
-	function spawnDen()
-	{
+	function spawnDen() {
 		local playerTile = ::World.State.getPlayer().getTile();
 		local script = "scripts/entity/world/locations/legend_beast_den_location";
 		local tile = null;
 
-		if (this.m.Flags.get("IsSpiders"))
-		{
+		if (this.m.Flags.get("IsSpiders")) {
 			tile = this.getForestTileForNest(playerTile);
 
-			if (tile != null)
-			{
+			if (tile != null) {
 				script = "scripts/entity/world/locations/legend_spider_nest_location";
 			}
 		}
 
-		if (tile == null)
-		{
+		if (tile == null) {
 			tile = this.getTileToSpawnLocation(playerTile, 5, 10, [
 				::Const.World.TerrainType.Ocean,
 				::Const.World.TerrainType.Shore,
@@ -1128,12 +894,9 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 
 		local footprints = ::Const.World.FootprintsType.Direwolves;
 
-		if (this.m.Flags.get("IsGhouls"))
-		{
+		if (this.m.Flags.get("IsGhouls")) {
 			footprints = ::Const.World.FootprintsType.Ghouls;
-		}
-		else if (this.m.Flags.get("IsSpiders"))
-		{
+		} else if (this.m.Flags.get("IsSpiders")) {
 			footprints = ::Const.World.FootprintsType.Spiders;
 		}
 
@@ -1141,77 +904,62 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		return den;
 	}
 
-	function isForestTile( _tile )
-	{
+	function isForestTile(_tile) {
 		return _tile.Type == ::Const.World.TerrainType.Forest || _tile.Type == ::Const.World.TerrainType.LeaveForest || _tile.Type == ::Const.World.TerrainType.AutumnForest;
 	}
 
-	function getForestTileForNest( _pivot )
-	{
+	function getForestTileForNest(_pivot) {
 		local mapSize = ::World.getMapSize();
 		local settlements = ::World.EntityManager.getSettlements();
 		local locations = ::World.EntityManager.getLocations();
 		local candidates = [];
 
-		for( local x = ::Math.max(4, _pivot.SquareCoords.X - 12); x <= ::Math.min(mapSize.X - 4, _pivot.SquareCoords.X + 12); x = ++x )
-		{
-			for( local y = ::Math.max(4, _pivot.SquareCoords.Y - 12); y <= ::Math.min(mapSize.Y - 4, _pivot.SquareCoords.Y + 12); y = ++y )
-			{
-				if (!::World.isValidTileSquare(x, y))
-				{
+		for (local x = ::Math.max(4, _pivot.SquareCoords.X - 12); x <= ::Math.min(mapSize.X - 4, _pivot.SquareCoords.X + 12); x = ++x) {
+			for (local y = ::Math.max(4, _pivot.SquareCoords.Y - 12); y <= ::Math.min(mapSize.Y - 4, _pivot.SquareCoords.Y + 12); y = ++y) {
+				if (!::World.isValidTileSquare(x, y)) {
 					continue;
 				}
 
 				local tile = ::World.getTileSquare(x, y);
 				local d = tile.getDistanceTo(_pivot);
 
-				if (d < 5 || d > 12 || !this.isForestTile(tile) || tile.IsOccupied || tile.HasRoad)
-				{
+				if (d < 5 || d > 12 || !this.isForestTile(tile) || tile.IsOccupied || tile.HasRoad) {
 					continue;
 				}
 
 				local isFree = true;
 
-				for( local j = 0; j != 6; j = ++j )
-				{
-					if (tile.hasNextTile(j) && tile.getNextTile(j).HasRoad)
-					{
+				for (local j = 0; j != 6; j = ++j) {
+					if (tile.hasNextTile(j) && tile.getNextTile(j).HasRoad) {
 						isFree = false;
 						break;
 					}
 				}
 
-				foreach( s in settlements )
-				{
-					if (isFree && s.getTile().getDistanceTo(tile) < 5)
-					{
+				foreach (s in settlements) {
+					if (isFree && s.getTile().getDistanceTo(tile) < 5) {
 						isFree = false;
 					}
 				}
 
-				foreach( v in locations )
-				{
-					if (isFree && v.getTile().getDistanceTo(tile) < 4)
-					{
+				foreach (v in locations) {
+					if (isFree && v.getTile().getDistanceTo(tile) < 4) {
 						isFree = false;
 					}
 				}
 
-				if (isFree)
-				{
+				if (isFree) {
 					candidates.push(tile);
 				}
 			}
 		}
 
-		for( local i = 0; i < 10 && candidates.len() != 0; i = ++i )
-		{
+		for (local i = 0; i < 10 && candidates.len() != 0; i = ++i) {
 			local tile = candidates.remove(::Math.rand(0, candidates.len() - 1));
 			local navSettings = ::World.getNavigator().createSettings();
 			navSettings.ActionPointCosts = ::Const.World.TerrainTypeNavCost_Flat;
 
-			if (!::World.getNavigator().findPath(_pivot, tile, navSettings, 0).isEmpty())
-			{
+			if (!::World.getNavigator().findPath(_pivot, tile, navSettings, 0).isEmpty()) {
 				return tile;
 			}
 		}
@@ -1219,8 +967,7 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		return null;
 	}
 
-	function startDenFight( _isPlayerAttacking = true )
-	{
+	function startDenFight(_isPlayerAttacking = true) {
 		local tile = this.m.Target.getTile();
 		local isInForest = this.m.Flags.get("IsSpiders") && this.isForestTile(tile);
 		local p = ::Const.Tactical.CombatInfo.getClone();
@@ -1232,66 +979,54 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		p.Music = ::Const.Music.BeastsTracks;
 		p.IsWithoutAmbience = !isInForest;
 
-		if (!isInForest)
-		{
-			p.AfterDeploymentCallback = function ()
-			{
+		if (!isInForest) {
+			p.AfterDeploymentCallback = function () {
 				::Tactical.getWeather().setAmbientLightingPreset(5);
 				::Tactical.getWeather().setAmbientLightingSaturation(0.9);
 			};
 		}
 
-		if (this.m.Flags.get("IsHumans"))
-		{
+		if (this.m.Flags.get("IsHumans")) {
 			p.TerrainTemplate = "tactical.legend_beast_den_bandits";
 			p.Music = ::Const.Music.BanditTracks;
 			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.BanditsDisguisedAsDirewolves, 100 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Bandits).getID(), this.getMinibossModifier());
-		}
-		else if (this.m.Flags.get("IsGhouls"))
-		{
+		} else if (this.m.Flags.get("IsGhouls")) {
 			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.Ghouls, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(), this.getMinibossModifier());
-		}
-		else if (this.m.Flags.get("IsSpiders"))
-		{
+		} else if (this.m.Flags.get("IsSpiders")) {
 			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.Spiders, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(), this.getMinibossModifier());
-		}
-		else
-		{
+		} else {
 			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.Direwolves, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(), this.getMinibossModifier());
 		}
 
 		::World.Contracts.startScriptedCombat(p, _isPlayerAttacking, false, true);
 	}
 
-	function onPrepareVariables( _vars )
-	{
+	function onPrepareVariables(_vars) {
 		_vars.push([
 			"direction",
 			this.m.Target == null || this.m.Target.isNull() ? "" : ::Legends.Text.highlightForDarkBackground(::Const.Strings.Direction8[::World.State.getPlayer().getTile().getDirection8To(this.m.Target.getTile())])
 		]);
-		_vars.push([ // Will store the cut that the optional characters ask for.
+		_vars.push([
+			// Will store the cut that the optional characters ask for.
 			"cut",
 			::Legends.Text.highlightForDarkBackground(this.m.Flags.get("Cut")),
 		]);
 
-		if (!::Legends.S.isNull(this.m.Peddler))
-		{
+		if (!::Legends.S.isNull(this.m.Peddler)) {
 			_vars.push([
 				"peddler",
 				::Legends.Text.highlightForDarkBackground(this.m.Peddler.getName()),
 			]);
 		}
 
-		if (!::Legends.S.isNull(this.m.Poacher))
-		{
+		if (!::Legends.S.isNull(this.m.Poacher)) {
 			_vars.push([
 				"poacher",
 				::Legends.Text.highlightForDarkBackground(this.m.Poacher.getName()),
 			]);
 		}
 
-		if (!::Legends.S.isNull(this.m.ExpertHunter))
-		{
+		if (!::Legends.S.isNull(this.m.ExpertHunter)) {
 			_vars.push([
 				"experthunter",
 				::Legends.Text.highlightForDarkBackground(this.m.ExpertHunter.getName()),
@@ -1299,20 +1034,13 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		}
 
 		local beasts;
-		if (this.m.Flags.get("IsHumans"))
-		{
+		if (this.m.Flags.get("IsHumans")) {
 			beasts = "Direwolves";
-		}
-		else if (this.m.Flags.get("IsGhouls"))
-		{
+		} else if (this.m.Flags.get("IsGhouls")) {
 			beasts = "Ghouls";
-		}
-		else if (this.m.Flags.get("IsSpiders"))
-		{
+		} else if (this.m.Flags.get("IsSpiders")) {
 			beasts = "Spiders";
-		}
-		else
-		{
+		} else {
 			beasts = "Direwolves";
 		}
 		_vars.push([
@@ -1321,21 +1049,15 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		]);
 	}
 
-	function onHomeSet()
-	{
-	}
+	function onHomeSet() {}
 
-	function onClear()
-	{
-		if (this.m.IsActive)
-		{
-			if (this.m.Target != null && !this.m.Target.isNull())
-			{
+	function onClear() {
+		if (this.m.IsActive) {
+			if (this.m.Target != null && !this.m.Target.isNull()) {
 				this.m.Target.getSprite("selection").Visible = false;
 				this.m.Target.setOnCombatWithPlayerCallback(null);
 
-				if (this.m.Target.isLocation())
-				{
+				if (this.m.Target.isLocation()) {
 					this.m.Target.setOnEnterCallback(null);
 				}
 
@@ -1352,36 +1074,27 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		}
 	}
 
-	function onIsValid()
-	{
+	function onIsValid() {
 		return true;
 	}
 
-	function onSerialize( _out )
-	{
-		if (this.m.Target != null && !this.m.Target.isNull())
-		{
+	function onSerialize(_out) {
+		if (this.m.Target != null && !this.m.Target.isNull()) {
 			_out.writeU32(this.m.Target.getID());
-		}
-		else
-		{
+		} else {
 			_out.writeU32(0);
 		}
 
 		this.contract.onSerialize(_out);
 	}
 
-	function onDeserialize( _in )
-	{
+	function onDeserialize(_in) {
 		local target = _in.readU32();
 
-		if (target != 0)
-		{
+		if (target != 0) {
 			this.m.Target = this.WeakTableRef(::World.getEntityByID(target));
 		}
 
 		this.contract.onDeserialize(_in);
 	}
-
 });
-

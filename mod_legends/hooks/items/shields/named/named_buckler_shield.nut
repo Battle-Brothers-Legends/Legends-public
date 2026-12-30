@@ -8,16 +8,16 @@
 		this.m.Variants = [1];
 		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
 		this.m.Block = 5;
-		this.m.RegularDamage = 5;
-		this.m.RegularDamageMax = 10;
+		this.m.RegularDamageMax = 7;
+		this.m.RegularDamageMax = 15;
 		this.m.Value = 350;
 		this.updateVariant();
 	}
 
 	o.randomizeValues <- function () {
 		this.m.Block = 5;
-		this.m.RegularDamage = 5;
-		this.m.RegularDamageMax = 10;
+		this.m.RegularDamageMax = 7;
+		this.m.RegularDamageMax = 15;
 		this.named_shield.randomizeValues();
 	}
 

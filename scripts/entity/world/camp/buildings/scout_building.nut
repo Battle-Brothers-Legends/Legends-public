@@ -71,9 +71,9 @@ this.scout_building <- this.inherit("scripts/entity/world/camp/camp_building", {
 			Craft = 0.0,
 			Assigned = 0,
 			Modifiers = []
-		}
+		};
 		local self = this;
-		local scoutingBros = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getCampAssignment() == self.m.ID));
+		local scoutingBros = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getCampAssignment() == self.m.ID));
 		foreach (bro in scoutingBros) {
 			ret.Assigned++;
 			ret.Modifiers.push([this.m.BaseCraft * (1 + bro.getCurrentProperties().Modifiers.Scout) * this.getWorkEfficiency(bro), bro.getName(), bro.getBackground().getNameOnly()]);
@@ -121,7 +121,7 @@ this.scout_building <- this.inherit("scripts/entity/world/camp/camp_building", {
 
 		local campHours = this.m.Camp.getCampTimeHours();
 		local self = this;
-		local assignedBros = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getCampAssignment() == self.m.ID));
+		local assignedBros = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getCampAssignment() == self.m.ID));
 		local mod = this.getModifiers();
 		if (mod.Assigned == 0) {
 			return;
@@ -139,7 +139,7 @@ this.scout_building <- this.inherit("scripts/entity/world/camp/camp_building", {
 
 		local playerTile = ::World.State.getPlayer().getTile();
 		local locations = [];
-		local scoutableLocations = ::World.EntityManager.getLocations().filter(@(_, _location) ! _location.isAlliedWithPlayer());
+		local scoutableLocations = ::World.EntityManager.getLocations().filter(@(_, _location) !_location.isAlliedWithPlayer());
 		foreach (location in scoutableLocations) {
 			if (!location.isShowingDefenders() && location.m.IsSpawningDefenders && location.getDefenderCount() > 0 && campHours > 3) {
 				if (location.isVisibleToEntity(::World.State.getPlayer(), this.m.Radius)) {

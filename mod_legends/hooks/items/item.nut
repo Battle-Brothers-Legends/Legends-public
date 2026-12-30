@@ -1,6 +1,5 @@
-::mods_hookBaseClass("items/item", function ( o )
-{
-	while(!("ItemType" in o.m)) o=o[o.SuperName];
+::mods_hookBaseClass("items/item", function (o) {
+	while (!("ItemType" in o.m)) o = o[o.SuperName];
 
 	o.m.OldID <- "";
 	o.m.MedicinePerDay <- 0;
@@ -28,27 +27,23 @@
 		setBought(_f);
 		this.m.IsBought = _f;
 		if (!_f) {
-            this.m.IsOffBookDeal = false;
-        }
+			this.m.IsOffBookDeal = false;
+		}
 	}
 
-	o.getOldInstanceID <- function ()
-	{
+	o.getOldInstanceID <- function () {
 		return this.m.OldID;
 	}
 
-	o.getIconOverlay = function ()
-	{
+	o.getIconOverlay = function () {
 		return [""];
 	}
 
-	o.getIconLargeOverlay = function ()
-	{
+	o.getIconLargeOverlay = function () {
 		return [""];
 	}
 
-	o.getType <- function ()
-	{
+	o.getType <- function () {
 		return this.m.Type;
 	}
 
@@ -57,52 +52,45 @@
 		local result = getTooltip();
 		if (this.m.IsOffBookDeal) {
 			result.push({
-                id = 100,
-                type = "text",
-                icon = "ui/professions/legend_off_book_deal.png"
-                text = "Off Book Deal"
+				id = 100,
+				type = "text",
+				icon = "ui/professions/legend_off_book_deal.png"
+				text = "Off Book Deal"
 			});
 		}
 		return result;
 	}
 
-	o.makeName <- function() {
+	o.makeName <- function () {
 		return this.getName();
 	}
 
-	o.isDroppedAsLoot = function ()
-	{
+	o.isDroppedAsLoot = function () {
 		return this.m.IsDroppedAsLoot || this.isNamed();
 	}
 
-	o.isToBeRepaired = function ()
-	{
+	o.isToBeRepaired = function () {
 		return this.m.IsToBeRepaired;
 		//return this.m.CurrentSlotType != ::Const.ItemSlot.None && this.getCondition() < this.getConditionMax() || this.m.IsToBeRepaired;
 	}
 
-	o.isToBeRepairedQ <- function ()
-	{
+	o.isToBeRepairedQ <- function () {
 		return this.m.IsToBeRepairedQueue;
 		//return this.m.CurrentSlotType != ::Const.ItemSlot.None && this.getCondition() < this.getConditionMax() || this.m.IsToBeRepaired;
 	}
 
-	o.isToBeSalvaged <- function ()
-	{
+	o.isToBeSalvaged <- function () {
 		return this.m.IsToBeSalvaged;
 		//return this.m.CurrentSlotType != ::Const.ItemSlot.None && this.getCondition() < this.getConditionMax() || this.m.IsToBeRepaired;
 	}
 
-	o.isToBeSalvagedQ <- function ()
-	{
+	o.isToBeSalvagedQ <- function () {
 		return this.m.IsToBeSalvagedQueue;
 		//return this.m.CurrentSlotType != ::Const.ItemSlot.None && this.getCondition() < this.getConditionMax() || this.m.IsToBeRepaired;
 	}
 
-	o.setToBeRepaired = function ( _r, _idx = 0 )
-	{
-		if (_r && this.getRepair() == this.getRepairMax())
-		{
+	o.setToBeRepaired = function (_r, _idx = 0) {
+		if (_r && this.getRepair() == this.getRepairMax()) {
 			this.m.IsToBeRepairedQueue = 0;
 			return false;
 		}
@@ -112,10 +100,8 @@
 		return true;
 	}
 
-	o.setToBeSalvaged <- function ( _r, _idx )
-	{
-		if (_r && this.getRepair() <= 0)
-		{
+	o.setToBeSalvaged <- function (_r, _idx) {
+		if (_r && this.getRepair() <= 0) {
 			this.m.IsToBeSalvagedQueue = 0;
 			return false;
 		}
@@ -125,42 +111,35 @@
 		return true;
 	}
 
-	o.canBeSalvaged <- function ()
-	{
+	o.canBeSalvaged <- function () {
 		return ((this.getItemType() & ::Const.Items.ItemType.Weapon) != 0) || (this.getItemType() & ::Const.Items.ItemFilter.Armor) != 0;
 	}
 
-	o.getRepair <- function ()
-	{
+	o.getRepair <- function () {
 		return ::Math.floor(this.m.Condition);
 	}
 
-	o.getRepairMax <- function ()
-	{
+	o.getRepairMax <- function () {
 		return ::Math.floor(this.m.ConditionMax);
 	}
 
-	o.getRawValue <- function ()
-	{
+	o.getRawValue <- function () {
 		return this.m.Value;
 	}
 
-	o.setArmor <- function ( _a )
-	{
-		this.setCondition( _a);
+	o.setArmor <- function (_a) {
+		this.setCondition(_a);
 	}
 
 	// vanilla, but returns the amount restored
-	o.improveCondition = function ( _a )
-	{
+	o.improveCondition = function (_a) {
 		local before = this.m.Condition;
 		this.m.Condition = ::Math.minf(before + _a, this.m.ConditionMax);
 		this.updateAppearance();
 		return this.m.Condition - before;
 	}
 
-	o.onRepair <- function ( _a)
-	{
+	o.onRepair <- function (_a) {
 		this.improveCondition(_a - this.getRepair());
 		return 0;
 	}
@@ -173,51 +152,34 @@
 		}
 	}
 
-	o.getBuyPrice = function ()
-	{
+	o.getBuyPrice = function () {
 		local itemID = this.getID();
-		if (this.isSold())
-		{
+		if (this.isSold()) {
 			return this.getSellPrice();
 		}
 
-		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null)
-		{
+		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			return ::Math.max(this.getSellPrice(), ::Math.ceil(this.getValue() * this.getBuyPriceMult() * this.getPriceMult() * ::World.State.getCurrentTown().getBuyPriceMult() * ::Const.Difficulty.BuyPriceMult[::World.Assets.getEconomicDifficulty()]));
-		}
-		else
-		{
+		} else {
 			return ::Math.ceil(this.getValue() * this.getPriceMult());
 		}
 	}
 
-	o.getSellPrice = function ()
-	{
+	o.getSellPrice = function () {
 		local itemID = this.getID();
-		if (this.isBought())
-		{
+		if (this.isBought()) {
 			return this.getBuyPrice();
 		}
 
-		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null)
-		{
+		if (("State" in ::World) && ::World.State != null && ::World.State.getCurrentTown() != null) {
 			return ::Math.floor(this.getValue() * this.getSellPriceMult() * ::Const.World.Assets.BaseSellPrice * ::World.State.getCurrentTown().getSellPriceMult() * ::Const.Difficulty.SellPriceMult[::World.Assets.getEconomicDifficulty()]);
-		}
-		else
-		{
+		} else {
 			return ::Math.floor(this.getValue() * ::Const.World.Assets.BaseSellPrice);
 		}
 	}
 
-	o.setGarbage <- function ()
-	{
+	o.setGarbage <- function () {
 		this.m.IsGarbage = true;
-	}
-
-	o.onUnequip = function ()
-	{
-		this.clearSkills();
-		if (this.m.Container != null && "getActor" in this.m.Container && ("getSkills" in this.getContainer().getActor())) this.getContainer().getActor().getSkills().update();
 	}
 
 	o.onEquip = function () {
@@ -282,31 +244,32 @@
 		this.item.onUnequip();
 	}
 
-	o.onEquipRuneSigil <- function ()
-	{
+	o.onEquipRuneSigil <- function () {
 		local def = ::Legends.Runes.get(this.getRuneVariant());
-		if (def == null)
+		if (def == null) {
 			return;
+		}
 		this.addSkill(::Legends.Effects.new(def.Effect));
 	}
 
-	o.getRuneSigilTooltip <- function ()
-	{
+	o.getRuneSigilTooltip <- function () {
 		local def = ::Legends.Runes.get(this.getRuneVariant());
-		if (def == null)
+		if (def == null) {
 			return "This item is inscribed with a rune sigil, even though it shouldn't have been: please report this bug. Variant = " + this.getRuneVariant();
+		}
 		return ::Legends.Runes.getTooltip(this, def);
 	}
 
-	o.setRuneBonus <- function ( _upgraded = false, _crafted = false) {
+	o.setRuneBonus <- function (_upgraded = false, _crafted = false) {
 		local def = ::Legends.Runes.get(this.getRuneVariant());
-		if (def == null)
+		if (def == null) {
 			return;
+		}
 
 		::Legends.Runes.setRuneBonuses(this, def, _upgraded, _crafted);
 	}
 
-	o.updateRuneSigilToken <- function() {
+	o.updateRuneSigilToken <- function () {
 		local def = ::Legends.Runes.get(this.getRuneVariant());
 		if (def == null) {
 			this.m.Name = "Unknown Rune Sigil: Error";
@@ -325,11 +288,11 @@
 		this.getFlags().set("LegendsRuneVariant", _rune);
 	}
 
-	o.getRuneVariant <- function ()	{
+	o.getRuneVariant <- function () {
 		return this.getFlags().getAsInt("LegendsRuneVariant");
 	}
 
-	o.setRuneBonus1 <- function (_mult)	{
+	o.setRuneBonus1 <- function (_mult) {
 		this.getFlags().set("LegendsRuneBonus1", _mult);
 	}
 
@@ -349,8 +312,7 @@
 		return this.getRuneVariant() > 0;
 	}
 
-	o.updateRuneSigil <- function ()
-	{
+	o.updateRuneSigil <- function () {
 		// local iconLargeParts = split(this.m.IconLarge, "/");
 		// local iconParts = split(this.m.Icon, "/");
 		// local text = ""
@@ -379,90 +341,74 @@
 		// 	}
 		// 	this.m.Icon = text;
 		// }
-		if (this.m.Name.find("(Runed)") == null)
-		{
-			this.m.Name =  this.m.Name + "[color=" + ::Const.UI.Color.RuneColor + "] (Runed)[/color]";
+		if (this.m.Name.find("(Runed)") == null) {
+			this.m.Name = this.m.Name + "[color=" + ::Const.UI.Color.RuneColor + "] (Runed)[/color]";
 		}
 	}
 
-	o.onNewDay <- function ()
-	{
-	}
+	o.onNewDay <- function () {}
 
-	o.getMedicinePerDay <- function ()
-	{
+	o.getMedicinePerDay <- function () {
 		return this.m.MedicinePerDay;
 	}
 
-	o.getUpgrades <- function ()
-	{
+	o.getUpgrades <- function () {
 		return [];
 	}
 
-	o.getLootLayers <- function ()
-	{
+	o.getLootLayers <- function () {
 		return [this];
 	}
 
-	o.getResourceValue <- function ()
-	{
+	o.getResourceValue <- function () {
 		return this.m.ResourceValue;
 	}
 
-	o.isNamed <- function ()
-	{
-		if (this.isItemType(::Const.Items.ItemType.Named))
+	o.isNamed <- function () {
+		if (this.isItemType(::Const.Items.ItemType.Named)) {
 			return true;
-		if (this.isItemType(::Const.Items.ItemType.Legendary))
+		}
+		if (this.isItemType(::Const.Items.ItemType.Legendary)) {
 			return true;
+		}
 		return false;
 	}
 
+	o.onPaint <- function (_color) {}
 
-	o.onPaint <- function ( _color )
-	{
-	}
-
-	o.getOriginSettlementID <- function ()
-	{
+	o.getOriginSettlementID <- function () {
 		return this.m.OriginSettlementID;
 	}
 
-	o.getOriginSettlement <- function ()
-	{
+	o.getOriginSettlement <- function () {
 		return ::World.getEntityByID(this.m.OriginSettlementID);
 	}
 
-	o.getTradeHistorySettlementIDs <- function ()
-	{
+	o.getTradeHistorySettlementIDs <- function () {
 		return this.m.TradeHistorySettlementIDs;
 	}
 
-	o.getTradeHistorySettlements <- function ()
-	{
-		return this.m.TradeHistorySettlementIDs.map(function(id){return ::World.getEntityByID(id);});
+	o.getTradeHistorySettlements <- function () {
+		return this.m.TradeHistorySettlementIDs.map(function (id) {
+			return ::World.getEntityByID(id);
+		});
 	}
 
-	o.setOriginSettlementID <- function ( _id )
-	{
+	o.setOriginSettlementID <- function (_id) {
 		this.m.OriginSettlementID = _id;
 	}
 
-	o.setOriginSettlement <- function ( _settlement )
-	{
-		this.setOriginSettlementID( _settlement.getID());
+	o.setOriginSettlement <- function (_settlement) {
+		this.setOriginSettlementID(_settlement.getID());
 	}
 
-	o.addSettlementIDToTradeHistory <- function ( _id )
-	{
-		if (_id != this.getOriginSettlementID() && (this.m.TradeHistorySettlementIDs.len() < 1 || _id != this.m.TradeHistorySettlementIDs[this.m.TradeHistorySettlementIDs.len()-1]))
-		{
+	o.addSettlementIDToTradeHistory <- function (_id) {
+		if (_id != this.getOriginSettlementID() && (this.m.TradeHistorySettlementIDs.len() < 1 || _id != this.m.TradeHistorySettlementIDs[this.m.TradeHistorySettlementIDs.len() - 1])) {
 			this.m.TradeHistorySettlementIDs.push(_id);
 		}
 	}
 
-	o.addSettlementToTradeHistory <- function ( _settlement )
-	{
+	o.addSettlementToTradeHistory <- function (_settlement) {
 		this.addSettlementIDToTradeHistory(_settlement.getID());
 	}
 
@@ -470,8 +416,7 @@
 	o.onSlingUpdateProperties <- function () {}
 
 	local onSerialize = o.onSerialize;
-	o.onSerialize = function ( _out )
-	{
+	o.onSerialize = function (_out) {
 		onSerialize(_out);
 		_out.writeString(this.getInstanceID()); //Need old ID for saved formations
 		_out.writeBool(this.m.IsToBeSalvaged);
@@ -483,8 +428,7 @@
 	}
 
 	local onDeserialize = o.onDeserialize;
-	o.onDeserialize = function ( _in )
-	{
+	o.onDeserialize = function (_in) {
 		onDeserialize(_in);
 		this.m.OldID = _in.readString();
 		this.m.IsToBeSalvaged = _in.readBool();

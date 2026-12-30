@@ -1,25 +1,23 @@
-::mods_hookExactClass("items/weapons/woodcutters_axe", function(o) {
+::mods_hookExactClass("items/weapons/woodcutters_axe", function (o) {
 
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		this.m.Value = 450;
 		this.m.Variants = [0, 1, 2];
 		this.setVariant(::Legends.Array.rand(this.m.Variants));
-	}
+	};
 
-	o.updateVariant <- function() {
+	o.updateVariant <- function () {
 		local v = this.getVariant() == 0 ? "" : "_" + this.getVariant();
 		this.m.Icon = "weapons/melee/axe_two_handed_02" + v + "_70x70.png";
 		this.m.IconLarge = "weapons/melee/axe_two_handed_02" + v + ".png";
 		this.m.ArmamentIcon = "icon_axe_two_handed_02" + v;
-	}
+	};
 
 	local onEquip = o.onEquip;
-	o.onEquip = function ()
-	{
+	o.onEquip = function () {
 		onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendHaftstrike);
-	}
-
+	};
 });

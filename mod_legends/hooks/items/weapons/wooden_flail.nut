@@ -1,4 +1,4 @@
-::mods_hookExactClass("items/weapons/wooden_flail", function(o) {
+::mods_hookExactClass("items/weapons/wooden_flail", function (o) {
 
 	local create = o.create;
 	o.create = function () {
@@ -6,13 +6,12 @@
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.MeleeWeapon | ::Const.Items.ItemType.OneHanded | ::Const.Items.ItemType.Cultist | ::Const.Items.ItemType.Pitchfork;
 		this.m.Variants = [0, 1, 2];
 		this.setVariant(::Legends.Array.rand(this.m.Variants));
-	}
+	};
 
-	o.updateVariant <- function() {
+	o.updateVariant <- function () {
 		local v = this.getVariant() == 0 ? "" : "_" + this.getVariant();
 		this.m.Icon = "weapons/melee/flail_02" + v + "_70x70.png";
 		this.m.IconLarge = "weapons/melee/flail_02" + v + ".png";
 		this.m.ArmamentIcon = "icon_flail_02" + v;
-	}
-
+	};
 });

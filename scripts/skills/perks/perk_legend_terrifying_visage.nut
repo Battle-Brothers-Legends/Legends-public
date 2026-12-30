@@ -12,11 +12,8 @@ this.perk_legend_terrifying_visage <- this.inherit("scripts/skills/skill", {
 	function onAdded() {
 		if (!this.m.Container.hasActive(::Legends.Active.Horror)) {
 			::Legends.Actives.grant(this, ::Legends.Active.Horror, function (_skill) {
-				_skill.m.ActionPointCost = 6;
 				_skill.m.FatigueCost = 30;
 				_skill.m.MaxRange = 4;
-				_skill.m.Icon = "skills/legend_horrific_scream.png";
-				_skill.m.IconDisabled = "skills/legend_horrific_scream_bw.png";
 			}.bindenv(this));
 		}
 	}

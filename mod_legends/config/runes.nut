@@ -1,4 +1,4 @@
-::Legends.Rune <- {}
+::Legends.Rune <- {};
 
 ::Legends.Runes <- {
 	Target = {
@@ -23,11 +23,11 @@
 
 ::Legends.Runes.getMinBonus <- function (_minValue, _maxValue) {
 	return (_maxValue - _minValue) * ::World.Assets.m.ProfessionEffect.LegendAncientKnowledge + _minValue;
-}
+};
 
 ::Legends.Runes.getMaxBonus <- function (_value, _upgraded) {
 	return _upgraded ? ::Math.round(_value * 1.5) : _value;
-}
+};
 
 ::Legends.Runes.getTooltip <- function (_item, _def, _isShort = false) {
 	local ret = [];
@@ -43,7 +43,7 @@
 		}
 	}
 	return _isShort ? ::Legends.tooltip(_def.ShortTooltip, ret) : ::Legends.tooltip(_def.Tooltip, ret);
-}
+};
 
 ::Legends.Runes.getRuneTooltip <- function (_def, _upgraded) {
 	local ret = [];
@@ -57,7 +57,7 @@
 		]);
 	}
 	return ::Legends.tooltip(_def.RuneTooltip, ret);
-}
+};
 
 ::Legends.Runes.setRuneBonuses <- function (_item, _def, _upgraded, _crafted) {
 	foreach (i, value in _def.EffectValues) {
@@ -71,7 +71,7 @@
 			_item.setRuneBonus2(result);
 		}
 	}
-}
+};
 
 ::Legends.Runes.applyCompareHints <- function (_tooltipList, _selectedItem, _equippedItem) {
 	if (_selectedItem == null && _equippedItem == null) {
@@ -191,7 +191,7 @@
 			});
 		}
 	}
-}
+};
 
 ::Legends.Runes.applySetCompareHints <- function (_tooltipList, _selectedSet, _equippedSet) {
 	// Meant for armor and helmet sets only
@@ -199,4 +199,4 @@
 	local equippedRune = _equippedSet.getRune();
 
 	::Legends.Runes.applyCompareHints(_tooltipList, selectedRune, equippedRune);
-}
+};

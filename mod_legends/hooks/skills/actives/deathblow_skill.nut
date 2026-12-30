@@ -21,17 +21,16 @@
 			type = "text",
 			icon = "ui/icons/special.png",
 			text = "Inflicts [color=%damage%]33%[/color] more damage against and ignores additional [color=%damage%]20%[/color] armor of targets that have the Baffled, Dazed, Stunned, Sleeping, Rooted, Distracted, Webbed, Trapped in Net, Staggered, Shellshocked, Tackled, Debilitated or Grappled status effects."
-
 		});
 		return tooltip;
-	}
+	};
 
 	o.onAfterUpdate = function (_properties) {
 		if (::Legends.Weapons.isCharacterWeaponSpecialized(_properties, this.getItem())) {
 			this.m.ActionPointCost -= 1;
 			this.m.FatigueCostMult = ::Const.Combat.WeaponSpecFatigueMult;
 		}
-	}
+	};
 
 	o.onAnySkillUsed = function (_skill, _targetEntity, _properties) {
 		if (_skill == this && _targetEntity != null) {
@@ -53,5 +52,5 @@
 				_properties.DamageDirectAdd += 0.2;
 			}
 		}
-	}
+	};
 });

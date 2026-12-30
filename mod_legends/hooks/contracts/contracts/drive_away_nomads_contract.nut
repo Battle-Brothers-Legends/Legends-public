@@ -35,7 +35,7 @@
 		::Legends.Screens.hook(this, "Treasure2", function (_screen) {
 			local start = _screen.start;
 			_screen.start <- function () {
-				this.World.Assets.getStash().makeEmptySlots(2);
+				::World.Assets.getStash().makeEmptySlots(2);
 				start();
 			}
 		});

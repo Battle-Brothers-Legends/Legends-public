@@ -161,12 +161,7 @@ this.legend_barbarian_runechosen <- this.inherit("scripts/entity/tactical/human"
 
 		this.getSprite("miniboss").setBrush("bust_miniboss");
 		::Legends.Perks.grant(this, ::Legends.Perk.Fearsome);
-		local weapons = [
-			"weapons/named/legend_named_rusty_serrated_axe",
-			"weapons/named/legend_named_rusty_warcleaver",
-			"weapons/named/legend_named_horn_decorated_mace",
-			"weapons/named/legend_named_rusty_greatsword"
-		];
+		local weapons = ::Const.Items.NamedBarbarianWeapons;
 		local armor = ::Const.Items.NamedBarbarianArmors;
 		local helmets = ::Const.Items.NamedBarbarianHelmets;
 		local r = ::Math.rand(1, 3);

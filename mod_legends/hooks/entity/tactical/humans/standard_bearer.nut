@@ -12,7 +12,7 @@
 		onInit();
 		::Legends.Perks.grant(this, ::Legends.Perk.Rotation);
 		::Legends.Perks.grant(this, ::Legends.Perk.Recover);
-
+		::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence); // granted again after msu removal bs
 		if (::Legends.isLegendaryDifficulty())
 		{
 			::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);

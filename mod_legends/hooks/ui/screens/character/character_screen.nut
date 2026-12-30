@@ -843,9 +843,6 @@
 
 			general_onEquipStashItem(_data);
 			sourceItem.m.SlotType = originalSlotType;
-
-			this.dualWieldRefresh(entity, ::Const.ItemSlot.Offhand);
-
 			entity.getSkills().update();
 			return this.UIDataHelper.convertStashAndEntityToUIData(entity, null, false, this.m.InventoryFilter);
 		}
@@ -854,9 +851,6 @@
 		if (oh != null && oh.getSlotType() == ::Const.ItemSlot.Mainhand) {
 
 			general_onEquipStashItem(_data);
-
-			this.dualWieldRefresh(entity, ::Const.ItemSlot.Mainhand);
-
 			entity.getSkills().update();
 			return this.UIDataHelper.convertStashAndEntityToUIData(entity, null, false, this.m.InventoryFilter);
 		}
@@ -904,36 +898,12 @@
 				return result;
 			}
 
-			this.dualWieldRefresh(_entityItemData.entity, equipOH ? ::Const.ItemSlot.Offhand : ::Const.ItemSlot.Mainhand);
 			_entityItemData.entity.getSkills().update();
 
 			return ::UIDataHelper.convertStashAndEntityToUIData(_entityItemData.entity, ::Tactical.isActive() ? ::Tactical.TurnSequenceBar.getActiveEntity() : null, true, this.m.InventoryFilter);
 		}
 
 		return general_onEquipBagItem(_data);
-	}
-
-	o.dualWieldRefresh <- function (_entity, _slot) {
-		local effect = ::Legends.Effects.get(_entity, ::Legends.Effect.LegendDualWielding);
-		if (effect == null) {
-			return;
-		}
-
-		local items = _entity.getItems();
-		local mh = items.getItemAtSlot(::Const.ItemSlot.Mainhand);
-		local oh = items.getItemAtSlot(::Const.ItemSlot.Offhand);
-
-		if (mh != null && oh != null && mh.getID() != oh.getID()) {
-
-			if (_slot == ::Const.ItemSlot.Offhand) {
-				mh.onUnequip();
-				mh.onEquip();
-			} else if (_slot == ::Const.ItemSlot.Mainhand) {
-				oh.onUnequip();
-				oh.onEquip();
-			}
-
-		}
 	}
 
 	o.onSwapDualWieldSlots <- function (_data) {
@@ -1103,6 +1073,13 @@
 
 	o.onApplySalvageCostThreshold <- function (_value) {
 		::World.Assets.m.SalvagePotentialValue = _value;
+	}
+
+	o.onChoicePopupDialogButtonPressed <- function (_result) {
+		if (_result) {
+			::Legends.S.ChoicePopupDialogState.Callback(::Legends.S.ChoicePopupDialogState.Context);
+		}
+		::Legends.S.ChoicePopupDialogState = null;
 	}
 
 	// horse

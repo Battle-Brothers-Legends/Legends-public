@@ -3,7 +3,7 @@ this.legend_strafing_run_skill <- this.inherit("scripts/skills/skill", {
 		PossibleSkills = [
 			::Legends.Active.ShootBolt,
 			::Legends.Active.ShootStake
-		],
+		]
 	},
 
 	function create() {

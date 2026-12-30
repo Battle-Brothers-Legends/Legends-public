@@ -347,6 +347,7 @@ enemies = r"""
 <sprite id="basilisk_drone_01_injured" offsetX="-15" offsetY="45" ic="FF5E9C89" width="104" height="142" img="entity\beasts\basilisk_drone_01_injured.png" />
 <sprite id="basilisk_drone_01_dead" offsetX="5" offsetY="20" f="64FF" ic="FF295850" width="179" height="154" img="entity\beasts\basilisk_drone_01_dead.png" left="-74" right="76" top="-50" bottom="48" />
 <sprite id="basilisk_drone_head_01_dead" offsetX="5" offsetY="20" f="64F6" f1="-5" f2="-25" ic="FF315E5F" width="179" height="154" img="entity\beasts\basilisk_drone_head_01_dead.png" left="-70" right="30" top="-47" bottom="11" />
+<sprite id="basilisk_drone_head_01_dead_bloodpool" offsetX="5" offsetY="20" f="6420" f1="-5" f2="-25" width="179" height="154" img="entity\beasts\basilisk_drone_head_01_dead_bloodpool.png" left="-78" right="32" top="-61" bottom="7" />
 <sprite id="basilisk_drone_01_dead_arrows" offsetX="5" offsetY="20" f="64FB" ic="FF474C4F" width="179" height="154" img="entity\beasts\bear_01_dead_arrows.png" left="-31" right="47" top="-2" bottom="48" />
 <sprite id="basilisk_drone_01_dead_javelin" offsetX="5" offsetY="20" f="64FB" ic="FF141B27" width="179" height="154" img="entity\beasts\bear_01_dead_javelin.png" left="-55" right="41" top="13" bottom="75" />
 
@@ -355,6 +356,7 @@ enemies = r"""
 <sprite id="basilisk_sentry_01_injured" offsetX="-15" offsetY="45" ic="FF5E9C89" width="104" height="142" img="entity\beasts\basilisk_sentry_01_injured.png" />
 <sprite id="basilisk_sentry_01_dead" offsetX="5" offsetY="20" f="64FF" ic="FF295850" width="179" height="154" img="entity\beasts\basilisk_sentry_01_dead.png" left="-74" right="76" top="-50" bottom="48" />
 <sprite id="basilisk_sentry_head_01_dead" offsetX="5" offsetY="20" f="64F6" f1="-5" f2="-25" ic="FF315E5F" width="179" height="154" img="entity\beasts\basilisk_sentry_head_01_dead.png" left="-70" right="30" top="-47" bottom="11" />
+<sprite id="basilisk_sentry_head_01_dead_bloodpool" offsetX="5" offsetY="20" f="6420" f1="-5" f2="-25" width="179" height="154" img="entity\beasts\basilisk_sentry_head_01_dead_bloodpool.png" left="-78" right="32" top="-61" bottom="7" />
 <sprite id="basilisk_sentry_01_dead_arrows" offsetX="5" offsetY="20" f="64FB" ic="FF474C4F" width="179" height="154" img="entity\beasts\bear_01_dead_arrows.png" left="-31" right="47" top="-2" bottom="48" />
 <sprite id="basilisk_sentry_01_dead_javelin" offsetX="5" offsetY="20" f="64FB" ic="FF141B27" width="179" height="154" img="entity\beasts\bear_01_dead_javelin.png" left="-55" right="41" top="13" bottom="75" />
 
@@ -536,6 +538,7 @@ enemies = r"""
 <sprite id="bear_01_dead_arrows" offsetY="30" f="64FB" ic="FF444B4F" width="169" height="139" img="entity\beasts\bear_01_dead_arrows.png" left="-19" right="53" top="-19" bottom="37" />
 <sprite id="bear_01_dead_javelin" offsetY="30" f="64FB" ic="FF141B29" width="169" height="139" img="entity\beasts\bear_01_dead_javelin.png" left="-14" right="78" top="-2" bottom="54" />
 <sprite id="bear_head_01_dead" offsetY="30" f="64F6" f1="40" f2="-20" ic="FF343E56" width="169" height="139" img="entity\beasts\bear_head_01_dead.png" left="4" right="76" top="-62" bottom="8" />
+<sprite id="bear_head_01_dead_bloodpool" offsetY="30" f="6420" f1="40" f2="-20" width="169" height="139" img="entity\beasts\bear_head_01_dead_bloodpool.png" left="-9" right="85" top="-64" bottom="16" />
 
 
 <sprite id="legend_catapult" offsetX="-5" offsetY="35" ic="FF555758" width="174" height="214" img="entity\catapult.png" left="-68" right="82" top="-81" bottom="90" />

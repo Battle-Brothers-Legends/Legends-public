@@ -6,7 +6,7 @@
 		if ("State" in ::World && ::World.State != null) {
 			_xp *= ::Const.Difficulty.XPMult[::World.Assets.getDifficulty()] * ::World.Assets.m.XPMult;
 
-			if (_bro.m.Level < 12) {
+			if (_bro.m.Level < ::Const.XP.MaxLevelWithPerkpoints) {
 				_xp *= (1 + ::World.Assets.m.ProfessionEffect.LegendDrillSergeant);
 			}
 		}
@@ -17,7 +17,7 @@
 		// }
 	}
 
-	if (_bro.m.Level >= 12) {
+	if (_bro.m.Level >= ::Const.XP.MaxLevelWithPerkpoints) {
 		_xp *= ::Const.Combat.GlobalXPVeteranLevelMult;
 	}
 

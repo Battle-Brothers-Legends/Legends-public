@@ -43,8 +43,7 @@ this.legend_meat_hacker <- this.inherit("scripts/items/weapons/weapon", {
 		::Legends.Actives.grant(this, ::Legends.Active.LegendHaftstrike);
 		::Legends.Actives.grant(this, ::Legends.Active.SplitShield, function (_skill) {
 			_skill.setApplyAxeMastery(true);
-			_skill.m.ActionPointCost = 4;
-			_skill.setFatigueCost(_skill.getFatigueCostRaw() + 5);
+			_skill.m.IsInfantryAxe = true;
 		}.bindenv(this));
 	}
 });

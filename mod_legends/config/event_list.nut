@@ -21,7 +21,7 @@
 		"a large amount",
 		"a considerable amount"
 	]
-}
+};
 
 ::Legends.EventList.changeStat <- function (_name, _value, _icon, _skill) {
 	return {
@@ -30,56 +30,56 @@
 		text = (_value > 0) ?
 			::format(::Legends.EventList.StatGain, _name, ::Const.UI.Color.PositiveEventValue, ::Math.abs(_value), _skill):
 			::format(::Legends.EventList.StatLose, _name, ::Const.UI.Color.NegativeEventValue, ::Math.abs(_value), _skill)
-	}
-}
+	};
+};
 
 ::Legends.EventList.changeHitpoints <- function (_bro, _value) {
 	_bro.getBaseProperties().Hitpoints += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/health.png", "Hitpoints");
-}
+};
 
 ::Legends.EventList.changeResolve <- function (_bro, _value) {
 	_bro.getBaseProperties().Bravery += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/bravery.png", "Resolve");
-}
+};
 
 ::Legends.EventList.changeFatigue <- function (_bro, _value) {
 	_bro.getBaseProperties().Stamina += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/fatigue.png", "Max Fatigue");
-}
+};
 
 ::Legends.EventList.changeMeleeSkill <- function (_bro, _value) {
 	_bro.getBaseProperties().MeleeSkill += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/melee_skill.png", "Melee Skill");
-}
+};
 
 ::Legends.EventList.changeMeleeDefense <- function (_bro, _value) {
 	_bro.getBaseProperties().MeleeDefense += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/melee_defense.png", "Melee Defense");
-}
+};
 
 ::Legends.EventList.changeRangedSkill <- function (_bro, _value) {
 	_bro.getBaseProperties().RangedSkill += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/ranged_skill.png", "Ranged Skill");
-}
+};
 
 ::Legends.EventList.changeRangedDefense <- function (_bro, _value) {
 	_bro.getBaseProperties().RangedDefense += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/ranged_defense.png", "Ranged Defense");
-}
+};
 
 ::Legends.EventList.changeInitiative <- function (_bro, _value) {
 	_bro.getBaseProperties().Initiative += _value;
 	_bro.getSkills().update();
 	return ::Legends.EventList.changeStat(_bro.getName(), _value, "ui/icons/initiative.png", "Initiative");
-}
+};
 
 ::Legends.EventList.changeMood <- function (_bro, _value = 0, _cause = "", _event = null) {
 	if(_event != null) {
@@ -93,8 +93,8 @@
 		id = 10,
 		icon = ::Const.MoodStateIcon[_bro.getMoodState()],
 		text = _bro.getName() + ::Const.MoodStateEvent[_bro.getMoodState()]
-	}
-}
+	};
+};
 
 ::Legends.EventList.changeBroExperience <- function (_bro, _value) {
 	_bro.addXP(_value);
@@ -104,7 +104,7 @@
 		icon = "ui/icons/xp_received.png",
 		text = _bro.getName() + " gains [color=" + ::Const.UI.Color.PositiveEventValue + "]" + _value + "[/color] Experience"
 	};
-}
+};
 
 ::Legends.EventList.changeMoralReputation <- function (_value, _actually_change_value = true) {
 	local amount = ::Math.min(2, ::Math.abs(_value) / 2); // 1 <- "slightly", 2,3 <- "", 4+ <- "greatly"
@@ -114,8 +114,8 @@
 		id = 10,
 		icon = "ui/icons/asset_moral_reputation.png",
 		text = ::format(_value > 0 ? ::Legends.EventList.MoralGain : ::Legends.EventList.MoralLose, ::Legends.EventList.MoralAmount[amount])
-	}
-}
+	};
+};
 
 
 ::Legends.EventList.addInjury <- function (_bro, _injuryConst) {
@@ -125,7 +125,7 @@
 		icon = injury.getIcon(),
 		text = ::format(::Legends.EventList.Injury, _bro.getName(), injury.getNameOnly())
 	};
-}
+};
 
 ::Legends.EventList.addLightInjury <- function (_bro) {
 	_bro.addLightInjury();
@@ -134,7 +134,7 @@
 		icon = "ui/icons/days_wounded.png",
 		text = ::format(::Legends.EventList.LightWound, _bro.getName())
 	};
-}
+};
 ::Legends.EventList.addHeavyInjury <- function (_bro) {
 	_bro.addHeavyInjury();
 	return {
@@ -142,7 +142,7 @@
 		icon = "ui/icons/days_wounded.png",
 		text = ::format(::Legends.EventList.HeavyWound, _bro.getName())
 	};
-}
+};
 
 ::Legends.EventList.changeRenown <- function (_renown) {
 	::World.Assets.addBusinessReputation(_renown);
@@ -170,7 +170,7 @@
 				return ::Legends.EventList.Amount[3];
 			} (::Math.abs(_renown)))
 	};
-}
+};
 
 ::Legends.EventList.changeMoney <- function (_amount) {
 	::World.Assets.addMoney(_amount);
@@ -180,8 +180,8 @@
 		text = (_amount > 0) ?
 			::format(::Legends.EventList.GoldGain, ::Const.UI.Color.PositiveEventValue, ::Math.abs(_amount)):
 			::format(::Legends.EventList.GoldLose, ::Const.UI.Color.NegativeEventValue, ::Math.abs(_amount))
-	}
-}
+	};
+};
 
 ::Legends.EventList.addItems <- function (_itemList, _stash = null,  _prefix = "You gain ") {
 	if (_stash != null)
@@ -218,4 +218,4 @@
 		}
 	}
 	return list;
-}
+};

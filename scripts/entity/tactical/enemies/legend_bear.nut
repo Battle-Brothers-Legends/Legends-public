@@ -203,6 +203,7 @@ this.legend_bear <- this.inherit("scripts/entity/tactical/actor", {
 		::Legends.Perks.grant(this, ::Legends.Perk.SteelBrow);
 		::Legends.Perks.grant(this, ::Legends.Perk.HoldOut);
 		::Legends.Perks.grant(this, ::Legends.Perk.Berserk);
+		::Legends.Perks.grant(this, ::Legends.Perk.LegendMuscularity);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendGrapple);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBearBite);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBearClaws);

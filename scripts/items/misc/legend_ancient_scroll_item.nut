@@ -22,7 +22,7 @@ this.legend_ancient_scroll_item <- ::inherit("scripts/items/misc/legend_skill_bo
 
 	function isAbleToUseScroll( _actor ) {
 		if (_actor.getFlags().getAsInt("LegendsScrollCount") >= 1 && (!_actor.getSkills().hasTrait(::Legends.Trait.Bright) || _actor.getFlags().getAsInt("LegendsScrollCount") >= 2))
-			return _actor.getName() + "has had enough of such scrolls for a lifetime.";
+			return _actor.getName() + " has had enough of such scrolls for a lifetime.";
 
 		if (_actor.getSkills().hasTrait(::Legends.Trait.Dumb))
 			return _actor.getName() + " is too [color=%negative%]Dumb[/color] to understand this.";

@@ -32,7 +32,7 @@ this.legend_vala_warden_wail_skill <- this.inherit("scripts/skills/skill", {
 	}
 
 	function onUse(_user, _targetTile) {
-		return this.attackEntity(_user, _targetTile.getEntity());
+		return this.attackEntity(_user, _targetTile.getEntity(), false);
 	}
 
 	function onAnySkillUsed(_skill, _targetEntity, _properties) {

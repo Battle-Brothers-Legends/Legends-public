@@ -995,7 +995,7 @@
 	Cost = 40,
 	Row = 0,
 	Script = "scripts/entity/tactical/humans/legend_executioner_high",
-	NameList = this.Const.Strings.ExecutionerChampionTitles,
+	NameList = ::Const.Strings.ExecutionerChampionTitles,
 	TitleList = null
 };
 

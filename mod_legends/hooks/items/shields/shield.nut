@@ -2,7 +2,7 @@
 	o.m.Variants <- [];
 	o.m.IsIndestructible <- false;
 	o.m.Block <- 10;
-	o.m.RegularDamage <- 10;
+	o.m.RegularDamage <- 15;
 	o.m.RegularDamageMax <- 25;
 
 	o.getIconOverlay <- function () {
@@ -15,7 +15,7 @@
 		return [
 			""
 		];
-	}
+	};
 
 	o.getIconLargeOverlay <- function () {
 		if (this.isRuned()) {
@@ -27,7 +27,7 @@
 		return [
 			""
 		];
-	}
+	};
 
 	local getTooltip = o.getTooltip;
 	o.getTooltip = function () {
@@ -94,7 +94,7 @@
 		}
 
 		return result;
-	}
+	};
 
 	local isDroppedAsLoot = o.isDroppedAsLoot;
 	o.isDroppedAsLoot = function () {
@@ -105,7 +105,7 @@
 			return true;
 		}
 		return isDroppedAsLoot();
-	}
+	};
 
 	local applyShieldDamage = o.applyShieldDamage;
 	o.applyShieldDamage = function (_damage, _playHitSound = true) {
@@ -130,11 +130,12 @@
 			local isPlayer = this.m.LastEquippedByFaction == ::Const.Faction.Player || actor != null && !actor.isNull() && ::isKindOf(actor.get(), "player");
 			local isBlacksmithed = isPlayer && !::Tactical.State.isScenarioMode() && ::World.Assets.m.ProfessionEffect.LegendMaterialist > 0;
 
-			if (!isBlacksmithed && this.isNamed()) { // allow named shields to drop even without isBlacksmithed on destroyed
+			if (!isBlacksmithed && this.isNamed()) {
+				// allow named shields to drop even without isBlacksmithed on destroyed
 				this.drop(actor.getTile());
 			}
 		}
-	}
+	};
 
 	o.updateRuneSigil <- function () {
 		if (this.isRuned()) {
@@ -148,18 +149,18 @@
 			}
 		}
 		this.item.updateRuneSigil();
-	}
+	};
 
 	o.getBlock <- function () {
 		return this.m.Block;
-	}
+	};
 
 	local onUpdateProperties = o.onUpdateProperties;
 	o.onUpdateProperties = function (_properties) {
 		onUpdateProperties(_properties);
 		local mult = this.getContainer().getActor().getCurrentProperties().IsSpecializedInShields ? 2 : 1;
 		_properties.Block += this.getBlock() * mult;
-	}
+	};
 
 	o.getGrantedSkills <- function () {
 		local skillsGranted = [];
@@ -171,13 +172,12 @@
 				skillsGranted.push(_skill);
 			}
 		};
-		dummyItem.shield.onEquip = @() {
-		};
+		dummyItem.shield.onEquip = @() {};
 		dummyItem.setContainer(dummy.getItems());
 		dummyItem.onEquip();
 		::World.getTemporaryRoster().clear();
 		return skillsGranted;
-	}
+	};
 
 	o.onDeserialize = function (_in) {
 		this.item.onDeserialize(_in);
@@ -193,5 +193,5 @@
 		if (this.isRuned()) {
 			this.item.updateRuneSigil();
 		}
-	}
+	};
 });

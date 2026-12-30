@@ -12,6 +12,7 @@
 		this.m.StaminaModifier = -18;
 		this.m.ShieldDamage = 0;
 		this.m.ArmorDamageMult = 1.2;
+		this.m.DirectDamageMult = 0.25;
 
 		this.setVariant(::Legends.Array.rand(this.m.Variants));
 	}

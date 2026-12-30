@@ -1,9 +1,9 @@
-::mods_hookExactClass("events/events/how_far_is_the_sun_event", function(o) {
+::mods_hookExactClass("events/events/how_far_is_the_sun_event", function (o) {
 	o.m.Dervish <- null;
 	o.m.Southerner <- null;
 
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		foreach (s in this.m.Screens) {
 			if (s.ID == "A") {
@@ -14,124 +14,55 @@
 					if (_event.m.Dervish != null && this.Options.len() < 6) {
 						this.Options.insert(this.Options.len() - 1, {
 							Text = "Our southern ascetic has lived %their_dervish% life under %their_dervish% Gilder\'s embrace, surely %they_dervish% have an idea",
-							getResult = @(_event) "Dervish"
+							getResult = @(_event)"Dervish"
 						});
 					}
 					if (_event.m.Southerner != null && this.Options.len() < 6) {
 						this.Options.insert(this.Options.len() - 1, {
 							Text = "Our %southerner% from the learned south must surely have gleamed the truth of this?",
-							getResult = @(_event) "Southerner"
+							getResult = @(_event)"Southerner"
 						});
 					}
 				}
 			}
 			if (s.ID == "Historian") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%historian% the historian starts in on the conversation.%SPEECH_ON%I doubt the veracity of that claim about shooting it with a bow. Here\'s a much more truthful tale I\'ve read of: there are men in the mountains of the east who have big spyglasses to stare up at the night sky. They think the sun is quite far away. At least ten thousand miles, even. They also think the nightlights are other suns and not the souls of dead heroes.%SPEECH_OFF%%otherbrother% gets up.%SPEECH_ON%Watch yer mouth, fool, and don\'t speak ill of our ancestors.%SPEECH_OFF%The historian nods.%SPEECH_ON%Of course! It was only an idea.%SPEECH_OFF%What hogwash. Pretty dumb shite for a supposed \'smart\' %person_historian% like %historian%. A few of the brothers have a laugh at the historian\'s silly notions.";
-				s.start <- function ( _event ) {
+				s.start <- function (_event) {
 					this.Characters.push(_event.m.Historian.getImagePath());
-					local brothers = ::World.getPlayerRoster().getAll();
 
-					foreach( bro in brothers ) {
-						if (bro.getID() == _event.m.Historian.getID() || ::Legends.Backgrounds.hasAny(bro,
-							::Legends.Background.Historian,
-							::Legends.Background.LegendInventor,
-							::Legends.Background.LegendSeer
-						) || bro.getSkills().hasTrait(::Legends.Trait.Bright))
-							continue;
-
+					foreach (uneducated in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getID() != _event.m.Historian.getID() && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer) && !::Legends.Traits.has(_bro, ::Legends.Trait.Bright)))) {
 						if (::Math.rand(1, 100) <= 33) {
-							bro.improveMood(0.5, "Entertained by " + _event.m.Historian.getName() + "\'s silly notions about the sun");
-
-							if (bro.getMoodState() >= ::Const.MoodState.Neutral)
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
+							this.List.push(::Legends.EventList.changeMood(uneducated, 0.5, "Entertained by " + _event.m.Historian.getName() + "\'s silly notions about the sun"));
 						}
 					}
 				}
 			}
 			if (s.ID == "Monk") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%monk% the cleric starts in on the conversation.%SPEECH_ON%The sun is neither far nor close. It is the eye of many of the gods, the scope through which they use to watch over us.%SPEECH_OFF%%otherbrother% nods, but then, curious, asks about the moon. The holy %person_monk% smiles confidently.%SPEECH_ON%Do you think the gods would shine upon us for all hours? Of course they dim the lights a bit, to give us mortals a nice night to sleep in.%SPEECH_OFF%You nod. Truly the old gods are always looking out for us.";
-				s.start <- function ( _event ) {
+				s.start <- function (_event) {
 					this.Characters.push(_event.m.Monk.getImagePath());
-					local brothers = ::World.getPlayerRoster().getAll();
 
-					foreach( bro in brothers ) {
-						if (bro.getEthnicity() == 1 || bro.getID() == _event.m.Monk.getID())
-							continue;
-						if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist))
-							continue;
-
-						if(::Legends.Backgrounds.hasAny(bro,
-							::Legends.Background.Historian,
-							::Legends.Background.LegendInventor,
-							::Legends.Background.LegendSeer,
-							::Legends.Background.LegendCommanderNecro
-						))
-							continue;
-
+					foreach (churchgoer in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Monk.getID() && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer, ::Legends.Background.LegendCommanderNecro)))) {
 						if (::Math.rand(1, 100) <= 33) {
-							bro.improveMood(0.5, "Encouraged by " + _event.m.Monk.getName() + "\'s preaching");
-
-							if (bro.getMoodState() >= ::Const.MoodState.Neutral)
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
+							this.List.push(::Legends.EventList.changeMood(churchgoer, 0.5, "Encouraged by " + _event.m.Monk.getName() + "\'s preaching"));
 						}
 					}
 				}
 			}
 			if (s.ID == "Cultist") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]%cultist% the cultist gets up and looks at the sun. As %they_cultist% continues to stare at it, a shadow slowly emerges over %their_cultist% face, as though some entity were shielding %them_cultist% from the light. Suddenly, %they_cultist% raises a hand and starts drawing some aerial rites with %their_cultist% hand. You swear the darkness on %their_cultist% face is moving as though an imprint of %their_cultist% drawings, a sort of shifting tattoo. When %they're_cultist% finished, %they_cultist% takes a seat.%SPEECH_ON%The sun is dying.%SPEECH_OFF%The men look concerned. One interjects.%SPEECH_ON%Dying? What do you mean?%SPEECH_OFF%%cultist% stares at him.%SPEECH_ON%Davkul wills it that all may die.%SPEECH_OFF%One man asks if this supposed \'Davkul\' will die too. The cultist nods.%SPEECH_ON%When there is nothing left to die, Davkul may finally rest. A crueler god would have departed already. It is by Davkul\'s good graces that he will go last, and for that we praise him.%SPEECH_OFF%";
-				s.start <- function ( _event ) {
+				s.start <- function (_event) {
 					this.Characters.push(_event.m.Cultist.getImagePath());
-					local brothers = ::World.getPlayerRoster().getAll();
 
-					foreach( bro in brothers ) {
+					foreach (bro in ::World.getPlayerRoster().getAll()) {
 						if (bro.getID() == _event.m.Cultist.getID()) {
-							bro.improveMood(1.0, "Relished the opportunity to talk about the dying sun");
-
-							if (bro.getMoodState() >= ::Const.MoodState.Neutral)
-							{
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-							}
+							this.List.push(::Legends.EventList.changeMood(bro, 1.0, "Relished the opportunity to talk about the dying sun"));
 						} else if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)) {
-							bro.improveMood(0.5, "Relished " + _event.m.Cultist.getName() + "\'s speech about the dying sun");
-
-							if (bro.getMoodState() >= ::Const.MoodState.Neutral)
-							{
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-							}
+							this.List.push(::Legends.EventList.changeMood(bro, 0.5, "Relished " + _event.m.Cultist.getName() + "\'s speech about the dying sun"));
 						} else if (bro.getEthnicity() == 1) {
-							bro.worsenMood(1.0, "Angry about the heretical ramblings of " + _event.m.Cultist.getName());
-
-							if (bro.getMoodState() < ::Const.MoodState.Neutral)
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
-						} else if (bro.getSkills().hasTrait(::Legends.Trait.Superstitious) || bro.getSkills().hasTrait(::Legends.Trait.Mad)) {
-							bro.worsenMood(1.0, "Terrified at the prospect of a dying sun");
-
-							if (bro.getMoodState() < ::Const.MoodState.Neutral)
-								this.List.push({
-									id = 10,
-									icon = ::Const.MoodStateIcon[bro.getMoodState()],
-									text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-								});
+							this.List.push(::Legends.EventList.changeMood(bro, -1.0, "Angry about the heretical ramblings of " + _event.m.Cultist.getName()));
+						} else if (::Legends.Traits.hasAny(bro, ::Legends.Trait.Mad, ::Legends.Trait.Superstitious)) {
+							this.List.push(::Legends.EventList.changeMood(bro, -1.0, "Terrified at the prospect of a dying sun"));
 						}
 					}
 				}
@@ -147,25 +78,21 @@
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "All those tomes, yet so few answers...",
-				getResult = @(_event) 0
-			}],
-			function start( _event ) {
+			Options = [
+				{
+					Text = "All those tomes, yet so few answers...",
+					getResult = @(_event)0
+				}
+			],
+
+			function start(_event) {
 				this.Characters.push(_event.m.Southerner.getImagePath());
 
-				local entry = ::Legends.EventList.changeMood(_event.m.Southerner, 1.0, "Happy to share tales of southern beliefs");
-				if (_event.m.Southerner.getMoodState() >= ::Const.MoodState.Neutral)
-					this.List.push(entry);
+				this.List.push(::Legends.EventList.changeMood(_event.m.Southerner, 1.0, "Happy to share tales of southern beliefs"));
 
-				foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_idx, _bro) _bro.getEthnicity() != 1)) {
-					if (bro.getID() == _event.m.Southerner.getID())
-						continue;
-
+				foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Southerner.getID()))) {
 					if (::Math.rand(1, 100) <= 50) {
-						local entry = ::Legends.EventList.changeMood(bro, 1.5, "Amused by tales of southern indecision");
-						if (bro.getMoodState() >= ::Const.MoodState.Neutral)
-							this.List.push(entry);
+						this.List.push(::Legends.EventList.changeMood(bro, 1.5, "Amused by tales of southern indecision"));
 					}
 				}
 			}
@@ -177,29 +104,31 @@
 			Image = "",
 			List = [],
 			Characters = [],
-			Options = [{
-				Text = "It is a rather hot day, isn\'t it?",
-				getResult = @(_event) 0
-			}],
-			function start( _event ) {
+			Options = [
+				{
+					Text = "It is a rather hot day, isn\'t it?",
+					getResult = @(_event)0
+				}
+			],
+
+			function start(_event) {
 				this.Characters.push(_event.m.Dervish.getImagePath());
 
 				this.List.push(::Legends.EventList.changeResolve(_event.m.Dervish, 3));
-				local entry = ::Legends.EventList.changeMood(_event.m.Dervish, 2.0, "Bathed in the Gilder\'s resplendent light");
-				if (_event.m.Dervish.getMoodState() >= ::Const.MoodState.Neutral)
-					this.List.push(entry);
+				this.List.push(::Legends.EventList.changeMood(_event.m.Dervish, 2.0, "Bathed in the Gilder\'s resplendent light"));
 			}
 		});
 	}
 
 	o.onUpdateScore = function () {
-		if (!::World.getTime().IsDaytime)
+		if (!::World.getTime().IsDaytime) {
 			return;
+		}
 
 		local brothers = ::World.getPlayerRoster().getAll();
-
-		if (brothers.len() < 3)
+		if (brothers.len() < 3) {
 			return;
+		}
 
 		local candidate_historian = [];
 		local candidate_monk = [];
@@ -210,36 +139,15 @@
 		local candidate_dervish = [];
 
 		foreach (bro in brothers) {
-			if (::Legends.Professions.has(bro, ::Legends.Profession.LegendScholar) || ::Legends.Backgrounds.hasAny(bro,
-				::Legends.Background.Historian,
-				::Legends.Background.LegendInventor,
-				::Legends.Background.LegendSeer
-			)) {
+			if (::Legends.Professions.has(bro, ::Legends.Profession.LegendScholar) || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer)) {
 				candidate_historian.push(bro);
 			} else if (::Legends.Backgrounds.has(bro, ::Legends.Background.Monk)) {
 				candidate_monk.push(bro);
-			} else if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)) {
+			} else if (::Legends.Roster.isCultist(bro)) {
 				candidate_cultist.push(bro);
-			} else if (::Legends.Backgrounds.hasAny(bro,
-				::Legends.Background.Hunter,
-				::Legends.Background.Poacher,
-				::Legends.Background.Sellsword,
-				::Legends.Background.LegendWarden,
-				::Legends.Background.LegendCommanderRanger,
-				::Legends.Background.LegendArbalester
-			)) {
+			} else if (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Hunter, ::Legends.Background.Poacher, ::Legends.Background.Sellsword, ::Legends.Background.LegendWarden, ::Legends.Background.LegendCommanderRanger, ::Legends.Background.LegendArbalester)) {
 				candidate_archer.push(bro);
-			} else if (::Legends.Backgrounds.hasAny(bro,
-				::Legends.Background.Nomad,
-				::Legends.Background.Shepherd,
-				::Legends.Background.Manhunter,
-				::Legends.Background.LegendBellyDancer,
-				::Legends.Background.Gladiator,
-				::Legends.Background.LegendMuladi,
-				::Legends.Background.BellyDancer,
-				::Legends.Background.AssassinSouthern,
-				::Legends.Background.LegendConscript
-			)) {
+			} else if (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Nomad, ::Legends.Background.Shepherd, ::Legends.Background.Manhunter, ::Legends.Background.LegendBellyDancer, ::Legends.Background.Gladiator, ::Legends.Background.LegendMuladi, ::Legends.Background.BellyDancer, ::Legends.Background.AssassinSouthern, ::Legends.Background.LegendConscript)) {
 				candidate_southerner.push(bro);
 			} else if (::Legends.Backgrounds.has(bro, ::Legends.Background.LegendDervish)) {
 				candidate_dervish.push(bro);
@@ -248,8 +156,9 @@
 			}
 		}
 
-		if (candidate_other.len() == 0)
+		if (candidate_other.len() == 0) {
 			return;
+		}
 
 		local options = 0;
 		options += ::Math.min(1, candidate_historian.len());
@@ -260,28 +169,17 @@
 		options += ::Math.min(1, candidate_dervish.len());
 		options += ::Math.min(1, candidate_historian.len());
 
-		if (options < 2)
+		if (options < 2) {
 			return;
+		}
 
-		if (candidate_historian.len() != 0)
-			this.m.Historian = candidate_historian[::Math.rand(0, candidate_historian.len() - 1)];
-
-		if (candidate_monk.len() != 0)
-			this.m.Monk = candidate_monk[::Math.rand(0, candidate_monk.len() - 1)];
-
-		if (candidate_cultist.len() != 0)
-			this.m.Cultist = candidate_cultist[::Math.rand(0, candidate_cultist.len() - 1)];
-
-		if (candidate_archer.len() != 0)
-			this.m.Archer = candidate_archer[::Math.rand(0, candidate_archer.len() - 1)];
-
-		if (candidate_southerner.len() != 0)
-			this.m.Southerner = candidate_southerner[::Math.rand(0, candidate_southerner.len() - 1)];
-
-		if (candidate_dervish.len() != 0)
-			this.m.Dervish = candidate_dervish[::Math.rand(0, candidate_dervish.len() - 1)];
-
-		this.m.Other = candidate_other[::Math.rand(0, candidate_other.len() - 1)];
+		this.m.Historian = ::Legends.Array.rand(candidate_historian);
+		this.m.Monk = ::Legends.Array.rand(candidate_monk);
+		this.m.Cultist = ::Legends.Array.rand(candidate_cultist);
+		this.m.Archer = ::Legends.Array.rand(candidate_archer);
+		this.m.Southerner = ::Legends.Array.rand(candidate_southerner);
+		this.m.Dervish = ::Legends.Array.rand(candidate_dervish);
+		this.m.Other = ::Legends.Array.rand(candidate_other);
 		this.m.Score = options * 3;
 	}
 

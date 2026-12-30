@@ -14,9 +14,9 @@
 		this.m.StaminaModifier = -14;
 		this.m.Condition = 64;
 		this.m.ConditionMax = 64;
-		this.m.Block = 13;
-		this.m.RegularDamage = 10;
-		this.m.RegularDamageMax = 25;
+		this.m.Block = 10;
+		this.m.RegularDamage = 15;
+		this.m.RegularDamageMax = 40;
 		this.m.Value = 2100;
 		this.randomizeValues();
 	}

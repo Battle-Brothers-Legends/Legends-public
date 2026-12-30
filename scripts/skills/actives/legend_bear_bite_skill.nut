@@ -1,7 +1,10 @@
 this.legend_bear_bite_skill <- this.inherit("scripts/skills/skill", {
-	m = {},
-	function create()
-	{
+	m = {
+		DamageMin = 0,
+		DamageMax = 0
+	},
+
+	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendBearBite);
 		this.m.Description = "Tear into an opponent with your teeth";
 		this.m.KilledString = "Ripped to shreds";
@@ -14,9 +17,9 @@ this.legend_bear_bite_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsTargeted = true;
 		this.m.IsStacking = false;
 		this.m.IsAttack = true;
-		this.m.DirectDamageMult = 0.5;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 4;
-		this.m.FatigueCost = 6;
+		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 		this.m.ChanceDecapitate = 0;
@@ -24,57 +27,15 @@ this.legend_bear_bite_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 	}
 
-
-function getTooltip()
-	{
+	function getTooltip() {
+		this.calculateBonus();
 		local actor = this.getContainer().getActor();
 		local p = actor.getCurrentProperties();
-		local mult = p.MeleeDamageMult;
-		local bodyHealth = actor.getHitpointsMax();
-		local average = (actor.getInitiative() +  bodyHealth) / 2;
-		local damageMin = 5;
-		local damageMax = 10;
-		local avgMin = average - 100;
-		local avgMax = average - 90;
-
-		if ((average - 100) > 0)
-		{
-			damageMin += avgMin;
-		}
-
-		if ((average - 90) > 0)
-		{
-			damageMax += avgMax;
-		}
-
-		if (this.getContainer().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.Brawler)) || this.getContainer().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBerserker)) || this.getContainer().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendBerserker)) || this.getContainer().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendDruid)) )
-		{
-			damageMin = damageMin * 1.25;
-			damageMax = damageMax * 1.25;
-		}
-
-		local damage_regular_min = ::Math.floor(damageMin * p.DamageRegularMult * p.DamageTotalMult);
-		local damage_regular_max = ::Math.floor(damageMax * p.DamageRegularMult * p.DamageTotalMult);
-		local damage_Armor_min = ::Math.floor(damageMin * p.DamageArmorMult * p.DamageTotalMult);
-		local damage_Armor_max = ::Math.floor(damageMax * p.DamageArmorMult * p.DamageTotalMult);
-		local damage_direct_max = ::Math.floor(damageMax * this.m.DirectDamageMult);
-
-		if (this.getContainer().getActor().getSkills().hasPerk(::Legends.Perk.LegendMuscularity))
-		{
-			local muscularity = ::Math.floor(bodyHealth * 0.1);
-			 damage_regular_max += muscularity;
-			 damage_Armor_max += muscularity;
-			 damage_direct_max += muscularity;
-		}
-
-		if (mult != 1.0)
-		{
-			damage_regular_min = ::Math.floor(damage_regular_min * mult);
-			damage_regular_max = ::Math.floor(damage_regular_max * mult);
-			damage_Armor_min = ::Math.floor(damage_Armor_min * mult);
-			damage_Armor_max = ::Math.floor(damage_Armor_max * mult);
-			damage_direct_max = ::Math.floor(damage_direct_max * mult);
-		}
+		local damage_regular_min = ::Math.floor(this.m.DamageMin * p.DamageRegularMult * p.DamageTotalMult * p.MeleeDamageMult);
+		local damage_regular_max = ::Math.floor(this.m.DamageMax * p.DamageRegularMult * p.DamageTotalMult * p.MeleeDamageMult);
+		local damage_Armor_min = ::Math.floor(this.m.DamageMin * p.DamageArmorMult * p.DamageTotalMult * p.MeleeDamageMult);
+		local damage_Armor_max = ::Math.floor(this.m.DamageMax * p.DamageArmorMult * p.DamageTotalMult * p.MeleeDamageMult);
+		local damage_direct_max = ::Math.floor(this.m.DamageMax * this.m.DirectDamageMult * p.MeleeDamageMult);
 
 		local ret = [
 			{
@@ -100,8 +61,7 @@ function getTooltip()
 			text = "Inflicts damage based on hitpoints and initiative [color=%damage%]" + damage_regular_min + "[/color] - [color=%damage%]" + damage_regular_max + "[/color] damage, up to [color=%damage%]" + damage_direct_max + "[/color] damage can ignore armor"
 		});
 
-		if (damage_Armor_max > 0)
-		{
+		if (damage_Armor_max > 0) {
 			ret.push({
 				id = 5,
 				type = "text",
@@ -110,91 +70,38 @@ function getTooltip()
 			});
 		}
 
-
 		ret.push({
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = " Heals for" + ::Math.floor(bodyHealth/10) + " hitpoints [10% of your maximum hp]"
+			text = " Heals for" + ::Math.floor(actor.getHitpointsMax() / 10) + " hitpoints [10% of your maximum hp]"
 		});
 
 		return ret;
 	}
 
-
-function onAnySkillUsed( _skill, _targetEntity, _properties )
-	{
-		if (_skill == this)
-		{
-			local actor = this.getContainer().getActor();
-			local bodyHealth = actor.getHitpointsMax();
-			local average = (actor.getInitiative() +  bodyHealth) / 2;
-			local damageMin = 5;
-			local damageMax = 10;
-			local avgMin = average - 100;
-			local avgMax = average - 90;
-
-			if ((average - 100) > 0)
-			{
-				damageMin += avgMin;
-			}
-
-			if ((average - 90) > 0)
-			{
-				damageMax += avgMax;
-			}
-
-
-			if (damageMin > 50)
-			{
-			local minMod = (damageMin - 50);
-			local minFalloff = ::Math.pow(minMod, 0.5);
-			damageMin = 50 + minFalloff;
-			}
-
-			if (damageMax > 50)
-			{
-			local maxMod = (damageMax - 50);
-			local maxFalloff = ::Math.pow(maxMod, 0.5);
-			damageMax = 50 + maxFalloff;
-			}
-
-
-
-
-			if (this.getContainer().getActor().getSkills().hasPerk(::Legends.Perk.LegendMuscularity))
-			{
-				local muscularity = ::Math.floor(bodyHealth * 0.1);
-				damageMax += muscularity;
-			}
-
-			if (this.getContainer().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.Brawler)) || this.getContainer().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBerserker) || this.getContainer().hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendBerserker))) )
-			{
-				damageMin = damageMin * 1.25;
-				damageMax = damageMax * 1.25;
-			}
-			_properties.DamageRegularMin += ::Math.floor(damageMin);
-			_properties.DamageRegularMax += ::Math.floor(damageMax);
-
-
-			this.m.DirectDamageMult = _properties.IsSpecializedInFists ? 0.5 : 0.1;
-		}
+	function calculateBonus() {
+		local actor = this.getContainer().getActor();
+		local falloff = @(_value) _value > 50 ? (50 + ::Math.pow(_value - 50, 0.5)) : _value;
+		this.m.DamageMin = ::Math.floor(falloff(5 + ::Math.max(0, (actor.getHitpointsMax() / 2) - 100)));
+		this.m.DamageMax = ::Math.floor(falloff(10 + ::Math.max(0, (actor.getHitpointsMax() / 2) - 90)));
 	}
 
-	function onUse( _user, _targetTile )
-	{
+	function onScheduledTargetHit(_info) {
+		this.calculateBonus();
+		_info.Properties.DamageRegularMin += this.m.DamageMin;
+		_info.Properties.DamageRegularMax += this.m.DamageMax;
+		this.skill.onScheduledTargetHit(_info);
+	}
+
+	function onUse(_user, _targetTile) {
 		local res = this.attackEntity(_user, _targetTile.getEntity());
-		if (res)
-		{
+		if (res) {
 			local actor = this.getContainer().getActor();
 			local maxHP = actor.getHitpointsMax();
 			local heal = maxHP / 10;
 			actor.setHitpoints(::Math.min(actor.getHitpoints() + heal, maxHP));
 		}
 		return res;
-
-
 	}
-
 });
-

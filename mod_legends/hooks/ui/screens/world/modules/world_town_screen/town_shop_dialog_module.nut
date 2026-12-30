@@ -76,8 +76,7 @@
 		local targetItemOwner = _data[3];
 		local ownerPlayer = "world-town-screen-shop-dialog-module.stash";
 		local ownerShop = "world-town-screen-shop-dialog-module.shop";
-
-		if (_data[4] && sourceItemOwner == ownerPlayer && targetItemOwner == ownerPlayer) {
+		if (_data[4] && sourceItemOwner == ownerPlayer && targetItemOwner == ownerPlayer && ::Stash.getItemAtIndex(targetItemIdx).item != null) {
 			return this.general_onUpgradeInventoryItem(_data);
 		}
 

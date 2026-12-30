@@ -9,7 +9,7 @@
 			}
 			this.getSprite(a).setHorizontalFlipping(flip);
 		}
-	}
+	};
 
 	o.onInit = function () {
 		this.actor.onInit();
@@ -97,11 +97,11 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.CoupDeGrace);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
-	}
+	};
 
-	o.onDeath = function ( _killer, _skill, _tile, _fatalityType ) {
-		this.legend_orc.onDeath( _killer, _skill, _tile, _fatalityType );
-	}
+	o.onDeath = function (_killer, _skill, _tile, _fatalityType) {
+		this.legend_orc.onDeath(_killer, _skill, _tile, _fatalityType);
+	};
 
 	o.assignRandomEquipment = function () {
 		local weapons = [
@@ -117,9 +117,7 @@
 		];
 		local weapon = weapons[::Math.rand(0, weapons.len() - 1)];
 		this.m.Items.equip(this.new("scripts/items/" + weapon));
-		if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand)
-			&& ::Math.rand(1, 100) <= 33)
-		{
+		if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand) && ::Math.rand(1, 100) <= 33) {
 			this.m.Items.equip(this.new("scripts/items/" + weapon));
 			this.m.Items.updateDualWield();
 		}
@@ -138,7 +136,7 @@
 		if (item != null) {
 			this.m.Items.equip(item);
 		}
-	}
+	};
 
 	o.makeMiniboss <- function () {
 		if (!this.actor.makeMiniboss()) {
@@ -154,14 +152,12 @@
 		];
 		local weapon = weapons[::Math.rand(0, weapons.len() - 1)];
 		this.m.Items.equip(this.new("scripts/items/" + weapon));
-		if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand)
-			&& ::Math.rand(1, 100) <= 33)
-		{
+		if (!this.m.Items.hasBlockedSlot(::Const.ItemSlot.Offhand) && ::Math.rand(1, 100) <= 33) {
 			this.m.Items.equip(this.new("scripts/items/" + weapon));
 			this.m.Items.updateDualWield();
 		}
 
 		::Legends.Perks.grant(this, ::Legends.Perk.CripplingStrikes);
 		return true;
-	}
+	};
 });

@@ -2412,3 +2412,7 @@ CharacterScreenDatasource.prototype.notifyBackendAssignRider = function (_rider,
 {
 	SQ.call(this.mSQHandle, 'onAssignRider', [ _rider, _horse ], _callback);
 };
+
+CharacterScreenDatasource.prototype.notifyBackendChoicePopupDialogButtonPressed = function (_result) {
+	SQ.call(this.mSQHandle, 'onChoicePopupDialogButtonPressed', _result);
+}

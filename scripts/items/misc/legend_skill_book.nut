@@ -204,20 +204,37 @@ this.legend_skill_book <- ::inherit("scripts/items/item", {
 			return false;
 		}
 
-		_actor.getBackground().addPerkGroup(tree.Tree);
-
-		::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", ::Legends.tooltip("The [color=%positiveEvent%]%group%[/color] perk group has been added to this character.", [
-			["group", this.m.PerkGroupSelection]
-		]));
 		::Sound.play("sounds/scribble.wav", ::Const.Sound.Volume.Inventory);
 
-		this.addScrollCounter(_actor);
+		if (::Legends.S.ChoicePopupDialogState == null) {
+			::Legends.S.openChoicePopupDialog(::Legends.tooltip("Characters can read a limited amount of texts. It will also cause a headache. Are you sure?"), {
+				Method = "equipInventoryItem",
+				Arguments = [
+					_actor.getID(),
+					this.getInstanceID(),
+					null,
+					null
+				]
+			}, function (_context) {
+				::World.State.m.CharacterScreen.m.JSHandle.asyncCall("forwardChoice", _context);
+			});
+			return false;
+		} else {
 
-		::Legends.Effects.grant(_actor, ::Legends.Effect.LegendHeadache, function (_effect) {
-			_effect.m.IrritableHealingTime = this.m.Cooldown;
-		}.bindenv(this));
+			_actor.getBackground().addPerkGroup(tree.Tree);
 
-		return true;
+			::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", ::Legends.tooltip("The [color=%positiveEvent%]%group%[/color] perk group has been added to this character.", [
+				["group", this.m.PerkGroupSelection]
+			]));
+
+			this.addScrollCounter(_actor);
+
+			::Legends.Effects.grant(_actor, ::Legends.Effect.LegendHeadache, function (_effect) {
+				_effect.m.IrritableHealingTime = this.m.Cooldown;
+			}.bindenv(this));
+
+			return true;
+		}
 	}
 
 	function onSerialize(_out) {

@@ -12,12 +12,12 @@
 	local playerTile = ::World.State.getPlayer().getTile();
 	towns.sort(@(a, b) playerTile.getDistanceTo(b.getTile()) <=> playerTile.getDistanceTo(a.getTile()));
 	return towns.top();
-}
+};
 
 ::Legends.S.isEntityMovementDisabled <- function (_entity) {
 	local properties = _entity.getCurrentProperties();
 	return properties.IsStunned || properties.IsRooted;
-}
+};
 
 ::Legends.S.isEntityNullOrDead <- function (_entity, _otherEntity = 0) {
 	if (::Legends.S.isNull(_entity) || !_entity.isAlive() || _entity.isDying()) {
@@ -30,7 +30,7 @@
 		return true;
 	}
 	return false;
-}
+};
 
 // Call this whenever a follow-up attack is scheduled for later (Dual Wielding, Ambidextrous, Buckler Bash, etc.)
 // It stops the AI from planning its next action before the follow-up has landed, otherwise it can plan around a target that is dead by then, which crashes the game
@@ -43,7 +43,7 @@
 		delay += _skill.getDelay();
 	}
 	_actor.getAIAgent().declareEvaluationDelay(delay);
-}
+};
 
 ::Legends.S.scaleBaseProperties <- function (_properties) {
 	if (::Tactical.State.isScenarioMode()) {
@@ -63,7 +63,7 @@
 		_properties.Bravery += bonus;
 		_properties.FatigueRecoveryRate += ::Math.floor(bonus / 4);
 	}
-}
+};
 
 ::Legends.S.getToolEfficiency <- function () {
 	// Sum combined tool efficiency modifier (eg +4 from Tool Drawers) from all brothers
@@ -78,7 +78,7 @@
 	}
 	// Cap efficiency at 50%
 	return ::Math.maxf(0.5, (100.0 - toolEfficiencyModifier) / 100.0);
-}
+};
 
 ::Legends.S.applyBleed <- function (_target, _actor, _hpBefore, _soundsA, _soundsB, _damage = 0, _effect = ::Legends.Effect.Bleeding, _bypassHitpointsCheck = false) {
 	local damage = (_damage > 0 ? _damage : (_actor.getCurrentProperties().IsSpecializedInCleavers ? 10 : 5));
@@ -97,7 +97,7 @@
 	} else {
 		::Sound.play(_soundsB[::Math.rand(0, _soundsB.len() - 1)], ::Const.Sound.Volume.Skill, _actor.getPos());
 	}
-}
+};
 
 ::Legends.S.oneOf <- function (_value, ...) {
 	if (vargv.len() == 0) {
@@ -109,7 +109,7 @@
 		arr = vargv[0];
 	}
 	return ::Legends.Array.any(arr, @(_val) _val == _value);
-}
+};
 
 // it's intended to use with .pop() when filling, so the sort is opposite of what it would normally be
 ::Legends.S.getEmptySlotsInFormation <- function () {
@@ -131,9 +131,19 @@
 		return distB - distA; // prefer closer to center of row
 	});
 	return ret;
-}
+};
 
 ::Legends.S.setSounds <- @(_prefix, _count = 1, _startIndex = 1, _suffix = ".wav") array(_count).map(@(_) format(_prefix + "_%02d" + _suffix, _startIndex++));
+
+::Legends.S.ChoicePopupDialogState <- null;
+
+::Legends.S.openChoicePopupDialog <- function (_tooltip, _context, _callback) {
+	::Legends.S.ChoicePopupDialogState = {
+		Context = _context,
+		Callback = _callback
+	};
+	::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openChoicePopupDialog", _tooltip);
+};
 
 // unused
 /*::Legends.S.getNeighbouringActors <- function (_tile) {
@@ -190,9 +200,9 @@
 };
 
 // TODO remove with 19.6 tbd
-::Legends.S.hasItemFlag <- function (_text) {
+::Legends.S.hasItemFlag <- function (_text, _flag) {
 	::logWarning("Legends.S.hasItemFlag deprecated, will be removed in 19.6, use ::Legends.Items.hasItemFlag instead");
-	return ::Legends.Items.hasItemFlag(_text);
+	return ::Legends.Items.hasItemFlag(_text, _flag);
 };
 
 // TODO remove with 19.6 tbd
@@ -211,28 +221,28 @@
 ::Legends.S.skillEntityAliveCheck <- function (_entity, _otherEntity = 0) {
 	::logWarning("Legends.S.skillEntityAliveCheck deprecated, will be removed in 19.6, use ::Legends.S.isEntityNullOrDead instead");
 	return ::Legends.S.isEntityNullOrDead(_entity, _otherEntity);
-}
+};
 
 // TODO remove with 19.6 tbd
 ::Legends.S.isCharacterWeaponSpecialized <- function (_properties, _weapon) {
 	::logWarning("Legends.S.isCharacterWeaponSpecialized deprecated, will be removed in 19.6, use ::Legends.Weapons.isCharacterWeaponSpecialized instead");
 	return ::Legends.Weapons.isCharacterWeaponSpecialized(_properties, _weapon);
-}
+};
 
 // TODO remove with 19.6 tbd
 ::Legends.S.patternIsInText <- function (pattern, text) {
 	::logWarning("Legends.S.patternIsInText deprecated, will be removed in 19.6, use ::Legends.Text.isPatternInText instead");
 	return ::Legends.Text.isPatternInText(pattern, text);
-}
+};
 
 // TODO remove with 19.6 tbd
 ::Legends.S.getSign <- function (_value) {
 	::logWarning("Legends.S.getSign deprecated, will be removed in 19.6, use ::Legends.Text.getSign instead");
 	return ::Legends.Text.getSign(_value);
-}
+};
 
 // TODO remove with 19.6 tbd
 ::Legends.S.colorize <- function (_valueString, _value, _threshold = 0) {
 	::logWarning("Legends.S.colorize deprecated, will be removed in 19.6, use ::Legends.Text.colorize instead");
 	return ::Legends.Text.colorize(_valueString, _value, _threshold = 0);
-}
+};

@@ -6,7 +6,7 @@
 		this.m.ConditionMax = 100;
 		this.m.Block = 15;
 		this.m.RegularDamage = 15;
-		this.m.RegularDamageMax = 30;
+		this.m.RegularDamageMax = 40;
 		this.m.Value = 450;
 	}
 });

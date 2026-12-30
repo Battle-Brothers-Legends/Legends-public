@@ -41,7 +41,7 @@ this.legend_named_staff_vala <- this.inherit("scripts/items/weapons/named/named_
 			id = 8,
 			type = "text",
 			icon = "ui/icons/block.png",
-			text = "[color=%positive%]+15[/color] Block"
+			text = "[color=%positive%]+15[/color] Block in melee"
 		});
 		return result;
 	}

@@ -96,8 +96,11 @@
 		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
 			::Legends.Perks.grant(this, ::Legends.Perk.Brawny);
-			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
+		}
+
+		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= ::Const.World.Scaling.Orcs.LegendsOrcWarlordInspiringPresenceDay) {
+			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 		}
 
 		::Legends.S.scaleBaseProperties(b);

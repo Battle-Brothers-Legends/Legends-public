@@ -182,6 +182,7 @@ this.legend_warbear <- this.inherit("scripts/entity/tactical/actor", {
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBearClaws);
 		::Legends.Actives.grant(this, ::Legends.Active.UnstoppableCharge);
 		::Legends.Perks.grant(this, ::Legends.Perk.LegendBattleheart);
+		::Legends.Perks.grant(this, ::Legends.Perk.LegendMuscularity);
 		this.m.Hitpoints = b.Hitpoints + 8; // fill hp for summoned bear
 		this.m.CurrentProperties = clone b;
 	}

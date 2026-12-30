@@ -1,6 +1,15 @@
 ::mods_hookExactClass("items/shields/worn_kite_shield", function (o) {
 	o.m.ThreatBonus <- 3;
 
+	local create = o.create;
+	o.create = function () {
+		create();
+		this.m.Block = 10;
+		this.m.RegularDamage = 15;
+		this.m.RegularDamageMax = 25;
+		this.m.Value = 400;
+	}
+	
 	o.getTooltip <- function () {
 		local tooltip = this.shield.getTooltip();
 		tooltip.extend([

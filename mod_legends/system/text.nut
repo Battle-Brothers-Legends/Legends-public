@@ -24,7 +24,7 @@
 		result = "[leg_img](" + _path + _icons + _extension + ",height=" + _height + "px,width=" + _width + "px)[/leg_img]";
 	}
 	return result;
-}
+};
 
 ::Legends.Text.pluralize <- function (_value, _text, _irregular = "") {
 	if (_value != 1) {
@@ -44,7 +44,7 @@
 	}
 
 	return _text;
-}
+};
 
 ::Legends.Text.isPatternInText <- @(_pattern, _text)((!_pattern || !_text) ? false : this.regexp(_pattern).search(_text));
 

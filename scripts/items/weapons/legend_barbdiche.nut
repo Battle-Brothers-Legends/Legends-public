@@ -9,8 +9,8 @@ this.legend_barbdiche <- this.inherit("scripts/items/weapons/weapon", {
 		this.setVariant(::Legends.Array.rand(this.m.Variants));
 		this.m.Description = "A slab of sharpened metal placed on a long haft that can be brought down for devastating effect.";
 		this.m.Categories = "Axe, Two-Handed";
-		this.m.IconLarge = "weapons/melee/bardiche_01.png";
-		this.m.Icon = "weapons/melee/bardiche_01_70x70.png";
+		this.m.Variants = [1, 2];
+		this.setVariant(::Legends.Array.rand(this.m.Variants));
 		this.m.WeaponType = ::Const.Items.WeaponType.Axe;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
@@ -19,7 +19,6 @@ this.legend_barbdiche <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = false;
 		this.m.ShowArmamentIcon = true;
-		this.m.ArmamentIcon = "icon_bardiche_01";
 		this.m.Value = 2600;
 		this.m.ShieldDamage = 36;
 		this.m.Condition = 80.0;

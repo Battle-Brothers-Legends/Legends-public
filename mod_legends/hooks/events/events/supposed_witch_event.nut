@@ -23,7 +23,6 @@
 			];
 			_screen.start <- function (_event) {
 				this.List.push(::Legends.EventList.changeMoralReputation(3));
-				local brothers = ::World.getPlayerRoster().getAll();
 
 				_event.m.Dude = ::World.getTemporaryRoster().create("scripts/entity/tactical/" + (::World.Assets.getOrigin().getID() == "scenario.legends_risen_legion" ? "legend_player_legion" : "player"));
 				_event.m.Dude.setStartValuesEx(::Const.SupposedWitchBackgrounds, true, 1);
@@ -33,34 +32,17 @@
 				_event.m.Dude.getBackground().buildDescription(true);
 				this.Characters.push(_event.m.Dude.getImagePath());
 
-				foreach (bro in brothers) {
+				foreach (bro in ::World.getPlayerRoster().getAll()) {
 					if (::Math.rand(1, 100) <= 25) {
 						if (::Math.rand(1, 100) <= 66) {
-							local injury = bro.addInjury(::Const.Injury.Brawl);
-							this.List.push({
-								id = 10,
-								icon = injury.getIcon(),
-								text = bro.getName() + " suffers " + injury.getNameOnly()
-							});
+							this.List.push(::Legends.EventList.addInjury(bro, ::Const.Injury.Brawl));
 						} else {
-							bro.addLightInjury();
-							this.List.push({
-								id = 10,
-								icon = "ui/icons/days_wounded.png",
-								text = bro.getName() + " suffers light wounds"
-							});
+							this.List.push(::Legends.EventList.addLightInjury(bro));
 						}
 					}
 
-					if (::Math.rand(1, 100) <= 25 && bro.getBackground().getID() != ::Legends.Backgrounds.getID(::Legends.Background.Witchhunter)) {
-						bro.improveMood(1.0, "You saved a woman from being burned at the stake");
-						if (bro.getMoodState() >= ::Const.MoodState.Neutral) {
-							this.List.push({
-								id = 10,
-								icon = ::Const.MoodStateIcon[bro.getMoodState()],
-								text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-							});
-						}
+					if (::Math.rand(1, 100) <= 25 && !::Legends.Backgrounds.has(bro, ::Legends.Background.Witchhunter)) {
+						this.List.push(::Legends.EventList.changeMood(bro, 1.0, "Saved a woman from being burned at the stake"));
 					}
 				}
 			}
@@ -71,31 +53,15 @@
 		::Legends.Screens.hook(this, "Witchhunter", function (_screen) {
 			_screen.start <- function (_event) {
 				this.Characters.push(_event.m.Witchhunter.getImagePath());
+				this.List.extend([
+					::Legends.EventList.changeMood(_event.m.Witchhunter, 2.0, "Killed an evil spirit"),
+					::Legends.EventList.changeResolve(_event.m.Witchhunter, 2),
+					::Legends.EventList.changeInitiative(_event.m.Witchhunter, 1)
+				]);
 
-				_event.m.Witchhunter.improveMood(2.0, "Killed an evil spirit");
-				if (_event.m.Witchhunter.getMoodState() >= ::Const.MoodState.Neutral) {
-					this.List.push({
-						id = 10,
-						icon = ::Const.MoodStateIcon[_event.m.Witchhunter.getMoodState()],
-						text = _event.m.Witchhunter.getName() + ::Const.MoodStateEvent[_event.m.Witchhunter.getMoodState()]
-					});
-				}
-				this.List.push(::Legends.EventList.changeResolve(_event.m.Witchhunter, 2));
-				this.List.push(::Legends.EventList.changeInitiative(_event.m.Witchhunter, 1));
-
-				local brothers = ::World.getPlayerRoster().getAll();
-
-				foreach (bro in brothers) {
-					if (bro.getID() != _event.m.Witchhunter.getID() && (::Math.rand(1, 100) <= 25 || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Witchhunter, ::Legends.Background.Monk) || bro.getSkills().hasTrait(::Legends.Trait.Superstitious))) {
-						bro.improveMood(1.0, "Saw an evil spirit meet its end");
-
-						if (bro.getMoodState() >= ::Const.MoodState.Neutral) {
-							this.List.push({
-								id = 10,
-								icon = ::Const.MoodStateIcon[bro.getMoodState()],
-								text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-							});
-						}
+				foreach (bro in ::World.getPlayerRoster().getAll()) {
+					if (bro.getID() != _event.m.Witchhunter.getID() && (::Math.rand(1, 100) <= 25 || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Witchhunter, ::Legends.Background.Monk) || ::Legends.Traits.has(bro, ::Legends.Trait.Superstitious))) {
+						this.List.push(::Legends.EventList.changeMood(bro, 1.0, "Saw an evil spirit meet its end"));
 					}
 				}
 			}
@@ -105,30 +71,13 @@
 			_screen.start <- function (_event) {
 				this.Characters.push(_event.m.Monk.getImagePath());
 
-				_event.m.Monk.improveMood(2.0, "Had a witch burned");
-				if (_event.m.Monk.getMoodState() >= ::Const.MoodState.Neutral) {
-					this.List.push({
-						id = 10,
-						icon = ::Const.MoodStateIcon[_event.m.Monk.getMoodState()],
-						text = _event.m.Monk.getName() + ::Const.MoodStateEvent[_event.m.Monk.getMoodState()]
-					});
-				}
+				this.List.extend([
+					::Legends.EventList.changeMood(_event.m.Monk, 2.0, "Had a witch burned"),
+					::Legends.EventList.changeResolve(_event.m.Monk, ::Math.rand(2, 4))
+				]);
 
-				this.List.push(::Legends.EventList.changeResolve(_event.m.Monk, ::Math.rand(2, 4)));
-
-				local brothers = ::World.getPlayerRoster().getAll();
-				foreach (bro in brothers) {
-					if (bro.getID() != _event.m.Monk.getID() && (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Witchhunter, ::Legends.Background.Monk) || bro.getSkills().hasTrait(::Legends.Trait.Superstitious))) {
-						bro.improveMood(1.0, "Saw a witch burning at the stake");
-
-						if (bro.getMoodState() >= ::Const.MoodState.Neutral) {
-							this.List.push({
-								id = 10,
-								icon = ::Const.MoodStateIcon[bro.getMoodState()],
-								text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-							});
-						}
-					}
+				foreach (righteous in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getID() != _event.m.Monk.getID() && (::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Witchhunter, ::Legends.Background.Monk) || ::Legends.Traits.has(_bro, ::Legends.Trait.Superstitious))))) {
+					this.List.push(::Legends.EventList.changeMood(righteous, 1.0, "Saw a witch burning at the stake"));
 				}
 			}
 		});
@@ -136,41 +85,16 @@
 			_screen.Text = "[img]gfx/ui/events/event_79.png[/img]%cultist% steps forward and looks the villagers up and down, with a slowing shaking head.%SPEECH_ON%You all should kill yourselves.%SPEECH_OFF%The town monk rustles up his cloak.%SPEECH_ON%E-excuse me?%SPEECH_OFF%The cultist starts to cut the woman down. A few of your mercenaries step forward to stop anyone from protesting. When she\'s free and sent running for her own safety, %cultist% speaks again.%SPEECH_ON%Kill yourselves. Each of you. Tonight. You\'ve angered Davkul and his rage is a debt you\'d do best to pay yourself.%SPEECH_OFF%The monk opens his mouth to say something, but his nose cracks as though indented by an invisible stone. He lurches, blood spewing from his nostrils. %cultist% nods.%SPEECH_ON%Hmm, he is angrier than I had thought. Davkul awaits us all, but he is now on your doorstep.%SPEECH_OFF%Screaming, the monk falls to the ground as his jaw sickeningly cracks open, his mouth left permanently ajar. The villagers scream and disperse like rabbits beneath the shadow of a hawk.";
 			_screen.start <- function (_event) {
 				this.Characters.push(_event.m.Cultist.getImagePath());
+				this.List.extend([
+					::Legends.EventList.changeMood(_event.m.Cultist, 2.0, "Witnessed Davkul\'s power"),
+					::Legends.EventList.changeResolve(_event.m.Cultist, 2)
+				]);
 
-				_event.m.Cultist.improveMood(2.0, "Witnessed Davkul\'s power");
-				if (_event.m.Cultist.getMoodState() >= ::Const.MoodState.Neutral) {
-					this.List.push({
-						id = 10,
-						icon = ::Const.MoodStateIcon[_event.m.Cultist.getMoodState()],
-						text = _event.m.Cultist.getName() + ::Const.MoodStateEvent[_event.m.Cultist.getMoodState()]
-					});
-				}
-
-				this.List.push(::Legends.EventList.changeResolve(_event.m.Cultist, 2));
-
-				local brothers = ::World.getPlayerRoster().getAll();
-
-				foreach (bro in brothers) {
-					if (bro.getID() != _event.m.Cultist.getID() && (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist))) {
-						bro.improveMood(1.0, "Witnessed Davkul\'s power");
-
-						if (bro.getMoodState() >= ::Const.MoodState.Neutral) {
-							this.List.push({
-								id = 10,
-								icon = ::Const.MoodStateIcon[bro.getMoodState()],
-								text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-							});
-						}
-					} else if (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Witchhunter, ::Legends.Background.Monk) || bro.getSkills().hasTrait(::Legends.Trait.Superstitious)) {
-						bro.worsenMood(1.0, _event.m.Cultist.getName() + " freed a witch");
-
-						if (bro.getMoodState() < ::Const.MoodState.Neutral) {
-							this.List.push({
-								id = 10,
-								icon = ::Const.MoodStateIcon[bro.getMoodState()],
-								text = bro.getName() + ::Const.MoodStateEvent[bro.getMoodState()]
-							});
-						}
+				foreach (bro in ::World.getPlayerRoster().getAll()) {
+					if ((bro.getID() != _event.m.Cultist.getID()) && ::Legends.Roster.isCultist(bro)) {
+						this.List.push(::Legends.EventList.changeMood(bro, 1.0, "Witnessed Davkul\'s power"));
+					} else if (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.Witchhunter, ::Legends.Background.Monk) || ::Legends.Traits.has(bro, ::Legends.Trait.Superstitious)) {
+						this.List.push(::Legends.EventList.changeMood(bro, -1.0, _event.m.Cultist.getName() + " freed a witch"));
 					}
 				}
 			}
@@ -178,54 +102,18 @@
 	}
 
 	o.onUpdateScore = function () {
-		if (::World.getPlayerRoster().getSize() >= ::World.Assets.getBrothersMax()) {
-			return;
-		}
-
-		if (::World.getTime().Days <= 15) {
-			return;
-		}
-
-		if (!::World.getTime().IsDaytime) {
+		if (::World.getPlayerRoster().getSize() >= ::World.Assets.getBrothersMax() || ::World.getTime().Days <= 15 || !::World.getTime().IsDaytime) {
 			return;
 		}
 
 		local currentTile = ::World.State.getPlayer().getTile();
-
-		if (!currentTile.HasRoad) {
+		if (!currentTile.HasRoad || (currentTile.SquareCoords.Y <= ::World.getMapSize().Y * 0.2)) {
 			return;
 		}
 
-		if (::Const.DLC.Desert && currentTile.SquareCoords.Y <= ::World.getMapSize().Y * 0.2) {
-			return;
-		}
-
-		local brothers = ::World.getPlayerRoster().getAll();
-		local candidate_witchhunter = [];
-		local candidate_monk = [];
-		local candidate_cultist = [];
-
-		foreach (bro in brothers) {
-			if (::Legends.Backgrounds.has(bro, ::Legends.Background.Witchhunter)) {
-				candidate_witchhunter.push(bro);
-			} else if (::Legends.Backgrounds.has(bro, ::Legends.Background.Monk) || ::Legends.Professions.has(bro, ::Legends.Profession.LegendScholar)) {
-				candidate_monk.push(bro);
-			} else if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)) {
-				candidate_cultist.push(bro);
-			}
-		}
-
-		if (candidate_witchhunter.len() != 0) {
-			this.m.Witchhunter = candidate_witchhunter[::Math.rand(0, candidate_witchhunter.len() - 1)];
-		}
-
-		if (candidate_monk.len() != 0) {
-			this.m.Monk = candidate_monk[::Math.rand(0, candidate_monk.len() - 1)];
-		}
-
-		if (candidate_cultist.len() != 0) {
-			this.m.Cultist = candidate_cultist[::Math.rand(0, candidate_cultist.len() - 1)];
-		}
+		this.m.Witchhunter = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Backgrounds.has(_bro, ::Legends.Background.Witchhunter))));
+		this.m.Monk = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Backgrounds.has(_bro, ::Legends.Background.Monk) || (::Legends.Professions.has(_bro, ::Legends.Profession.LegendScholar) && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.has(_bro, ::Legends.Background.Witchhunter)))));
+		this.m.Cultist = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro))));
 
 		this.m.Score = 5;
 	}
@@ -235,5 +123,4 @@
 		this.m.Dude = null;
 		onClear();
 	}
-
 })

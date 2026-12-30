@@ -10,17 +10,17 @@
 		this.m.MeleeDefense = 5;
 		this.m.RangedDefense = 10;
 		this.m.Block = 5;
-		this.m.RegularDamage = 5;
-		this.m.RegularDamageMax = 10;
+		this.m.RegularDamageMax = 7;
+		this.m.RegularDamageMax = 15;
 		this.m.Condition = 18;
 		this.m.ConditionMax = 18;
 		this.m.Value = 100;
-	}
+	};
 
 	o.getTooltip <- function () {
 		local tooltip = this.shield.getTooltip();
 		local actor = this.getContainer() != null ? this.getContainer().getActor() : ("State" in ::World && ::World.State != null && ::World.State.isInCharacterScreen() ? ::World.State.m.CharacterScreen.getSelectedActor() : null);
-		local bonus = actor != null ? this.getBonus(actor) :  null;
+		local bonus = actor != null ? this.getBonus(actor) : null;
 		tooltip.extend([
 			{
 				id = 11,
@@ -42,7 +42,7 @@
 			}
 		]);
 		return tooltip;
-	}
+	};
 
 	o.getBonus <- @(_actor) ::Math.round(_actor.getInitiative() * 0.01 * this.m.Bonus);
 
@@ -52,10 +52,10 @@
 		_properties.MeleeDefense += bonus;
 		_properties.RangedDefense += ::Math.round(bonus / 2);
 		_properties.Block += bonus;
-	}
+	};
 
 	o.onEquip = function () {
 		this.shield.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendBucklerBash);
-	}
+	};
 });

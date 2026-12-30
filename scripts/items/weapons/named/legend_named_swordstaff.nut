@@ -3,7 +3,7 @@ this.legend_named_swordstaff <- this.inherit("scripts/items/weapons/named/named_
 		PossibleEffects = ["scripts/skills/effects/legend_named_block_effect"],
 		EffectBounds = [ [8, 15] ],
 		EffectTooltip = {
-			Text = @(_item) ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+			Text = @(_item) ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block in melee" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
 			Icon = "ui/icons/block.png"
 		}
 	},

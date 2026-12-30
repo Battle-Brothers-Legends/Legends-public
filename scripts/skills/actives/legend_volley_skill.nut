@@ -73,7 +73,7 @@ this.legend_volley_skill <- this.inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Will make three separate strikes for one half of the weapon\'s damage each"
+				text = "Will make three separate strikes for one third of the weapon\'s damage each"
 			},
 			{
 				id = 8,
@@ -168,17 +168,19 @@ this.legend_volley_skill <- this.inherit("scripts/skills/skill", {
 			_properties.RangedSkill += this.addHitChanceBonus(bonus);
 			_properties.HitChanceAdditionalWithEachTile -= 4;
 			_properties.DamageTotalMult *= 0.33333334;
-			_properties.DamageTooltipMinMult *= 3.0;
-			_properties.DamageTooltipMaxMult *= 3.0;
 			_properties.RangedAttackBlockedChanceMult *= 1.5;
 			if (this.getContainer().hasPerk(::Legends.Perk.LegendBallistics)) {
 				_properties.DamageTooltipMinMult *= 4.0;
 				_properties.DamageTooltipMaxMult *= 4.0;
 			}
+			else {
+				_properties.DamageTooltipMinMult *= 3.0;
+				_properties.DamageTooltipMaxMult *= 3.0;
+			}
 			if (_targetEntity != null) {
 				local defenderCurrentInitiative = _targetEntity.getInitiative();
 				local attackerCurrentInitiative = this.getContainer().getActor().getInitiative();
-				local diff = defenderCurrentInitiative - attackerCurrentInitiative;
+				local diff = attackerCurrentInitiative - defenderCurrentInitiative;
 				if (diff > 0) {
 					_properties.DamageRegularMin += ::Math.floor(this.m.InitiativeAdditionalDamage * diff * 3);
 					_properties.DamageRegularMax += ::Math.floor(this.m.InitiativeAdditionalDamage * diff * 3); 

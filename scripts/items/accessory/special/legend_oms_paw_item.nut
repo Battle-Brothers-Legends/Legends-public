@@ -55,7 +55,7 @@ this.legend_oms_paw_item <- this.inherit("scripts/items/accessory/accessory", {
 		}
 
 		if (!this.getFlags().has(::Legends.Items.Relics.IdentifiedFlag)) {
-			result.push(clone ::Legends.Items.Relics.UnidentifiedTooltip)
+			result.push(clone ::Legends.Items.Relics.UnidentifiedTooltip);
 		} else {
 			result.push({
 				id = 10,

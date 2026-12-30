@@ -21,6 +21,7 @@
 	<sprite id="legend_draining_touch" ic="FF23165B" img="skills\legend_draining_touch.png" />
 	<sprite id="legend_entice" ic="FF23165B" img="skills\legend_entice.png" />
 	<sprite id="legend_evasion" ic="FF23165B" img="skills\legend_evasion.png" />
+	<sprite id="legend_exsanguinate" ic="FF23165B" img="skills\legend_exsanguinate.png" />
 	<sprite id="legend_firefield" ic="FF23165B" img="skills\legend_firefield.png" />
 	<sprite id="legend_flagellate" ic="FF1B293C" img="skills\legend_flagellate.png" />
 	<sprite id="legend_flogging" ic="FF23165B" img="skills\legend_flogging.png" />

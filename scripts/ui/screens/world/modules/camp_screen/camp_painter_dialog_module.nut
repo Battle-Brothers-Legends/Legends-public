@@ -53,7 +53,8 @@ this.camp_painter_dialog_module <- this.inherit("scripts/ui/screens/ui_module", 
 					Chain = null,
 					Plate = null,
 					Tabard = null,
-					Cloak = null
+					Cloak = null,
+					Attachment = null
 				};
 			}
 			local helmetBase = b.getItems().getItemAtSlot(::Const.ItemSlot.Head);

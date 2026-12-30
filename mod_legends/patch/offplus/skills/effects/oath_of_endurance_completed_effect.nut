@@ -11,6 +11,11 @@
 
 		return ret;
     });
+
+    ::mods_override(ooece, "onUpdate", function( _properties ) {
+        _properties.FatigueRecoveryRate += 1;
+        onUpdate(_properties);
+    });
 });
 
 ::mods_hookExactClass("skills/actives/recover_skill", function(rs) {

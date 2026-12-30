@@ -206,7 +206,7 @@ class Defs:
  "desc" :  "A hood cut from the hide and jaw of a rock unhold.",
  "adesc" : "Includes a hood of rock unhold hide."
  },
-{"name" : "demon_alp_hood"                     , "layer" : "hood", "min" : 1, "max" : 1, "base" : True, "value" : 750, "con" : 65, "stam" : -2, "vis" : 0, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
+{"name" : "demon_alp_hood"                     , "layer" : "hood", "min" : 1, "max" : 1, "base" : True, "value" : 750, "con" : 65, "stam" : -2, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
  "title" :  "Demon Alp Hood",
  "desc" :  "A hood stitched from the skin of a demon that hunts in the night.",
  "adesc" : "Includes a hood of demon skin."
@@ -681,7 +681,7 @@ class Defs:
 
 ### Top
 
-{"name" : "mask_beak"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 7, "value" : 50, "con" : 20, "stam" : -1, "vis" : -1, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
+{"name" : "mask_beak"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 7, "value" : 50, "con" : 20, "stam" : -1, "vis" : -1, "hair" : "false", "beard" : "false", "impactSound" : "leather", "invSound" : "cloth",
  "title" :  "Physician's Mask",
  "desc" :  "A distinctive, bird-like mask. The beak acts as a ventilator, containing sweet-smelling herbs to ward away sickness and disease.",
  "adesc" : "Includes a distinctive, bird-like mask."
@@ -711,7 +711,7 @@ class Defs:
  "desc" :  "A cloth scarf designed to shield the face from the elements and the cloying stench of the dead.",
  "adesc" : "Includes a cloth scarf worn over the mouth."
  },
-{"name" : "goblin_leaf_helm"                     , "layer" : "top", "min" : 1, "max" : 14, "value" : 100, "con" : 25, "stam" : -1, "vis" : -1, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+{"name" : "goblin_leaf_helm"                     , "layer" : "top", "min" : 1, "max" : 14, "value" : 100, "con" : 25, "stam" : -1, "vis" : -1, "hair" : "false", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Goblin Leaf Mask",
  "desc" :  "A rudimentary mask fashioned from foliage and bark, designed to help the wearer blend into the natural surroundings.",
  "adesc" : "Includes a rudimentary goblin mask."
@@ -741,7 +741,7 @@ class Defs:
  "desc" :  "The distinctive spiked helm of a goblin overseer, designed to instill a greater fear of the master than of the enemy in the ranks below.",
  "adesc" : "Includes a cruel helm with several iron spikes."
  },
-{"name" : "ancient_beard_mask"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 5, "value" : 500, "con" : 45, "stam" : -2, "vis" : -1, "hair" : "true", "beard" : "true", "impactSound" : "plate", "invSound" : "plate",
+{"name" : "ancient_beard_mask"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 5, "value" : 500, "con" : 45, "stam" : -2, "vis" : -1, "hair" : "false", "beard" : "true", "impactSound" : "plate", "invSound" : "plate",
  "title" :  "Ancient Bearded Mask",
  "desc" :  "A heavy, weathered faceplate depicting a stern, bearded visage from another time.",
  "adesc" : "Includes a heavy, weathered faceplate."
@@ -759,7 +759,7 @@ class Defs:
  "desc" :  "An dilapidated helm featuring a noble lion crest, worn by the elite guardians of a forgotten empire.",
  "adesc" : "Includes a dilapidated helm with a noble lion crest."
  },
-{"name" : "ancient_mask"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 5, "value" : 100, "con" : 30, "stam" : -2, "vis" : -1, "hair" : "true", "beard" : "true", "impactSound" : "plate", "invSound" : "plate",
+{"name" : "ancient_mask"                     , "layer" : "top", "lower": True, "min" : 1, "max" : 5, "value" : 100, "con" : 30, "stam" : -2, "vis" : -1, "hair" : "false", "beard" : "true", "impactSound" : "plate", "invSound" : "plate",
  "title" :  "Ancient Mask",
  "desc" :  "A haunting, weathered faceplate featuring a hollow, open-mouthed expression typical of the funerary masks of the ancients.",
  "adesc" : "Includes a weathered faceplate."
@@ -834,7 +834,7 @@ class Defs:
  "desc" :  "A rough leather hood commonly used in cultist ceremonies. Counts as a cultist item.",
  "adesc" : "Includes a rough leather hood."
  },
- {"name" : "executioner_hood_full"                     , "itemType" : "::Const.Items.ItemType.Cultist", "layer" : "top", "min" : 1, "max" : 6, "value" : 120, "con" : 25, "stam" : -1, "vis" : -1, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
+ {"name" : "executioner_hood_full"                     , "itemType" : "::Const.Items.ItemType.Cultist", "layer" : "top", "min" : 1, "max" : 6, "value" : 120, "con" : 25, "stam" : -1, "vis" : -1, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Executioner\'s Hood",
  "desc" :  "A hood worn by executioners to protect their identity and prevent retaliation. Counts as a cultist item.",
  "adesc" : "Includes a tall leather hood."
@@ -979,7 +979,7 @@ class Defs:
  "desc" :  "An exquisite golden mask of distant royalty, its impassive, youthful features are rendered with such exceptional craftsmanship that one could mistake the cold metal for a living face.",
   "adesc" : "Includes an exquisite golden mask of distant royalty."
  },
- {"name" : "fleshcultist_mask"                  , "layer" : "top", "min" : 1, "max" : 5, "value" : 100, "con" : 15, "stam" : 0, "vis" : 0, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
+ {"name" : "fleshcultist_mask"                  , "layer" : "top", "min" : 1, "max" : 5, "value" : 100, "con" : 15, "stam" : 0, "vis" : 0, "hair" : "false", "beard" : "true", "impactSound" : "leather", "invSound" : "cloth",
   "title" :  "Fleshcultist Mask",
   "desc" :  "A tattered mask that once belonged to a twisted flesh cultist.",
   "adesc" : "Includes a tattered mask."

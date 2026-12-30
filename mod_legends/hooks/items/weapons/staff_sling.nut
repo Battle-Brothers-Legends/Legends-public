@@ -1,7 +1,6 @@
-::mods_hookExactClass("items/weapons/staff_sling", function(o) {
+::mods_hookExactClass("items/weapons/staff_sling", function (o) {
 	local create = o.create;
-	o.create = function ()
-	{
+	o.create = function () {
 		create();
 		this.m.Description = "A simple leather sling on a staff, used to hurl stones at the enemy. It features a bigger pouch for heavier rocks, but trades off precision for damage and range. With rocks being everywhere it will never run out of ammunition.";
 		this.m.Categories = "Sling/Staff, Two-Handed";
@@ -18,10 +17,9 @@
 		this.m.RegularDamageMax = 60;
 		this.m.ArmorDamageMult = 1.4;
 		this.m.DirectDamageMult = 0.65;
-	}
+	};
 
-	o.onEquip = function()
-	{
+	o.onEquip = function () {
 		this.weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSlingHeavyStone);
 		::Legends.Actives.grant(this, ::Legends.Active.Bash, function (_skill) {
@@ -33,13 +31,12 @@
 		::Legends.Actives.grant(this, ::Legends.Active.LegendLaunchFireBomb);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendLaunchHolyWater);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendLaunchSmokeBomb);
-	}
+	};
 
-	o.onUpdateProperties <- function (_properties)
-	{
+	o.onUpdateProperties <- function (_properties) {
 		this.weapon.onUpdateProperties(_properties);
 		foreach (item in this.getContainer().getActor().getItems().getAllItemsAtSlot(::Const.ItemSlot.Bag)) {
 			item.onSlingUpdateProperties();
 		}
-	}
+	};
 });

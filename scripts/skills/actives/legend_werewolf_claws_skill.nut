@@ -1,7 +1,7 @@
 this.legend_werewolf_claws_skill <- this.inherit("scripts/skills/skill", {
 	m = {},
-	function create()
-	{
+
+	function create() {
 		::Legends.Actives.onCreate(this, ::Legends.Active.LegendWerewolfClaws);
 		this.m.Description = "Tear into flesh with long, sharp claws.";
 		this.m.SoundOnUse = ::Legends.S.setSounds("sounds/enemies/werewolf_claw", 3);
@@ -25,8 +25,7 @@ this.legend_werewolf_claws_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		local p = this.getContainer().getActor().getCurrentProperties();
 		return [
 			{
@@ -53,18 +52,16 @@ this.legend_werewolf_claws_skill <- this.inherit("scripts/skills/skill", {
 		];
 	}
 
-	function onUpdate( _properties )
-	{
-		_properties.DamageRegularMin += 35;
-		_properties.DamageRegularMax += 55;
-		_properties.DamageArmorMult *= 0.7;
+	function onScheduledTargetHit(_info) {
+		_info.Properties.DamageRegularMin += 35;
+		_info.Properties.DamageRegularMax += 55;
+		_info.Properties.DamageArmorMult *= 0.7;
+		this.skill.onScheduledTargetHit(_info);
 	}
 
-	function onUse( _user, _targetTile )
-	{
+	function onUse(_user, _targetTile) {
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectClaws);
 		return this.attackEntity(_user, _targetTile.getEntity());
 	}
 
 });
-

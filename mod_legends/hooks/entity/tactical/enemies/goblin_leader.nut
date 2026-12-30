@@ -6,7 +6,6 @@
 		if (::Legends.isLegendaryDifficulty()) {
 			this.m.BaseProperties.IsImmuneToStun = true;
 			::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
-			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 	}

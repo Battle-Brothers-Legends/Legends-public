@@ -7,7 +7,7 @@ foreach(mod in ::Legends.Compat.HardIncompat.List) {
 	if (mod.Version != null) {
 		local knownVersion = ::Legends.Compat.normalizeVersion(mod.Version);
 		if (::MSU.SemVer.compare(::MSU.SemVer.getTable(modVersion), ::MSU.SemVer.getTable(knownVersion)) > 0)
-			text += "<br>However, your version is newer than one we confirmed not working, it might work, but there's no guarantee."
+			text += "<br>However, your version is newer than one we confirmed not working, it might work, but there's no guarantee.";
 	}
 	if (mod.Replacement != null)
 		text += "<br>" + mod.Replacement;
@@ -55,7 +55,7 @@ foreach(mod in ::Legends.Compat.SoftIncompat.List) {
 	if (mod.Version != null) {
 		local knownVersion = ::Legends.Compat.normalizeVersion(mod.Version);
 		if (::MSU.SemVer.compare(::MSU.SemVer.getTable(modVersion), ::MSU.SemVer.getTable(knownVersion)) > 0)
-			text += "<br>However, your version is newer than one we confirmed not working, it might work, but there's no guarantee."
+			text += "<br>However, your version is newer than one we confirmed not working, it might work, but there's no guarantee.";
 	}
 	if (mod.Replacement != null)
 		text += "<br>" + mod.Replacement;

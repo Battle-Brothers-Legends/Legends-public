@@ -32,8 +32,6 @@
 		::Legends.Actives.grant(this, ::Legends.Active.Wither);
 
 		if (::Legends.isLegendaryDifficulty()) {
-			this.m.BaseProperties.IsImmuneToStun = true;
-			::Legends.Perks.grant(this, ::Legends.Perk.InspiringPresence);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendWindReader);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 			b.Initiative += 50;

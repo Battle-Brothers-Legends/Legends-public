@@ -14,7 +14,7 @@
 		this.m.RegularDamage = 75;
 		this.m.RegularDamageMax = 95;
 		this.m.ArmorDamageMult = 1.3;
-		this.m.DirectDamageMult = 0.35;
+		this.m.DirectDamageMult = 0.25;
 		this.m.ShieldDamage = 0;
 		this.named_weapon.randomizeValues();
 	}

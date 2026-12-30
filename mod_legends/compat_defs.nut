@@ -245,6 +245,7 @@
 ::Legends.Compat.HardIncompat.add("mod_settlement_prices_msu", null, "Use Legends professions instead");
 ::Legends.Compat.HardIncompat.add("mod_beast_taming", null, "Use Accessory Companions instead: https://github.com/Battle-Brothers-Legends/AC-Legends");
 ::Legends.Compat.HardIncompat.add("mod_recruiter_proto", null, "slop");
+::Legends.Compat.HardIncompat.add("mod_location_maps", null, "this already exists in legends");
 //endregion
 
 //region SoftIncompat

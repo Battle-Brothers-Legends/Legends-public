@@ -1,28 +1,30 @@
-::mods_hookExactClass("skills/actives/hail_skill", function(o) {
+::mods_hookExactClass("skills/actives/hail_skill", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		this.m.BlockBypass = 0.50;
-	}
+	};
 
-	o.getTooltip = function() {
+	o.getTooltip = function () {
 		local ret = this.getDefaultTooltip();
-		ret.extend([{
-			id = 7,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Will make three separate strikes for one third of the weapon\'s damage each."
-		}]);
+		ret.extend([
+			{
+				id = 7,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Will make three separate strikes for one third of the weapon\'s damage each."
+			}
+		]);
 		return ret;
-	}
+	};
 
 	local onAfterUpdate = o.onAfterUpdate;
-	o.onAfterUpdate = function ( _properties ) {
+	o.onAfterUpdate = function (_properties) {
 		onAfterUpdate(_properties);
 		if (_properties.IsSpecializedInFlails) {
 			this.m.BlockBypass += 0.25;
 		}
-	}
+	};
 
 	o.onUse = function (_user, _targetTile) {
 		this.spawnAttackEffect(_targetTile, ::Const.Tactical.AttackEffectChop);
@@ -61,5 +63,5 @@
 
 			return ret;
 		}
-	}
+	};
 });

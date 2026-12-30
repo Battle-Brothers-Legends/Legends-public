@@ -9,7 +9,7 @@ local canResurrectOnTile = ::MSU.Tile.canResurrectOnTile;
 	}
 
 	return true;
-}
+};
 
 // DO NOT DO THIS. TEMPORARY FIX SO WE CAN DISCUSS THE PROPER WAY TO SOLVE THESE PROBLEMS (NOT SUPPORTED)
 /*::MSU.System.Keybinds.KeybindsByMod["vanilla"]["world_toggleCamping"].Function = function ()

@@ -247,10 +247,25 @@ this.legend_scroll_item <- ::inherit("scripts/items/item", {
 			return false;
 		}
 
-		::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", this.applyScrollEffect(m.Selection, _actor));
-		::Sound.play("sounds/scribble.wav", ::Const.Sound.Volume.Inventory);
-		this.applySideEffect(_actor);
-		return true;
+		if (::Legends.S.ChoicePopupDialogState == null) {
+			::Legends.S.openChoicePopupDialog(::Legends.tooltip("Reading the scroll will cause a headache. Are you sure?"), {
+				Method = "equipInventoryItem",
+				Arguments = [
+					_actor.getID(),
+					this.getInstanceID(),
+					null,
+					null
+				]
+			}, function (_context) {
+				::World.State.m.CharacterScreen.m.JSHandle.asyncCall("forwardChoice", _context);
+			});
+			return false;
+		} else {
+			::World.State.m.CharacterScreen.m.JSHandle.asyncCall("openPopupDialog", this.applyScrollEffect(m.Selection, _actor));
+			::Sound.play("sounds/scribble.wav", ::Const.Sound.Volume.Inventory);
+			this.applySideEffect(_actor);
+			return true;
+		}
 	}
 
 	function getValue() {

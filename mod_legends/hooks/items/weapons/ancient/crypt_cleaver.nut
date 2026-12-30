@@ -11,6 +11,7 @@
 		this.m.ArmorDamageMult = 1.3;
 		this.m.DirectDamageMult = 0.35;
 		this.m.StaminaModifier = -19;
+		this.m.DirectDamageMult = 0.25;
 	}
 
 	o.onEquip = function () {

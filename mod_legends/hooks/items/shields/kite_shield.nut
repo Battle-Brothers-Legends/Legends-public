@@ -63,7 +63,7 @@
 		if (::Const.DLC.DesertSupporter)
 			this.m.Variants.push(42);
 		this.m.Block = 10;
-		this.m.RegularDamage = 10;
+		this.m.RegularDamage = 15;
 		this.m.RegularDamageMax = 25;
 		this.m.Value = 400;
 		this.addVariants();

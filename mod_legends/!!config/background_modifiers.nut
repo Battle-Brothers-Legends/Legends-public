@@ -482,6 +482,7 @@ if (!("BackgroundModifiers" in ::Legends)) {
 
 ::Legends.BackgroundModifiers.Nomad <- {
 	Scout = 0.2,
+	Gathering = 0.30,
 	Terrain = {
 		Plains = 0.1,
 		Steppe = 0.1,

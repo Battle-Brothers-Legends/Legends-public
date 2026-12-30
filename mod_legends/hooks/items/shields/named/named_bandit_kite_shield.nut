@@ -8,7 +8,7 @@
 		this.m.Condition = 60;
 		this.m.ConditionMax = 60;
 		this.m.Block = 10;
-		this.m.RegularDamage = 10;
+		this.m.RegularDamage = 15;
 		this.m.RegularDamageMax = 25;
 		this.m.Value = 1300;
 		this.named_shield.randomizeValues();

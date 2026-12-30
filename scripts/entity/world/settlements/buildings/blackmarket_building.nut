@@ -92,7 +92,7 @@ this.blackmarket_building <- this.inherit("scripts/entity/world/settlements/buil
 			R = r,
 			P = ::World.Assets.m.ProfessionEffect.LegendShadyDeals > 0 ? p / ::World.Assets.m.ProfessionEffect.LegendShadyDeals : p,
 			S = s
-		}
+		};
 		local list = [];
 		list.extend([
 			item(50, 1.0, "loot/white_pearls_item"),

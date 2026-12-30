@@ -388,7 +388,7 @@ local function addItems(_tooltip, _entity, _shownPerks, _targetedWithSkill) {
 			icons = iconPaths,
 			text = text
 		};
-	}
+	};
 
 	_tooltip.push(addTitle("Equipped Items:", 400));
 	local mainhand = _entity.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand);

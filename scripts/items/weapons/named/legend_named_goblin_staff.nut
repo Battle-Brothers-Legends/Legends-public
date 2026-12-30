@@ -5,7 +5,7 @@ this.legend_named_goblin_staff <- this.inherit("scripts/items/weapons/named/name
 			[8, 15]
 		],
 		EffectTooltip = {
-			Text = @(_item)("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+			Text = @(_item)("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block in melee" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
 			Icon = "ui/icons/block.png"
 		}
 	},

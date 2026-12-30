@@ -1,6 +1,6 @@
-::mods_hookExactClass("events/events/come_across_ritual_event", function(o) {
+::mods_hookExactClass("events/events/come_across_ritual_event", function (o) {
 	local create = o.create;
-	o.create = function() {
+	o.create = function () {
 		create();
 		foreach (s in this.m.Screens) {
 			if (s.ID == "Arrival") {
@@ -10,15 +10,14 @@
 				s.Text = "[img]gfx/ui/events/event_140.png[/img]You decide to wait it out and see what happens. Just as you say that, the cultists drag an old man before the fire. He bows his head before the flames, opens his arms, and then falls in.\n\n There are no screams.\n\n Another man is pulled forward. He whispers words to a cultist, they both nod, and so too this man puts himself to the flame. A third is pushed forth, but unlike the others he is shackled and wild-eyed. He screams at the captors.%SPEECH_ON%Fark your god, he means nothing! It\'s all a lie!%SPEECH_OFF%A face appears in the flames, its shape bulbous and churning in the smoke and fire. It is cruelty embodied, and could be no better painted by flames than by darkness itself. It turns and grins. One of the cultist shouts.%SPEECH_ON%Davkul awaits you!%SPEECH_OFF%But the prisoner kicks one of his imprisoners and tries to make a run for it.";
 			}
 			if (s.ID == "Observe2") {
-				s.Options[0].getResult <- function ( _event )
-				{
+				s.Options[0].getResult <- function (_event) {
 					local properties = ::World.State.getLocalCombatProperties(::World.State.getPlayer().getPos());
 					properties.CombatID = "Event";
 					properties.Music = ::Const.Music.CivilianTracks;
 					properties.IsAutoAssigningBases = false;
 					properties.Entities = [];
 
-					for( local i = 0; i < 20; i = ++i ) {
+					for (local i = 0; i < 20; i++) {
 						local unit = clone ::Const.World.Spawn.Troops.Cultist;
 						unit.Faction <- ::Const.Faction.Enemy;
 						properties.Entities.push(unit);
@@ -48,16 +47,14 @@
 				}
 			}
 			if (s.ID == "Attack1") {
-				s.Options[0].getResult <- function ( _event )
-				{
+				s.Options[0].getResult <- function (_event) {
 					local properties = ::World.State.getLocalCombatProperties(::World.State.getPlayer().getPos());
 					properties.CombatID = "Event";
 					properties.Music = ::Const.Music.CivilianTracks;
 					properties.IsAutoAssigningBases = false;
 					properties.Entities = [];
 
-					for( local i = 0; i < 20; i = ++i )
-					{
+					for (local i = 0; i < 20; i++) {
 						local unit = clone ::Const.World.Spawn.Troops.Cultist;
 						unit.Faction <- ::Const.Faction.Enemy;
 						properties.Entities.push(unit);
@@ -66,22 +63,20 @@
 					::World.State.startScriptedCombat(properties, false, false, true);
 					return 0;
 				}
-				s.start <- function ( _event ) {
+				s.start <- function (_event) {
 					this.List.push(::Legends.EventList.changeMoralReputation(1));
 				}
 			}
 
 			if (s.ID == "Attack2") {
-				s.Options[0].getResult <- function ( _event )
-				{
+				s.Options[0].getResult <- function (_event) {
 					local properties = ::World.State.getLocalCombatProperties(::World.State.getPlayer().getPos());
 					properties.CombatID = "Event";
 					properties.Music = ::Const.Music.CivilianTracks;
 					properties.IsAutoAssigningBases = false;
 					properties.Entities = [];
 
-					for( local i = 0; i < 20; i = ++i )
-					{
+					for (local i = 0; i < 20; i++) {
 						local unit = clone ::Const.World.Spawn.Troops.Cultist;
 						unit.Faction <- ::Const.Faction.Enemy;
 						properties.Entities.push(unit);
@@ -90,7 +85,7 @@
 					::World.State.startScriptedCombat(properties, false, false, true);
 					return 0;
 				}
-				s.start <-	function ( _event ) {
+				s.start <- function (_event) {
 					this.List.push(::Legends.EventList.changeMoralReputation(1));
 				}
 			}
@@ -98,36 +93,30 @@
 		}
 	}
 
-
 	o.onUpdateScore = function () {
-		if (::World.getTime().Days <= 200)
+		if (::World.getTime().Days <= 200) {
 			return;
+		}
 
 		local town = ::Legends.S.getClosestSettlement();
-		if (town == null)
+		if (town == null) {
 			return;
+		}
 
 		local distance = town.getTile().getDistanceTo(::World.State.getPlayer().getTile());
-		if (distance < 4 || distance > 10)
+		if (distance < 4 || distance > 10) {
 			return;
+		}
 
-		if (!::World.Assets.getStash().hasEmptySlot())
+		if (!::World.Assets.getStash().hasEmptySlot()) {
 			return;
+		}
 
-		local brothers = ::World.getPlayerRoster().getAll();
-		local candidates = [];
-
-		foreach( bro in brothers )
-			if (bro.getLevel() >= 11 && (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist) || bro.getBackground().isBackgroundType(::Const.BackgroundType.Cultist)))
-				candidates.push(bro);
-
-		if (candidates.len() < 2)
+		local candidates = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)));
+		if (candidates.len() < 2) {
 			return;
-
-		if (candidates.len() != 0)
-			this.m.Cultist = candidates[::Math.rand(0, candidates.len() - 1)];
-
+		}
+		this.m.Cultist = ::Legends.Array.rand(candidates);
 		this.m.Score = 3;
 	}
-
 })

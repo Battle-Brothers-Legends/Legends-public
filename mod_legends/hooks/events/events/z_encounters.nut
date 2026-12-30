@@ -1,4 +1,4 @@
-foreach(event in [
+foreach (event in [
 	"apprentice_learns_event",
 	"bad_curse_event",
 	"ball_on_roof_event",
@@ -29,25 +29,25 @@ foreach(event in [
 	"dlc8/strange_scribe_event",
 	"dlc8/volunteers_event"
 ]) {
-	::mods_hookExactClass("events/events/" + event, function(o) {
+	::mods_hookExactClass("events/events/" + event, function (o) {
 		o.m.isValidForEncounter <- false;
 
 		local onUpdateScore = o.onUpdateScore;
-		o.onUpdateScore = function() {
+		o.onUpdateScore = function () {
 			onUpdateScore();
 			this.m.isValidForEncounter = this.m.Score > 0 && ::Time.getVirtualTimeF() > this.m.CooldownUntil;
 			this.m.Score = 0; // this disables event from happening normally
-		}
+		};
 	});
 }
 
 // these events were moved to encounters entirely, just disable them
-foreach(event in [
+foreach (event in [
 	"dlc6/arena_tournament_event",
 ]) {
-	::mods_hookExactClass("events/events/" + event, function(o) {
-		o.onUpdateScore = function() {
+	::mods_hookExactClass("events/events/" + event, function (o) {
+		o.onUpdateScore = function () {
 			this.m.Score = 0; // this disables event from happening normally
-		}
+		};
 	});
 }

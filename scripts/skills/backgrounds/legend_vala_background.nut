@@ -34,7 +34,7 @@ this.legend_vala_background <- this.inherit("scripts/skills/backgrounds/characte
 		this.m.Beards = null;
 		this.m.BeardChance = 0;
 		this.m.Bodies = ::Const.Bodies.NorthernFemale;
-		this.m.BackgroundType = ::Const.BackgroundType.Female | ::Const.BackgroundType.Performing | ::Const.BackgroundType.Untalented | ::Const.BackgroundType.Druid;
+		this.m.BackgroundType = ::Const.BackgroundType.Female | ::Const.BackgroundType.Performing | ::Const.BackgroundType.Untalented | ::Const.BackgroundType.Druid | ::Const.BackgroundType.Cultist;
 		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Merciless;
 		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Chivalrous;
 		this.m.Level = 2;

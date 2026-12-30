@@ -28,21 +28,21 @@
 					id = 7,
 					type = "text",
 					icon = "ui/icons/bravery.png",
-					text = "[color=%negative%]%_resolve%%[/color] Resolve",
+					text = "[color=%negative%]-%_resolve%%[/color] Resolve",
 					param = [["_resolve", resolveMalus]]
 				},
 				{
 					id = 7,
 					type = "text",
 					icon = "ui/icons/initiative.png",
-					text = "[color=%negative%]%_ini%%[/color] Initiative",
+					text = "[color=%negative%]-%_ini%%[/color] Initiative",
 					param = [["_ini", iniMalus]]
 				},
 				{
 					id = 8,
 					type = "text",
 					icon = "ui/icons/block.png",
-					text = "[color=%negative%]%_ini%%[/color] Block",
+					text = "[color=%negative%]-%_ini%%[/color] Block",
 					param = [["_ini", iniMalus]]
 				},
 				{

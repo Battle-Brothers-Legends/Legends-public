@@ -1,6 +1,7 @@
-::mods_hookBaseClass("entity/tactical/entity", function ( o )
-{
-	while(!("Flags" in o.m)) o=o[o.SuperName];
+::mods_hookBaseClass("entity/tactical/entity", function (o) {
+	while (!("Flags" in o.m)) {
+		o = o[o.SuperName];
+	};
 
 	o.m.IsRock <- false;
 	o.m.IsTree <- false;
@@ -10,48 +11,39 @@
 	o.m.IsSummoned <- false;
 	o.m.IsHidden <- false;
 
-	o.isTree <- function ()
-	{
+	o.isTree <- function () {
 		return this.m.IsTree;
-	}
+	};
 
-	o.isSticks <- function ()
-	{
+	o.isSticks <- function () {
 		return this.m.IsSticks;
-	}
+	};
 
-	o.isStump <- function ()
-	{
+	o.isStump <- function () {
 		return this.m.IsStump;
-	}
+	};
 
-	o.isRock <- function ()
-	{
+	o.isRock <- function () {
 		return this.m.IsRock;
-	}
+	};
 
-	o.isBush <- function ()
-	{
+	o.isBush <- function () {
 		return this.m.IsBush;
-	}
+	};
 
-	o.isSupplies <- function ()
-	{
+	o.isSupplies <- function () {
 		return this.m.IsSupplies;
-	}
+	};
 
-	o.isSummoned <- function ()
-	{
+	o.isSummoned <- function () {
 		return this.m.IsSummoned;
-	}
+	};
 
-	o.isHidden <- function ()
-	{
+	o.isHidden <- function () {
 		return this.m.IsHidden;
-	}
+	};
 
-	o.setHidden <- function ( _val )
-	{
+	o.setHidden <- function (_val) {
 		this.m.IsHidden = _val;
-	}
+	};
 });

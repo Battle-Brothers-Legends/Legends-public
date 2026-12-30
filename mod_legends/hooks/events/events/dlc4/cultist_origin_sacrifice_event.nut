@@ -35,7 +35,7 @@
 					local candleChanges = [];
 
 					foreach (bro in brothers) {
-						if (bro.getBackground().isBackgroundType(::Const.BackgroundType.ConvertedCultist | ::Const.BackgroundType.Cultist) || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)) {
+						if (::Legends.Roster.isCultist(bro)) {
 							moodChanges.push(::Legends.EventList.changeMood(bro, 3.0, "Appeased Davkul"));
 
 							if (::Math.rand(0, 1)) {
@@ -99,45 +99,25 @@
 	}
 
 	o.onUpdateScore = function () {
-		if (::World.getTime().Days <= 5) {
-			return;
-		}
-
-		if (::World.Assets.getOrigin().getID() != "scenario.cultists") {
+		if (::World.getTime().Days <= 5 || ::World.Assets.getOrigin().getID() != "scenario.cultists") {
 			return;
 		}
 
 		local brothers = ::World.getPlayerRoster().getAll();
-
 		if (brothers.len() < 3) {
 			return;
 		}
 
-		local candidates = [];
-		foreach (bro in brothers) {
-			if (::Legends.Backgrounds.hasAny(bro, ::Legends.Background.LegendHusk, ::Legends.Background.LegendMagister)) {
-				continue;
-			}
-			candidates.push(bro);
-		}
-
+		local candidates = brothers.filter(@(_, _bro)(!::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendHusk, ::Legends.Background.LegendMagister)));
 		if (candidates.len() < 3) {
 			return;
 		}
 
-		candidates.sort(function (_a, _b) {
-			if (_a.getXP() < _b.getXP()) {
-				return -1;
-			} else if (_a.getXP() > _b.getXP()) {
-				return 1;
-			}
-			return 0;
-		});
+		candidates.sort(@(_a,_b) _a.getXP() <=> _b.getXP());
 		local r = ::Math.rand(0, ::Math.min(2, candidates.len() - 1));
 		this.m.Sacrifice1 = candidates[r];
 		candidates.remove(r);
-		r = ::Math.rand(0, ::Math.min(2, candidates.len() - 1));
-		this.m.Sacrifice2 = candidates[r];
+		this.m.Sacrifice2 = candidates[::Math.rand(0, ::Math.min(2, candidates.len() - 1))];
 		this.m.Score = 50 + (::World.getTime().Days - this.m.LastTriggeredOnDay);
 	}
 })

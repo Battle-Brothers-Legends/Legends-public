@@ -1,7 +1,6 @@
 ::mods_hookExactClass("skills/perks/perk_shield_bash", function(o) {
 	o.m.PossibleSkills <- [
-		::Legends.Actives.getID(::Legends.Active.KnockBack),
-		::Legends.Actives.getID(::Legends.Active.LegendRevolt),
+		::Legends.Actives.getID(::Legends.Active.KnockBack)
 	];
 
 	o.onTriggeredMovement = function(_skill, _targetEntity, _hitInfo) {

@@ -44,6 +44,7 @@
 
 		local veteran = brothers[0];
 		local lowestHP = brothers[0];
+		local highest_bravery_bro = brothers[0];
 		foreach (bro in brothers) {
 			if (bro.getHireTime() < veteran.getHireTime()) {
 				veteran = bro;
@@ -52,9 +53,15 @@
 			if (bro.getHitpoints() < lowestHP.getHitpoints()) {
 				lowestHP = bro;
 			}
+
+			if (bro.getCurrentProperties().getBravery() > highest_bravery_bro.getCurrentProperties().getBravery()) {
+				highest_bravery_bro = bro;
+			}
 		}
+
 		::Const.LegendMod.extendVarsWithPronouns(vars, veteran, "veteranbrother");
 		::Const.LegendMod.extendVarsWithPronouns(vars, lowestHP, "lowesthp");
+		::Const.LegendMod.extendVarsWithPronouns(vars, highest_bravery_bro, "bravest_brother");
 
 		foreach (key, value in this.m) {
 			if (::MSU.isKindOf(value, "actor")) {
