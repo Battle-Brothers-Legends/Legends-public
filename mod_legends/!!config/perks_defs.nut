@@ -13,10 +13,12 @@
  *  	bro.getSkills().hasPerk(::Legends.Perk.LegendBallistics)
  */
 
-if (!("Perks" in ::Const))
+if (!("Perks" in ::Const)) {
 	::Const.Perks <- {};
-if (!("Perks" in ::Legends))
+};
+if (!("Perks" in ::Legends)) {
 	::Legends.Perks <- {};
+};
 
 ::Const.Perks.PerkDefObjects <- {};
 ::Const.Perks.PerkDefs <- {};
@@ -31,8 +33,8 @@ if (!("Perks" in ::Legends))
 		Tooltip = _def.Const in ::Const.Strings.PerkDescription ? ::Const.Strings.PerkDescription[_def.Const] : "",
 		Icon = ::format("ui/perks/%s.png", snakeCase)
 		IconDisabled = ::format("ui/perks/%s_bw.png", snakeCase),
-	}
-}
+	};
+};
 
 /**
 * Overwrites default def with non-standard fields defined here
@@ -77,7 +79,7 @@ if (!("Perks" in ::Legends))
 		::Const.Perks.PerkDefs[def.Const] <- hash;
 		::Const.Perks.LookupMap[def.ID] <- def;
 	}
-}
+};
 
 ::Legends.Perks.validate <- function (_defs) {
 	local scripts = ::IO.enumerateFiles("scripts/skills/perks/");
@@ -94,7 +96,7 @@ if (!("Perks" in ::Legends))
 			::logError(::format("%s: icon disabled `%s` is missing", key, ::Const.Perks.PerkDefObjects[value].IconDisabled));
 		}
 	}
-}
+};
 
 /**
 * Provide non-standard slot overwrites here
@@ -741,7 +743,6 @@ if (!("Perks" in ::Legends))
 
 ::Legends.Perks.addPerkDefObjects(clone ::Legends.Perk);
 ::Legends.Perks.validate(::Legends.Perk);
-
 
 ::Const.Perks.addPerkDefObjects <- function (_perkDefObjects, _container = ::Legends.Perk) {
 	// TODO remove with 19.6

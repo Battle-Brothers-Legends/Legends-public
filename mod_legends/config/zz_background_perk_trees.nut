@@ -2003,12 +2003,14 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	]
 };
 
-::Legends.BackgroundPerkTrees.LegendCommanderNecro <- {
+::Legends.BackgroundPerkTrees.LegendCommanderNecromancer <- {
 	Weapon = [],
 	Defense = [],
 	Traits = [],
 	Class = [],
-	Magic = []
+	Magic = [
+		::Const.Perks.DreadTouchMagicTree
+	]
 };
 
 ::Legends.BackgroundPerkTrees.LegendCommanderNoble <- {
@@ -3122,7 +3124,7 @@ if (!("BackgroundPerkTrees" in ::Legends)) {
 	],
 	Class = [],
 	Magic = [
-		::Const.Perks.WarlockMagicTree,
+		::Const.Perks.DreadTouchMagicTree,
 		::Const.Perks.StavesMagicTree
 	]
 };

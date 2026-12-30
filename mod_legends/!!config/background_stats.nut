@@ -1018,7 +1018,7 @@ if (!("BackgroundsStats" in ::Legends)) {
 	Initiative = [-20, -20]
 };
 
-::Legends.BackgroundsStats.LegendCommanderNecro <- {
+::Legends.BackgroundsStats.LegendCommanderNecromancer <- {
 	Hitpoints = [20, 25],
 	Bravery = [15, 20],
 	Stamina = [5, 8],

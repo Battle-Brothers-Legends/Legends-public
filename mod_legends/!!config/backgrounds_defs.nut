@@ -703,8 +703,8 @@ if (!("Backgrounds" in ::Legends)) {
         DailyCost = 25,
         Icon = "ui/backgrounds/background_54.png"
     },
-    LegendCommanderNecro = {
-        Name = "Master Necromancer",
+    LegendCommanderNecromancer = {
+        Name = "Necromancer",
     },
     LegendCommanderNoble = {
         Name = "Noble Usurper",

@@ -1,11 +1,10 @@
 this.legend_grisly_scythe <- this.inherit("scripts/items/weapons/weapon", {
 	m = {},
-	function create()
-	{
+	function create() {
 		this.weapon.create();
 		this.m.ID = "weapon.legend_grisly_scythe";
 		this.m.Name = "Grisly Scythe";
-		this.m.Description = "While looking like a regular agricultural tool from a distance, this scythe has an otherworldy aura that draws you in. Resurrects humans it kills, if they aren\'t too damaged.";
+		this.m.Description = "While looking like a regular agricultural tool from a distance, this scythe has an otherworldly aura that draws you in. Resurrects humans it kills, if they aren\'t too damaged.";
 		this.m.IconLarge = "weapons/melee/legend_scythe_02.png";
 		this.m.Icon = "weapons/melee/legend_scythe_02_70x70.png";
 		this.m.WeaponType = ::Const.Items.WeaponType.Cleaver | ::Const.Items.WeaponType.Polearm;
@@ -28,51 +27,32 @@ this.legend_grisly_scythe <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.DirectDamageAdd = 0.25;
 	}
 
-	function onEquip()
-	{
+	function onEquip() {
 		this.weapon.onEquip();
-		::Legends.Actives.grant(this, ::Legends.Active.Cleave, function (_skill)
-		{
+		::Legends.Actives.grant(this, ::Legends.Active.Cleave, function (_skill) {
 			_skill.m.IsScytheCleave = true;
 		}.bindenv(this));
 		::Legends.Actives.grant(this, ::Legends.Active.Reap);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendScytheDebilitate);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendExsanguinate, function (_skill) {
-		
+
 			_skill.m.IsScytheExsanguinate = true;
 		}.bindenv(this));
 	}
 
-	function onDamageDealt( _target, _skill, _hitInfo )
-	{
+	function onDamageDealt(_target, _skill, _hitInfo) {
 		this.weapon.onDamageDealt(_target, _skill, _hitInfo);
 
 		local actor = this.getContainer().getActor();
-
-		if (actor == null || actor.isNull())
-		{
+		if (::Legends.S.isEntityNullOrDead(actor) || !::Legends.Backgrounds.hasAny(actor, ::Legends.Background.LegendCommanderNecromancer, ::Legends.Background.LegendNecromancer)) {
 			return;
 		}
 
-		local Skills = actor.getSkills();
-
-		if (!Skills.hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderNecro)) && !Skills.hasSkill(::Legends.Backgrounds.getID(::Legends.Background.LegendNecromancer)))
-		{
+		if ((!this.isKindOf(_target, "player") && !this.isKindOf(_target, "human")) || _target.getHitpoints() > 0) {
 			return;
 		}
 
-		if (!this.isKindOf(_target, "player") && !this.isKindOf(_target, "human"))
-		{
-			return;
-		}
-
-		if (_target.getHitpoints() > 0)
-		{
-			return;
-		}
-
-		if (_hitInfo.Tile.IsCorpseSpawned && _hitInfo.Tile.Properties.get("Corpse").IsResurrectable)
-		{
+		if (_hitInfo.Tile.IsCorpseSpawned && _hitInfo.Tile.Properties.get("Corpse").IsResurrectable) {
 			local corpse = _hitInfo.Tile.Properties.get("Corpse");
 			corpse.Faction = ::Const.Faction.PlayerAnimals;
 			corpse.Hitpoints = 1.0;
@@ -82,6 +62,4 @@ this.legend_grisly_scythe <- this.inherit("scripts/items/weapons/weapon", {
 			::Time.scheduleEvent(::TimeUnit.Rounds, 1, ::Tactical.Entities.resurrect, corpse);
 		}
 	}
-
 });
-

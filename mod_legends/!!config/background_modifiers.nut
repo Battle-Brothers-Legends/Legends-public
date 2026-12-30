@@ -829,7 +829,7 @@ if (!("BackgroundModifiers" in ::Legends)) {
 	Training = 0.2,
 };
 
-::Legends.BackgroundModifiers.LegendCommanderNecro <- {
+::Legends.BackgroundModifiers.LegendCommanderNecromancer <- {
 	Meds = 34,
 	Stash = 5,
 	Healing = 0.30,

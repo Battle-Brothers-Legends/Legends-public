@@ -199,9 +199,9 @@ if (!("Perks" in ::Const)) {
 	]
 };
 
-::Const.Perks.WarlockMagicTree <- {
-	ID = "WarlockMagicTree",
-	Name = "Sorcery",
+::Const.Perks.DreadTouchMagicTree <- {
+	ID = "DreadTouchMagicTree",
+	Name = "Dread Touch",
 	Icon = "ui/perks/legend_draining_touch.png",
 	Descriptions = [
 		"sorcery"
@@ -260,7 +260,7 @@ if (!("Perks" in ::Const)) {
 	Name = "Berserker",
 	Icon = "ui/perks/perk_35.png",
 	Descriptions = [
-		"berserking"
+		"fury"
 	],
 	Tree = [
 		[::Legends.Perk.Colossus, ::Legends.Perk.Adrenaline],
@@ -278,7 +278,7 @@ if (!("Perks" in ::Const)) {
 	Name = "Leadership",
 	Icon = "ui/perks/perk_28.png",
 	Descriptions = [
-		"leading"
+		"leadership"
 	],
 	Tree = [
 		[::Legends.Perk.LegendBackToBasics],
@@ -356,8 +356,7 @@ if (!("Perks" in ::Const)) {
 		[::Legends.Perk.LegendMagicMissile],
 		[::Legends.Perk.LegendMagicMissileFocus],
 		[::Legends.Perk.LegendChainLightning],
-		[
-		],
+		[],
 		[::Legends.Perk.LegendMasteryMagicMissile, ::Legends.Perk.LegendFirefield]
 	]
 };
@@ -376,7 +375,7 @@ if (!("Perks" in ::Const)) {
 		[::Legends.Perk.LegendMagicMissileFocus],
 		[::Legends.Perk.LegendChainLightning, ::Legends.Perk.LegendSlumber],
 		[::Legends.Perk.LegendLevitate, ::Legends.Perk.LegendScry],
-		[::Legends.Perk.LegendMasteryMagicMissile, ::Legends.Perk.LegendFirefield]		
+		[::Legends.Perk.LegendMasteryMagicMissile, ::Legends.Perk.LegendFirefield]
 	]
 };
 
@@ -404,7 +403,7 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.ValaChantMagicTree,
 		::Const.Perks.ValaTranceMagicTree,
 		::Const.Perks.RangerHuntMagicTree,
-		::Const.Perks.WarlockMagicTree,
+		::Const.Perks.DreadTouchMagicTree,
 		::Const.Perks.VampireMagicTree,
 		::Const.Perks.ZombieMagicTree,
 		::Const.Perks.BerserkerMagicTree,
@@ -417,6 +416,7 @@ if (!("Perks" in ::Const)) {
 		::Const.Perks.StavesMagicTree,
 		::Const.Perks.FaithMagicTree
 	],
+
 	function getRandom(_exclude) {
 		local L = [];
 		foreach (i, t in this.Tree) {
@@ -429,7 +429,6 @@ if (!("Perks" in ::Const)) {
 		local r = ::Math.rand(0, L.len() - 1);
 		return this.Tree[L[r]];
 	}
-
 
 	function getRandomPerk() {
 		local tree = this.getRandom(null);

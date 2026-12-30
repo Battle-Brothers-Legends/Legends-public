@@ -6,7 +6,7 @@ this.legend_warlock_blueprint <- this.inherit("scripts/crafting/blueprint", {
 	}
 
 	function hasWarlock() {
-		return ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendPreserver, ::Legends.Background.LegendPuppetMaster, ::Legends.Background.LegendReanimator))).len() > 0;
+		return ::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.LegendCommanderNecromancer, ::Legends.Background.LegendPreserver, ::Legends.Background.LegendPuppetMaster, ::Legends.Background.LegendReanimator))).len() > 0;
 	}
 
 	function isCraftable() {

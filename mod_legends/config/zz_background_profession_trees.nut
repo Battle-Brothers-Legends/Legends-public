@@ -18,7 +18,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendHealing],
-		Special = [::Legends.Profession.LegendFieldSurgery]	
+		Special = [::Legends.Profession.LegendFieldSurgery]
 	}
 };
 
@@ -28,7 +28,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendCrafting]
-		Special = []	
+		Special = []
 	}
 };
 
@@ -88,7 +88,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -110,7 +110,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendFletching]
-		Special = []	
+		Special = []
 	}
 };
 
@@ -120,7 +120,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -130,7 +130,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendCooking],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -154,7 +154,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -166,7 +166,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -178,7 +178,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -242,7 +242,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendGathering],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -264,7 +264,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [::Legends.Profession.LegendBraggart],
 		Known = [],
-		Special = [::Legends.Profession.LegendFavouredEnemyCivilization]	
+		Special = [::Legends.Profession.LegendFavouredEnemyCivilization]
 	}
 };
 
@@ -274,7 +274,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendFriendsInRightPlaces],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -298,7 +298,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendForaging],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -320,7 +320,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -330,7 +330,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [::Legends.Profession.LegendBraggart],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -342,7 +342,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [::Legends.Profession.LegendBalladeInTheMaking],
 		Known = [::Legends.Profession.LegendBreadAndGames],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -364,7 +364,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendScrapping],
-		Special = [::Legends.Profession.LegendFavouredEnemyBeast, ::Legends.Profession.LegendFavouredEnemyUndead]	
+		Special = [::Legends.Profession.LegendFavouredEnemyBeast, ::Legends.Profession.LegendFavouredEnemyUndead]
 	}
 };
 
@@ -392,12 +392,12 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 
 ::Legends.BackgroundProfessionTrees.Houndmaster <- {
 	CustomProfessionTree = null,
-	
+
 	Profession = {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendDogBreeder],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -407,7 +407,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendHunting],
-		Special = [::Legends.Profession.LegendFavouredEnemyBeast, ::Legends.Profession.LegendFavouredEnemyOccult]	
+		Special = [::Legends.Profession.LegendFavouredEnemyBeast, ::Legends.Profession.LegendFavouredEnemyOccult]
 	}
 };
 
@@ -449,7 +449,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendHunting],
-		Special = [::Legends.Profession.LegendBigGameHunter, ::Legends.Profession.LegendFavouredEnemyBeast]	
+		Special = [::Legends.Profession.LegendBigGameHunter, ::Legends.Profession.LegendFavouredEnemyBeast]
 	}
 };
 
@@ -459,7 +459,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendWoodcutting],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -479,7 +479,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendCrafting],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -489,7 +489,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendScouting],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -509,7 +509,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendCooking],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -539,7 +539,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		Known = [::Legends.Profession.LegendHealing],
 		FavouredEnemyChance = 2,
 		Roots = [::Legends.Profession.LegendScholar],
-		Special = [::Legends.Profession.LegendFavouredEnemyUndead]	
+		Special = [::Legends.Profession.LegendFavouredEnemyUndead]
 	}
 };
 
@@ -549,7 +549,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -585,12 +585,12 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 
 ::Legends.BackgroundProfessionTrees.PacifiedFlagellant <- {
 	CustomProfessionTree = null,
-	
+
 	Profession = {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -662,7 +662,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -672,7 +672,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -682,7 +682,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	},
 };
 
@@ -724,7 +724,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendGathering],
-		Special = [::Legends.Profession.LegendFavouredEnemyBeast]	
+		Special = [::Legends.Profession.LegendFavouredEnemyBeast]
 	}
 };
 
@@ -758,7 +758,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendTraining],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -768,7 +768,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendTraining],
-		Special = [::Legends.Profession.LegendFavouredEnemySwordmaster]	
+		Special = [::Legends.Profession.LegendFavouredEnemySwordmaster]
 	}
 };
 
@@ -778,7 +778,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendTailoring],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -802,7 +802,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendScouting],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -872,7 +872,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -912,7 +912,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendBlackBook],
-		Special = [::Legends.Profession.LegendFavouredEnemyCivilization, ::Legends.Profession.LegendFavouredEnemyOutlaw, ::Legends.Profession.LegendFavouredEnemySwordmaster]	
+		Special = [::Legends.Profession.LegendFavouredEnemyCivilization, ::Legends.Profession.LegendFavouredEnemyOutlaw, ::Legends.Profession.LegendFavouredEnemySwordmaster]
 	}
 };
 
@@ -932,7 +932,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -956,7 +956,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 	}
 };
 
-::Legends.BackgroundProfessionTrees.LegendCommanderNecro <- {
+::Legends.BackgroundProfessionTrees.LegendCommanderNecromancer <- {
 	CustomProfessionTree = null,
 	Profession = {
 		FavouredEnemyChance = 2,
@@ -1002,7 +1002,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1012,7 +1012,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1022,7 +1022,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1032,7 +1032,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1042,7 +1042,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1062,7 +1062,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1072,7 +1072,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendHerbcraft],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1082,7 +1082,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1092,7 +1092,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [::Legends.Profession.LegendBalladeInTheMaking],
 		Known = [::Legends.Profession.LegendBreadAndGames],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1112,7 +1112,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendForaging, ::Legends.Profession.LegendHerbcraft],
-		Special = [::Legends.Profession.LegendFavouredEnemyOccult]	
+		Special = [::Legends.Profession.LegendFavouredEnemyOccult]
 	}
 };
 
@@ -1122,7 +1122,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1182,7 +1182,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1192,7 +1192,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1202,9 +1202,9 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
-}
+};
 
 ::Legends.BackgroundProfessionTrees.LegendLegionHonourGuard <- {
 	CustomProfessionTree = null,
@@ -1212,9 +1212,9 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
-}
+};
 
 ::Legends.BackgroundProfessionTrees.LegendLegionLegate <- {
 	CustomProfessionTree = null,
@@ -1222,7 +1222,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1232,7 +1232,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1242,7 +1242,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1252,7 +1252,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1302,7 +1302,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1322,7 +1322,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1332,13 +1332,13 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
 ::Legends.BackgroundProfessionTrees.LegendNightwatch <- {
 	CustomProfessionTree = null,
-	
+
 	Profession = {
 		FavouredEnemyChance = 2,
 		Roots = [],
@@ -1403,7 +1403,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [::Legends.Profession.LegendScholar],
 		Known = [],
-		Special = [::Legends.Profession.LegendAncientKnowledge, ::Legends.Profession.LegendFavouredEnemyOccult]	
+		Special = [::Legends.Profession.LegendAncientKnowledge, ::Legends.Profession.LegendFavouredEnemyOccult]
 	}
 };
 
@@ -1433,7 +1433,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [::Legends.Profession.LegendSkinning],
-		Special = [::Legends.Profession.LegendFavouredEnemyBeast, ::Legends.Profession.LegendFavouredEnemyOccult]	
+		Special = [::Legends.Profession.LegendFavouredEnemyBeast, ::Legends.Profession.LegendFavouredEnemyOccult]
 	}
 };
 
@@ -1466,7 +1466,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
 };
 
@@ -1476,7 +1476,7 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = [::Legends.Profession.LegendFavouredEnemyOccult, ::Legends.Profession.LegendFavouredEnemyUndead]	
+		Special = [::Legends.Profession.LegendFavouredEnemyOccult, ::Legends.Profession.LegendFavouredEnemyUndead]
 	}
 };
 
@@ -1488,9 +1488,9 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
-}
+};
 
 ::Legends.BackgroundProfessionTrees.LegendHorseCourser <- {
 	CustomProfessionTree = null,
@@ -1498,9 +1498,9 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
-}
+};
 
 ::Legends.BackgroundProfessionTrees.LegendHorseDestrier <- {
 	CustomProfessionTree = null,
@@ -1508,9 +1508,9 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
-}
+};
 
 ::Legends.BackgroundProfessionTrees.LegendHorseRouncey <- {
 	CustomProfessionTree = null,
@@ -1518,9 +1518,9 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
-}
+};
 
 ::Legends.BackgroundProfessionTrees.LegendHorserider <- {
 	CustomProfessionTree = null,
@@ -1528,6 +1528,6 @@ if (!("BackgroundProfessionTrees" in ::Legends)) {
 		FavouredEnemyChance = 2,
 		Roots = [],
 		Known = [],
-		Special = []	
+		Special = []
 	}
-}
+};

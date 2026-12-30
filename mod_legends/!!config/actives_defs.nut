@@ -12,8 +12,8 @@ if (!("Actives" in ::Legends)) {
 		Icon = ::format("skills/%s.png", snakeCase)
 		IconDisabled = ::format("skills/%s_bw.png", snakeCase),
 		Overlay = snakeCase
-	}
-}
+	};
+};
 
 ::Legends.Actives.transformDef <- function (_def) {
 	local defaultDef = ::Legends.Actives.defaultDef(_def);
@@ -45,7 +45,7 @@ if (!("Actives" in ::Legends)) {
 			::Legends.Active[def.Const] <- hash;
 		}
 	}
-}
+};
 
 /**
 * Provide non-standard slot overwrites here

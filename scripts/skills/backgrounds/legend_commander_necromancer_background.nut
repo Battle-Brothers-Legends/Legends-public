@@ -1,8 +1,9 @@
-this.legend_commander_necro_background <- this.inherit("scripts/skills/backgrounds/character_background", {
+this.legend_commander_necromancer_background <- this.inherit("scripts/skills/backgrounds/character_background", {
 	m = {},
+
 	function create() {
 		this.character_background.create();
-		::Legends.Backgrounds.onCreate(this, ::Legends.Background.LegendCommanderNecro);
+		::Legends.Backgrounds.onCreate(this, ::Legends.Background.LegendCommanderNecromancer);
 		this.m.BackgroundDescription = "Years of practical training and close calls have shaped %name% into a cold, dark figure capable of calling colder and darker followers to serve %them%.";
 		this.m.GoodEnding = "What awaits you at the top? You move from place to place and nothing ever holds your attention for long. Your mind bristles with ideas but the company you keep often fails to keep up in more ways than one. You repeated the same routes, strategies and maximised your efforts, perhaps cutting a few too many corners along the way. Why are you not happy? Is this not what you wanted? Nothing stirs within you — maybe you should have taken things more slowly? Enjoyed the small moments? Even if you did, would it change this outcome? Was this all too easy? Or perhaps too hard? Regardless, you are here now, and you can\'t go back anymore...";
 		this.m.BadEnding = "What awaits you at the top? You move from place to place and nothing ever holds your attention for long. Your mind bristles with ideas but the company you keep often fails to keep up in more ways than one. You repeated the same routes, strategies and maximised your efforts, perhaps cutting a few too many corners along the way. Why are you not happy? Is this not what you wanted? Nothing stirs within you — maybe you should have taken things more slowly? Perhaps enjoyed the small moments? Even if you did, would it change this outcome? Was this all too easy? Or perhaps too hard? Regardless, you are here now, and you can\'t go back anymore...";
@@ -53,6 +54,7 @@ this.legend_commander_necro_background <- this.inherit("scripts/skills/backgroun
 			::Const.Attributes.Fatigue,
 			::Const.Attributes.Bravery
 		];
+
 		this.m.CustomPerkTree = [
 			[
 				::Legends.Perk.NineLives,
@@ -62,8 +64,7 @@ this.legend_commander_necro_background <- this.inherit("scripts/skills/backgroun
 				::Legends.Perk.LegendWither,
 				::Legends.Perk.LegendSpecialistCultist,
 				::Legends.Perk.LegendSpecialistReaper,
-				::Legends.Perk.LegendMoldCarrion,
-				::Legends.Perk.LegendPossession
+				::Legends.Perk.LegendMoldCarrion
 			],
 			[
 				::Legends.Perk.LegendReclamation,
@@ -76,10 +77,7 @@ this.legend_commander_necro_background <- this.inherit("scripts/skills/backgroun
 				::Legends.Perk.RallyTheTroops
 			],
 			[
-				::Legends.Perk.LegendMiasma,
-				//::Legends.Perk.LegendFavouredEnemyCivilization,
 				::Legends.Perk.LegendFashionBody,
-				::Legends.Perk.LegendChanneledPower,
 				::Legends.Perk.LegendDeflection,
 				::Legends.Perk.LegendBloodbath
 			],
@@ -91,20 +89,18 @@ this.legend_commander_necro_background <- this.inherit("scripts/skills/backgroun
 				::Legends.Perk.LegendMasteryMagicStaff,
 				::Legends.Perk.SpecPolearm,
 				::Legends.Perk.LegendPoisoner,
-				::Legends.Perk.LegendExtendedAura
+				::Legends.Perk.LegendExtendedControl
 			],
 			[
 				::Legends.Perk.LegendLacerate,
 				::Legends.Perk.LegendLithe,
 				::Legends.Perk.LegendStaffSpins,
-				//::Legends.Perk.LegendFavouredEnemyBeast,
-				::Legends.Perk.LegendViolentDecomposition,
+				::Legends.Perk.LegendCorpseExplosion,
 				::Legends.Perk.LegendConservation,
 				::Legends.Perk.LegendCarnage,
 				::Legends.Perk.LegendRemakeMan
 			],
 			[
-				//::Legends.Perk.LegendFavouredEnemyOccult,
 				::Legends.Perk.LegendGruesomeFeast,
 				::Legends.Perk.LegendRebound,
 				::Legends.Perk.LegendPenance,
@@ -129,42 +125,41 @@ this.legend_commander_necro_background <- this.inherit("scripts/skills/backgroun
 	}
 
 	function setGender(_gender = -1) {
-		if (_gender == -1) _gender = this.setCommanderGender();
+		if (_gender == -1) {
+			_gender = this.setCommanderGender();
+		}
 		this.setBodyCharacteristics(_gender, _gender ? {
-			Faces = ::Const.Faces.NecromancerFemale,
-			HairColors = ::Const.HairColors.Zombie
-		} : {
-			Faces = ::Const.Faces.NecromancerMale,
-			Hairs = ::Const.Hair.Necromancer,
-			HairColors = ::Const.HairColors.Zombie,
-			Beards = ::Const.Beards.Raider
-		});
+				Faces = ::Const.Faces.NecromancerFemale,
+				HairColors = ::Const.HairColors.Zombie
+			} : {
+				Faces = ::Const.Faces.NecromancerMale,
+				Hairs = ::Const.Hair.Necromancer,
+				HairColors = ::Const.HairColors.Zombie,
+				Beards = ::Const.Beards.Raider
+			});
 	}
 
 	function onBuildDescription() {
-		return "Clothed in the un-reality of your life\'s work, manipulating the undead is a second nature. With nothing to fear, manipulating people was not much more difficult. Despite the pacts you have made and the enemies bested along the way, you feel age catching up to you. How long has it been — how much longer is there to go?";
+		return "Clothed in the un-reality of your life\'s work, manipulating the undead is a second nature. With nothing to fear, manipulating people was not much more difficult. Despite the pacts you have made and the enemies bested along the way, you feel age catching up to you. How long has it been - how much longer is there to go?";
 	}
 
 	function getTooltip() {
 		local ret = this.character_background.getTooltip();
-		ret.push(
-		{
+		ret.push({
 			id = 13,
 			type = "text",
 			icon = "ui/icons/xp_received.png",
 			text = "[color=%positive%]+15%[/color] Experience Gain"
-		}
-		);
+		});
 		return ret;
 	}
 
 	function onChangeAttributes() {
-		return ::Legends.Backgrounds.getStats(::Legends.Background.LegendCommanderNecro);
+		return ::Legends.Backgrounds.getStats(::Legends.Background.LegendCommanderNecromancer);
 	}
 
 	function onAdded() {
 		if (this.m.IsNew) {
-			::Legends.Perks.grant(this, ::Legends.Perk.LegendDrainingTouch);
 			::Legends.Traits.grant(this, ::Legends.Trait.Old);
 		}
 		this.character_background.onAdded();
@@ -193,16 +188,11 @@ this.legend_commander_necro_background <- this.inherit("scripts/skills/backgroun
 			[3, ::Legends.Helmet.Standard.physician_mask]
 		]));
 
-		items.equip(::Legends.Items.pickArmor([
+		items.equip(::Const.World.Common.pickArmor([
 			[1, ::Legends.Armor.Standard.thick_dark_tunic],
 			[1, ::Legends.Armor.Standard.ragged_dark_surcoat],
 			[2, ::Legends.Armor.Standard.undertaker_apron],
 			[2, ::Legends.Armor.Standard.wanderers_coat]
 		]));
-	}
-
-	function onUpdate(_properties) {
-		this.character_background.onUpdate(_properties);
-		_properties.XPGainMult *= 1.15;
 	}
 });

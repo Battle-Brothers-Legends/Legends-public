@@ -220,7 +220,7 @@
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBeggar)]        = { pos = "", 										   	neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderBerserker)]     = { pos = "Left to lead a pack of crazed warriors", 		neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderCrusader)]                = { pos = "Marched toward a new holy site", 				neg = "Headed deep into the desert, alone" },
-    [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderNecro)]         = { pos = "", 											neg = "" },
+    [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderNecromancer)]         = { pos = "", 											neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderNoble)]         = { pos = "", 											neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderPeddler)]       = { pos = "Went back to trade and barter", 				neg = "" },
     [::Legends.Backgrounds.getID(::Legends.Background.LegendCommanderRanger)]        = { pos = "Disappeared into the wild frontiers", 			neg = "" },
