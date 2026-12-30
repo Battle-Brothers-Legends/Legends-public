@@ -18,8 +18,8 @@ if (!("Professions" in ::Legends)) {
         IconDisabled = ::format("ui/professions/%s_bw.png", snakeCase),
         ScalingArray = [0,0],
         ScalingFactor = 0
-    }
-}
+    };
+};
 
 ::Legends.Professions.transformDef <- function (_def) {
     local defaultDef = ::Legends.Professions.defaultDef(_def);
@@ -57,7 +57,7 @@ if (!("Professions" in ::Legends)) {
         ::Legends.Professions.ProfessionDefs[def.Const] <- hash;
         ::Legends.Professions.LookupMap[def.ID] <- def;
     }
-}
+};
 
 ::Legends.Profession <- {
     LegendAlchemy = {
@@ -89,7 +89,7 @@ if (!("Professions" in ::Legends)) {
         ScalingFactor = 0.2
     },
     LegendBigGameHunter = {
-        ScalingArray = [0, 5], // chance to get a legendary contract
+        ScalingArray = [0, 4], // chance to get a legendary contract
         ScalingFactor = 0.5
     },
     LegendBlackBook = {

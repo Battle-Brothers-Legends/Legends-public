@@ -1,13 +1,12 @@
-::mods_hookExactClass("entity/tactical/humans/bounty_hunter", function(o) {
+::mods_hookExactClass("entity/tactical/humans/bounty_hunter", function (o) {
 	local create = o.create;
-	o.create = function(){
+	o.create = function () {
 		create();
 		this.setGender(this.m.Gender, false);
-	}
+	};
 
 	local onInit = o.onInit;
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		onInit();
 		::Legends.Effects.remove(this, ::Legends.Effect.Dodge);
 		::Legends.Perks.grant(this, ::Legends.Perk.Dodge);
@@ -15,8 +14,7 @@
 		::Legends.Perks.grant(this, ::Legends.Perk.Footwork);
 		::Legends.Perks.grant(this, ::Legends.Perk.Recover);
 
-		if (::Legends.isLegendaryDifficulty())
-		{
+		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
 			::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendBigGameHunter);
@@ -28,14 +26,12 @@
 			::Legends.Perks.grant(this, ::Legends.Perk.Backstabber);
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
-	}
+	};
 
-	o.assignRandomEquipment = function ()
-	{
+	o.assignRandomEquipment = function () {
 		local r;
 
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null)
-		{
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand) == null) {
 			local weapons = [
 				"weapons/billhook",
 				"weapons/pike",
@@ -55,47 +51,33 @@
 
 			this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
 
-			if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.dagger")
-			{
+			if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand).getID() == "weapon.dagger") {
 				::Legends.Perks.grant(this, ::Legends.Perk.Duelist);
 			}
 		}
 
-		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null && !this.m.Skills.hasPerk(::Legends.Perk.Duelist))
-		{
-			if (::Math.rand(1, 100) <= 75)
-			{
+		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null && !this.m.Skills.hasPerk(::Legends.Perk.Duelist)) {
+			if (::Math.rand(1, 100) <= 75) {
 				r = ::Math.rand(0, 2);
 
-				if (r == 0)
-				{
+				if (r == 0) {
 					this.m.Items.equip(this.new("scripts/items/shields/wooden_shield"));
-				}
-				else if (r == 1)
-				{
+				} else if (r == 1) {
 					this.m.Items.equip(this.new("scripts/items/shields/heater_shield"));
-				}
-				else if (r == 2)
-				{
+				} else if (r == 2) {
 					this.m.Items.equip(this.new("scripts/items/shields/kite_shield"));
 				}
-			}
-			else
-			{
+			} else {
 				this.m.Items.equip(this.new("scripts/items/tools/throwing_net"));
 			}
 		}
 
-		if (::Math.rand(1, 100) <= 50)
-		{
+		if (::Math.rand(1, 100) <= 50) {
 			r = ::Math.rand(1, 2);
 
-			if (r == 1)
-			{
+			if (r == 1) {
 				this.m.Items.addToBag(this.new("scripts/items/weapons/throwing_axe"));
-			}
-			else if (r == 2)
-			{
+			} else if (r == 2) {
 				this.m.Items.addToBag(this.new("scripts/items/weapons/javelin"));
 			}
 		}
@@ -109,8 +91,7 @@
 			[1, ::Legends.Armor.Standard.mail_hauberk]
 		]));
 
-		if (::Math.rand(1, 100) <= 90)
-		{
+		if (::Math.rand(1, 100) <= 90) {
 			local helm = [
 				[1, ::Legends.Helmet.Standard.nasal_helmet],
 				[1, ::Legends.Helmet.Standard.nasal_helmet_with_mail],
@@ -125,10 +106,9 @@
 			helm.push([1, ::Legends.Helmet.Standard.theamson_barbute_helmet]);
 			local item = ::Legends.Items.pickHelmet(helm);
 
-			if (item != null)
-			{
+			if (item != null) {
 				this.m.Items.equip(item);
 			}
 		}
-	}
+	};
 });
