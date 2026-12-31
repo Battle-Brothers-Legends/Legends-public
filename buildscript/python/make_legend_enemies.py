@@ -145,38 +145,6 @@ brush_only_layers = [
         "bottom": 4,
         "offsetY": 15,
     },
-    {
-        "template": [Normal],
-        "entity": "undead",
-        "name": "mummy_head",
-        "min": 1,
-        "max": 4,
-        "w": 104,
-        "h": 142,
-        "left": -17,
-        "right": 29,
-        "top": -14,
-        "bottom": 48,
-        "offsetY": 35,
-    },
-    {
-        "template": [Full],
-        "entity": "undead",
-        "name": "mummy_head",
-        "suffix": "dead",
-        "min": 1,
-        "max": 4,
-        "w": 191,
-        "h": 185,
-        "left": -45,
-        "right": 11,
-        "top": -53,
-        "bottom": 3,
-        "offsetY": 10,
-        "offsetX": 6,
-        "f1": -15,
-        "f2": -15,
-    },
 ]
 
 
@@ -496,6 +464,17 @@ enemies = r"""
 <sprite id="alp_snake_ensnare_back" offsetY="30" ic="FF2D424E" width="340" height="558" img="entity\beasts\alp_snake_ensnare_back.png" left="-49" right="81" />
 <sprite id="alp_snake_ensnare_front" offsetY="30" ic="FF2E414D" width="340" height="558" img="entity\beasts\alp_snake_ensnare_front.png" left="-56" right="106" top="-69" bottom="49" />
 
+<sprite id="bust_lamia_body_01" offsetY="35" ic="FF2B4067" width="174" height="214" img="entity\beasts\bust_lamia_body_01.png" left="-58" right="89" top="-48" bottom="93" />
+<sprite id="bust_lamia_body_01_injured" offsetY="35" ic="FF121D5B" width="174" height="214" img="entity\beasts\bust_lamia_body_01_injured.png" left="-58" right="89" top="-48" bottom="93" />
+<sprite id="bust_lamia_tail" offsetY="35" ic="FF1A2339" width="174" height="214" img="entity\beasts\bust_lamia_tail.png" left="-58" right="89" top="-48" bottom="93" />
+<sprite id="bust_lamia_tailhug_back" offsetY="35" ic="FF1D345B" width="174" height="214" img="entity\beasts\bust_lamia_tailhug_back.png" left="-68" right="68" top="-55" bottom="39" />
+<sprite id="bust_lamia_tailhug_front" offsetY="35" ic="FF233D67" width="174" height="214" img="entity\beasts\bust_lamia_tailhug_front.png" left="-68" right="68" top="-55" bottom="39" />
+<sprite id="bust_lamia_head_01" offsetY="35" ic="FF2F4468" width="174" height="214" img="entity\beasts\bust_lamia_head_01.png" left="-58" right="89" top="-48" bottom="93" />
+<sprite id="bust_lamia_head_02" offsetY="35" ic="FF2C4063" width="174" height="214" img="entity\beasts\bust_lamia_head_02.png" left="-58" right="89" top="-48" bottom="93" />
+<sprite id="bust_lamia_head_injured" offsetY="35" ic="FF0F1849" width="174" height="214" img="entity\beasts\bust_lamia_head_injured.png" left="-58" right="89" top="-48" bottom="93" />
+<sprite id="bust_lamia_body_dead" offsetY="12" f="64FF" ic="FF273A62" img="entity\beasts\bust_lamia_body_dead.png" left="-88" right="89" />
+<sprite id="bust_lamia_head_dead" offsetY="12" f="64F6" f1="-15" f2="-15" ic="FF2F4871" img="entity\beasts\bust_lamia_head_dead.png" left="-88" right="89" />
+
 <sprite id="bust_alp_kraken_tentacle_01" offsetY="35" ic="FF314553" width="340" height="558" img="entity\beasts\bust_alp_kraken_tentacle_01.png" left="-73" right="57" top="-44" bottom="82" />
 <sprite id="bust_alp_kraken_tentacle_02" offsetY="35" ic="FF32435D" width="340" height="558" img="entity\beasts\bust_alp_kraken_tentacle_02.png" left="-81" right="57" top="-44" bottom="82" />
 
@@ -580,7 +559,6 @@ enemies = r"""
 <sprite id="bust_demon_hound_head_dead" offsetY="35" ic="FF465E6A" img="entity\undead\bust_demon_hound_head_dead.png" left="-58" right="-2" top="-35" bottom="5" />
 <sprite id="bust_demon_hound_essence" offsetY="0" offsetX="0" ic="FF192432" width="34" height="93" img="entity\undead\bust_demon_hound_essence.png" left="0" right="34" top="0" bottom="93" />
 
-
 <sprite id="bear_01" offsetX="-5" offsetY="35" ic="FF272C3A" width="174" height="214" img="entity\beasts\bear_01.png" left="-64" right="70" top="-67" bottom="83" />
 <sprite id="bear_01_injured" offsetX="-5" offsetY="35" ic="FF272C3A" width="174" height="214" img="entity\beasts\bear_01_injured.png" left="-64" right="70" top="-67" bottom="83" />
 <sprite id="bear_head_01" offsetX="-5" offsetY="35" ic="FF272C3A" width="174" height="214" img="entity\beasts\bear_head_01.png" left="-64" right="70" top="-67" bottom="83" />
@@ -590,7 +568,6 @@ enemies = r"""
 <sprite id="bear_01_dead_javelin" offsetY="30" f="64FB" ic="FF141B29" width="169" height="139" img="entity\beasts\bear_01_dead_javelin.png" left="-14" right="78" top="-2" bottom="54" />
 <sprite id="bear_head_01_dead" offsetY="30" f="64F6" f1="40" f2="-20" ic="FF343E56" width="169" height="139" img="entity\beasts\bear_head_01_dead.png" left="4" right="76" top="-62" bottom="8" />
 <sprite id="bear_head_01_dead_bloodpool" offsetY="30" f="6420" f1="40" f2="-20" width="169" height="139" img="entity\beasts\bear_head_01_dead_bloodpool.png" left="-9" right="85" top="-64" bottom="16" />
-
 
 <sprite id="legend_catapult" offsetX="-5" offsetY="35" ic="FF555758" width="174" height="214" img="entity\catapult.png" left="-68" right="82" top="-81" bottom="90" />
 <sprite id="legend_catapult_damaged" offsetX="-5" offsetY="35" ic="FF171844" width="174" height="214" img="entity\catapult_damaged.png" left="-68" right="82" top="-81" bottom="90" />
@@ -625,25 +602,6 @@ enemies = r"""
 <sprite id="bust_rat_body_05" offsetY="35" ic="FF2A2D2F" width="104" height="142" img="entity\beasts\bust_rat_body_05.png" left="-38" right="46" top="-56" bottom="34" />
 <sprite id="bust_rat_body_05_dead" offsetX="5" offsetY="20" f="64FF" ic="FF252930" width="169" height="139" img="entity\beasts\bust_rat_body_05_dead.png" left="-65" right="69" top="-54" bottom="52" />
 <sprite id="bust_rat_05_injured" offsetY="35" ic="FF131231" width="104" height="142" img="entity\beasts\bust_rat_injured.png" left="-25" right="35" top="-44" bottom="14" />
-
-<sprite id="mummy_dead" offsetY="12" f="64FF" ic="FF465E6A" img="entity\undead\mummy_dead.png" left="-58" right="59" />
-<sprite id="mummy_body_01" offsetY="35" ic="FF313E48" width="104" height="142" img="entity\undead\mummy_body_01.png" left="-40" right="52" top="-51" bottom="23" />
-
-<sprite id="mummy_bandages_01" offsetY="35" ic="FF1A242E" width="104" height="142" img="entity\undead\armor\mummy_bandages_01.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_bandages_01_damaged" offsetY="35" ic="FF19222C" width="104" height="142" img="entity\undead\armor\mummy_bandages_01_damaged.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_bandages_01_dead" offsetX="6" offsetY="10" f="64FE" ic="FF1B252F" width="191" height="185" img="entity\undead\armor\mummy_bandages_01_dead.png" left="-41" right="43" top="-45" bottom="11" />
-
-<sprite id="mummy_dress_01" offsetY="35" ic="FF1A242E" width="104" height="142" img="entity\undead\armor\mummy_dress_01.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_dress_01_damaged" offsetY="35" ic="FF19222C" width="104" height="142" img="entity\undead\armor\mummy_dress_01_damaged.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_dress_01_dead" offsetX="6" offsetY="10" f="64FE" ic="FF1B252F" width="191" height="185" img="entity\undead\armor\mummy_dress_01_dead.png" left="-41" right="43" top="-45" bottom="11" />
-
-<sprite id="mummy_plate_01" offsetY="35" ic="FF1A242E" width="104" height="142" img="entity\undead\armor\mummy_plate_01.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_plate_01_damaged" offsetY="35" ic="FF19222C" width="104" height="142" img="entity\undead\armor\mummy_plate_01_damaged.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_plate_01_dead" offsetX="6" offsetY="10" f="64FE" ic="FF1B252F" width="191" height="185" img="entity\undead\armor\mummy_plate_01_dead.png" left="-41" right="43" top="-45" bottom="11" />
-
-<sprite id="mummy_royal_plate_01" offsetY="35" ic="FF1A242E" width="104" height="142" img="entity\undead\armor\mummy_royal_plate_01.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_royal_plate_01_damaged" offsetY="35" ic="FF19222C" width="104" height="142" img="entity\undead\armor\mummy_royal_plate_01_damaged.png" left="-42" right="44" top="-50" bottom="10" />
-<sprite id="mummy_royal_plate_01_dead" offsetX="6" offsetY="10" f="64FE" ic="FF1B252F" width="191" height="185" img="entity\undead\armor\mummy_royal_plate_01_dead.png" left="-41" right="43" top="-45" bottom="11" />
 
 <sprite id="bust_unhold_body_04_injured" offsetX="-5" offsetY="35" ic="FF181946" width="174" height="214" img="entity\beasts\bust_unhold_body_04_injured.png" left="-78" right="50" top="-48" bottom="62" />
 <sprite id="bust_unhold_body_04" offsetX="-5" offsetY="35" ic="FF272C3A" width="174" height="214" img="entity\beasts\bust_unhold_body_04.png" left="-64" right="70" top="-67" bottom="83" />
@@ -691,18 +649,6 @@ enemies = r"""
 <sprite id="bust_hyena_08" offsetX="-10" offsetY="35" ic="FF1F334E" width="104" height="142" img="entity\beasts\bust_hyena_08.png" top="-58" bottom="30" />
 <sprite id="bust_hyena_08_head" offsetX="-10" offsetY="35" ic="FF2A4059" width="104" height="142" img="entity\beasts\bust_hyena_08_head.png" left="-50" right="10" top="-34" bottom="36" />
 <sprite id="bust_hyena_08_head_dead" offsetX="4" offsetY="24" f="6401" ic="FF283B55" width="179" height="154" img="entity\beasts\bust_hyena_08_head_dead.png" left="-48" right="22" top="-52" bottom="12" />
-<sprite id="mummy_bandage_01" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_01.png" left="-17" right="29" top="-14" bottom="48" />
-<sprite id="mummy_bandage_01_damaged" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_01_damaged.png" left="-17" right="29" top="-14" bottom="48" />
-<sprite id="mummy_bandage_02" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_02.png" left="-28" right="42" top="-22" bottom="48" />
-<sprite id="mummy_bandage_02_damaged" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_02_damaged.png" left="-28" right="42" top="-22" bottom="48" />
-<sprite id="mummy_bandage_03" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_03.png" left="-31" right="39" top="-11" bottom="59" />
-<sprite id="mummy_bandage_03_damaged" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_03_damaged.png" left="-31" right="39" top="-11" bottom="59" />
-<sprite id="mummy_bandage_04" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_04.png" left="-32" right="38" top="-11" bottom="59" />
-<sprite id="mummy_bandage_04_damaged" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_04_damaged.png" left="-32" right="38" top="-11" bottom="59" />
-<sprite id="mummy_bandage_01_dead" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_01_dead.png" left="-17" right="29" top="-14" bottom="48" />
-<sprite id="mummy_bandage_02_dead" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_01_dead.png" left="-17" right="29" top="-14" bottom="48" />
-<sprite id="mummy_bandage_03_dead" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_01_dead.png" left="-17" right="29" top="-14" bottom="48" />
-<sprite id="mummy_bandage_04_dead" offsetY="35" ic="FF3C6073" width="104" height="142" img="entity\undead\mummybandage_01_dead.png" left="-17" right="29" top="-14" bottom="48" />
 
 <sprite id="bust_ghost_body_01" offsetY="35" ic="FF364656" width="104" height="142" img="entity\undead\bust_ghost_body_01.png" left="-39" right="43" top="-61" bottom="13" />
 <sprite id="bust_ghost_head_01" offsetY="35" ic="FF5877A6" width="104" height="142" img="entity\undead\bust_ghost_head_01.png" left="-20" right="30" top="-21" bottom="47" />
@@ -719,6 +665,201 @@ enemies = r"""
 <sprite id="bust_greater_flesh_golem_armor_04_02" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_02.png" left="-64" right="66" top="-59" bottom="47" />
 <sprite id="bust_greater_flesh_golem_armor_04_02_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_02_damaged.png" left="-64" right="66" top="-60" bottom="48" />
 <sprite id="bust_greater_flesh_golem_armor_04_02_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_04_02_dead.png" left="-74" right="62" top="-70" bottom="50" />
+
+<sprite id="bust_mummy_body_grunt_01" offsetY="35" ic="FF344252" width="104" height="142" img="entity\undead\mummies\bust_mummy_body_grunt_01.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_grunt_01_injured" offsetY="35" ic="FF404F62" width="104" height="142" img="entity\undead\mummies\bust_mummy_body_grunt_01_injured.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_bandage_grunt_01" offsetY="35" ic="FF354551" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_grunt_01.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_bandage_grunt_01_damaged" offsetY="35" ic="FF344550" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_grunt_01_damaged.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_bandage_grunt_02" offsetY="35" ic="FF364853" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_grunt_02.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_bandage_grunt_02_damaged" offsetY="35" ic="FF364854" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_grunt_02_damaged.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_bandage_grunt_03" offsetY="35" ic="FF34444F" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_grunt_03.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_bandage_grunt_03_damaged" offsetY="35" ic="FF354550" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_grunt_03_damaged.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_grunt_01" offsetY="35" ic="FF374352" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_grunt_01.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_grunt_02" offsetY="35" ic="FF34404F" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_grunt_02.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_grunt_03" offsetY="35" ic="FF353F4E" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_grunt_03.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_grunt_injured" offsetY="35" ic="FF344351" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_grunt_injured.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_bandage_grunt_01" offsetY="35" ic="FF31414C" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_grunt_01.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_bandage_grunt_01_damaged" offsetY="35" ic="FF30404B" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_grunt_01_damaged.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_bandage_grunt_02" offsetY="35" ic="FF33414D" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_grunt_02.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_bandage_grunt_02_damaged" offsetY="35" ic="FF33414D" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_grunt_02_damaged.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_bandage_grunt_03" offsetY="35" ic="FF32404C" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_grunt_03.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_head_bandage_grunt_03_damaged" offsetY="35" ic="FF32414C" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_grunt_03_damaged.png" left="-32" right="49" top="-48" bottom="50" />
+<sprite id="bust_mummy_body_grunt_dead" offsetY="12" f="64FF" ic="FF445861" img="entity\undead\mummies\bust_mummy_body_grunt_dead.png" left="-58" right="59" />
+<sprite id="bust_mummy_head_grunt_dead" offsetX="6" offsetY="10" f="64F6" f1="-15" f2="-15" ic="FF35414E" width="191" height="185" img="entity\undead\mummies\bust_mummy_head_grunt_dead.png" left="-54" right="27" top="-64" bottom="34" />
+<sprite id="bust_mummy_head_grunt_dead_alt" offsetX="6" offsetY="10" f="64F6" f1="-15" f2="-15" ic="FF46606C" width="191" height="185" img="entity\undead\mummies\bust_mummy_head_grunt_dead_alt.png" left="-57" right="24" top="-78" bottom="20" />
+
+<sprite id="bust_mummy_body_bird_01" offsetY="35" ic="FF374656" width="104" height="142" img="entity\undead\mummies\bust_mummy_body_bird_01.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_body_bird_01_injured" offsetY="35" ic="FF3E4C5E" width="104" height="142" img="entity\undead\mummies\bust_mummy_body_bird_01_injured.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_armor_bird_01" offsetY="35" ic="FF263B4A" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_bird_01.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_armor_bird_01_damaged" offsetY="35" ic="FF233643" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_bird_01_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_armor_bird_02" offsetY="35" ic="FF283844" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_bird_02.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_armor_bird_02_damaged" offsetY="35" ic="FF263641" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_bird_02_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_armor_bird_03" offsetY="35" ic="FF213A4D" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_bird_03.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_armor_bird_03_damaged" offsetY="35" ic="FF203849" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_bird_03_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_body_bandage_bird_01" offsetY="35" ic="FF344550" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_bird_01.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_body_bandage_bird_01_damaged" offsetY="35" ic="FF344450" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_bird_01_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_body_bandage_bird_02" offsetY="35" ic="FF364752" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_bird_02.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_body_bandage_bird_02_damaged" offsetY="35" ic="FF364853" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_bird_02_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_body_bandage_bird_03" offsetY="35" ic="FF34444E" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_bird_03.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_body_bandage_bird_03_damaged" offsetY="35" ic="FF344550" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_bird_03_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bird_01" offsetY="35" ic="FF405263" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_bird_01.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bird_02" offsetY="35" ic="FF3F5464" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_bird_02.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bird_03" offsetY="35" ic="FF3D5160" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_bird_03.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bird_injured" offsetY="35" ic="FF1B2832" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_bird_injured.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_eye_bird_deco" offsetY="35" ic="FF143046" width="104" height="142" img="entity\undead\mummies\bust_mummy_eye_bird_deco.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_eye_bird_glow" offsetY="35" ic="FFC9B897" width="104" height="142" img="entity\undead\mummies\bust_mummy_eye_bird_glow.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bandage_bird_01" offsetY="35" ic="FF374652" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_bird_01.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bandage_bird_01_damaged" offsetY="35" ic="FF374651" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_bird_01_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bandage_bird_02" offsetY="35" ic="FF374652" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_bird_02.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bandage_bird_02_damaged" offsetY="35" ic="FF384752" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_bird_02_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bandage_bird_03" offsetY="35" ic="FF35454F" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_bird_03.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bandage_bird_03_damaged" offsetY="35" ic="FF34434D" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_bird_03_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_01" offsetY="35" ic="FF264056" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_01.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_01_damaged" offsetY="35" ic="FF253D52" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_01_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_02" offsetY="35" ic="FF2B3D4C" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_02.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_02_damaged" offsetY="35" ic="FF2A3B4A" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_02_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_03" offsetY="35" ic="FF2E2E25" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_03.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_03_damaged" offsetY="35" ic="FF292B22" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_03_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_04" offsetY="35" ic="FF2A3438" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_04.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_04_damaged" offsetY="35" ic="FF253136" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_04_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_05" offsetY="35" ic="FF253741" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_05.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_05_damaged" offsetY="35" ic="FF21333D" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_05_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_06" offsetY="35" ic="FF263741" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_06.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_helmet_bird_06_damaged" offsetY="35" ic="FF23333D" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_bird_06_damaged.png" left="-38" right="55" top="-48" bottom="60" />
+<sprite id="bust_mummy_head_bird_dead" offsetX="6" offsetY="10" f="64F6" f1="-15" f2="-15" ic="FF3E525C" width="191" height="185" img="entity\undead\mummies\bust_mummy_head_bird_dead.png" left="-62" right="31" top="-68" bottom="40" />
+
+<sprite id="bust_mummy_body_croc_01" offsetY="35" ic="FF374656" width="104" height="142" img="entity\undead\mummies\bust_mummy_body_croc_01.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_body_croc_01_injured" offsetY="35" ic="FF3E4C5E" width="104" height="142" img="entity\undead\mummies\bust_mummy_body_croc_01_injured.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_neck_croc" offsetY="35" ic="FF1D3949" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_neck_croc.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_neck_croc_damaged" offsetY="35" ic="FF1D3847" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_neck_croc_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_01" offsetY="35" ic="FF1A3446" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_01.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_01_damaged" offsetY="35" ic="FF193344" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_01_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_02" offsetY="35" ic="FF274862" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_02.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_02_damaged" offsetY="35" ic="FF27465E" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_02_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_03" offsetY="35" ic="FF2A465A" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_03.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_03_damaged" offsetY="35" ic="FF294457" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_03_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_04" offsetY="35" ic="FF1C394B" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_04.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_04_damaged" offsetY="35" ic="FF1B3748" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_04_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_05" offsetY="35" ic="FF1F3844" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_05.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_armor_croc_05_damaged" offsetY="35" ic="FF1E3642" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_armor_croc_05_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_body_bandage_croc_01" offsetY="35" ic="FF344550" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_croc_01.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_body_bandage_croc_01_damaged" offsetY="35" ic="FF344450" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_croc_01_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_body_bandage_croc_02" offsetY="35" ic="FF364753" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_croc_02.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_body_bandage_croc_02_damaged" offsetY="35" ic="FF364853" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_croc_02_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_body_bandage_croc_03" offsetY="35" ic="FF34444F" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_croc_03.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_body_bandage_croc_03_damaged" offsetY="35" ic="FF344550" width="104" height="142" img="entity\undead\mummies\armor\bust_mummy_body_bandage_croc_03_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_croc_01" offsetY="35" ic="FF455F70" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_croc_01.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_croc_02" offsetY="35" ic="FF405C6C" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_croc_02.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_croc_03" offsetY="35" ic="FF486678" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_croc_03.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_croc_injured" offsetY="35" ic="FF112330" width="104" height="142" img="entity\undead\mummies\bust_mummy_head_croc_injured.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_eye_croc_glow" offsetY="35" ic="FFC9B897" width="104" height="142" img="entity\undead\mummies\bust_mummy_eye_croc_glow.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_bandage_croc_01" offsetY="35" ic="FF394954" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_croc_01.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_bandage_croc_01_damaged" offsetY="35" ic="FF394954" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_croc_01_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_bandage_croc_02" offsetY="35" ic="FF354550" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_croc_02.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_bandage_croc_02_damaged" offsetY="35" ic="FF364651" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_croc_02_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_bandage_croc_03" offsetY="35" ic="FF33424B" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_croc_03.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_bandage_croc_03_damaged" offsetY="35" ic="FF313F49" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_croc_03_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_01" offsetY="35" ic="FF183240" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_01.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_01_damaged" offsetY="35" ic="FF162F3B" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_01_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_02" offsetY="35" ic="FF214153" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_02.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_02_damaged" offsetY="35" ic="FF1E3C4D" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_02_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_03" offsetY="35" ic="FF284246" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_03.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_03_damaged" offsetY="35" ic="FF263F43" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_03_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_04" offsetY="35" ic="FF243D47" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_04.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_04_damaged" offsetY="35" ic="FF223A44" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_04_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_05" offsetY="35" ic="FF204153" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_05.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_05_damaged" offsetY="35" ic="FF1F3E4F" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_05_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_06" offsetY="35" ic="FF263F4A" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_06.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_helmet_croc_06_damaged" offsetY="35" ic="FF253E47" width="104" height="142" img="entity\undead\mummies\helmets\bust_mummy_helmet_croc_06_damaged.png" left="-42" right="60" top="-48" bottom="65" />
+<sprite id="bust_mummy_head_croc_dead" offsetX="6" offsetY="10" f="64F6" f1="-15" f2="-15" ic="FF48636F" width="191" height="185" img="entity\undead\mummies\bust_mummy_head_croc_dead.png" left="-58" right="23" top="-79" bottom="19" />
+
+<sprite id="bust_mummy_body_dog_01" offsetY="35" ic="FF374656" width="174" height="214" img="entity\undead\mummies\bust_mummy_body_dog_01.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_body_dog_01_injured" offsetY="35" ic="FF3E4C5E" width="174" height="214" img="entity\undead\mummies\bust_mummy_body_dog_01_injured.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_neck_dog" offsetY="35" ic="FF1F3D4E" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_neck_dog.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_neck_dog_damaged" offsetY="35" ic="FF1D3847" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_neck_dog_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_01" offsetY="35" ic="FF172631" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_01.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_01_damaged" offsetY="35" ic="FF172530" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_01_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_02" offsetY="35" ic="FF182833" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_02.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_02_damaged" offsetY="35" ic="FF172731" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_02_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_03" offsetY="35" ic="FF203B4E" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_03.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_03_damaged" offsetY="35" ic="FF1F394B" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_03_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_04" offsetY="35" ic="FF203C4F" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_04.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_armor_dog_04_damaged" offsetY="35" ic="FF1F3A4C" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_dog_04_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_body_bandage_dog_01" offsetY="35" ic="FF344550" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_dog_01.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_body_bandage_dog_01_damaged" offsetY="35" ic="FF344450" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_dog_01_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_body_bandage_dog_02" offsetY="35" ic="FF354752" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_dog_02.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_body_bandage_dog_02_damaged" offsetY="35" ic="FF364853" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_dog_02_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_body_bandage_dog_03" offsetY="35" ic="FF34444E" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_dog_03.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_body_bandage_dog_03_damaged" offsetY="35" ic="FF344550" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_dog_03_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_dog_01" offsetY="35" ic="FF466070" width="174" height="214" img="entity\undead\mummies\bust_mummy_head_dog_01.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_dog_02" offsetY="35" ic="FF455F70" width="174" height="214" img="entity\undead\mummies\bust_mummy_head_dog_02.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_dog_03" offsetY="35" ic="FF496677" width="174" height="214" img="entity\undead\mummies\bust_mummy_head_dog_03.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_dog_injured" offsetY="35" ic="FF0F202D" width="174" height="214" img="entity\undead\mummies\bust_mummy_head_dog_injured.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_eye_dog_glow" offsetY="35" ic="FFC9B897" width="174" height="214" img="entity\undead\mummies\bust_mummy_eye_dog_glow.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_bandage_dog_01" offsetY="35" ic="FF394751" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_dog_01.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_bandage_dog_01_damaged" offsetY="35" ic="FF384750" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_dog_01_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_bandage_dog_02" offsetY="35" ic="FF33424C" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_dog_02.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_bandage_dog_02_damaged" offsetY="35" ic="FF32414B" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_dog_02_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_bandage_dog_03" offsetY="35" ic="FF32414A" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_dog_03.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_bandage_dog_03_damaged" offsetY="35" ic="FF303D47" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_dog_03_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_01" offsetY="35" ic="FF203A56" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_01.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_01_damaged" offsetY="35" ic="FF1E364F" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_01_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_02" offsetY="35" ic="FF1D324D" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_02.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_02_damaged" offsetY="35" ic="FF1C3249" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_02_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_03" offsetY="35" ic="FF203C56" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_03.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_03_damaged" offsetY="35" ic="FF203A52" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_03_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_04" offsetY="35" ic="FF203F56" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_04.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_04_damaged" offsetY="35" ic="FF203D52" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_04_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_05" offsetY="35" ic="FF1B3241" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_05.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_05_damaged" offsetY="35" ic="FF1B303F" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_05_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_06" offsetY="35" ic="FF1B3041" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_06.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_06_damaged" offsetY="35" ic="FF1B3042" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_06_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_07" offsetY="35" ic="FF25495F" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_07.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_07_damaged" offsetY="35" ic="FF24475C" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_07_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_08" offsetY="35" ic="FF25475E" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_08.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_helmet_dog_08_damaged" offsetY="35" ic="FF24455C" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_dog_08_damaged.png" left="-36" right="54" top="-48" bottom="75" />
+<sprite id="bust_mummy_head_dog_dead" offsetX="6" offsetY="10" f="64F6" f1="-15" f2="-15" ic="FF435C68" width="191" height="185" img="entity\undead\mummies\bust_mummy_head_dog_dead.png" left="-64" right="26" top="-87" bottom="36" />
+
+<sprite id="bust_mummy_body_hippo_01" offsetY="35" ic="FF374657" width="174" height="214" img="entity\undead\mummies\bust_mummy_body_hippo_01.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_body_hippo_01_injured" offsetY="35" ic="FF3E4C5E" width="174" height="214" img="entity\undead\mummies\bust_mummy_body_hippo_01_injured.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_neck_hippo" offsetY="35" ic="FF1E3444" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_neck_hippo.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_neck_hippo_damaged" offsetY="35" ic="FF1E3341" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_neck_hippo_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_armor_hippo_01" offsetY="35" ic="FF2A363E" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_hippo_01.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_armor_hippo_01_damaged" offsetY="35" ic="FF29353D" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_hippo_01_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_armor_hippo_02" offsetY="35" ic="FF22364C" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_hippo_02.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_armor_hippo_02_damaged" offsetY="35" ic="FF223549" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_hippo_02_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_armor_hippo_03" offsetY="35" ic="FF21394F" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_hippo_03.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_armor_hippo_03_damaged" offsetY="35" ic="FF20384D" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_armor_hippo_03_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_body_bandage_hippo_01" offsetY="35" ic="FF344550" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_hippo_01.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_body_bandage_hippo_01_damaged" offsetY="35" ic="FF344450" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_hippo_01_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_body_bandage_hippo_02" offsetY="35" ic="FF364753" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_hippo_02.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_body_bandage_hippo_02_damaged" offsetY="35" ic="FF364854" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_hippo_02_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_body_bandage_hippo_03" offsetY="35" ic="FF34444F" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_hippo_03.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_body_bandage_hippo_03_damaged" offsetY="35" ic="FF354550" width="174" height="214" img="entity\undead\mummies\armor\bust_mummy_body_bandage_hippo_03_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_hippo_01" offsetY="35" ic="FF48697B" width="174" height="214" img="entity\undead\mummies\bust_mummy_head_hippo_01.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_hippo_injured" offsetY="35" ic="FF1B2933" width="174" height="214" img="entity\undead\mummies\bust_mummy_head_hippo_injured.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_eye_hippo_glow" offsetY="35" ic="FFC9B897" width="174" height="214" img="entity\undead\mummies\bust_mummy_eye_hippo_glow.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_bandage_hippo_01" offsetY="35" ic="FF32404A" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_hippo_01.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_bandage_hippo_01_damaged" offsetY="35" ic="FF313F49" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_hippo_01_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_bandage_hippo_02" offsetY="35" ic="FF34444F" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_hippo_02.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_bandage_hippo_02_damaged" offsetY="35" ic="FF33434E" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_hippo_02_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_bandage_hippo_03" offsetY="35" ic="FF374752" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_hippo_03.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_bandage_hippo_03_damaged" offsetY="35" ic="FF374651" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_head_bandage_hippo_03_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_01" offsetY="35" ic="FF2A384D" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_01.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_01_damaged" offsetY="35" ic="FF2A384C" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_01_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_02" offsetY="35" ic="FF233A50" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_02.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_02_damaged" offsetY="35" ic="FF233A4F" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_02_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_03" offsetY="35" ic="FF26394C" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_03.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_03_damaged" offsetY="35" ic="FF25374A" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_03_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_04" offsetY="35" ic="FF233A4E" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_04.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_04_damaged" offsetY="35" ic="FF23394C" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_04_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_05" offsetY="35" ic="FF243C49" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_05.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_05_damaged" offsetY="35" ic="FF253D49" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_05_damaged.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_dreads" offsetY="35" ic="FF27222C" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_dreads.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_helmet_hippo_eye" offsetY="35" ic="FF566473" width="174" height="214" img="entity\undead\mummies\helmets\bust_mummy_helmet_hippo_eye.png" left="-45" right="59" top="-48" bottom="89" />
+<sprite id="bust_mummy_head_hippo_dead" offsetX="6" offsetY="10" f="64F6" f1="-15" f2="-15" ic="FF445F6C" width="191" height="185" img="entity\undead\mummies\bust_mummy_head_hippo_dead.png" left="-58" right="23" top="-79" bottom="19" />
+
+<sprite id="bust_mummy_body_beast_dead" offsetY="12" f="64FF" ic="FF445B66" img="entity\undead\mummies\bust_mummy_body_beast_dead.png" left="-58" right="59" />
 """
 
 
