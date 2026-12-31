@@ -97,5 +97,6 @@ Scripts in `scripts/items/legend_armor/named` now all follow the `legend_named_*
 - `::Legends.Helmet.Legendary.legend_skin_helmet`, `legend_stollwurm_helmet`, `legend_redback_helmet` and `legend_white_wolf_helmet` moved to `::Legends.Helmet.Named`, their IDs now start with `named/`
 
 - helmet layers now support `InitiativeModifier`, and the helmet defs take an `"init"` value for it
+- rock unhold sprites renamed from `bust_<biome>_rockhold_*` to `bust_unhold_rock_<biome>_*` (grass, swamp, winter), the unused `bust_unhold_rock_body_02`, `bust_unhold_rock_head_02` and `bust_unhold_rock_02_injured` set is removed
 - trophies that mitigate night penalties use `m.NightMitigation` (in percent) instead of `m.NightMult`
 - `firearms_resistance_skill` now applies to any ranged skill of a weapon with the `Firearm` weapon type, and its strength is set with `m.Mult`

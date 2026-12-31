@@ -182,7 +182,7 @@ this.legend_rock_unhold <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.ActionPointCosts = ::Const.DefaultMovementAPCost;
 		this.m.FatigueCosts = ::Const.DefaultMovementFatigueCost;
 		// body and head share a variant: 01 is bare rock, 02 has the growth or snow of its region on it
-		local brush = "bust_" + this.m.Biome + "_rockhold";
+		local brush = "bust_unhold_rock_" + this.m.Biome;
 		local variant = "_0" + ::Math.rand(1, 2);
 		this.m.Items.getAppearance().Body = brush + "_body" + variant;
 		this.addSprite("socket").setBrush("bust_base_beasts");
