@@ -25,7 +25,6 @@ this.legend_great_khopesh <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.RegularDamageMax = 115;
 		this.m.ArmorDamageMult = 1.3;
 		this.m.DirectDamageMult = 0.25;
-		this.m.FatigueOnSkillUse = 5;
 	}
 
 	function onEquip() {
