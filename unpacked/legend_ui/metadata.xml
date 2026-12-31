@@ -70,6 +70,13 @@
 	<sprite id="legend_shoot_stone" ic="FF23165B" img="skills\legend_shoot_stone.png" />
 	<sprite id="legend_sighthound_bite" ic="2E343FFF" img="skills\legend_sighthound_bite.png" />
 	<sprite id="legend_song_of_life" ic="FF23165B" img="skills\legend_song_of_life.png" />
+	<sprite id="legend_spider_leaper_bite" ic="FF1B293C" img="skills\legend_spider_leaper_bite.png" />
+	<sprite id="legend_spider_leaper_jump" ic="FF1B293C" img="skills\legend_spider_leaper_jump.png" />
+	<sprite id="legend_spider_queen_bite" ic="FF1B293C" img="skills\legend_spider_queen_bite.png" />
+	<sprite id="legend_spider_queen_spawn" ic="FF1B293C" img="skills\legend_spider_queen_spawn.png" />
+	<sprite id="legend_spider_queen_spit_web" ic="FF1B293C" img="skills\legend_spider_queen_spit_web.png" />
+	<sprite id="legend_spider_weaver_shoot_web" ic="FF1B293C" img="skills\legend_spider_weaver_shoot_web.png" />
+	<sprite id="legend_spider_weaver_stab" ic="FF1B293C" img="skills\legend_spider_weaver_stab.png" />
 	<sprite id="legend_strafing_run" ic="FF1B293C" img="skills\legend_strafing_run.png" />
 	<sprite id="legend_summon_familiar" ic="FF23165B" img="skills\legend_summon_familiar.png" />
 	<sprite id="legend_summon_storm" ic="FF1B293C" img="skills\legend_summon_storm.png" />

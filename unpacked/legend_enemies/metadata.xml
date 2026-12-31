@@ -13,6 +13,45 @@
 <sprite id="bust_goblin_04_head_01_head_injured" offsetY="35" ic="FF4D5F5E" width="104" height="142" img="entity\goblins\bust_goblin_04_head_01_head_injured.png" left="-42" right="40" top="-25" bottom="39" />
 <sprite id="bust_goblin_04_head_02_head_injured" offsetY="35" ic="FF4D5F5E" width="104" height="142" img="entity\goblins\bust_goblin_04_head_02_head_injured.png" left="-42" right="40" top="-25" bottom="39" />
 <sprite id="bust_goblin_04_head_03_head_injured" offsetY="35" ic="FF4D5F5E" width="104" height="142" img="entity\goblins\bust_goblin_04_head_03_head_injured.png" left="-42" right="40" top="-25" bottom="39" />
+<sprite id="bust_goblin_05_helmet_01" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_01.png" left="-42" right="40" top="-25" bottom="39" />
+<sprite id="bust_goblin_05_helmet_01_damaged" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_01_damaged.png" left="-42" right="40" top="-25" bottom="39" />
+<sprite id="bust_goblin_05_helmet_01_dead" offsetY="15" f1="20" f2="-15" ic="FF21272E" width="125" height="114" img="entity\goblins\bust_goblin_05_helmet_01_dead.png" left="-22" right="42" top="-46" bottom="13" />
+<sprite id="bust_goblin_05_helmet_02" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_02.png" left="-42" right="40" top="-25" bottom="39" />
+<sprite id="bust_goblin_05_helmet_02_damaged" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_02_damaged.png" left="-42" right="40" top="-25" bottom="39" />
+<sprite id="bust_goblin_05_helmet_02_dead" offsetY="15" f1="20" f2="-15" ic="FF21272E" width="125" height="114" img="entity\goblins\bust_goblin_05_helmet_02_dead.png" left="-25" right="45" top="-44" bottom="9" />
+<sprite id="bust_goblin_05_helmet_03" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_03.png" left="-42" right="40" top="-25" bottom="39" />
+<sprite id="bust_goblin_05_helmet_03_damaged" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_03_damaged.png" left="-42" right="40" top="-25" bottom="39" />
+<sprite id="bust_goblin_05_helmet_03_dead" offsetY="15" f1="20" f2="-15" ic="FF21272E" width="125" height="114" img="entity\goblins\bust_goblin_05_helmet_03_dead.png" left="-25" right="45" top="-48" bottom="14" />
+<sprite id="bust_goblin_plates_01_01" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_01.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_01_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_01_damaged.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_01_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_01_dead.png" top="-26" bottom="44" />
+<sprite id="bust_goblin_plates_01_02" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_02.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_02_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_02_damaged.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_02_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_02_dead.png" top="-26" bottom="44" />
+<sprite id="bust_goblin_plates_01_03" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_03.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_03_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_03_damaged.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_03_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_03_dead.png" top="-26" bottom="44" />
+<sprite id="bust_goblin_plates_01_04" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_04.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_04_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_04_damaged.png" left="-38" right="41" top="-48" bottom="21" />
+<sprite id="bust_goblin_plates_01_04_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_04_dead.png" top="-26" bottom="44" />
+<sprite id="bust_goblin_drink_armor_01" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_01.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_armor_01_damaged" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_01_damaged.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_armor_01_dead" offsetY="15" f="6402" ic="FF212325" width="125" height="114" img="entity\goblins\bust_goblin_drink_armor_01_dead.png" left="-48" right="54" top="-48" bottom="51" />
+<sprite id="bust_goblin_drink_armor_02" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_02.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_armor_02_damaged" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_02_damaged.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_armor_02_dead" offsetY="15" f="6402" ic="FF212325" width="125" height="114" img="entity\goblins\bust_goblin_drink_armor_02_dead.png" left="-48" right="54" top="-48" bottom="51" />
+<sprite id="bust_goblin_drink_helmet_01" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_01.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_01_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_01_damaged.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_01_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_01_dead.png" left="-19" right="61" top="-60" bottom="19" />
+<sprite id="bust_goblin_drink_helmet_02" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_02.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_02_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_02_damaged.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_02_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_02_dead.png" left="-19" right="61" top="-60" bottom="19" />
+<sprite id="bust_goblin_drink_helmet_03" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_03.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_03_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_03_damaged.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_03_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_03_dead.png" left="-19" right="61" top="-60" bottom="19" />
+<sprite id="bust_goblin_drink_helmet_04" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_04.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_04_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_04_damaged.png" left="-44" right="46" top="-50" bottom="57" />
+<sprite id="bust_goblin_drink_helmet_04_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_04_dead.png" left="-19" right="61" top="-60" bottom="19" />
 
 <sprite id="legend_orc_behemoth_body_01" offsetX="-5" offsetY="35" ic="FF555758" width="174" height="214" img="entity\orcs\legend_orc_behemoth_body_01.png" left="-68" right="82" top="-81" bottom="90" />
 <sprite id="legend_orc_behemoth_body_01_bloodied" offsetX="-5" offsetY="35" ic="FF171844" width="174" height="214" img="entity\orcs\legend_orc_behemoth_body_01_bloodied.png" left="-68" right="82" top="-81" bottom="90" />
@@ -235,15 +274,35 @@
 <sprite id="bust_spider_redback_head_01_dead" offsetY="30" f="64F6" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_redback_head_01_dead.png" left="2" right="66" top="-62" bottom="6" />
 <sprite id="bust_spider_redback_legs_front" offsetY="35" ic="FF171C20" width="174" height="214" img="entity\beasts\bust_spider_redback_front.png" left="-7" right="61" top="-54" bottom="16" />
 <sprite id="bust_spider_redback_legs_back" offsetY="35" ic="FF12171C" width="174" height="214" img="entity\beasts\bust_spider_redback_legs_back.png" left="-47" right="17" top="-52" bottom="32" />
-<sprite id="bust_spider_queen_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_body_01.png" left="-41" right="71" top="-53" bottom="43" />
-<sprite id="bust_spider_queen_body_01_dead" offsetY="30" f="64FF" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_queen_body_01_dead.png" left="-71" right="81" top="-64" bottom="50" />
-<sprite id="bust_spider_queen_head_01" offsetY="35" ic="FF25394B" width="174" height="214" img="entity\beasts\bust_spider_queen_head_01.png" left="-39" right="5" top="-64" bottom="-12" />
-<sprite id="bust_spider_queen_head_01_dead" offsetY="30" f="64F6" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_queen_head_01_dead.png" left="2" right="66" top="-62" bottom="6" />
-<sprite id="bust_spider_queen_legs_front" offsetY="35" ic="FF171C20" width="174" height="214" img="entity\beasts\bust_spider_queen_legs_front.png" left="-7" right="61" top="-54" bottom="16" />
-<sprite id="bust_spider_queen_legs_back" offsetY="35" ic="FF12171C" width="174" height="214" img="entity\beasts\bust_spider_queen_legs_back.png" left="-47" right="17" top="-52" bottom="32" />
 <sprite id="bust_spider_cluster_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_cluster_body_01.png" left="-54" right="58" top="-65" bottom="31" />
 <sprite id="bust_spider_cluster_body_01_wounded" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_cluster_body_01_wounded.png" left="-54" right="58" top="-65" bottom="31" />
 <sprite id="bust_spider_cluster_body_01_dead" offsetY="30" f="64FF" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_cluster_body_01_dead.png" left="-71" right="81" top="-64" bottom="50" />
+<sprite id="bust_spider_leaper_legs_back" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_legs_back.png" left="-66" right="66" top="-66" bottom="65" />
+<sprite id="bust_spider_leaper_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_body_01.png" left="-66" right="66" top="-66" bottom="65" />
+<sprite id="bust_spider_leaper_head_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_head_01.png" left="-66" right="66" top="-66" bottom="65" />
+<sprite id="bust_spider_leaper_legs_front" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_legs_front.png" left="-66" right="66" top="-66" bottom="65" />
+<sprite id="bust_spider_leaper_01_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_01_injured.png" left="-66" right="66" top="-66" bottom="65" />
+<sprite id="bust_spider_weaver_legs_back" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_legs_back.png" left="-64" right="63" top="-72" bottom="71" />
+<sprite id="bust_spider_weaver_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_body_01.png" left="-64" right="63" top="-72" bottom="71" />
+<sprite id="bust_spider_weaver_body_01_web" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_body_01_web.png" left="-64" right="63" top="-72" bottom="71" />
+<sprite id="bust_spider_weaver_head_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_head_01.png" left="-64" right="63" top="-72" bottom="71" />
+<sprite id="bust_spider_weaver_legs_front" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_legs_front.png" left="-64" right="63" top="-72" bottom="71" />
+<sprite id="bust_spider_weaver_01_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_01_injured.png" left="-64" right="63" top="-72" bottom="71" />
+<sprite id="bust_spider_queen_legs_back" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_legs_back.png" left="-88" right="87" top="-108" bottom="108" />
+<sprite id="bust_spider_queen_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_body_01.png" left="-88" right="87" top="-108" bottom="108" />
+<sprite id="bust_spider_queen_body_02" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_body_02.png" left="-88" right="87" top="-108" bottom="108" />
+<sprite id="bust_spider_queen_head_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_head_01.png" left="-88" right="87" top="-108" bottom="108" />
+<sprite id="bust_spider_queen_head_02" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_head_02.png" left="-88" right="87" top="-108" bottom="108" />
+<sprite id="bust_spider_queen_legs_front" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_legs_front.png" left="-88" right="87" top="-108" bottom="108" />
+<sprite id="bust_spider_queen_01_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_01_injured.png" left="-87" right="87" top="-104" bottom="105" />
+<sprite id="bust_spider_queen_02_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_02_injured.png" left="-87" right="87" top="-104" bottom="105" />
+<sprite id="bust_spider_leaper_body_01_dead" offsetY="30" f="6403" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_leaper_body_01_dead.png" left="-73" right="73" top="-66" bottom="65" />
+<sprite id="bust_spider_weaver_body_01_dead" offsetY="30" f="6403" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_weaver_body_01_dead.png" left="-72" right="71" top="-57" bottom="57" />
+<sprite id="bust_spider_queen_body_01_dead" offsetY="30" f="6403" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_queen_body_01_dead.png" left="-92" right="92" top="-76" bottom="75" />
+<sprite id="bust_spider_leaper_head_01_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_leaper_head_01_dead.png" left="-2" right="70" top="-60" bottom="3" />
+<sprite id="bust_spider_queen_head_01_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_queen_head_01_dead.png" left="-10" right="79" top="-73" bottom="17" />
+<sprite id="bust_spider_queen_head_02_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_queen_head_02_dead.png" left="-10" right="79" top="-73" bottom="17" />
+<sprite id="bust_spider_weaver_head_01_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_weaver_head_01_dead.png" left="-72" right="71" top="-57" bottom="57" />
 
 <sprite id="bust_alp_human_body_01" offsetY="35" ic="FF4D719A" width="104" height="142" img="entity\beasts\bust_alp_human_body_01.png" top="-48" bottom="10" />
 <sprite id="bust_alp_human_body_02" offsetY="35" ic="FF4D719B" width="104" height="142" img="entity\beasts\bust_alp_human_body_02.png" left="-42" right="40" top="-50" bottom="10" />
@@ -467,83 +526,18 @@
 <sprite id="bust_ghost_body_01" offsetY="35" ic="FF364656" width="104" height="142" img="entity\undead\bust_ghost_body_01.png" left="-39" right="43" top="-61" bottom="13" />
 <sprite id="bust_ghost_head_01" offsetY="35" ic="FF5877A6" width="104" height="142" img="entity\undead\bust_ghost_head_01.png" left="-20" right="30" top="-21" bottom="47" />
 
-  <sprite id="bust_greater_flesh_golem_armor_04" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04.png" left="-64" right="66" top="-59" bottom="47" />
-  <sprite id="bust_greater_flesh_golem_armor_04_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_damaged.png" left="-64" right="66" top="-60" bottom="48" />
-  <sprite id="bust_greater_flesh_golem_armor_04_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_04_dead.png" left="-74" right="62" top="-70" bottom="50" />
-  <sprite id="bust_greater_flesh_golem_armor_02_02" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_02_02.png" left="-64" right="66" top="-59" bottom="47" />
-  <sprite id="bust_greater_flesh_golem_armor_02_02_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_02_02_damaged.png" left="-64" right="66" top="-60" bottom="48" />
-  <sprite id="bust_greater_flesh_golem_armor_02_02_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_02_02_dead.png" left="-74" right="62" top="-70" bottom="50" />
-  <sprite id="bust_greater_flesh_golem_armor_04_01" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_01.png" left="-64" right="66" top="-59" bottom="47" />
-  <sprite id="bust_greater_flesh_golem_armor_04_01_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_01_damaged.png" left="-64" right="66" top="-60" bottom="48" />
-  <sprite id="bust_greater_flesh_golem_armor_04_01_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_04_01_dead.png" left="-74" right="62" top="-70" bottom="50" />
-  <sprite id="bust_greater_flesh_golem_armor_04_02" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_02.png" left="-64" right="66" top="-59" bottom="47" />
-  <sprite id="bust_greater_flesh_golem_armor_04_02_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_02_damaged.png" left="-64" right="66" top="-60" bottom="48" />
-  <sprite id="bust_greater_flesh_golem_armor_04_02_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_04_02_dead.png" left="-74" right="62" top="-70" bottom="50" />
-  <sprite id="bust_goblin_05_helmet_01" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_01.png" left="-42" right="40" top="-25" bottom="39" />
-  <sprite id="bust_goblin_05_helmet_01_damaged" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_01_damaged.png" left="-42" right="40" top="-25" bottom="39" />
-  <sprite id="bust_goblin_05_helmet_01_dead" offsetY="15" f1="20" f2="-15" ic="FF21272E" width="125" height="114" img="entity\goblins\bust_goblin_05_helmet_01_dead.png" left="-22" right="42" top="-46" bottom="13" />
-  <sprite id="bust_goblin_05_helmet_02" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_02.png" left="-42" right="40" top="-25" bottom="39" />
-  <sprite id="bust_goblin_05_helmet_02_damaged" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_02_damaged.png" left="-42" right="40" top="-25" bottom="39" />
-  <sprite id="bust_goblin_05_helmet_02_dead" offsetY="15" f1="20" f2="-15" ic="FF21272E" width="125" height="114" img="entity\goblins\bust_goblin_05_helmet_02_dead.png" left="-25" right="45" top="-44" bottom="9" />
-  <sprite id="bust_goblin_05_helmet_03" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_03.png" left="-42" right="40" top="-25" bottom="39" />
-  <sprite id="bust_goblin_05_helmet_03_damaged" offsetY="35" ic="FF1E242B" width="104" height="142" img="entity\goblins\bust_goblin_05_helmet_03_damaged.png" left="-42" right="40" top="-25" bottom="39" />
-  <sprite id="bust_goblin_05_helmet_03_dead" offsetY="15" f1="20" f2="-15" ic="FF21272E" width="125" height="114" img="entity\goblins\bust_goblin_05_helmet_03_dead.png" left="-25" right="45" top="-48" bottom="14" />
-  <sprite id="bust_goblin_plates_01_01" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_01.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_01_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_01_damaged.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_01_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_01_dead.png" top="-26" bottom="44" />
-  <sprite id="bust_goblin_plates_01_02" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_02.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_02_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_02_damaged.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_02_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_02_dead.png" top="-26" bottom="44" />
-  <sprite id="bust_goblin_plates_01_03" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_03.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_03_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_03_damaged.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_03_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_03_dead.png" top="-26" bottom="44" />
-  <sprite id="bust_goblin_plates_01_04" offsetY="35" ic="FF171B1F" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_04.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_04_damaged" offsetY="35" ic="FF171C21" width="104" height="142" img="entity\goblins\bust_goblin_plates_01_04_damaged.png" left="-38" right="41" top="-48" bottom="21" />
-  <sprite id="bust_goblin_plates_01_04_dead" offsetY="15" f="6402" ic="FF1C2128" width="125" height="114" img="entity\goblins\bust_goblin_plates_01_04_dead.png" top="-26" bottom="44" />
-  <sprite id="bust_goblin_drink_armor_01" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_01.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_armor_01_damaged" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_01_damaged.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_armor_01_dead" offsetY="15" f="6402" ic="FF212325" width="125" height="114" img="entity\goblins\bust_goblin_drink_armor_01_dead.png" left="-48" right="54" top="-48" bottom="51" />
-  <sprite id="bust_goblin_drink_armor_02" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_02.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_armor_02_damaged" offsetY="35" ic="FF1D1E21" width="104" height="142" img="entity\goblins\bust_goblin_drink_armor_02_damaged.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_armor_02_dead" offsetY="15" f="6402" ic="FF212325" width="125" height="114" img="entity\goblins\bust_goblin_drink_armor_02_dead.png" left="-48" right="54" top="-48" bottom="51" />
-  <sprite id="bust_goblin_drink_helmet_01" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_01.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_01_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_01_damaged.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_01_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_01_dead.png" left="-19" right="61" top="-60" bottom="19" />
-  <sprite id="bust_goblin_drink_helmet_02" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_02.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_02_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_02_damaged.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_02_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_02_dead.png" left="-19" right="61" top="-60" bottom="19" />
-  <sprite id="bust_goblin_drink_helmet_03" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_03.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_03_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_03_damaged.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_03_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_03_dead.png" left="-19" right="61" top="-60" bottom="19" />
-  <sprite id="bust_goblin_drink_helmet_04" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_04.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_04_damaged" offsetY="35" ic="FF232426" width="104" height="142" img="entity\goblins\bust_goblin_drink_helmet_04_damaged.png" left="-44" right="46" top="-50" bottom="57" />
-  <sprite id="bust_goblin_drink_helmet_04_dead" offsetY="15" f1="20" f2="-15" ic="FF292A2C" width="125" height="114" img="entity\goblins\bust_goblin_drink_helmet_04_dead.png" left="-19" right="61" top="-60" bottom="19" />
-  <sprite id="bust_spider_leaper_legs_back" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_legs_back.png" left="-66" right="66" top="-66" bottom="65" />
-  <sprite id="bust_spider_leaper_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_body_01.png" left="-66" right="66" top="-66" bottom="65" />
-  <sprite id="bust_spider_leaper_head_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_head_01.png" left="-66" right="66" top="-66" bottom="65" />
-  <sprite id="bust_spider_leaper_legs_front" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_legs_front.png" left="-66" right="66" top="-66" bottom="65" />
-  <sprite id="bust_spider_leaper_01_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_leaper_01_injured.png" left="-66" right="66" top="-66" bottom="65" />
-  <sprite id="bust_spider_weaver_legs_back" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_legs_back.png" left="-64" right="63" top="-72" bottom="71" />
-  <sprite id="bust_spider_weaver_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_body_01.png" left="-64" right="63" top="-72" bottom="71" />
-  <sprite id="bust_spider_weaver_body_01_web" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_body_01_web.png" left="-64" right="63" top="-72" bottom="71" />
-  <sprite id="bust_spider_weaver_head_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_head_01.png" left="-64" right="63" top="-72" bottom="71" />
-  <sprite id="bust_spider_weaver_legs_front" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_legs_front.png" left="-64" right="63" top="-72" bottom="71" />
-  <sprite id="bust_spider_weaver_01_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_weaver_01_injured.png" left="-64" right="63" top="-72" bottom="71" />
-  <sprite id="bust_spider_queen_legs_back" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_legs_back.png" left="-88" right="87" top="-108" bottom="108" />
-  <sprite id="bust_spider_queen_body_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_body_01.png" left="-88" right="87" top="-108" bottom="108" />
-  <sprite id="bust_spider_queen_body_02" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_body_02.png" left="-88" right="87" top="-108" bottom="108" />
-  <sprite id="bust_spider_queen_head_01" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_head_01.png" left="-88" right="87" top="-108" bottom="108" />
-  <sprite id="bust_spider_queen_head_02" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_head_02.png" left="-88" right="87" top="-108" bottom="108" />
-  <sprite id="bust_spider_queen_legs_front" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_legs_front.png" left="-88" right="87" top="-108" bottom="108" />
-  <sprite id="bust_spider_queen_01_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_01_injured.png" left="-87" right="87" top="-104" bottom="105" />
-  <sprite id="bust_spider_queen_02_injured" offsetY="35" ic="FF212E38" width="174" height="214" img="entity\beasts\bust_spider_queen_02_injured.png" left="-87" right="87" top="-104" bottom="105" />
-  <sprite id="bust_spider_leaper_body_01_dead" offsetY="30" f="6403" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_leaper_body_01_dead.png" left="-73" right="73" top="-66" bottom="65" />
-  <sprite id="bust_spider_weaver_body_01_dead" offsetY="30" f="6403" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_weaver_body_01_dead.png" left="-72" right="71" top="-57" bottom="57" />
-  <sprite id="bust_spider_queen_body_01_dead" offsetY="30" f="6403" ic="FF1A262B" width="169" height="139" img="entity\beasts\bust_spider_queen_body_01_dead.png" left="-92" right="92" top="-76" bottom="75" />
-  <sprite id="bust_spider_leaper_head_01_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_leaper_head_01_dead.png" left="-2" right="70" top="-60" bottom="3" />
-  <sprite id="bust_spider_queen_head_01_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_queen_head_01_dead.png" left="-10" right="79" top="-73" bottom="17" />
-  <sprite id="bust_spider_queen_head_02_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_queen_head_02_dead.png" left="-10" right="79" top="-73" bottom="17" />
-  <sprite id="bust_spider_weaver_head_01_dead" offsetY="30" f="6401" f1="30" f2="-25" ic="FF20313D" width="169" height="139" img="entity\beasts\bust_spider_weaver_head_01_dead.png" left="-72" right="71" top="-57" bottom="57" />
+<sprite id="bust_greater_flesh_golem_armor_04" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04.png" left="-64" right="66" top="-59" bottom="47" />
+<sprite id="bust_greater_flesh_golem_armor_04_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_damaged.png" left="-64" right="66" top="-60" bottom="48" />
+<sprite id="bust_greater_flesh_golem_armor_04_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_04_dead.png" left="-74" right="62" top="-70" bottom="50" />
+<sprite id="bust_greater_flesh_golem_armor_02_02" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_02_02.png" left="-64" right="66" top="-59" bottom="47" />
+<sprite id="bust_greater_flesh_golem_armor_02_02_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_02_02_damaged.png" left="-64" right="66" top="-60" bottom="48" />
+<sprite id="bust_greater_flesh_golem_armor_02_02_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_02_02_dead.png" left="-74" right="62" top="-70" bottom="50" />
+<sprite id="bust_greater_flesh_golem_armor_04_01" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_01.png" left="-64" right="66" top="-59" bottom="47" />
+<sprite id="bust_greater_flesh_golem_armor_04_01_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_01_damaged.png" left="-64" right="66" top="-60" bottom="48" />
+<sprite id="bust_greater_flesh_golem_armor_04_01_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_04_01_dead.png" left="-74" right="62" top="-70" bottom="50" />
+<sprite id="bust_greater_flesh_golem_armor_04_02" offsetY="35" ic="FF333749" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_02.png" left="-64" right="66" top="-59" bottom="47" />
+<sprite id="bust_greater_flesh_golem_armor_04_02_damaged" offsetY="35" ic="FF333648" width="174" height="214" img="entity\undead\bust_greater_flesh_golem_armor_04_02_damaged.png" left="-64" right="66" top="-60" bottom="48" />
+<sprite id="bust_greater_flesh_golem_armor_04_02_dead" offsetY="30" f="6402" ic="FF343649" width="225" height="215" img="entity\undead\bust_greater_flesh_golem_armor_04_02_dead.png" left="-74" right="62" top="-70" bottom="50" />
 <sprite id="bust_goblin_04_helmet_04" offsetY="35" ic="FF4E5053" width="60" height="80" img="entity\goblins\bust_goblin_04_helmet_04.png" left="-36" right="24" top="-28" bottom="52" />
 <sprite id="bust_goblin_04_helmet_05" offsetY="35" ic="FF4E5053" width="60" height="80" img="entity\goblins\bust_goblin_04_helmet_05.png" left="-36" right="24" top="-28" bottom="52" />
 <sprite id="bust_goblin_04_helmet_06" offsetY="35" ic="FF4E5053" width="60" height="80" img="entity\goblins\bust_goblin_04_helmet_06.png" left="-36" right="24" top="-28" bottom="52" />

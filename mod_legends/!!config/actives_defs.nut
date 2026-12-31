@@ -1448,6 +1448,27 @@ if (!("Actives" in ::Legends)) {
 		Overlay = "active_12"
 	},
 	LegendSongOfLife = {},
+	LegendSpiderLeaperBite = {
+		Name = "Leaper Bite"
+	},
+	LegendSpiderLeaperJump = {
+		Name = "Jump"
+	},
+	LegendSpiderQueenBite = {
+		Name = "Queen Bite"
+	},
+	LegendSpiderQueenSpawn = {
+		Name = "Spawn Spiderlings"
+	},
+	LegendSpiderQueenSpitWeb = {
+		Name = "Spit Web"
+	},
+	LegendSpiderWeaverShootWeb = {
+		Name = "Shoot Web"
+	},
+	LegendSpiderWeaverStab = {
+		Name = "Weaver Stab"
+	},
 	LegendStollwurmMove = {
 		Name = "Burrow",
 		Icon = "skills/active_109.png",
