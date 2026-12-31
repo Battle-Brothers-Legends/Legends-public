@@ -505,7 +505,6 @@
 		}
 
 		local corpseSalvageThreshold = 10;
-		local zombieLoot = false;
 
 		local livingBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.isAlive()));
 		local CannibalisticButchersInRoster = livingBrothers.filter(@(_, _bro) (::Legends.Backgrounds.has(_bro, ::Legends.Background.Butcher) && ::Legends.Traits.has(_bro, ::Legends.Trait.LegendCannibalistic))).len();
@@ -517,10 +516,6 @@
 
 			if (::Legends.Perks.has(bro, ::Legends.Perk.LegendReclamation)) {
 				corpseSalvageThreshold += ::Legends.Perks.get(bro, ::Legends.Perk.LegendReclamation).m.LootChance;
-			}
-
-			if (::Legends.Perks.hasAny(bro, ::Legends.Perk.LegendMoldCarrion, ::Legends.Perk.LegendFashionBody, ::Legends.Perk.LegendRemakeMan)) {
-				zombieLoot = true;
 			}
 		}
 
@@ -560,10 +555,6 @@
 				}
 
 				if (tile.Properties.has("Corpse") && tile.Properties.get("Corpse").isHuman == 1) {
-					if (zombieLoot && ::Math.rand(1, 100) <= corpseSalvageThreshold) {
-						loot.push(::new("scripts/items/spawns/legend_zombie_item"));
-					}
-
 					if (::Math.rand(1, 100) <= 8) {
 						if (CannibalisticButchersInRoster >= 1) {
 							local humanMeat = ::new("scripts/items/supplies/legend_yummy_sausages");

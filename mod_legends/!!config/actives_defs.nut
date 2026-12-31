@@ -1351,7 +1351,6 @@ if (!("Actives" in ::Legends)) {
 	LegendMagicMissile = {},
 	LegendMarkTarget = {},
 	LegendMartialMarch = {},
-	LegendMiasma = {},
 	LegendNightmareTouch = {
 		Name = "Terror",
 		Icon = "skills/active_117.png",

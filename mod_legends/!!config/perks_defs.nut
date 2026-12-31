@@ -404,12 +404,10 @@ if (!("Perks" in ::Legends)) {
 	LegendDogHandling = {},
 	LegendDogWhisperer = {},
 	LegendDrainingTouch = {},
-	LegendExtendedAura = {},
 	LegendEscapeArtist = {},
 	LegendExtendedControl = {},
 	LegendEvasion = {},
 	LegendFashionable = {},
-	LegendFashionBody = {},
 	LegendFeint = {},
 	LegendFirefield = {},
 	LegendFirstBlood = {},
@@ -471,7 +469,6 @@ if (!("Perks" in ::Legends)) {
 	LegendMinnesanger = {
 		Name = "Minnesänger"
 	},
-	LegendMoldCarrion = {},
 	LegendMuscularity = {},
 	LegendNearDeathExperience = {},
 	LegendNetCasting = {},
@@ -505,7 +502,6 @@ if (!("Perks" in ::Legends)) {
 	LegendRaiseUndead = {},
 	LegendRebound = {},
 	LegendRecuperation = {},
-	LegendRemakeMan = {},
 	LegendReturnFavor = {},
 	LegendRoots = {},
 	LegendScry = {},

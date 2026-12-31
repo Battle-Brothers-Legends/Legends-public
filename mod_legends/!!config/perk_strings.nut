@@ -363,24 +363,6 @@ Others see it as magic, but your deft hands know better.
 • Reduces the Action Point cost of [color=%skill%]Break Free[/color] by [color=%negative%]1[/color].
 ";
 
-::Const.Strings.PerkDescription.LegendExtendedAura <- @"
-Yield to the dark power, let it ooze from your pores. With the fell energy now unrestrained, you can further project your art of rousing the dead.
-
-[color=%passive%][u]Passive:[/u][/color]
-• Increases range of all skills that raise dead by one tile.
-";
-
-::Const.Strings.PerkDescription.LegendFashionBody <- @"
-Organize the remains before raising them so that your creation is better suited to the work it is given. Sturdier in both form and function.
-
-[color=%active%][u]Active:[/u][/color]
-• Requires [color=%negative%]20[/color] Hitpoints to summon and [color=%negative%]1[/color] human carrion.
-
-• Taking this perk adds [color=%positive%]+30[/color] medicine to your stash and increases total medicine by [color=%positive%]+30[/color].
-
-• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.
-";
-
 ::Const.Strings.PerkDescription.LegendFashionable <- @"
 Style over substance.
 
@@ -838,17 +820,6 @@ A heavy heart bears not a nimble tongue.
 • Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.
 ";
 
-::Const.Strings.PerkDescription.LegendMoldCarrion <- @"
-Raise a half-formed thrall from a pile of mismatched dead flesh. Though lacking in strength or bodily integrity, it shall obey.
-
-[color=%active%][u]Active:[/u][/color]
-• Requires [color=%negative%]15[/color] Hitpoints to summon and [color=%negative%]1[/color] human carrion.
-
-• Taking this perk grants [color=%positive%]+20[/color] Hitpoints.
-
-• Costs [color=%negative%]3[/color] AP and [color=%negative%]10[/color] Fatigue.
-";
-
 ::Const.Strings.PerkDescription.LegendMuscularity <- @"
 Hit hard, hit fast or don't hit at all.
 
@@ -1130,15 +1101,6 @@ Every day is a new beginning.
 
 [color=%passive%][u]Passive:[/u][/color]
 • At the end of combat recover [color=%positive%]30%[/color] of your missing health and injuries recover [color=%positive%]1[/color] day faster.
-";
-
-::Const.Strings.PerkDescription.LegendRemakeMan <- @"
-Stitch the body together with such precision so that, once raised, it could pass as alive. A magnum opus of flesh, unsurpassed in power.
-
-[color=%active%][u]Active:[/u][/color]
-• Requires [color=%negative%]30[/color] Hitpoints to summon and [color=%negative%]1[/color] human carrion.
-
-• Costs [color=%negative%]6[/color] AP and [color=%negative%]25[/color] Fatigue.
 ";
 
 ::Const.Strings.PerkDescription.LegendReturnFavor <- @"

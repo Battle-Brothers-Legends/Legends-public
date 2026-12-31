@@ -50,8 +50,7 @@ this.legend_reanimator_background <- this.inherit("scripts/skills/backgrounds/ch
 				::Legends.Perk.Student,
 				::Legends.Perk.Recover,
 				::Legends.Perk.LegendBalance,
-				::Legends.Perk.LegendSpecialistReaper,
-				::Legends.Perk.LegendMoldCarrion
+				::Legends.Perk.LegendSpecialistReaper
 			],
 			[
 				::Legends.Perk.CoupDeGrace,
@@ -72,8 +71,7 @@ this.legend_reanimator_background <- this.inherit("scripts/skills/backgrounds/ch
 				::Legends.Perk.SpecCleaver,
 				::Legends.Perk.SpecPolearm,
 				::Legends.Perk.LegendMasteryMagicStaff,
-				::Legends.Perk.LegendLacerate,
-				::Legends.Perk.LegendFashionBody
+				::Legends.Perk.LegendLacerate
 			],
 			[
 				::Legends.Perk.Underdog,
@@ -93,7 +91,6 @@ this.legend_reanimator_background <- this.inherit("scripts/skills/backgrounds/ch
 				::Legends.Perk.Fearsome,
 				::Legends.Perk.LegendPerfectFocus,
 				::Legends.Perk.LegendManipulative,
-				::Legends.Perk.LegendRemakeMan,
 				::Legends.Perk.LegendExtendedControl,
 				::Legends.Perk.LegendInTheZone
 			],

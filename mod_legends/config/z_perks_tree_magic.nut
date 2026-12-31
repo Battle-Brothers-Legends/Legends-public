@@ -213,7 +213,7 @@ if (!("Perks" in ::Const)) {
 		[],
 		[::Legends.Perk.LegendInsectSwarm],
 		[::Legends.Perk.LegendDrainingTouch],
-		[::Legends.Perk.LegendMiasma]
+		[]
 	]
 };
 
@@ -243,12 +243,12 @@ if (!("Perks" in ::Const)) {
 		"summoning"
 	],
 	Tree = [
-		[::Legends.Perk.LegendMoldCarrion],
 		[],
-		[::Legends.Perk.LegendFashionBody],
+		[],
+		[],
 		[::Legends.Perk.LegendExtendedControl],
 		[::Legends.Perk.LegendCorpseExplosion],
-		[::Legends.Perk.LegendRemakeMan],
+		[],
 		[]
 	]
 };

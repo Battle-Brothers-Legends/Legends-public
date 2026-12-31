@@ -27,6 +27,7 @@
 - `Extended Control` - renamed from Extended Aura, now increases the range of Necromancer's control aura and grants Possession
 - `Possession` - removed, active moved to Extended Control
 - `Channeled Power` - removed
+- `Mold Carrion`, `Fashion Body` and `Remake Man` - removed, along with the zombie salvaged from human corpses after battle that they unlocked
 
 ## Effects
 - `Insect Swarm` - effect lowered to 25%

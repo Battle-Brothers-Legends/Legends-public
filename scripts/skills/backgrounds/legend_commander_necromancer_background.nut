@@ -63,8 +63,7 @@ this.legend_commander_necromancer_background <- this.inherit("scripts/skills/bac
 				::Legends.Perk.Recover,
 				::Legends.Perk.LegendWither,
 				::Legends.Perk.LegendSpecialistCultist,
-				::Legends.Perk.LegendSpecialistReaper,
-				::Legends.Perk.LegendMoldCarrion
+				::Legends.Perk.LegendSpecialistReaper
 			],
 			[
 				::Legends.Perk.LegendReclamation,
@@ -77,7 +76,6 @@ this.legend_commander_necromancer_background <- this.inherit("scripts/skills/bac
 				::Legends.Perk.RallyTheTroops
 			],
 			[
-				::Legends.Perk.LegendFashionBody,
 				::Legends.Perk.LegendDeflection,
 				::Legends.Perk.LegendBloodbath
 			],
@@ -97,8 +95,7 @@ this.legend_commander_necromancer_background <- this.inherit("scripts/skills/bac
 				::Legends.Perk.LegendStaffSpins,
 				::Legends.Perk.LegendCorpseExplosion,
 				::Legends.Perk.LegendConservation,
-				::Legends.Perk.LegendCarnage,
-				::Legends.Perk.LegendRemakeMan
+				::Legends.Perk.LegendCarnage
 			],
 			[
 				::Legends.Perk.LegendGruesomeFeast,
