@@ -42,7 +42,7 @@
 				s.start <- function (_event) {
 					this.Characters.push(_event.m.Monk.getImagePath());
 
-					foreach (churchgoer in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Monk.getID() && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer, ::Legends.Background.LegendCommanderNecro)))) {
+					foreach (churchgoer in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Monk.getID() && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer, ::Legends.Background.LegendCommanderNecromancer)))) {
 						if (::Math.rand(1, 100) <= 33) {
 							this.List.push(::Legends.EventList.changeMood(churchgoer, 0.5, "Encouraged by " + _event.m.Monk.getName() + "\'s preaching"));
 						}

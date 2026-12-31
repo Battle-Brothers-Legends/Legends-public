@@ -35,7 +35,7 @@
 					local candleChanges = [];
 
 					foreach (bro in brothers) {
-						if (::Legends.Roster.isCultist(bro) || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.LegendCommanderNecro, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)) {
+						if (::Legends.Roster.isCultist(bro) || ::Legends.Backgrounds.hasAny(bro, ::Legends.Background.LegendCommanderNecromancer, ::Legends.Background.LegendVala, ::Legends.Background.LegendSeer, ::Legends.Background.LegendDonkey)) {
 							moodChanges.push(::Legends.EventList.changeMood(bro, 3.0, "Appeased Davkul"));
 
 							if (::Math.rand(0, 1)) {
