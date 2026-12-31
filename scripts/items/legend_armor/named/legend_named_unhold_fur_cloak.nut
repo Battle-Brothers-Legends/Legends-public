@@ -3,7 +3,8 @@ this.legend_named_unhold_fur_cloak <- this.inherit("scripts/items/legend_armor/c
 		BaseName = "",
 		Potential = {
 			Condition = { min = 29, max = 37 },
-			StaminaModifier = { min = 2, max = 0 }
+			StaminaModifier = { min = 2, max = 0 },
+			Reduction = { min = 24, max = 32 }
 		}
 	},
 	function create() {

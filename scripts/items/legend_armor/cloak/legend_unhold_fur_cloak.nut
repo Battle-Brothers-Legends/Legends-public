@@ -1,5 +1,7 @@
 this.legend_unhold_fur_cloak <- this.inherit("scripts/items/legend_armor/legend_armor_cloak", {
-	m = {},
+	m = {
+		Reduction = 20
+	},
 	function create()
 	{
 		this.legend_armor_cloak.create();
@@ -41,7 +43,7 @@ this.legend_unhold_fur_cloak <- this.inherit("scripts/items/legend_armor/legend_
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=%negative%]-20%[/color]"
+			text = "Reduces any ranged damage to the body by [color=%negative%]-" + this.m.Reduction + "%[/color]" + ::Legends.Items.NamedBeast.getRange(this, "Reduction", "%")
 		});
 		return result;
 	}
@@ -52,7 +54,7 @@ this.legend_unhold_fur_cloak <- this.inherit("scripts/items/legend_armor/legend_
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces any ranged damage to the body by [color=%negative%]-20%[/color]"
+			text = "Reduces any ranged damage to the body by [color=%negative%]-" + this.m.Reduction + "%[/color]"
 		});
 	}
 
@@ -60,7 +62,7 @@ this.legend_unhold_fur_cloak <- this.inherit("scripts/items/legend_armor/legend_
 	{
 		if (_hitInfo.BodyPart == this.Const.BodyPart.Body)
 		{
-			_properties.DamageReceivedRangedMult *= 0.8;
+			_properties.DamageReceivedRangedMult *= 1.0 - this.m.Reduction * 0.01;
 		}
 	}
 });

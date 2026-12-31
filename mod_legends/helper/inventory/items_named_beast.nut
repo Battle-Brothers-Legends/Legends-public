@@ -5,7 +5,7 @@ if (!("Items" in ::Legends)) {
 // Named beast gear inherits from its regular item and only rolls the ranges listed in its m.Potential
 // DO NOT add or remove Potential keys on an existing item, they decide what is saved. Found that one out the hard way
 ::Legends.Items.NamedBeast <- {
-	LayerFields = ["StaminaModifier", "Vision", "DirectDamageModifier", "FatiguePenaltyMultiplier", "BraveryMult", "InitiativeModifier", "ThreatModifier", "ResolveModifier"],
+	LayerFields = ["StaminaModifier", "Vision", "DirectDamageModifier", "FatiguePenaltyMultiplier", "BraveryMult", "InitiativeModifier", "ThreatModifier", "ResolveModifier", "Reduction"],
 	TrophyFields = [
 		["Bravery", "Resolve", "ui/icons/bravery.png"],
 		["Initiative", "Initiative", "ui/icons/initiative.png"],
@@ -57,6 +57,15 @@ if (!("Items" in ::Legends)) {
 					_item.m[field] = value;
 			}
 		}
+	}
+
+	function getRange(_item, _field, _suffix = "") {
+		if (!("Potential" in _item.m) || !(_field in _item.m.Potential) || !::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue()) {
+			return "";
+		}
+
+		local range = _item.m.Potential[_field];
+		return ::Legends.Items.Named.wrapTooltip(range.min + _suffix + " to " + range.max + _suffix);
 	}
 
 	function getLayerTooltip(_item, _result) {

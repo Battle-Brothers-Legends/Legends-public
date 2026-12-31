@@ -3,7 +3,8 @@ this.legend_named_serpent_skin_cloak <- this.inherit("scripts/items/legend_armor
 		BaseName = "",
 		Potential = {
 			Condition = { min = 29, max = 37 },
-			StaminaModifier = { min = 2, max = 0 }
+			StaminaModifier = { min = 2, max = 0 },
+			Reduction = { min = 38, max = 48 }
 		}
 	},
 	function create() {

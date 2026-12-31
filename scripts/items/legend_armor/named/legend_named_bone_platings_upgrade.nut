@@ -2,12 +2,12 @@ this.legend_named_bone_platings_upgrade <- this.inherit("scripts/items/legend_ar
 	m = {
 		BaseName = "",
 		Potential = {
-			Condition = { min = 10, max = 20 },
 			StaminaModifier = { min = 2, max = 1 }
 		}
 	},
 	function create() {
 		this.legend_bone_platings_upgrade.create();
+		this.m.Hits = 2;
 		::Legends.Items.NamedBeast.onCreate(this, "legend_armor_upgrade.body.legend_named_bone_platings", 2500);
 	}
 

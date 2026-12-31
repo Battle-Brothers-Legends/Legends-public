@@ -1,5 +1,7 @@
 this.legend_serpent_skin_cloak <- this.inherit("scripts/items/legend_armor/legend_armor_cloak", {
-	m = {},
+	m = {
+		Reduction = 33
+	},
 	function create()
 	{
 		this.legend_armor_cloak.create();
@@ -38,7 +40,7 @@ this.legend_serpent_skin_cloak <- this.inherit("scripts/items/legend_armor/legen
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces damage from fire and firearms by [color=%negative%]-33%[/color]"
+			text = "Reduces damage from fire and firearms by [color=%negative%]-" + this.m.Reduction + "%[/color]" + ::Legends.Items.NamedBeast.getRange(this, "Reduction", "%")
 		});
 		return result;
 	}
@@ -49,7 +51,7 @@ this.legend_serpent_skin_cloak <- this.inherit("scripts/items/legend_armor/legen
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reduces damage from fire and firearms by [color=%negative%]-33%[/color]"
+			text = "Reduces damage from fire and firearms by [color=%negative%]-" + this.m.Reduction + "%[/color]"
 		});
 	}
 
@@ -60,7 +62,9 @@ this.legend_serpent_skin_cloak <- this.inherit("scripts/items/legend_armor/legen
 
 		if (c != null && c.getActor() != null && !c.getActor().isNull())
 		{
-			c.getActor().getSkills().add(this.new("scripts/skills/items/firearms_resistance_skill"));
+			local skill = this.new("scripts/skills/items/firearms_resistance_skill");
+			skill.m.Mult = 1.0 - this.m.Reduction * 0.01;
+			c.getActor().getSkills().add(skill);
 		}
 	}
 

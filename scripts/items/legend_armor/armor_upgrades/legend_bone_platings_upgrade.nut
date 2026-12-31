@@ -1,5 +1,7 @@
 this.legend_bone_platings_upgrade <- this.inherit("scripts/items/legend_armor/legend_armor_upgrade", {
-	m = {},
+	m = {
+		Hits = 1
+	},
 
 	function create() {
 		this.legend_armor_upgrade.create();
@@ -33,7 +35,7 @@ this.legend_bone_platings_upgrade <- this.inherit("scripts/items/legend_armor/le
 			id = 14,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Completely absorbs the first hit of every combat encounter which doesn\'t ignore armor"
+			text = "Completely absorbs the first " + (this.m.Hits > 1 ? this.m.Hits + " hits" : "hit") + " of every combat encounter which " + (this.m.Hits > 1 ? "don\'t" : "doesn\'t") + " ignore armor"
 		});
 		return _tooltip;
 	}
@@ -54,6 +56,8 @@ this.legend_bone_platings_upgrade <- this.inherit("scripts/items/legend_armor/le
 	}
 
 	function onCombatStarted() {
-		this.addSkill(::Legends.Effects.new(::Legends.Effect.LegendBonePlating));
+		local effect = ::Legends.Effects.new(::Legends.Effect.LegendBonePlating);
+		effect.m.Hits = this.m.Hits;
+		this.addSkill(effect);
 	}
 });
