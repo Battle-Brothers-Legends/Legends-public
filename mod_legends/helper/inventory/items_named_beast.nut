@@ -7,11 +7,13 @@ if (!("Items" in ::Legends)) {
 ::Legends.Items.NamedBeast <- {
 	LayerFields = ["StaminaModifier", "Vision", "DirectDamageModifier", "FatiguePenaltyMultiplier", "BraveryMult", "InitiativeModifier", "ThreatModifier", "ResolveModifier", "Reduction"],
 	TrophyFields = [
-		["Bravery", "Resolve", "ui/icons/bravery.png"],
-		["Initiative", "Initiative", "ui/icons/initiative.png"],
-		["Threat", "Threat", "ui/icons/kills.png"],
-		["MeleeDefense", "Melee Defense", "ui/icons/melee_defense.png"],
-		["RangedDefense", "Ranged Defense", "ui/icons/ranged_defense.png"]
+		["XPGain", "ui/icons/xp_received.png", "[color=%positive%]", "%[/color] Experience Gain"],
+		["Vision", "ui/icons/vision.png", "[color=%positive%]+", "[/color] Vision"],
+		["NightMitigation", "ui/icons/special.png", "Mitigates [color=%positive%]", "%[/color] of night penalties."],
+		["HeadHitChance", "ui/icons/chance_to_hit_head.png", "Gain [color=%positive%]+", "%[/color] chance to hit the head"],
+		["HeadDamage", "ui/icons/damage_dealt.png", "Deal [color=%positive%]+", "%[/color] more damage when hitting the head with any weapon"],
+		["Resolve", "ui/icons/bravery.png", "[color=%positive%]+", "[/color] Resolve"],
+		["Threat", "ui/icons/bravery.png", "[color=%negative%]-", "[/color] Resolve of any opponent engaged in melee"]
 	],
 
 	function rand(_range) {
@@ -68,6 +70,14 @@ if (!("Items" in ::Legends)) {
 		return ::Legends.Items.Named.wrapTooltip(range.min + _suffix + " to " + range.max + _suffix);
 	}
 
+	function getIconOverlay(_item, _large = false) {
+		local ret = [_large ? "layers/named_inventory_glow.png" : "layers/named_icon_glow.png", _large ? _item.m.IconLarge : _item.m.Icon];
+		if (_item.isRuned()) {
+			ret.push(_large ? "layers/glow_runed_inventory.png" : "layers/glow_runed_icon.png");
+		}
+		return ret;
+	}
+
 	function getLayerTooltip(_item, _result) {
 		::Legends.Items.Named.ShowArmorPotential(_item, _result);
 		return _result;
@@ -101,43 +111,69 @@ if (!("Items" in ::Legends)) {
 		_item.m.Value = _value;
 		_item.m.ItemType = _item.m.ItemType | ::Const.Items.ItemType.Named;
 		_item.m.BaseName = _item.m.Name;
-		_item.m.Bonus = {};
 		foreach (field in this.TrophyFields) {
 			if (field[0] in _item.m.Potential) {
-				_item.m.Bonus[field[0]] <- this.rand(_item.m.Potential[field[0]]);
+				_item.m[field[0]] = this.rand(_item.m.Potential[field[0]]);
 			}
 		}
 	}
 
-	function getTrophyTooltip(_item, _result) {
-		local showPotential = ::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue();
-		foreach (field in this.TrophyFields) {
-			if (!(field[0] in _item.m.Bonus)) {
+	// the whole tooltip of a trophy, regular or named
+	function getTrophyTooltip(_item) {
+		local result = [
+			{
+				id = 1,
+				type = "title",
+				text = _item.getName()
+			},
+			{
+				id = 2,
+				type = "description",
+				text = _item.getDescription()
+			},
+			{
+				id = 66,
+				type = "text",
+				text = _item.getValueString()
+			},
+			{
+				id = 3,
+				type = "image",
+				image = _item.getIconLarge() != null ? _item.getIconLarge() : _item.getIcon(),
+				isLarge = _item.getIconLarge() != null
+			}
+		];
+
+		foreach (i, field in this.TrophyFields) {
+			if (!(field[0] in _item.m) || _item.m[field[0]] == 0) {
 				continue;
 			}
 
-			local range = _item.m.Potential[field[0]];
-			_result.push({
-				id = 20,
+			result.push({
+				id = 10 + i,
 				type = "text",
-				icon = field[2],
-				text = "[color=%positive%]+" + _item.m.Bonus[field[0]] + "[/color] " + field[1] + (showPotential ? ::Legends.Items.Named.wrapTooltip(range.min + " to " + range.max) : "")
+				icon = field[1],
+				text = field[2] + _item.m[field[0]] + field[3] + this.getRange(_item, field[0], field[3].find("%") == 0 ? "%" : "")
 			});
 		}
-		return _result;
+		return result;
 	}
 
 	function onUpdateTrophyProperties(_item, _properties) {
-		foreach (property, bonus in _item.m.Bonus) {
-			_properties[property] += bonus;
-		}
+		local m = _item.m;
+		if ("XPGain" in m) _properties.XPGainMult *= 1.0 + m.XPGain * 0.01;
+		if ("Vision" in m) _properties.Vision += m.Vision;
+		if ("HeadHitChance" in m) _properties.HitChance[::Const.BodyPart.Head] += m.HeadHitChance;
+		if ("HeadDamage" in m) _properties.DamageAgainstMult[::Const.BodyPart.Head] += m.HeadDamage * 0.01;
+		if ("Resolve" in m) _properties.Bravery += m.Resolve;
+		if ("Threat" in m) _properties.Threat += m.Threat;
 	}
 
 	function onSerializeTrophy(_item, _out) {
 		_out.writeString(_item.m.Name);
 		foreach (field in this.TrophyFields) {
 			if (field[0] in _item.m.Potential) {
-				_out.writeI16(_item.m.Bonus[field[0]]);
+				_out.writeI16(_item.m[field[0]]);
 			}
 		}
 	}
@@ -146,7 +182,7 @@ if (!("Items" in ::Legends)) {
 		_item.m.Name = _in.readString();
 		foreach (field in this.TrophyFields) {
 			if (field[0] in _item.m.Potential) {
-				_item.m.Bonus[field[0]] <- _in.readI16();
+				_item.m[field[0]] = _in.readI16();
 			}
 		}
 	}

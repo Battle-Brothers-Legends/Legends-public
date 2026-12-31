@@ -32,6 +32,14 @@
 		return result;
 	}
 
+	o.getIconOverlay <- function () {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this);
+	}
+
+	o.getIconLargeOverlay <- function () {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this, true);
+	}
+
 	o.spawnIcon <- function (_brush, _tile) {
 		if (!_tile.IsVisibleForPlayer) {
 			return;

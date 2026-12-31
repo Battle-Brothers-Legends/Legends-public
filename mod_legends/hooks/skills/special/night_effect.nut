@@ -31,7 +31,7 @@
 
 	o.getBonus <- function(){
 		local trophy = this.getContainer().getActor().getItems().getItemAtSlot(::Const.ItemSlot.Accessory);
-		local mult = (trophy != null && "NightMult" in trophy.m) ? trophy.m.NightMult : 1.0;
+		local mult = (trophy != null && "NightMitigation" in trophy.m) ? 1.0 - trophy.m.NightMitigation * 0.01 : 1.0;
 		this.m.Vision = ::Math.round(2 * mult);
 		this.m.Stats = 0.3 * mult;
 	}

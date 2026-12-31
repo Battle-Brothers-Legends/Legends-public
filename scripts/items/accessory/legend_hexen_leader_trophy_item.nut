@@ -1,5 +1,7 @@
 this.legend_hexen_leader_trophy_item <- this.inherit("scripts/items/accessory/accessory", {
-	m = {},
+	m = {
+		Resolve = 10
+	},
 	function create()
 	{
 		this.accessory.create();
@@ -15,58 +17,13 @@ this.legend_hexen_leader_trophy_item <- this.inherit("scripts/items/accessory/ac
 		this.m.Value = 2500;
 	}
 
-	function getTooltip()
-	{
-		local result = [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-		result.push({
-			id = 66,
-			type = "text",
-			text = this.getValueString()
-		});
-
-		if (this.getIconLarge() != null)
-		{
-			result.push({
-				id = 3,
-				type = "image",
-				image = this.getIconLarge(),
-				isLarge = true
-			});
-		}
-		else
-		{
-			result.push({
-				id = 3,
-				type = "image",
-				image = this.getIcon()
-			});
-		}
-
-		result.push({
-			id = 10,
-			type = "text",
-			icon = "ui/icons/bravery.png",
-			text = "[color=%positive%]+10[/color] Resolve"
-		});
-		return result;
+	function getTooltip() {
+		return ::Legends.Items.NamedBeast.getTrophyTooltip(this);
 	}
 
-	function onUpdateProperties( _properties )
-	{
+	function onUpdateProperties(_properties) {
 		this.accessory.onUpdateProperties(_properties);
-		_properties.Bravery += 10;
+		::Legends.Items.NamedBeast.onUpdateTrophyProperties(this, _properties);
 	}
-
 });
 

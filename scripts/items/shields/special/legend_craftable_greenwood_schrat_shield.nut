@@ -26,6 +26,14 @@ this.legend_craftable_greenwood_schrat_shield <- this.inherit("scripts/items/shi
 		this.randomizeValues();
 	}
 
+	function getIconOverlay() {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this);
+	}
+
+	function getIconLargeOverlay() {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this, true);
+	}
+
 	function updateVariant()
 	{
 		this.m.Sprite = "shield_heartwood";

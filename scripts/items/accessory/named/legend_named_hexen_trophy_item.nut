@@ -1,10 +1,8 @@
 this.legend_named_hexen_trophy_item <- this.inherit("scripts/items/accessory/hexen_trophy_item", {
 	m = {
 		BaseName = "",
-		Bonus = null,
 		Potential = {
-			Bravery = { min = 3, max = 7 },
-			Initiative = { min = 4, max = 8 }
+			Resolve = { min = 7, max = 11 }
 		}
 	},
 	function create() {
@@ -16,13 +14,12 @@ this.legend_named_hexen_trophy_item <- this.inherit("scripts/items/accessory/hex
 		::Legends.Items.NamedBeast.setName(this, _prefix);
 	}
 
-	function getTooltip() {
-		return ::Legends.Items.NamedBeast.getTrophyTooltip(this, this.hexen_trophy_item.getTooltip());
+	function getIconOverlay() {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this);
 	}
 
-	function onUpdateProperties(_properties) {
-		this.hexen_trophy_item.onUpdateProperties(_properties);
-		::Legends.Items.NamedBeast.onUpdateTrophyProperties(this, _properties);
+	function getTooltip() {
+		return ::Legends.Items.NamedBeast.getTrophyTooltip(this);
 	}
 
 	function onSerialize(_out) {

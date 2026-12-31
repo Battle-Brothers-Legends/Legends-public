@@ -1,15 +1,13 @@
 this.legend_named_basilisk_trophy_item <- this.inherit("scripts/items/accessory/legend_basilisk_trophy_item", {
 	m = {
 		BaseName = "",
-		Bonus = null,
 		Potential = {
-			Bravery = { min = 3, max = 6 },
-			Initiative = { min = 5, max = 10 }
+			HeadHitChance = { min = 6, max = 10 },
+			HeadDamage = { min = 22, max = 35 }
 		}
 	},
 	function create() {
 		this.legend_basilisk_trophy_item.create();
-		this.m.Icon = "accessory/legend_named_basilisk_trophy.png";
 		::Legends.Items.NamedBeast.onCreateTrophy(this, "accessory.legend_named_basilisk_trophy", 3000);
 	}
 
@@ -17,13 +15,12 @@ this.legend_named_basilisk_trophy_item <- this.inherit("scripts/items/accessory/
 		::Legends.Items.NamedBeast.setName(this, _prefix);
 	}
 
-	function getTooltip() {
-		return ::Legends.Items.NamedBeast.getTrophyTooltip(this, this.legend_basilisk_trophy_item.getTooltip());
+	function getIconOverlay() {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this);
 	}
 
-	function onUpdateProperties(_properties) {
-		this.legend_basilisk_trophy_item.onUpdateProperties(_properties);
-		::Legends.Items.NamedBeast.onUpdateTrophyProperties(this, _properties);
+	function getTooltip() {
+		return ::Legends.Items.NamedBeast.getTrophyTooltip(this);
 	}
 
 	function onSerialize(_out) {

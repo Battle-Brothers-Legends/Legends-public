@@ -1,10 +1,9 @@
 this.legend_named_demonalp_trophy_item <- this.inherit("scripts/items/accessory/legend_demonalp_trophy_item", {
 	m = {
 		BaseName = "",
-		Bonus = null,
 		Potential = {
-			Bravery = { min = 6, max = 10 },
-			Initiative = { min = 8, max = 15 }
+			XPGain = { min = 12, max = 18 },
+			NightMitigation = { min = 55, max = 75 }
 		}
 	},
 	function create() {
@@ -16,13 +15,12 @@ this.legend_named_demonalp_trophy_item <- this.inherit("scripts/items/accessory/
 		::Legends.Items.NamedBeast.setName(this, _prefix);
 	}
 
-	function getTooltip() {
-		return ::Legends.Items.NamedBeast.getTrophyTooltip(this, this.legend_demonalp_trophy_item.getTooltip());
+	function getIconOverlay() {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this);
 	}
 
-	function onUpdateProperties(_properties) {
-		this.legend_demonalp_trophy_item.onUpdateProperties(_properties);
-		::Legends.Items.NamedBeast.onUpdateTrophyProperties(this, _properties);
+	function getTooltip() {
+		return ::Legends.Items.NamedBeast.getTrophyTooltip(this);
 	}
 
 	function onSerialize(_out) {

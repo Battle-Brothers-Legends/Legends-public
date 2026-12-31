@@ -1,6 +1,8 @@
 this.legend_demonalp_trophy_item <- this.inherit("scripts/items/accessory/accessory", {
 	m = {
-		NightMult = 0.5
+		XPGain = 10,
+		Vision = 1,
+		NightMitigation = 50
 	},
 
 	function create() {
@@ -18,52 +20,11 @@ this.legend_demonalp_trophy_item <- this.inherit("scripts/items/accessory/access
 	}
 
 	function getTooltip() {
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			},
-			{
-				id = 66,
-				type = "text",
-				text = this.getValueString()
-			},
-			{
-				id = 3,
-				type = "image",
-				image = this.getIconLarge() != null ? this.getIconLarge(): this.getIcon(),
-				isLarge = this.getIconLarge() != null
-			},
-			{
-				id = 67,
-				type = "text",
-				icon = "ui/icons/xp_received.png",
-				text = "[color=%positive%]10%[/color] Experience Gain"
-			},
-			{
-				id = 68,
-				type = "text",
-				icon = "ui/icons/vision.png",
-				text = "[color=%positive%]+1[/color] Vision"
-			},
-			{
-				id = 69,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = "Mitigates [color=%positive%]50%[/color] of night penalties."
-			}
-		];
+		return ::Legends.Items.NamedBeast.getTrophyTooltip(this);
 	}
 
 	function onUpdateProperties(_properties) {
 		this.accessory.onUpdateProperties(_properties);
-		_properties.XPGainMult *= 1.1;
-		_properties.Vision += 1;
+		::Legends.Items.NamedBeast.onUpdateTrophyProperties(this, _properties);
 	}
 });

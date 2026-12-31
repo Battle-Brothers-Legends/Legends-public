@@ -1,5 +1,8 @@
 this.legend_basilisk_trophy_item <- this.inherit("scripts/items/accessory/accessory", {
-	m = {},
+	m = {
+		HeadHitChance = 5,
+		HeadDamage = 20
+	},
 	function create()
 	{
 		this.accessory.create();
@@ -15,58 +18,8 @@ this.legend_basilisk_trophy_item <- this.inherit("scripts/items/accessory/access
 		this.m.Value = 1500;
 	}
 
-	function getTooltip() //necklace gives a headhunter effect when taking hp damage
-	{
-		local result = [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
-		result.push({
-			id = 66,
-			type = "text",
-			text = this.getValueString()
-		});
-
-		if (this.getIconLarge() != null)
-		{
-			result.push({
-				id = 3,
-				type = "image",
-				image = this.getIconLarge(),
-				isLarge = true
-			});
-		}
-		else
-		{
-			result.push({
-				id = 3,
-				type = "image",
-				image = this.getIcon()
-			});
-		}
-
-		result.push({
-			id = 10,
-			type = "text",
-			icon = "ui/icons/chance_to_hit_head.png",
-			text = "Gain [color=%positive%]+5%[/color] chance to hit the head"
-		});
-
-		result.push({
-			id = 15,
-			type = "text",
-			icon = "ui/icons/damage_dealt.png",
-			text = "Deal [color=%positive%]+20%[/color] more damage when hitting the head with any weapon"
-		});
-		return result;
+	function getTooltip() {
+		return ::Legends.Items.NamedBeast.getTrophyTooltip(this);
 	}
 
 	function getSellPriceMult()
@@ -79,12 +32,9 @@ this.legend_basilisk_trophy_item <- this.inherit("scripts/items/accessory/access
 		return ::World.State.getCurrentTown().getBeastPartsPriceMult();
 	}
 
-	function onUpdateProperties( _properties )
-	{
+	function onUpdateProperties(_properties) {
 		this.accessory.onUpdateProperties(_properties);
-		_properties.HitChance[::Const.BodyPart.Head] += 5;
-		_properties.DamageAgainstMult[::Const.BodyPart.Head] += 0.2;
+		::Legends.Items.NamedBeast.onUpdateTrophyProperties(this, _properties);
 	}
-
 });
 

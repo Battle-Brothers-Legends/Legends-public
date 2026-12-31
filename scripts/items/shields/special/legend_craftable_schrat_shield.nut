@@ -26,6 +26,14 @@ this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named
 		this.randomizeValues();
 	}
 
+	function getIconOverlay() {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this);
+	}
+
+	function getIconLargeOverlay() {
+		return ::Legends.Items.NamedBeast.getIconOverlay(this, true);
+	}
+
 	function updateVariant()
 	{
 		this.m.Sprite = "shield_named_0" + this.m.Variant;
