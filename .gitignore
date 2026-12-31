@@ -9,11 +9,6 @@ unpacked/legend_armor/2
 
 !unpacked/**/helmets
 
-scripts/items/legend_armor/cloth/
-scripts/items/legend_armor/chain/
-scripts/items/legend_armor/plate/
-scripts/items/legend_armor/cloak/
-scripts/items/legend_armor/tabard/
 scripts/crafting/blueprints/paint_black_blueprint.nut
 scripts/crafting/blueprints/paint_orange_red_blueprint.nut
 scripts/crafting/blueprints/paint_red_blueprint.nut

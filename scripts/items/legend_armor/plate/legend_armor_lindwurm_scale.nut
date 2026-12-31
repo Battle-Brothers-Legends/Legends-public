@@ -1,0 +1,56 @@
+this.legend_armor_lindwurm_scale <- this.inherit("scripts/items/legend_armor/legend_armor_upgrade", {
+	m = {},
+	function create()
+	{
+		this.legend_armor_upgrade.create();
+		this.m.ID = "legend_armor.body.legend_armor_lindwurm_scale";
+		this.m.Type = ::Const.Items.ArmorUpgrades.Plate;
+		this.m.IsImmuneToAcid = true;
+		this.m.Name = "Lindwurm Scale Armor";
+		this.m.Description = "A masterwork leather armor made from overlapping lindwurm scales. Not only do the scales deflect blows and hits, but they also remain unscathed by the acidic Lindwurm blood.";
+		this.m.ArmorDescription = "Includes a masterwork leather armor made from overlapping lindwurm scales. Not only do the scales deflect blows and hits, but they also remain unscathed by the acidic Lindwurm blood.";
+		this.m.Variants = [1];
+		this.m.Variant = this.m.Variants[::Math.rand(0, this.m.Variants.len() - 1)];
+		this.updateVariant();
+		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
+		this.m.InventorySound = ::Const.Sound.ArmorChainmailImpact;
+		this.m.Value = 3000;
+		this.m.Condition = 130;
+		this.m.ConditionMax = 130;
+		this.m.StaminaModifier = -16;
+	}
+
+	function updateVariant()
+	{
+		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
+		this.m.SpriteBack = "wild_scale_" + variant;
+		this.m.SpriteDamagedBack = "wild_scale_" + variant + "_damaged";
+		this.m.SpriteCorpseBack = "wild_scale_" + variant + "_dead";
+		this.m.Icon = "legend_armor/icon_wild_scale_" + variant + ".png";
+		this.m.IconLarge = "legend_armor/inventory_wild_scale_" + variant + ".png";
+		this.m.OverlayIcon = "legend_armor/icon_wild_scale_" + variant + ".png";
+		this.m.OverlayIconLarge = "legend_armor/inventory_wild_scale_" + variant + ".png";
+	}
+
+	function getTooltip()
+	{
+		local result = this.legend_armor_upgrade.getTooltip();
+		result.push({
+			id = 15,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = "Unaffected by acidic Lindwurm blood"
+		});
+		return result;
+	}
+
+	function onArmorTooltip( _result )
+	{
+		_result.push({
+			id = 6,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = "Unaffected by acidic Lindwurm blood"
+		});
+	}
+});

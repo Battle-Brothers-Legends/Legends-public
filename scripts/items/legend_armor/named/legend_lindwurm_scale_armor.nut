@@ -1,8 +1,8 @@
 this.legend_lindwurm_scale_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		Potential = {
-			Condition = { min = 66, max = 78 },
-			StaminaModifier = { min = 6, max = 4 }
+			Condition = { min = 143, max = 162 },
+			StaminaModifier = { min = 15, max = 12 }
 		}
 	},
 	function create()
@@ -19,7 +19,7 @@ this.legend_lindwurm_scale_armor <- this.inherit("scripts/items/legend_armor/leg
 		this.updateVariant();
 		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
 		this.m.InventorySound = ::Const.Sound.ArmorChainmailImpact;
-		this.m.Value = 3000;
+		this.m.Value = 5000;
 		this.randomizeValues();
 		this.m.NameList = ["Wild Scale", "Wurm Skin", "Dragon Cloak", "Snakeskin", "Wyvern Scale", "Drakenguard"];
 	}

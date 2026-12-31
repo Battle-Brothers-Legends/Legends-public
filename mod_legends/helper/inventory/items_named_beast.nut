@@ -87,8 +87,32 @@ if (!("Items" in ::Legends)) {
 		return ret;
 	}
 
+	LayerRanges = [
+		["ThreatModifier", "Resolve of any opponent engaged in melee", "-", ""],
+		["InitiativeModifier", "Initiative", "+", ""],
+		["ResolveModifier", "%resolveMod% Resolve", "+", ""],
+		["FatiguePenaltyMultiplier", "Fatigue Weight Penalty of", "-", "%"]
+	],
+
 	function getLayerTooltip(_item, _result) {
 		::Legends.Items.Named.ShowArmorPotential(_item, _result);
+		if (!::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue()) {
+			return _result;
+		}
+
+		foreach (range in this.LayerRanges) {
+			if (!(range[0] in _item.m.Potential)) {
+				continue;
+			}
+
+			local p = _item.m.Potential[range[0]];
+			foreach (tooltip in _result) {
+				if ("text" in tooltip && typeof tooltip.text == "string" && tooltip.text.find(range[1]) != null) {
+					tooltip.text += ::Legends.Items.Named.wrapTooltip(range[2] + p.min + range[3] + " to " + range[2] + p.max + range[3]);
+					break;
+				}
+			}
+		}
 		return _result;
 	}
 
