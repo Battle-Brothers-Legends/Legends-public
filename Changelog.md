@@ -44,6 +44,9 @@
 **Scythes**
 - loses `Decapitate` and gains `Debilitate`
 
+## Mod Settings
+- New `Skill Visuals` mod setting, off by default
+
 ## Bug Fixes
 - zombie betrayers, knights and boss are now properly immune to taunt
 - legendary contracts once again have 1% to spawn randomly without professions

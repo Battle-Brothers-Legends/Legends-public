@@ -489,9 +489,22 @@
 		}
 	};
 
+	local addDefaultStatusSprites = o.addDefaultStatusSprites;
+	o.addDefaultStatusSprites = function () {
+		addDefaultStatusSprites();
+		foreach (sprite in ::Legends.SkillVisuals.Sprites) {
+			this.addSprite(sprite).Visible = false;
+		}
+	};
+
 	local onFactionChanged = o.onFactionChanged;
 	o.onFactionChanged = function () {
 		onFactionChanged();
+		foreach (sprite in ::Legends.SkillVisuals.Sprites) {
+			if (this.hasSprite(sprite)) {
+				this.getSprite(sprite).setHorizontalFlipping(!this.isAlliedWithPlayer());
+			}
+		}
 		if (this.hasSprite("shield_icon") && ::Legends.Weapons.isDualWielding(this)) {
 			this.flipOffhandSprite();
 		}

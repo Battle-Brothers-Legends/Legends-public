@@ -4,6 +4,7 @@
 	o.onUpdate = function (_properties) {
 		if (!this.getContainer().getActor().isPlacedOnMap()) {
 			this.m.IsHidden = true;
+			::Legends.SkillVisuals.show(this.getContainer().getActor(), ::Legends.SkillVisuals.Sprites.Aura, "bust_lone_wolf", false);
 			return;
 		}
 
@@ -11,6 +12,7 @@
 		local myTile = actor.getTile();
 		local isAlone = (::Tactical.Entities.getInstancesOfFaction(actor.getFaction()).filter(@(_, _ally)(_ally.getID() != actor.getID() && _ally.isPlacedOnMap() && _ally.getTile().getDistanceTo(myTile) <= 2)).len() == 0);
 
+		::Legends.SkillVisuals.show(actor, ::Legends.SkillVisuals.Sprites.Aura, "bust_lone_wolf", isAlone);
 		if (isAlone) {
 			this.m.IsHidden = false;
 			_properties.MeleeSkillMult *= 1.15;

@@ -33,6 +33,16 @@
 
 	o.reset = function () {}
 
+	local onUpdate = o.onUpdate;
+	o.onUpdate = function (_properties) {
+		onUpdate(_properties);
+		::Legends.SkillVisuals.show(this.getContainer().getActor(), ::Legends.SkillVisuals.Sprites.Eyes, "zombie_rage_eyes", true);
+	}
+
+	o.onRemoved <- function () {
+		::Legends.SkillVisuals.show(this.getContainer().getActor(), ::Legends.SkillVisuals.Sprites.Eyes, "zombie_rage_eyes", false);
+	}
+
 	o.getActorHoverTooltip <- function (_activeEntity, _stacks = 1) {
 		return "[color=%positive%]+25%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", more likely to be targeted";
 	}

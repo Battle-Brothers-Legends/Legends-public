@@ -5,4 +5,5 @@
   <sprite id="projectile_dart" ic="FF445660" width="32" height="64" img="effects\projectile_dart.png" left="-8" right="14" top="-31" bottom="29" />
   <sprite id="projectile_missile" ic="FF445660" width="32" height="64" img="effects\projectile_missile.png" left="-8" right="14" top="-31" bottom="29" />
   <sprite id="projectile_pebble" ic="FF445660" width="32" height="64" img="effects\projectile_pebble.png" left="-8" right="14" top="-31" bottom="29" />
+  <sprite id="bust_lone_wolf" offsetY="35" width="184" height="222" img="effects\bust_lone_wolf.png" left="-32" right="42" top="11" bottom="89" />
 </brush>

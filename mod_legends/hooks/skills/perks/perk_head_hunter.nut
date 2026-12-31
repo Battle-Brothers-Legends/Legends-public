@@ -41,6 +41,7 @@
 		this.m.Stacks = ::Math.min(this.m.Stacks, 5);
 		_properties.DamageAgainstMult[::Const.BodyPart.Head] += this.m.Stacks * 0.5;
 		_properties.HitChance[::Const.BodyPart.Head] += this.m.NextHead ? 100.0 : this.m.Stacks * 5;
+		::Legends.SkillVisuals.show(this.getContainer().getActor(), ::Legends.SkillVisuals.Sprites.Head, "bust_horror", this.m.NextHead);
 	};
 
 	o.onTargetHit = function (_skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor) {};
