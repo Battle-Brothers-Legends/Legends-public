@@ -363,6 +363,18 @@ Others see it as magic, but your deft hands know better.
 • Reduces the Action Point cost of [color=%skill%]Break Free[/color] by [color=%negative%]1[/color].
 ";
 
+::Const.Strings.PerkDescription.LegendExtendedControl <- @"
+Yield to the dark power and let it ooze from your pores, your will reaching further into the dead around you.
+
+[color=%passive%][u]Passive:[/u][/color]
+• Increases the range of all skills that raise the dead by one tile.
+
+[color=%active%][u]Active:[/u][/color]
+• Unlocks the [color=%skill%]Possess Undead[/color] skill which increases the combat prowess of an allied undead for one turn and makes them immune to being [color=%status%]Charmed[/color] for the duration.
+
+• Costs [color=%negative%]5[/color] AP and [color=%negative%]18[/color] Fatigue.
+";
+
 ::Const.Strings.PerkDescription.LegendFashionable <- @"
 Style over substance.
 

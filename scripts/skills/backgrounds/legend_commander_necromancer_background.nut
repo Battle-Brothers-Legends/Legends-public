@@ -185,7 +185,7 @@ this.legend_commander_necromancer_background <- this.inherit("scripts/skills/bac
 			[3, ::Legends.Helmet.Standard.physician_mask]
 		]));
 
-		items.equip(::Const.World.Common.pickArmor([
+		items.equip(::Legends.Items.pickArmor([
 			[1, ::Legends.Armor.Standard.thick_dark_tunic],
 			[1, ::Legends.Armor.Standard.ragged_dark_surcoat],
 			[2, ::Legends.Armor.Standard.undertaker_apron],
