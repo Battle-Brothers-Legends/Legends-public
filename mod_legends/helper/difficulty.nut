@@ -1,6 +1,6 @@
 ::Legends.isLegendaryDifficulty <- function() {
 	return ("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary;
-}
+};
 
 ::Legends.Difficulty <- {
 	DayScaling = [ //used as a divider in Wicht and scaleBaseProperties

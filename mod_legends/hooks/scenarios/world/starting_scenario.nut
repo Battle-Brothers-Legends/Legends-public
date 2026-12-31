@@ -16,11 +16,11 @@
 
 	o.create <- function () {
 		this.m.Order = ::Legends.Scenarios.Order[this.m.ID];
-	}
+	};
 
 	o.isDroppedAsLoot = function (_item) {
 		return ::World.Assets.m.ProfessionEffect.LegendFerretItOut > 0 ? ::Math.rand(1, 100) < (::World.Assets.m.ProfessionEffect.LegendFerretItOut * 100) : false;
-	}
+	};
 
 	local getDifficultyForUI = o.getDifficultyForUI;
 	o.getDifficultyForUI = function () {
@@ -28,48 +28,48 @@
 			return "difficulty_legend";
 		}
 		return getDifficultyForUI();
-	}
+	};
 
 	o.getBrotherScaling <- function () {
 		return this.m.BrotherScaling;
-	}
+	};
 
 	o.getStaticRelations <- function () {
 		return this.m.StaticRelationsToFaction;
-	}
+	};
 
 	o.getStashModifier <- function () {
 		return this.m.StashModifier;
-	}
+	};
 
 	local onInit = o.onInit;
 	o.onInit = function () {
 		onInit();
 		this.m.StaticRelationsToFaction.resize(::Const.FactionType.len());
-	}
+	};
 
 	o.updateLook <- function (_look = null) {
 		// sets the world look to figure_player_<ID after scenario.>
 		::World.Assets.updateLook(_look != null ? _look : this.m.ID.slice(9));
-	}
+	};
 
-	o.onUpdateStablesList <- function (_list) {}
+	o.onUpdateStablesList <- function (_list) {};
 
-	o.onHiredByScenario <- function (_bro) {}
+	o.onHiredByScenario <- function (_bro) {};
 
-	o.onBuildPerkTree <- function (_background) {}
+	o.onBuildPerkTree <- function (_background) {};
 
 	o.getStartingRosterTier <- function () {
 		return this.m.StartingRosterTier;
-	}
+	};
 
 	o.getRosterTier <- function () {
 		return ::Math.min(this.getRosterTierMax(), this.getRosterTierFromReputation() + this.getStartingRosterTier());
-	}
+	};
 
 	o.getRosterTierMax <- function () {
 		return this.m.RosterTierMax;
-	}
+	};
 
 	o.getRosterTierFromReputation <- function () {
 		local tier = 0;
@@ -81,15 +81,15 @@
 		}
 
 		return tier;
-	}
+	};
 
 	o.getRosterReputationTiers <- function () {
 		return this.m.RosterReputationTiers;
-	}
+	};
 
 	o.setRosterReputationTiers <- function (_tiers) {
 		this.m.RosterReputationTiers = _tiers;
-	}
+	};
 
 	o.addScenarioPerk <- function (_background, _perk, _row = 0, _addSkill = true) {
 		if (_background.m.CustomPerkTree == null) {
@@ -104,9 +104,9 @@
 		}
 
 		_background.addPerk(_perk, _row, isRefundable);
-	}
+	};
 
-	o.onGenerateBro <- function (_bro) {}
+	o.onGenerateBro <- function (_bro) {};
 
 	o.addBroToRoster <- function (_roster, _background, _chance) {
 		local multiplier = _roster.getAll().len() < 8 ? 2 : 1; // Short little change to make these spawns less common in tiny villages
@@ -116,19 +116,19 @@
 			bro.setStartValuesEx([_background]);
 			//::World.Assets.getOrigin().onGenerateBro(bro); will be called at the end of `updateRoster` in `settlement` anyway
 		}
-	}
+	};
 
 	o.getCurrentSettlement <- function () {
 		return this.m.CurrentSettlement;
-	}
+	};
 
 	o.setCurrentSettlement <- function (_settlement) {
 		this.m.CurrentSettlement = ::WeakTableRef(_settlement);
-	}
+	};
 
 	o.getExcludedAmbitions <- function () {
 		return this.m.ExcludedAmbitions;
-	}
+	};
 
-	o.onNewDay <- function () {}
+	o.onNewDay <- function () {};
 });

@@ -6,7 +6,7 @@
 		this.m.Description = "Blare out a piercing, unworldly sound that is more than likely to distress anyone unfortunate enough to hear.";
 		this.m.IsRanged = true;
 		this.m.IsShowingBlockedTiles = false;
-	}
+	};
 
 	o.getTooltip <- function () {
 		local ret = this.getDefaultUtilityTooltip();
@@ -25,7 +25,7 @@
 			}
 		]);
 		return ret;
-	}
+	};
 
 	o.onAfterUpdate <- function (_properties) {
 		if (_properties.IsSpecializedInStaves) {
@@ -33,5 +33,5 @@
 			this.m.ActionPointCost -= 1;
 			this.m.MaxRange += 1;
 		}
-	}
+	};
 });
