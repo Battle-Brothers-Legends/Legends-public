@@ -1,97 +1,17 @@
-// names for champion beasts and hexen
-::Const.Strings.WolfNames <- [
-	"Asbas", "Ilduk", "Nourzim", "Daoldrim", "Toldil", "Adram", "Lendim", "Dinzek",
-	"Umkil", "Tounzox", "Aoznik", "Zuzli", "Ukris", "Guznus", "Ognan", "Ualdim",
-	"Malguk", "Huarbol", "Lebrul", "Laugrik", "Lunzak", "Uknim", "Delkok", "Luarbak",
-	"Erdak", "Vaundil", "Tervux", "Agnik", "Dimdrox", "Haulgra", "Lorzul", "Negrek",
-	"Galdex", "Aogran", "Zalka", "Nuamkim", "Zomkan", "Lalgre", "Migdik", "Zuaklin",
-	"Liskal", "Zuznum", "Nouslas", "Zignok", "Tikra", "Lervux", "Zuaklum", "Gumkas",
-	"Laorzas", "Duslim", "Norda", "Mazli", "Laograx", "Zigrak", "Voumri", "Umkax",
-	"Zoclo", "Arvin", "Luagra", "Oumrul", "Diklol", "Turdak", "Tenzis", "Arzel",
-	"Takdok", "Eldil", "Dalgul", "Vulgrol", "Omkek", "Anguk", "Ekdux", "Naugduk",
-	"Labrak", "Abram", "Maczu", "Vaolgrix", "Tesbum", "Maskox", "Oudres", "Tekrun"
-];
-
-::Const.Strings.NachoNames <- [
-	"Bic", "Khad", "Rog", "Khotzoz", "Amgac", "Khozlaug", "Cliffdribbler", "Banemark",
-	"Bonemuncher", "Slimebrow", "Khauc", "Rok", "Ruc", "Baldog", "Gikiz", "Vaskrot",
-	"Cursebane", "Iceguzzler", "Grimlimb", "Goomaw", "Vog", "Zod", "Kox", "Oknug",
-	"Untit", "Ummag", "Snowclaw", "Emberrunner", "Earthrunner", "Ironchewer", "Khag", "Khox",
-	"Chot", "Vaqux", "Rablod", "Bikvag", "Darkwatcher", "Puscrown", "Stormchewer", "Chainbrewer",
-	"Roq", "Zog", "Gat", "Chikvac", "Oskrux", "Osgout", "Filthbasher", "Dirtsnarl",
-	"Gorestuffer", "Gooface", "Bux", "Rig", "Chok", "Kholgrot", "Vanok", "Uktrat",
-	"Forgesorrow", "Darksworn", "Flameslobber", "Sludgeripper"
-];
-
-::Const.Strings.SpiderNames <- [
-	"Kreciq", "Qix\'ab", "Rouqzis", "Kriqed", "Assirriq", "Rartaq", "Qaviqo", "Kraqad",
-	"Keqrit", "Qhalra", "Sriazikib", "Qartus", "Zhaqak\'ror", "Qhiantu", "Yirrad", "Rocur",
-	"Srark\'as", "Zhek\'sid", "Qraarricheeb", "Khaquntai", "Irernaib", "Sriq\'teke", "Sassox", "Szisiq",
-	"Zhosniq", "Qrok\'zud", "Choqtu", "Rocos", "Zhaakuced", "Civus", "Xousri", "Qen\'qus",
-	"Szakzor", "Cek\'ra", "Lerox", "Krakzoq", "Qantet", "Szoq\'zivoq", "Zhek\'zax", "Aqizra",
-	"Caiva", "Charilli", "Khavur", "Renteseh", "Rer\'oh", "Qhevah", "Szeecur", "Sikuh",
-	"Qher\'aq", "Lat\'o", "Loroqaid", "Qir\'eq", "Qhasniq", "Khirti", "Qisod", "Yallur",
-	"Qhaizes", "Yezsa", "Chiriq", "Zhivi", "Zasur", "At\'i", "Zhirzasa", "Zhisorzal",
-	"Chen\'qis", "Lan\'qiel", "Sezier", "Zivoh", "Relli", "Qhereezed"
-];
-
-::Const.Strings.SchratNames <- [
-	"Cypresstrunk", "Poplarblossom", "Sprucebark", "Locustherb", "Wiselarch", "Larchcovert", "Pineshadow", "Yewbrow",
-	"Oakfury", "Treeburn", "Pygmyash", "Silentbeard", "Weepingoak", "Mildfir", "Weepinglocust", "Ashgrowl",
-	"Acorneye", "Alderpaw", "Barecherry", "Elmroar", "Mellowleg", "Spruceburn", "Willowwood", "Algalwillow",
-	"Denseelm", "Aldertrunk", "Tainttrunk", "Burnedspruce", "Willowgrowl", "Pinetooth", "Elmburn", "Cunningtendril",
-	"Treebrow", "Pineshade", "Thistlehowl", "Beechburn", "Sprucetwig", "Summerelm", "Poplarscar", "Tenderlocust",
-	"Mildyew", "Walnutlimb", "Beechhusk", "Poplarleaf", "Scrubash"
-];
-
-::Const.Strings.LindwurmNames <- [
-	"Gaho", "Ghekhun", "Verga", "Messo", "Ergaris", "Koveka", "Geriammoj", "Memmona",
-	"Jhauguhshouz", "Eruszin", "Zozzu", "Zrezi", "Zrihshu", "Zhukash", "Jorineh", "Nremzaves",
-	"Zugussi", "Zhikachu", "Iamuhjoush", "Ngunara", "Akhush", "Chuve", "Jhardih", "Mraissuh",
-	"Ennizi", "Khasshekai", "Uravi", "Zrezzouron", "Mranengua", "Viraiga", "Jhuvou", "Mgukkeh",
-	"Zekas", "Nraeka", "Mozukkaij", "Ugzozou", "Zuagunan", "Zhiaziveh", "Maergumehs", "Nirounkan",
-	"Zimo", "Ghainnaz", "Khizaz", "Chozzihs", "Aurgino", "Kuzkenu", "Jhogini", "Kaennumzij",
-	"Mikenohz", "Nrezorosh", "Ngunua", "Mrisshis", "Ogehs", "Ikhohs", "Jhauzogo", "Zaishgouri",
-	"Chonuachohz", "Ghemmuzshai", "Mrehazshai", "Zhogiki"
-];
-
-::Const.Strings.SerpentNames <- [
-	"Thyxishae", "Castiphelia", "Chalithea", "Isesis", "Thronea", "Thosolphi", "Sylphiphaeia", "Messethis",
-	"Pixishia", "Thespophai", "Phalaemios", "Xenosyne", "Parthobus", "Typhothius", "Kosalus", "Anchastos",
-	"Alcelaus", "Agathoneus", "Dionysaestus", "Casoneus", "Eusix", "Xenas", "Heristhus", "Iphicrastus",
-	"Caesixus", "Sotus", "Isocritus", "Phrixous", "Demophyx", "Achererus", "Meniphymes", "Galixiche",
-	"Theleleia", "Acoseila", "Amathissis", "Sagaxise", "Olithanthe", "Olitheshi", "Aphisia", "Saphiphoia",
-	"Savareris", "Mathessei", "Hyseithe", "Galixeasi", "Amathiphise", "Bathithea", "Prosenis", "Mystice",
-	"Pasose", "Lithusi", "Sinesi", "Lephaxise", "Selanise", "Axiphisei", "Thalalise", "Sagethia",
-	"Phalalphia", "Thanohsa", "Chalertes", "Nethithea"
-];
-
-::Const.Strings.UnholdNames <- [
-	"Graarorn", "Erkun", "Emnorn", "Rhunzern", "Trunmart", "Threnmur", "Valkar", "Struztort",
-	"Uzron", "Vokteror", "Velzurt", "Galzarn", "Stragrundurn", "Rezrarn", "Strazdas", "Zoktos",
-	"Zaaltur", "Momnur", "Vurdas", "Makssur", "Sulles", "Zrostem", "Veksum", "Trozuthart",
-	"Voktes", "Ozdaun", "Hennern", "Emnert", "Zordurt", "Olar", "Soztauj", "Vuzdem",
-	"Skolus", "Skortert", "Egnum", "Ontam", "Omner", "Thamnort", "Gurton", "Velmarn",
-	"Zagron", "Rhelzen", "Karom", "Strenzunturn", "Kanzort", "Monnum", "Gagnorn", "Truzun",
-	"Ugrarn", "Traltar", "Hulkaeuj", "Vemnortun", "Ertort", "Skoluj", "Stralkes", "Keles",
-	"Astern", "Trolzam", "Thauzdoj", "Raullus"
-];
-
-::Const.Strings.HexeNames <- [
-	"Marie Shadowwalker", "Regina Vexx", "Isis Cloven", "Carlyn Wolf", "Valkyrie Tenebris", "Estrella Caligari", "Maria Quinn", "Helen Le Torneau",
-	"Evanore Rathmore", "Dorothy Panther", "Sally Drabek", "Lilac Blankley", "Opal Shade", "Minerva Tombend", "Fern Shadowend", "Leona Grimsbane",
-	"Christine Hart", "Dahlia Black", "Agate Magnus", "Destiny Duke", "Rosita Skinner", "Jemma Caligari", "Anastasia Hallewell", "Devi Riddle",
-	"Ailey Crimson", "Glenda Lobo", "Wihnhilda Murik", "Agate Tombend", "Angelica Blankley", "Nissa Dukes", "Azura Scarletwound", "Odessa Stocker",
-	"Edna Latimer", "Fay Void", "Athena Dukes", "Alecto Wood", "Marilla Delarosa", "Albertine Graves", "Hyacinth De Vil", "Kerrigan Malum",
-	"Bernadette Raven", "Piper Woods", "Deville Blankley", "Farina Autumn", "Paige Crowe", "Bethy Rathmore", "Opalina Dread", "Starla Moriarty",
-	"Meadow Cloven"
-];
-
 // Beasts and hexen that can spawn as champions, by entity type.
 // Stats are added to the base properties, Perks are always granted, PerksByDay from that day on, TailPerks go to a wurm's tail.
-// Equip is named gear the champion wears, Loot named gear it drops, both named after it.
+// Equip is named gear the champion wears, Loot named gear it drops.
+// Each champion gets one of the Affixes, its effect and its name in front of its own, NoAffixes lists the ones a beast has no use for.
 ::Legends.Champions <- {
 	Beasts = {},
+	Affixes = [
+		{ Name = "Colossal", Effect = ::Legends.Effect.LegendChampionColossus },
+		{ Name = "Savage", Effect = ::Legends.Effect.LegendChampionSavage },
+		{ Name = "Swift", Effect = ::Legends.Effect.LegendChampionSwift },
+		{ Name = "Ironhide", Effect = ::Legends.Effect.LegendChampionIronhide },
+		{ Name = "Cunning", Effect = ::Legends.Effect.LegendChampionCunning },
+		{ Name = "Elusive", Effect = ::Legends.Effect.LegendChampionElusive }
+	],
 
 	function getDef(_actor) {
 		local type = _actor.getType();
@@ -111,6 +31,7 @@
 
 		if (_actor.getFlags().has("tail")) {
 			this.grantPerks(_actor, "TailPerks" in def ? def.TailPerks : []);
+			this.copyAffix(this.getField(_actor, "Body"), _actor);
 			return;
 		}
 
@@ -133,6 +54,14 @@
 			}
 		}
 
+		// a tentacle shares the affix of its kraken
+		local parent = this.getField(_actor, "Parent");
+		if (::MSU.isNull(parent)) {
+			this.grantAffix(_actor);
+		} else {
+			this.copyAffix(parent, _actor);
+		}
+
 		// a wurm's tail and the kraken's tentacles are champions with it
 		local tail = this.getField(_actor, "Tail");
 		if (!::MSU.isNull(tail) && !tail.m.IsMiniboss) {
@@ -150,7 +79,7 @@
 
 		if ("Equip" in def) {
 			foreach (script in def.Equip) {
-				local item = this.createNamed(_actor, script);
+				local item = ::new(script);
 				local current = _actor.getItems().getItemAtSlot(item.getSlotType());
 				if (current != null) {
 					_actor.getItems().unequip(current);
@@ -161,10 +90,7 @@
 
 		if ("Loot" in def) {
 			foreach (script in def.Loot) {
-				local name = _actor.getName();
-				_actor.m.OnDeathLootTable.push([100, function () {
-					return ::Legends.Champions.createNamed(name, script);
-				}]);
+				_actor.m.OnDeathLootTable.push([100, script]);
 			}
 		}
 
@@ -172,10 +98,53 @@
 		_actor.setHitpointsPct(1.0);
 	}
 
-	function createNamed(_owner, _script) {
-		local item = ::new(_script);
-		item.setName((typeof _owner == "string" ? _owner : _owner.getName()) + "\'s ");
-		return item;
+	function getAffixes(_type) {
+		local excluded = _type in this.Beasts && "NoAffixes" in this.Beasts[_type] ? this.Beasts[_type].NoAffixes : [];
+		local ret = [];
+		foreach (affix in this.Affixes) {
+			if (excluded.find(affix.Name) == null) {
+				ret.push(affix);
+			}
+		}
+		return ret;
+	}
+
+	function getNames(_type) {
+		local ret = [];
+		foreach (affix in this.getAffixes(_type)) {
+			ret.push(affix.Name + " " + ::Const.Strings.EntityName[_type]);
+		}
+		return ret;
+	}
+
+	function grantAffix(_actor) {
+		local affix = null;
+		foreach (a in this.Affixes) {
+			if (_actor.getName().find(a.Name + " ") == 0) {
+				affix = a;
+				break;
+			}
+		}
+
+		if (affix == null) {
+			affix = ::Legends.Array.rand(this.getAffixes(_actor.getType()));
+			_actor.setName(affix.Name + " " + ::Const.Strings.EntityName[_actor.getType()]);
+		}
+
+		::Legends.Effects.grant(_actor, affix.Effect);
+	}
+
+	function copyAffix(_from, _to) {
+		if (::MSU.isNull(_from)) {
+			return;
+		}
+
+		foreach (affix in this.Affixes) {
+			if (::Legends.Effects.has(_from, affix.Effect)) {
+				::Legends.Effects.grant(_to, affix.Effect);
+				return;
+			}
+		}
 	}
 
 	function getField(_actor, _key) {
@@ -233,6 +202,7 @@ B[T.Serpent] <- {
 	PerksByDay = [[100, P.Fearsome], [200, P.LegendUnburdened]]
 };
 B[T.Alp] <- {
+	NoAffixes = ["Savage", "Cunning"],
 	Stats = { MeleeDefense = 10, RangedDefense = 15 },
 	PerksByDay = [[125, P.Nimble], [250, P.FortifiedMind]]
 };
@@ -241,12 +211,10 @@ B[T.UnholdFrost] <- {
 	Stats = { RangedSkill = 15 },
 	Perks = [P.Colossus, P.Underdog]
 };
-B[T.BarbarianUnholdFrost] <- B[T.UnholdFrost];
 B[T.Unhold] <- {
 	Perks = [P.Colossus, P.Underdog]
 };
 B[T.UnholdBog] <- B[T.Unhold];
-B[T.BarbarianUnhold] <- B[T.Unhold];
 B[T.LegendRockUnhold] <- {
 	Perks = [P.LegendVengeance, P.Colossus]
 };
@@ -272,52 +240,35 @@ B[T.LegendBear] <- {};
 B[T.Kraken] <- {};
 B[T.KrakenTentacle] <- {};
 B[T.Hexe] <- {
+	NoAffixes = ["Savage", "Cunning"],
 	Perks = [P.Nimble],
 	Equip = ["scripts/items/accessory/named/legend_named_hexen_trophy_item"]
 };
 B[T.LegendHexeLeader] <- {
+	NoAffixes = ["Savage", "Cunning"],
 	Perks = [P.Dodge, P.Nimble],
 	Equip = ["scripts/items/accessory/named/legend_named_hexen_leader_trophy_item"],
 	Loot = ["scripts/items/legend_armor/named/legend_named_hexen_leader_cloak"]
 };
 
-// [troop, chance in percent, names, titles]
-local S = ::Const.Strings;
-foreach (c in [
-	["Direwolf", 1, S.WolfNames, null],
-	["DirewolfHIGH", 3, S.WolfNames, null],
-	["LegendWhiteDirewolf", 5, S.WolfNames, null],
-	["Hyena", 1, S.WolfNames, null],
-	["HyenaHIGH", 3, S.WolfNames, null],
-	["LegendEnragedHyena", 3, S.WolfNames, null],
-	["Ghoul", 1, S.NachoNames, null],
-	["GhoulHIGH", 3, S.NachoNames, null],
-	["LegendSkinGhoulMED", 1, S.NachoNames, null],
-	["LegendSkinGhoulHIGH", 2, S.NachoNames, null],
-	["Spider", 1, S.SpiderNames, null],
-	["LegendRedbackSpider", 3, S.SpiderNames, null],
-	["Serpent", 2, S.SerpentNames, null],
-	["Alp", 3, S.GoblinNames, null],
-	["LegendDemonAlp", 1, S.GoblinNames, null],
-	["Unhold", 2, S.UnholdNames, null],
-	["UnholdBog", 2, S.UnholdNames, null],
-	["BarbarianUnhold", 5, S.UnholdNames, null],
-	["UnholdFrost", 2, S.UnholdNames, null],
-	["BarbarianUnholdFrost", 5, S.UnholdNames, null],
-	["LegendRockUnhold", 2, S.UnholdNames, ["the Mountain", "the Rock Hard", "Ironhide", "", ""]],
-	["Lindwurm", 5, S.LindwurmNames, null],
-	["LegendStollwurm", 5, S.LindwurmNames, null],
-	["Schrat", 5, S.SchratNames, null],
-	["LegendGreenwoodSchrat", 2, S.SchratNames, null],
-	["LegendBasiliskDrone", 3, S.SerpentNames, null],
-	["LegendBasiliskSentry", 3, S.SerpentNames, null],
-	["LegendBear", 2, S.UnholdNames, null],
-	["Kraken", 40, S.KrakenNames, null],
-	["Hexe", 1, S.HexeNames, null],
-	["LegendHexeLeader", 2, S.HexeNames, null]
+// troops that can spawn as champions
+foreach (name in [
+	"Direwolf", "DirewolfHIGH", "LegendWhiteDirewolf",
+	"Hyena", "HyenaHIGH", "LegendEnragedHyena",
+	"Ghoul", "GhoulHIGH", "LegendSkinGhoulMED", "LegendSkinGhoulHIGH",
+	"Spider", "LegendRedbackSpider",
+	"Serpent",
+	"Alp", "LegendDemonAlp",
+	"Unhold", "UnholdBog", "UnholdFrost", "LegendRockUnhold",
+	"Lindwurm", "LegendStollwurm",
+	"Schrat", "LegendGreenwoodSchrat",
+	"LegendBasiliskDrone", "LegendBasiliskSentry",
+	"LegendBear",
+	"Kraken",
+	"Hexe", "LegendHexeLeader"
 ]) {
-	local troop = ::Const.World.Spawn.Troops[c[0]];
-	troop.Variant = c[1];
-	troop.NameList <- c[2];
-	troop.TitleList <- c[3];
+	local troop = ::Const.World.Spawn.Troops[name];
+	troop.Variant = 1;
+	troop.NameList <- ::Legends.Champions.getNames(troop.ID);
+	troop.TitleList <- null;
 }

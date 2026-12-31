@@ -1,7 +1,6 @@
 this.legend_beast_essence_item <- this.inherit("scripts/items/item", {
 	m = {
 		EssenceType = null,
-		ChampionName = "",
 		Seed = 0
 	},
 	function create() {
@@ -21,18 +20,13 @@ this.legend_beast_essence_item <- this.inherit("scripts/items/item", {
 		return this.m.EssenceType;
 	}
 
-	function getChampionName() {
-		return this.m.ChampionName;
-	}
-
 	function getSeed() {
 		return this.m.Seed;
 	}
 
-	function setEssenceType(_type, _championName = "") {
+	function setEssenceType(_type) {
 		local beast = _type in ::Legends.Essence.Names ? ::Legends.Essence.Names[_type] : "Beast";
 		this.m.EssenceType = _type;
-		this.m.ChampionName = _championName;
 		this.m.ID = "misc.legend_beast_essence_" + _type;
 		this.m.Name = beast + " Essence";
 		this.m.Description = "A vial holding the distilled essence of a mighty " + beast + ". Poured over gear made from such a beast, it awakens the power still lingering within.";
@@ -63,15 +57,6 @@ this.legend_beast_essence_item <- this.inherit("scripts/items/item", {
 			}
 		];
 
-		if (this.m.ChampionName != "") {
-			result.push({
-				id = 6,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = "Drawn from " + this.m.ChampionName
-			});
-		}
-
 		result.extend([
 			{
 				id = 65,
@@ -100,15 +85,13 @@ this.legend_beast_essence_item <- this.inherit("scripts/items/item", {
 	function onSerialize(_out) {
 		this.item.onSerialize(_out);
 		_out.writeString(this.m.EssenceType);
-		_out.writeString(this.m.ChampionName);
 		_out.writeI32(this.m.Seed);
 	}
 
 	function onDeserialize(_in) {
 		this.item.onDeserialize(_in);
 		local type = _in.readString();
-		local championName = _in.readString();
 		this.m.Seed = _in.readI32();
-		this.setEssenceType(type, championName);
+		this.setEssenceType(type);
 	}
 });

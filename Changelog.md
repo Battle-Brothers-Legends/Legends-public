@@ -9,6 +9,9 @@
 ## Enemies
 ### Beasts
 - Wurms are now immune to Insect Swarm
+- Beasts and Hexen can now spawn as champions
+- Each champion beast rolls a champion effect and is named after it
+- Champion beasts drop an Essence of their kind. Used on gear crafted from that beast it turns regular gear into its named version, or rerolls the stats of gear that is already named
 
 ### Occult
 - Schrats are now immune to Insect Swarm

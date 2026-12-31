@@ -111,9 +111,7 @@ add("unholds_rock", "Rock Unhold", [
 		case T.LegendRedbackSpider: return "spiders_redback";
 		case T.Unhold:
 		case T.UnholdBog:
-		case T.UnholdFrost:
-		case T.BarbarianUnhold:
-		case T.BarbarianUnholdFrost: return "unholds";
+		case T.UnholdFrost: return "unholds";
 		case T.LegendRockUnhold: return "unholds_rock";
 	}
 	return null;
@@ -131,7 +129,7 @@ add("unholds_rock", "Rock Unhold", [
 	}
 
 	local essence = ::new("scripts/items/misc/legend_beast_essence_item");
-	essence.setEssenceType(type, _actor.getName());
+	essence.setEssenceType(type);
 	return essence;
 }
 
@@ -196,14 +194,6 @@ add("unholds_rock", "Rock Unhold", [
 
 	if (_target.IsReroll) {
 		item.m.Name = old.m.Name;
-	} else if (_essence.getChampionName() != "") {
-		local prefix = _essence.getChampionName() + "\'s ";
-		if (item.isItemType(::Const.Items.ItemType.Shield) || item.isItemType(::Const.Items.ItemType.Weapon)) {
-			local names = this.getField(item, "NameList");
-			item.m.Name = prefix + (item.m.Name.len() != 0 || typeof names != "array" || names.len() == 0 ? item.m.Name : names[::Math.rand(0, names.len() - 1)]);
-		} else {
-			item.setName(prefix);
-		}
 	}
 	::Math.seedRandom(restore);
 

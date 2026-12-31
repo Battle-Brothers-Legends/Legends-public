@@ -676,6 +676,42 @@ if (!("Effects" in ::Legends)) {
 		IconMini = "" //"perk_02_mini",
 		Overlay = ""
 	},
+	LegendChampionColossus = {
+		Name = "Colossal Champion",
+		Icon = "ui/perks/perk_06.png",
+		IconMini = "",
+		Overlay = ""
+	},
+	LegendChampionSavage = {
+		Name = "Savage Champion",
+		Icon = "ui/perks/perk_36.png",
+		IconMini = "perk_36_mini",
+		Overlay = ""
+	},
+	LegendChampionSwift = {
+		Name = "Swift Champion",
+		Icon = "ui/perks/perk_26.png",
+		IconMini = "perk_26_mini",
+		Overlay = ""
+	},
+	LegendChampionIronhide = {
+		Name = "Ironhide Champion",
+		Icon = "ui/perks/perk_09.png",
+		IconMini = "",
+		Overlay = ""
+	},
+	LegendChampionCunning = {
+		Name = "Cunning Champion",
+		Icon = "ui/perks/perk_59.png",
+		IconMini = "",
+		Overlay = ""
+	},
+	LegendChampionElusive = {
+		Name = "Elusive Champion",
+		Icon = "ui/perks/perk_01.png",
+		IconMini = "perk_01_mini",
+		Overlay = ""
+	},
 	LegendCheeredOn = {},
 	LegendChoked = {},
 	LegendCommanded = {},
