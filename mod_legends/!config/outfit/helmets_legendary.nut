@@ -41,54 +41,6 @@
 };
 ::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Legendary.legend_demonalp_helmet);
 
-::Legends.Helmet.Legendary.legend_mountain_helmet <- {
-	ID = "legendary/legend_mountain_helmet", // what the Mountain Helm blueprint crafts
-	Script = "",
-	Sets = [{
-		Hoods = [
-			[1, "hood/legend_helmet_mountain_hood"]
-		],
-		Helms = [
-			[1, "helm/legend_helmet_mountain_helmet"]
-		],
-		Tops = [
-			[1, "top/legend_helmet_mountain_mask"]
-		],
-		Vanity = [
-			[1, "vanity/legend_helmet_mountain_horns"] // the piece that mends the helmet
-		]
-	}]
-};
-::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Legendary.legend_mountain_helmet);
-
-::Legends.Helmet.Legendary.legend_redback_helmet <- {
-	ID = "legendary/legend_redback_helmet", //200
-	Script = "scripts/items/legend_helmets/legendary/legend_redback_helmet",
-	Sets = []
-};
-::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Legendary.legend_redback_helmet);
-
-::Legends.Helmet.Legendary.legend_skin_helmet <- {
-	ID = "legendary/legend_skin_helmet", //160
-	Script = "scripts/items/legend_helmets/legendary/legend_skin_helmet",
-	Sets = []
-};
-::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Legendary.legend_skin_helmet);
-
-::Legends.Helmet.Legendary.legend_stollwurm_helmet <- {
-	ID = "legendary/legend_stollwurm_helmet", //320
-	Script = "scripts/items/legend_helmets/legendary/legend_stollwurm_helmet",
-	Sets = []
-};
-::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Legendary.legend_stollwurm_helmet);
-
-::Legends.Helmet.Legendary.legend_white_wolf_helmet <- {
-	ID = "legendary/legend_white_wolf_helmet", //260
-	Script = "scripts/items/legend_helmets/legendary/legend_white_wolf_helmet",
-	Sets = []
-};
-::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Legendary.legend_white_wolf_helmet);
-
 ::Legends.Helmet.Legendary.mask_of_davkul <- {
 	ID = "legendary/mask_of_davkul", //270.0
 	Script = "scripts/items/helmets/legendary/mask_of_davkul",

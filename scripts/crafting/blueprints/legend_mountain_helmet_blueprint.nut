@@ -9,7 +9,7 @@ this.legend_mountain_helmet_blueprint <- this.inherit("scripts/crafting/blueprin
 	}
 
 	function createHelmet() {
-		return ::Legends.Items.pickHelmet([[1, ::Legends.Helmet.Legendary.legend_mountain_helmet]]);
+		return ::Legends.Items.pickHelmet([[1, ::Legends.Helmet.Named.legend_mountain_helmet]]);
 	}
 
 	function onCraft(_stash) {

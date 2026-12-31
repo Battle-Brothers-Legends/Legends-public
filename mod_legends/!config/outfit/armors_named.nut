@@ -554,3 +554,51 @@
 	}]
 };
 ::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Named.bandit_executioner_tunic);
+
+::Legends.Armor.Named.legend_mountain_armor <- {
+	ID = "named/legend_mountain_armor", // 70 -9 300
+	Script = "",
+	Sets = [{
+		Cloth = [
+			[1, "cloth/legend_armor_gambeson_wolf"] // 70 -9 300
+		],
+		Chain = [
+
+		],
+		Plate = [
+			[1, "named/legend_armor_mountain_named"]
+		],
+		Cloak = [
+		],
+		Tabard = [
+		],
+		Attachments =[
+		]
+	}]
+};
+::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Named.legend_mountain_armor);
+
+::Legends.Armor.Named.legend_skin_armor <- {
+	ID = "named/legend_skin_armor", // 20-65 -1-8 25-250
+	Script = "",
+	Sets = [{
+		Cloth = [
+			[5, "cloth/legend_armor_tunic", 4], // 20 -1 25
+			[1, "cloth/legend_armor_gambeson", 2], // 65 -8 250
+			[1, "cloth/legend_armor_quilted_aketon", 1], // 55 -6 150
+		],
+		Chain = [
+
+		],
+		Plate = [
+			[1, "named/legend_skin_armor"]
+		],
+		Cloak = [
+		],
+		Tabard = [
+		],
+		Attachments =[
+		]
+	}]
+};
+::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Named.legend_skin_armor);

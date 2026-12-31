@@ -81,54 +81,6 @@
 };
 ::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Legendary.legend_ijirok_armor);
 
-::Legends.Armor.Legendary.legend_mountain_armor <- {
-	ID = "legendary/legend_mountain_armor", // 70 -9 300
-	Script = "",
-	Sets = [{
-		Cloth = [
-			[1, "cloth/legend_armor_gambeson_wolf"] // 70 -9 300
-		],
-		Chain = [
-
-		],
-		Plate = [
-			[1, "legendary/legend_armor_mountain_named"]
-		],
-		Cloak = [
-		],
-		Tabard = [
-		],
-		Attachments =[
-		]
-	}]
-};
-::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Legendary.legend_mountain_armor);
-
-::Legends.Armor.Legendary.legend_skin_armor <- {
-	ID = "legendary/legend_skin_armor", // 20-65 -1-8 25-250
-	Script = "",
-	Sets = [{
-		Cloth = [
-			[5, "cloth/legend_armor_tunic", 4], // 20 -1 25
-			[1, "cloth/legend_armor_gambeson", 2], // 65 -8 250
-			[1, "cloth/legend_armor_quilted_aketon", 1], // 55 -6 150
-		],
-		Chain = [
-
-		],
-		Plate = [
-			[1, "legendary/legend_skin_armor"]
-		],
-		Cloak = [
-		],
-		Tabard = [
-		],
-		Attachments =[
-		]
-	}]
-};
-::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Legendary.legend_skin_armor);
-
 ::Legends.Armor.Legendary.legend_named_warlock_cloak <- {
 	ID = "named/legend_named_warlock_cloak", // 180
 	Script = "scripts/items/legend_armor/legendary/legend_armor_named_warlock_cloak",
@@ -151,29 +103,6 @@
 	}]
 };
 ::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Legendary.legend_named_warlock_cloak);
-
-::Legends.Armor.Legendary.lindwurm_armor <- {
-	ID = "named/lindwurm_armor", // 300
-	Script = "scripts/items/legend_armor/legendary/legend_lindwurm_armor",
-	Sets = [{
-		Cloth = [
-
-		],
-		Chain = [
-
-		],
-		Plate = [
-
-		],
-		Cloak = [
-		],
-		Tabard = [
-		],
-		Attachments =[
-		]
-	}]
-};
-::Const.LegendMod.ArmorObjs.push(::Legends.Armor.Legendary.lindwurm_armor);
 
 ::Legends.Armor.Legendary.grand_diviner_robes <- {
 	ID = "golems/grand_diviner_robes",

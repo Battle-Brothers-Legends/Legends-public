@@ -763,3 +763,103 @@
 	}]
 };
 ::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Named.ghost_knight_helmet);
+
+::Legends.Helmet.Named.legend_mountain_helmet <- {
+	ID = "named/legend_mountain_helmet", // what the Mountain Helm blueprint crafts
+	Script = "",
+	Sets = [{
+		Hoods = [
+			[1, "hood/legend_helmet_mountain_hood"]
+		],
+		Helms = [
+			[1, "helm/legend_helmet_mountain_helmet"]
+		],
+		Tops = [
+			[1, "top/legend_helmet_mountain_mask"]
+		],
+		Vanity = [
+			[1, "vanity/legend_helmet_mountain_horns"] // the piece that mends the helmet
+		]
+	}]
+};
+::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Named.legend_mountain_helmet);
+
+::Legends.Helmet.Named.legend_redback_helmet <- {
+	ID = "named/legend_redback_helmet",
+	Script = "",
+	Sets = [{
+		Hoods = [
+			[1, "hood/legend_helmet_aventail"],
+			[1, "hood/legend_helmet_chain_hood"],
+			[1, "hood/legend_helmet_chain_hood_full"]
+		],
+		Helms = [
+			[1, "helm/legend_helmet_cervelliere_named"]
+		],
+		Tops = [],
+		Vanity = [
+			[1, "named/legend_named_redback_helm"]
+		]
+	}]
+};
+::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Named.legend_redback_helmet);
+
+::Legends.Helmet.Named.legend_skin_helmet <- {
+	ID = "named/legend_skin_helmet",
+	Script = "",
+	Sets = [{
+		Hoods = [
+			[1, "hood/legend_helmet_aventail"],
+			[1, "hood/legend_helmet_chain_hood"],
+			[1, "hood/legend_helmet_chain_hood_full"]
+		],
+		Helms = [
+			[1, "helm/legend_helmet_cervelliere_named"]
+		],
+		Tops = [],
+		Vanity = [
+			[1, "named/legend_named_nach_helm"]
+		]
+	}]
+};
+::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Named.legend_skin_helmet);
+
+::Legends.Helmet.Named.legend_stollwurm_helmet <- {
+	ID = "named/legend_stollwurm_helmet",
+	Script = "",
+	Sets = [{
+		Hoods = [
+			[1, "hood/legend_helmet_aventail"],
+			[1, "hood/legend_helmet_chain_hood"],
+			[1, "hood/legend_helmet_chain_hood_full"]
+		],
+		Helms = [
+			[1, "helm/legend_helmet_cervelliere_named"]
+		],
+		Tops = [],
+		Vanity = [
+			[1, "named/legend_named_stollwurm_helm"]
+		]
+	}]
+};
+::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Named.legend_stollwurm_helmet);
+
+::Legends.Helmet.Named.legend_white_wolf_helmet <- {
+	ID = "named/legend_white_wolf_helmet",
+	Script = "",
+	Sets = [{
+		Hoods = [
+			[1, "hood/legend_helmet_aventail"],
+			[1, "hood/legend_helmet_chain_hood"],
+			[1, "hood/legend_helmet_chain_hood_full"]
+		],
+		Helms = [
+			[1, "helm/legend_helmet_cervelliere_named"]
+		],
+		Tops = [],
+		Vanity = [
+			[1, "named/legend_named_white_wolf_helm"]
+		]
+	}]
+};
+::Const.LegendMod.HelmObjs.push(::Legends.Helmet.Named.legend_white_wolf_helmet);
