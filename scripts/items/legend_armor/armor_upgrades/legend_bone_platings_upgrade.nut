@@ -16,6 +16,8 @@ this.legend_bone_platings_upgrade <- this.inherit("scripts/items/legend_armor/le
 		this.m.ImpactSound = ::Const.Sound.ArmorBoneImpact;
 		this.m.InventorySound = ::Const.Sound.ArmorBoneImpact;
 		this.m.Value = 850;
+		this.m.Condition = 1;
+		this.m.ConditionMax = 1;
 		this.m.StaminaModifier = -2;
 	}
 

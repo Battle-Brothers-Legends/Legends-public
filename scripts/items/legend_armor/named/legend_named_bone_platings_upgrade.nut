@@ -2,6 +2,7 @@ this.legend_named_bone_platings_upgrade <- this.inherit("scripts/items/legend_ar
 	m = {
 		BaseName = "",
 		Potential = {
+			Condition = { min = 1, max = 1 },
 			StaminaModifier = { min = 2, max = 1 }
 		}
 	},
