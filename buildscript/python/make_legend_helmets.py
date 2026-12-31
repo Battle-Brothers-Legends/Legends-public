@@ -129,6 +129,7 @@ def generate_legend_helmets(base_path):
             "stamina": d["stam"],
             "vision": d["vis"],
             "threat": d.get("threat", 0),
+            "initiative": d.get("init", 0),
             "id": f"armor.head.{fname}",
             "variants": variants,
             "layer": layer,

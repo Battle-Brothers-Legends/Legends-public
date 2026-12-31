@@ -47,6 +47,9 @@
 **Scythes**
 - loses `Decapitate` and gains `Debilitate`
 
+### Helmets
+- New `Hyena Helm` vanity layer, crafted from 1 Hyena Fur, grants +5 Initiative
+
 ## Mod Settings
 - New `Skill Visuals` mod setting, off by default
 

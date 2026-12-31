@@ -1284,6 +1284,11 @@ class Defs:
  "desc" :  "An impressive pelt of a dire wolf made into a head covering.",
  "adesc" : "Includes a dire wolf pelt head covering."
  },
+{"name" : "hyena_helm"                     , "layer" : "vanity", "min" : 1, "max" : 1, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "init" : 5, "hair" : "true", "beard" : "true", "impactSound" : "leather", "invSound" : "leather",
+ "title" :  "Hyena Helm",
+ "desc" :  "An impressive pelt of a hyena made into a head covering.",
+ "adesc" : "Includes a hyena pelt head covering."
+ },
 {"name" : "lion_pelt"                     , "layer" : "vanity", "min" : 1, "max" : 5, "value" : 100, "con" : 10, "stam" : 0, "vis" : 0, "threat" : 5, "hair" : "true", "beard" : "false", "impactSound" : "leather", "invSound" : "leather",
  "title" :  "Lion Pelt",
  "desc" :  "A luxurious pelt of a rare beast, turned by a taxidermist into a regal head covering.",

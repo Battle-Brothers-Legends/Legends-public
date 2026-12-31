@@ -19,6 +19,7 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 		HideBeard = false,
 		Vision = 0,
 		ThreatModifier = 0,
+		InitiativeModifier = 0,
 		IsImmuneToAcid = false,
 		Visible = true
 	},
@@ -50,6 +51,11 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 	function getThreatModifier()
 	{
 		return this.m.ThreatModifier;
+	}
+
+	function getInitiativeModifier()
+	{
+		return this.m.InitiativeModifier;
 	}
 
 	function isAmountShown()
@@ -286,6 +292,16 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 			});
 		}
 
+		if (this.getInitiativeModifier() != 0)
+		{
+			result.push({
+				id = 9,
+				type = "text",
+				icon = "ui/icons/initiative.png",
+				text = "Initiative " + ::Legends.Text.addSignAndColorize(this.getInitiativeModifier(), false)
+			});
+		}
+
 		local rune = ::Legends.Runes.get(this.getRuneVariant());
 		if (rune != null) {
 			result.push({
@@ -362,6 +378,16 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 				type = "text",
 				icon = "ui/icons/special.png",
 				text = "Reduces the Resolve of any opponent engaged in melee by " + ::Legends.Text.addSignAndColorize(-this.getThreatModifier(), false)
+			});
+		}
+
+		if (this.getInitiativeModifier() != 0)
+		{
+			_result.push({
+				id = 9,
+				type = "text",
+				icon = "ui/icons/initiative.png",
+				text = "Initiative " + ::Legends.Text.addSignAndColorize(this.getInitiativeModifier(), false)
 			});
 		}
 
@@ -610,6 +636,7 @@ this.legend_helmet_upgrade <- this.inherit("scripts/items/item", {
 	function onUpdateProperties( _properties )
 	{
 		if (this.getThreatModifier() != 0) _properties.Threat += this.getThreatModifier();
+		if (this.getInitiativeModifier() != 0) _properties.Initiative += this.getInitiativeModifier();
 	}
 
 	function onSerialize( _out )

@@ -19,6 +19,7 @@ local alpTrophy = rule("accessory.alp_trophy", "accessory/named/legend_named_alp
 local basiliskTrophy = rule("accessory.legend_basilisk_trophy", "accessory/named/legend_named_basilisk_trophy_item", "accessory.legend_named_basilisk_trophy");
 local basiliskCloak = rule("legend_armor.body.legend_basilisk_cloak", "legend_armor/named/legend_named_basilisk_cloak", "legend_armor.body.legend_named_basilisk_cloak");
 local hyenaFur = rule("legend_armor.body.legend_hyena_fur_cloak", "legend_armor/named/legend_named_hyena_fur_cloak", "legend_armor.body.legend_named_hyena_fur_cloak");
+local hyenaHelm = rule("armor.head.legend_helmet_hyena_helm", "legend_helmets/named/legend_named_hyena_helm", "armor.head.legend_named_hyena_helm");
 local unholdFur = rule("legend_armor.body.legend_unhold_fur_cloak", "legend_armor/named/legend_named_unhold_fur_cloak", "legend_armor.body.legend_named_unhold_fur_cloak");
 local bonePlatings = rule("legend_armor_upgrade.body.legend_bone_platings", "legend_armor/named/legend_named_bone_platings_upgrade", "legend_armor_upgrade.body.legend_named_bone_platings");
 local lindwurmShield = rule("shield.craftable_lindwurm", "shields/named/named_lindwurm_shield", "shield.named_lindwurm");
@@ -31,7 +32,8 @@ add("alps_demon", "Demon Alp", [
 add("basilisks", "Basilisk", [basiliskTrophy, basiliskCloak]);
 add("basilisks_sentry", "Basilisk Sentry", [basiliskTrophy, basiliskCloak]);
 add("direwolves", "Direwolf", [
-	rule("legend_armor.body.legend_direwolf_pelt_cloak", "legend_armor/named/legend_named_direwolf_pelt_cloak", "legend_armor.body.legend_named_direwolf_pelt_cloak")
+	rule("legend_armor.body.legend_direwolf_pelt_cloak", "legend_armor/named/legend_named_direwolf_pelt_cloak", "legend_armor.body.legend_named_direwolf_pelt_cloak"),
+	rule("armor.head.legend_helmet_wolf_helm", "legend_helmets/named/legend_named_wolf_helm", "armor.head.legend_named_wolf_helm")
 ]);
 add("direwolves_white", "White Direwolf", [
 	rule("legend_armor.body.legend_armor_white_wolf_pelt_cloak", "legend_armor/named/legend_named_white_wolf_pelt_cloak", "legend_armor.body.legend_named_white_wolf_pelt_cloak"),
@@ -44,8 +46,8 @@ add("ghouls_skin", "Skin Ghoul", [
 	rule("armor.head.legend_helmet_nach_helm", "legend_helmets/named/legend_named_nach_helm", "armor.head.legend_named_nach_helm"),
 	rule("legend_armor.body.legend_armor_skin", "legend_armor/legendary/legend_skin_armor", "legend_armor.body.legend_skin_armor")
 ]);
-add("hyenas", "Hyena", [hyenaFur]);
-add("hyenas_raging", "Raging Hyena", [hyenaFur]);
+add("hyenas", "Hyena", [hyenaFur, hyenaHelm]);
+add("hyenas_raging", "Raging Hyena", [hyenaFur, hyenaHelm]);
 add("kraken", "Kraken", [
 	rule("legend_armor_upgrade.body.legend_horn_plate", "legend_armor/named/legend_named_horn_plate_upgrade", "legend_armor_upgrade.body.legend_named_horn_plate"),
 	rule("legend_armor_upgrade.body.legend_armor_pauldrons_kraken", "legend_armor/named/legend_named_pauldrons_kraken", "legend_armor_upgrade.body.legend_named_pauldrons_kraken"),

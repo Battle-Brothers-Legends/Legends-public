@@ -2587,6 +2587,18 @@ if (!("Blueprints" in ::Legends)) {
         Category = ::Legends.Profession.LegendLeatherworking,
         ProfessionRequired = false
     },
+    LegendHyenaHelm = {
+        ItemScript = "scripts/items/legend_helmets/vanity/legend_helmet_hyena_helm",
+        Cost = 100,
+        Ingredients = [
+            {
+                Script = "scripts/items/misc/hyena_fur_item",
+                Num = 1
+            }
+        ],
+        Category = ::Legends.Profession.LegendLeatherworking,
+        ProfessionRequired = false
+    },
     LegendWhiteWolfHelmet = {
         ItemScript = "scripts/items/legend_helmets/vanity/legend_helmet_white_wolf_helm",
         Cost = 2500,
