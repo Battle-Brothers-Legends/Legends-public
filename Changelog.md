@@ -75,3 +75,27 @@
 - `::Const.World.Common.buildDynamicTroopList` renamed to `::Legends.DynamicTroops.buildDynamicTroopList`
 - `::Legends.DynamicTroops.Templates` is removed in favor of more robust system in `::Legends.DynamicTroops.FixedTemplates` and `::Legends.DynamicTroops.applyTemplates(...)`
 - `::Const.World.Common.addHostileUnitsToCombat` moved to legends namespace `::Legends.DynamicTroops.addHostileUnitsToCombat`
+
+### For Modders
+
+## Refactors/deletions:
+
+Scripts in `scripts/items/legend_armor/named` now all follow the `legend_named_*` convention, and beast gear no longer sits in `legendary`:
+- `legend_armor/legendary/legend_skin_armor` moved and renamed to `legend_armor/named/legend_named_skin_armor`
+- `legend_armor/legendary/legend_armor_mountain_named` moved and renamed to `legend_armor/named/legend_named_mountain_armor`
+- `legend_armor/legendary/legend_stollwurm_hauberk_armor` moved and renamed to `legend_armor/named/legend_named_stollwurm_hauberk_armor`
+- `legend_armor/named/legend_lindwurm_scale_armor` renamed to `legend_armor/named/legend_named_lindwurm_scale_armor`
+- `legend_armor/named/legend_armor_cloak_rich` renamed to `legend_armor/named/legend_named_cloak_rich`
+- `legend_armor/named/legend_armor_named_tabard` renamed to `legend_armor/named/legend_named_tabard`
+- `legend_armor/named/legend_armor_cloak_emperors` moved to `legend_armor/legendary/legend_armor_cloak_emperors`, it is now a legendary layer with fixed stats and inherits `legend_armor_upgrade`
+- `legend_armor_mountain` and its named version are no longer flagged as `Legendary`
+
+- `::Legends.Armor.Legendary.legend_mountain_armor` moved to `::Legends.Armor.Named.legend_mountain_armor`, ID `legendary/legend_mountain_armor` is now `named/legend_mountain_armor`
+- `::Legends.Armor.Legendary.legend_skin_armor` moved to `::Legends.Armor.Named.legend_skin_armor`, ID `legendary/legend_skin_armor` is now `named/legend_skin_armor`
+- `::Legends.Armor.Legendary.lindwurm_armor` removed, use `::Legends.Armor.Named.lindwurm_armor`
+- `::Legends.Helmet.Legendary.legend_mountain_helmet` moved to `::Legends.Helmet.Named.legend_mountain_helmet`, ID `legendary/legend_mountain_helmet` is now `named/legend_mountain_helmet`
+- `::Legends.Helmet.Legendary.legend_skin_helmet`, `legend_stollwurm_helmet`, `legend_redback_helmet` and `legend_white_wolf_helmet` moved to `::Legends.Helmet.Named`, their IDs now start with `named/`
+
+- helmet layers now support `InitiativeModifier`, and the helmet defs take an `"init"` value for it
+- trophies that mitigate night penalties use `m.NightMitigation` (in percent) instead of `m.NightMult`
+- `firearms_resistance_skill` now applies to any ranged skill of a weapon with the `Firearm` weapon type, and its strength is set with `m.Mult`
