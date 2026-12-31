@@ -14,13 +14,13 @@
 					if (_event.m.Dervish != null && this.Options.len() < 6) {
 						this.Options.insert(this.Options.len() - 1, {
 							Text = "Our southern ascetic has lived %their_dervish% life under %their_dervish% Gilder\'s embrace, surely %they_dervish% have an idea",
-							getResult = @(_event)"Dervish"
+							getResult = @(_event) "Dervish"
 						});
 					}
 					if (_event.m.Southerner != null && this.Options.len() < 6) {
 						this.Options.insert(this.Options.len() - 1, {
 							Text = "Our %southerner% from the learned south must surely have gleamed the truth of this?",
-							getResult = @(_event)"Southerner"
+							getResult = @(_event) "Southerner"
 						});
 					}
 				};
@@ -30,7 +30,7 @@
 				s.start <- function (_event) {
 					this.Characters.push(_event.m.Historian.getImagePath());
 
-					foreach (uneducated in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getID() != _event.m.Historian.getID() && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer) && !::Legends.Traits.has(_bro, ::Legends.Trait.Bright)))) {
+					foreach (uneducated in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getID() != _event.m.Historian.getID() && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer) && !::Legends.Traits.has(_bro, ::Legends.Trait.Bright)))) {
 						if (::Math.rand(1, 100) <= 33) {
 							this.List.push(::Legends.EventList.changeMood(uneducated, 0.5, "Entertained by " + _event.m.Historian.getName() + "\'s silly notions about the sun"));
 						}
@@ -42,7 +42,7 @@
 				s.start <- function (_event) {
 					this.Characters.push(_event.m.Monk.getImagePath());
 
-					foreach (churchgoer in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Monk.getID() && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer, ::Legends.Background.LegendCommanderNecro)))) {
+					foreach (churchgoer in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Monk.getID() && !::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Historian, ::Legends.Background.LegendInventor, ::Legends.Background.LegendSeer, ::Legends.Background.LegendCommanderNecro)))) {
 						if (::Math.rand(1, 100) <= 33) {
 							this.List.push(::Legends.EventList.changeMood(churchgoer, 0.5, "Encouraged by " + _event.m.Monk.getName() + "\'s preaching"));
 						}
@@ -81,7 +81,7 @@
 			Options = [
 				{
 					Text = "All those tomes, yet so few answers...",
-					getResult = @(_event)0
+					getResult = @(_event) 0
 				}
 			],
 
@@ -90,7 +90,7 @@
 
 				this.List.push(::Legends.EventList.changeMood(_event.m.Southerner, 1.0, "Happy to share tales of southern beliefs"));
 
-				foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Southerner.getID()))) {
+				foreach (bro in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (_bro.getEthnicity() != 1 && _bro.getID() != _event.m.Southerner.getID()))) {
 					if (::Math.rand(1, 100) <= 50) {
 						this.List.push(::Legends.EventList.changeMood(bro, 1.5, "Amused by tales of southern indecision"));
 					}
@@ -107,7 +107,7 @@
 			Options = [
 				{
 					Text = "It is a rather hot day, isn\'t it?",
-					getResult = @(_event)0
+					getResult = @(_event) 0
 				}
 			],
 

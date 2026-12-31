@@ -371,6 +371,45 @@
 		::Math.seedRandom(::Time.getRealTime());
 	};
 
+	o.placePlayersAtCenter = function (_players) {
+		foreach (e in _players) {
+			local tile = null;
+
+			for (local radius = 2; tile == null && radius <= 10; radius = ++radius) {
+				local candidates = [];
+
+				for (local x = 16 - radius; x <= 16 + radius; x = ++x) {
+					for (local y = 16 - radius; y <= 16 + radius; y = ++y) {
+						local t = ::Tactical.getTileSquare(x, y);
+
+						if (t.IsEmpty && !this.isTileIsolated(t)) {
+							candidates.push(t);
+						}
+					}
+				}
+
+				if (candidates.len() != 0) {
+					tile = ::Legends.Array.rand(candidates);
+				}
+			}
+
+			if (tile == null) {
+				::logError("placePlayersAtCenter: no free tile for " + e.getName());
+				continue;
+			}
+
+			::Tactical.addEntityToMap(e, tile.Coords.X, tile.Coords.Y);
+
+			if (!::World.getTime().IsDaytime && e.getBaseProperties().IsAffectedByNight) {
+				::Legends.Effects.grant(e, ::Legends.Effect.Night);
+			}
+
+			if (::Tactical.getWeather().IsRaining && e.getBaseProperties().IsAffectedByRain) {
+				::Legends.Effects.grant(e, ::Legends.Effect.LegendRain);
+			}
+		}
+	}
+
 	o.placePlayersAtBorder = function (_players) {
 		for (local x = 9; x <= 23; x = ++x) {
 			for (local y = 2; y <= 4; y = ++y) {

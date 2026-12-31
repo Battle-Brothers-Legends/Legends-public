@@ -13,7 +13,6 @@
 		::Legends.Actives.getID(::Legends.Active.LegendNightmareTouch),
 		::Legends.Actives.getID(::Legends.Active.LegendBasiliskPeck),
 		::Legends.Actives.getID(::Legends.Active.LegendBasiliskSentryInject),
-		::Legends.Actives.getID(::Legends.Active.LegendBasiliskSentryFowleye),
 		::Legends.Actives.getID(::Legends.Active.LegendSighthoundBite),
 		::Legends.Actives.getID(::Legends.Active.LegendHeartseeker),
 		::Legends.Actives.getID(::Legends.Active.LegendBucklerBash),
@@ -61,7 +60,7 @@
 		this.m.TargetTile = bestTarget.Target.getTile();
 
 		return ::Math.maxf(0, ::Const.AI.Behavior.Score.Attack * bestTarget.Score * score);
-	}
+	};
 
 	// A weapon can have attacks with different ranges now, like a Pike with Impale and Heartseekers
 	// Basically it would pick one at random and then roll with it, so if it rolled a range 1 attack it would just afk like a goober
@@ -86,5 +85,5 @@
 		}
 
 		return this.behavior.selectSkill(skills);
-	}
+	};
 });

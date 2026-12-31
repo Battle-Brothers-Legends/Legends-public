@@ -1,8 +1,9 @@
 ::mods_hookExactClass("ai/tactical/behaviors/ai_attack_swing", function (o) {
 	o.m.PossibleSkills.extend([
 		::Legends.Actives.getID(::Legends.Active.LegendBearClaws),
+		::Legends.Actives.getID(::Legends.Active.LegendBasiliskSentryFowleye),
 		::Legends.Actives.getID(::Legends.Active.LegendDoubleSwing),
-		::Legends.Actives.getID(::Legends.Active.LegendSkinGhoulClaws),
+		::Legends.Actives.getID(::Legends.Active.LegendSkinGhoulClaws)
 	]);
 
 	o.onEvaluate = function (_entity) {
@@ -33,7 +34,7 @@
 
 		this.m.TargetTile = bestTarget.Target.getTile();
 		return ::Const.AI.Behavior.Score.Swing * bestTarget.Score * score;
-	}
+	};
 
 	o.getBestTarget = function (_entity, _skill, _targets) {
 		local myTile = _entity.getTile();
@@ -45,7 +46,7 @@
 		local anyHitsForcedOpponent = false;
 		local rings = {};
 
-		foreach (target in _targets.filter(@(_, _target)(_skill.onVerifyTarget(myTile, _target.getTile())))) {
+		foreach (target in _targets.filter(@(_, _target) (_skill.onVerifyTarget(myTile, _target.getTile())))) {
 			local score = 1.0;
 			local combinedValue = this.queryTargetValue(_entity, target, _skill);
 			local currentHitsForcedOpponent = false;
@@ -82,7 +83,7 @@
 			}
 
 			local self = this;
-			foreach (tile in tilesToCheck.filter(@(_, _tile)(::Math.abs(_tile.Level - myTile.Level) <= self.m.Skill.getMaxLevelDifference()) && _tile.IsOccupiedByActor)) {
+			foreach (tile in tilesToCheck.filter(@(_, _tile) (::Math.abs(_tile.Level - myTile.Level) <= self.m.Skill.getMaxLevelDifference()) && _tile.IsOccupiedByActor)) {
 				local targetEntity = tile.getEntity();
 				if (targetEntity.isAlliedWith(_entity)) {
 					combinedValue -= (1.0 - this.getProperties().TargetPriorityHittingAlliesMult) * targetEntity.getCurrentProperties().TargetAttractionMult;
@@ -112,5 +113,5 @@
 			Target = bestTarget,
 			Score = score
 		};
-	}
+	};
 });

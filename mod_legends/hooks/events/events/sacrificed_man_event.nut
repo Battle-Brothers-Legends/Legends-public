@@ -28,9 +28,9 @@
 				}
 
 				this.Characters.push(_event.m.Dude.getImagePath());
-			}
+			};
 		});
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.getPlayerRoster().getSize() >= ::World.Assets.getBrothersMax() || !::World.Assets.getStash().hasEmptySlot()) {
@@ -47,12 +47,12 @@
 			return;
 		}
 
-		local regularBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Traits.has(_bro, ::Legends.Trait.Player)));
-		this.m.Cultist = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro))));
-		this.m.Other = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.has(_bro, ::Legends.Background.Slave))));
+		local regularBrothers = ::World.getPlayerRoster().getAll().filter(@(_, _bro) (!::Legends.Traits.has(_bro, ::Legends.Trait.Player)));
+		this.m.Cultist = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro) (::Legends.Roster.isCultist(_bro))));
+		this.m.Other = ::Legends.Array.rand(regularBrothers.filter(@(_, _bro) (!::Legends.Roster.isCultist(_bro) && !::Legends.Backgrounds.has(_bro, ::Legends.Background.Slave))));
 
 		if (this.m.Other != null) {
 			this.m.Score = 3;
 		}
-	}
-})
+	};
+});

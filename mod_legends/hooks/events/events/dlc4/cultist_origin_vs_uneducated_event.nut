@@ -27,13 +27,13 @@
 					];
 					this.List.push(::Legends.EventList.changeResolve(_event.m.Cultist, 2));
 					this.List.push(::Legends.EventList.changeMeleeSkill(_event.m.Uneducated, 10));
-				}
+				};
 			}
 			if (s.ID == "C") {
 				s.Text = "[img]gfx/ui/events/event_05.png[/img]You separate the two, telling %uneducated% to go count some inventory. With that done, %cultist% sneers at you.%SPEECH_ON%Davkul awaits. You see him in your sleep. You see him in the nights. His darkness is coming. No light burns forever.%SPEECH_OFF%The cultist pauses and stares into your soul. And you stare back from somewhere not of your body. You can only see infinite blackness around you and a pip of light through which %cultist% is looking. Slowly, you float back toward the light and find yourself blinking and staring. %cultist%  bows.%SPEECH_ON%Apologies, captain, I did not know that Davkul had such plans.%SPEECH_OFF%Blinking again, you can only nod.";
 			}
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.Assets.getOrigin().getID() != "scenario.cultists" && ::World.Assets.getOrigin().getID() != "scenario.legends_necro") {
@@ -46,15 +46,15 @@
 			return;
 		}
 
-		local eligibleBros = brothers.filter(@(_, _bro)(!_bro.getFlags().get("IsSpecial") && !_bro.getFlags().get("IsPlayerCharacter") && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Slave, ::Legends.Background.LegendBerserker, ::Legends.Background.LegendCommanderBerserker, ::Legends.Background.LegendPuppet, ::Legends.Background.LegendDonkey)));
+		local eligibleBros = brothers.filter(@(_, _bro) (!_bro.getFlags().get("IsSpecial") && !_bro.getFlags().get("IsPlayerCharacter") && !::Legends.Backgrounds.hasAny(_bro, ::Legends.Background.Slave, ::Legends.Background.LegendBerserker, ::Legends.Background.LegendCommanderBerserker, ::Legends.Background.LegendPuppet, ::Legends.Background.LegendDonkey)));
 
-		local cultist_candidates = eligibleBros.filter(@(_, _bro)(::Legends.Roster.isCultist(_bro)));
+		local cultist_candidates = eligibleBros.filter(@(_, _bro) (::Legends.Roster.isCultist(_bro)));
 		this.m.Cultist = ::Legends.Array.rand(cultist_candidates);
-		this.m.Uneducated = ::Legends.Array.rand(eligibleBros.filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro)
+		this.m.Uneducated = ::Legends.Array.rand(eligibleBros.filter(@(_, _bro) (!::Legends.Roster.isCultist(_bro)
 			&& (::Legends.Traits.has(_bro, ::Legends.Trait.Dumb) || _bro.getSkills().hasSkill("injury.brain_damage") || (!::Legends.Traits.has(_bro, ::Legends.Trait.Bright) && !_bro.getBackground().isBackgroundType(::Const.BackgroundType.Noble | ::Const.BackgroundType.Educated) && _bro.getBackground().isBackgroundType(::Const.BackgroundType.Lowborn))))));
 
 		if (this.m.Uneducated != null) {
 			this.m.Score = cultist_candidates.len() * 9;
 		}
-	}
-})
+	};
+});

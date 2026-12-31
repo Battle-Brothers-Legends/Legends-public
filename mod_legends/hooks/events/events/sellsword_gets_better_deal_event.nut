@@ -13,7 +13,7 @@
 					::World.getPlayerRoster().remove(_event.m.Sellsword);
 					return 0;
 				}
-			}
+			};
 		});
 		::Legends.Screens.hook(this, "B", function (_screen) {
 			_screen.Text = "[img]gfx/ui/events/event_05.png[/img] You turn around, crossing your arms and jacking a boot against a crate. Staring out across the land, you tell %sellsword% that the company has been through a lot together and everyone, yourself especially, would hate to say farewell. There is a second family here with the %companyname% and that\'s a rare treat in the mercenary world. In other companies there is no guarantee of what may be found. You know, because you\'ve been there. You\'ve been in the sellsword's very shoes, and you took those shoes and walked. And regretted it.\n\nThe sellsword looks at the ground, thinking your words over. Finally the hired blade nods and agrees to stay. You reaffirm that it is definately the right choice. The mercenary turns and taps a quiver of arrows while walking away.%SPEECH_ON%Might want to refill that.%SPEECH_OFF%";
@@ -30,13 +30,13 @@
 				_event.m.Sellsword.getSkills().onDeath(::Const.FatalityType.None);
 				::Legends.addFallen(_event.m.Sellsword, "Got a better paying offer");
 				::World.getPlayerRoster().remove(_event.m.Sellsword);
-			}
+			};
 		});
 		::Legends.Screens.hook(this, "D", function (_screen) {
 			_screen.Text = "[img]gfx/ui/events/event_04.png[/img] You sigh. %sellsword% nods and starts to leave, but you stop the mercenary. You\'ll pay the amount to stay the move. The %companyname% simply cannot afford to lose a blade like that.";
 			_screen.Options[0].Text = "A good sword doesn\'t come cheap.";
 		});
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.Assets.getOrigin().getID() == "scenario.lone_wolf" || ::World.Assets.m.ProfessionEffect.LegendPaymaster > 0) {
@@ -51,5 +51,5 @@
 			this.m.OldPay = this.m.Sellsword.getDailyCost();
 			this.m.Score = candidates.len() * 10;
 		}
-	}
+	};
 });

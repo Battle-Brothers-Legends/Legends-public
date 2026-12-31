@@ -410,9 +410,11 @@ Just like dancing with your nan when you were young.
 'Tell me how the grass tastes, little man!'
 
 [color=%passive%][u]Passive:[/u][/color]
-• The [color=%skill%]Knock Back[/color] and [color=%skill%]Buckler Bash[/color] now deals an additional [color=%positive%]25%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.
+• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deal an additional [color=%positive%]25%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.
 
-• [color=%skill%]Knock Back[/color], [color=%skill%]Hook[/color] and [color=%skill%]Repel[/color] now have a [color=%positive%]100%[/color] chance to apply [color=%status%]Knocked Over[/color] against targets that are [color=%status%]Netted[/color], [color=%status%]Rooted[/color] or [color=%status%]Webbed[/color].
+• [color=%skill%]Shield Bash[/color], [color=%skill%]Hook[/color] and [color=%skill%]Repel[/color] now have a [color=%positive%]100%[/color] chance to apply [color=%status%]Knocked Over[/color] against targets that are [color=%status%]Netted[/color], [color=%status%]Rooted[/color] or [color=%status%]Webbed[/color].
+
+• Reduces the Action Point cost of [color=%skill%]Buckler Bash[/color] by [color=%negative%]2[/color].
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.ShieldBash].Tooltip = ::Const.Strings.PerkDescription.ShieldBash;
 
@@ -424,7 +426,7 @@ For some, a piece of wood; for others - a trusted friend.
 
 • Shield damage received is reduced by [color=%negative%]50%[/color] to a minimum of 1, stacks with [color=%effect%]Shieldwall[/color] multiplicativly.
 
-• [color=%skill%]Knock Back[/color] and [color=%skill%]Buckler Bash[/color] gains [color=%positive%]+15%[/color] chance to hit.
+• [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] gains [color=%positive%]+15%[/color] chance to hit.
 
 • [color=%skill%]Buckler Bash[/color] will now automatically attack after any other attack.
 
@@ -498,7 +500,7 @@ The milk of human kindness.
 [color=%passive%][u]Passive:[/u][/color]
 • Skills build up [color=%negative%]25%[/color] less Fatigue.
 
-• [color=%skill%]Stab[/color], [color=%skill%]Backstab[/color], [color=%skill%]Puncture[/color], [color=%skill%]Perforate[/color], [color=%skill%]Skewer[/color] and [color=%skill%]Deathblow[/color] Action Point cost is reduced to [color=%negative%]3[/color], allowing for an additional attack each turn.
+• [color=%skill%]Stab[/color], [color=%skill%]Backstab[/color], [color=%skill%]Puncture[/color], [color=%skill%]Perforate[/color], [color=%skill%]Skewer[/color] and [color=%skill%]Deathblow[/color] Action Point cost is reduced by [color=%negative%]1[/color], allowing for an additional attack each turn.
 
 • [color=%skill%]Throw Knife[/color] chance to distract on head hit is increased by [color=%positive%]25%[/color].
 
@@ -634,7 +636,7 @@ Unyielding in the face of adversity, the stalwart warrior stands firm against al
 
 [color=%passive%][u]Passive:[/u][/color]
 • Grants passive immunity against being [color=%status%]Knocked Back[/color], [color=%status%]Pulled[/color], [color=%status%]Grabbed[/color] or [color=%status%]Swallowed[/color].
-• Applies to skills such as Knock Back, Hook and others that change a character's position.
+• Applies to skills such as Shield Bash, Hook and others that change a character's position.
 ";
 ::Const.Perks.PerkDefObjects[::Legends.Perk.Stalwart].Tooltip = ::Const.Strings.PerkDescription.Stalwart;
 
@@ -688,9 +690,9 @@ A true leader knows when to simply help out and when to be the center of attenti
 [color=%passive%][u]Passive:[/u][/color]
 • Has a [color=%positive%]50%[/color] lower chance to inflict friendly fire. Stacks with the 'Team Player' Trait.
 
-• [color=%skill%]Knock Back[/color] will now apply [color=%status%]Taunt effect[/color].
+• [color=%skill%]Shield Bash[/color] will now apply [color=%status%]Taunt effect[/color].
 
-• [color=%skill%]Knock Back[/color], [color=%skill%]Repel[/color] and [color=%skill%]Hook[/color] skills have [color=%positive%]100%[/color] chance to hit when targeting an allied character and will not apply negative effects or damage when used on an ally.
+• [color=%skill%]Shield Bash[/color], [color=%skill%]Repel[/color] and [color=%skill%]Hook[/color] skills have [color=%positive%]100%[/color] chance to hit when targeting an allied character and will not apply negative effects or damage when used on an ally.
 
 • Increases the range of [color=%skill%]Withdraw[/color] by [color=%positive%]1[/color].
 

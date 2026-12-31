@@ -13,15 +13,15 @@
 						text = "You gain [color=%positiveEvent%]+" + amount + "[/color] Tools and Supplies."
 					});
 
-					foreach (nonCultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro)(!::Legends.Roster.isCultist(_bro)))) {
+					foreach (nonCultist in ::World.getPlayerRoster().getAll().filter(@(_, _bro) (!::Legends.Roster.isCultist(_bro)))) {
 						if (nonCultist.getEthnicity() == 1 && ::Math.rand(1, 100) <= 66) {
 							this.List.push(::Legends.EventList.changeMood(nonCultist, 1.0, "Approved of your decision to end the suffering of fellow Gilded"));
 						} else if (nonCultist.getEthnicity() == 0 && ::Math.rand(1, 100) <= 66) {
 							this.List.push(::Legends.EventList.changeMood(nonCultist, -0.75, "Disliked that you ended the suffering of southern invaders"));
 						}
 					}
-				}
+				};
 			}
 		}
-	}
-})
+	};
+});

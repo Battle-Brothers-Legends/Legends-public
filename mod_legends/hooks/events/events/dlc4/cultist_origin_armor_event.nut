@@ -22,21 +22,21 @@
 					}
 
 					this.List.push(::Legends.EventList.addItems([::Legends.Items.pickArmor([[1, ::Legends.Armor.Standard.cultist_leather_robe]])], ::World.Assets.getStash()));
-				}
+				};
 			}
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.Assets.getOrigin().getID() != "scenario.cultists") {
 			return;
 		}
 
-		this.m.Tailor = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro))));
+		this.m.Tailor = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Roster.isCultist(_bro))));
 		local numItems = ::World.Assets.getStash().getItems().filter(@(_, _item) (_item != null && ::Legends.S.oneOf(_item.getID(), "armor.body.padded_leather", "armor.body.quilted_aketon", "armor.body.rugged_surcoat", "armor.body.thick_tunic", "armor.body.blotched_gambeson"))).len();
 
 		if (this.m.Tailor != null) {
 			this.m.Score = numItems * 5;
 		}
-	}
-})
+	};
+});

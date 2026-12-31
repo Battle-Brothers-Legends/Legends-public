@@ -22,21 +22,21 @@
 					}
 
 					this.List.push(::Legends.EventList.addItems([::Legends.Items.pickHelmet([[1, ::Legends.Helmet.Standard.cultist_leather_hood]])], ::World.Assets.getStash()));
-				}
+				};
 			}
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.Assets.getOrigin().getID() != "scenario.cultists") {
 			return;
 		}
 
-		this.m.Tailor = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro)(::Legends.Roster.isCultist(_bro))));
+		this.m.Tailor = ::Legends.Array.rand(::World.getPlayerRoster().getAll().filter(@(_, _bro) (::Legends.Roster.isCultist(_bro))));
 		local numItems = ::World.Assets.getStash().getItems().filter(@(_, _item) (_item != null && ::Legends.S.oneOf(_item.getID(), "armor.head.hood", "armor.head.aketon_cap", "armor.head.open_leather_cap", "armor.head.full_aketon_cap", "armor.head.full_leather_cap"))).len();
 
 		if (this.m.Tailor != null) {
 			this.m.Score = numItems * 5;
 		}
-	}
-})
+	};
+});

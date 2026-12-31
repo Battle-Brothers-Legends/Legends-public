@@ -28,7 +28,7 @@
 					];
 					::World.State.startScriptedCombat(properties, false, false, true);
 					return 0;
-				}
+				};
 			}
 			if (s.ID == "Cultist") {
 				s.start <- function (_event) {
@@ -44,7 +44,7 @@
 						icon = "ui/items/" + item.getIcon(),
 						text = "You gain " + item.getName()
 					});
-				}
+				};
 			}
 			if (s.ID == "Attack1") {
 				s.Options[0].getResult <- function (_event) {
@@ -62,10 +62,10 @@
 
 					::World.State.startScriptedCombat(properties, false, false, true);
 					return 0;
-				}
+				};
 				s.start <- function (_event) {
 					this.List.push(::Legends.EventList.changeMoralReputation(1));
-				}
+				};
 			}
 
 			if (s.ID == "Attack2") {
@@ -84,14 +84,14 @@
 
 					::World.State.startScriptedCombat(properties, false, false, true);
 					return 0;
-				}
+				};
 				s.start <- function (_event) {
 					this.List.push(::Legends.EventList.changeMoralReputation(1));
-				}
+				};
 			}
 
 		}
-	}
+	};
 
 	o.onUpdateScore = function () {
 		if (::World.getTime().Days <= 200) {
@@ -118,5 +118,5 @@
 		}
 		this.m.Cultist = ::Legends.Array.rand(candidates);
 		this.m.Score = 3;
-	}
-})
+	};
+});
