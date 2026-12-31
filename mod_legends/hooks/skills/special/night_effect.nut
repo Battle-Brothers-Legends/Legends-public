@@ -31,7 +31,8 @@
 
 	o.getBonus <- function(){
 		local trophy = this.getContainer().getActor().getItems().getItemAtSlot(::Const.ItemSlot.Accessory);
-		local mult = (trophy != null && "NightMitigation" in trophy.m) ? 1.0 - trophy.m.NightMitigation * 0.01 : 1.0;
+		local mitigation = trophy == null ? null : ::Legends.Items.NamedBeast.getField(trophy, "NightMitigation");
+		local mult = mitigation == null ? 1.0 : 1.0 - mitigation * 0.01;
 		this.m.Vision = ::Math.round(2 * mult);
 		this.m.Stats = 0.3 * mult;
 	}

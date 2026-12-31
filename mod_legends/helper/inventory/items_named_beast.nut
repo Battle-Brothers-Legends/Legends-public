@@ -61,12 +61,21 @@ if (!("Items" in ::Legends)) {
 		}
 	}
 
+	function getField(_item, _key) {
+		try {
+			return _item.m[_key];
+		} catch (error) {
+			return null;
+		}
+	}
+
 	function getRange(_item, _field, _suffix = "") {
-		if (!("Potential" in _item.m) || !(_field in _item.m.Potential) || !::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue()) {
+		local potential = this.getField(_item, "Potential");
+		if (potential == null || !(_field in potential) || !::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue()) {
 			return "";
 		}
 
-		local range = _item.m.Potential[_field];
+		local range = potential[_field];
 		return ::Legends.Items.Named.wrapTooltip(range.min + _suffix + " to " + range.max + _suffix);
 	}
 
@@ -145,7 +154,8 @@ if (!("Items" in ::Legends)) {
 		];
 
 		foreach (i, field in this.TrophyFields) {
-			if (!(field[0] in _item.m) || _item.m[field[0]] == 0) {
+			local value = this.getField(_item, field[0]);
+			if (value == null || value == 0) {
 				continue;
 			}
 
@@ -153,20 +163,20 @@ if (!("Items" in ::Legends)) {
 				id = 10 + i,
 				type = "text",
 				icon = field[1],
-				text = field[2] + _item.m[field[0]] + field[3] + this.getRange(_item, field[0], field[3].find("%") == 0 ? "%" : "")
+				text = field[2] + value + field[3] + this.getRange(_item, field[0], field[3].find("%") == 0 ? "%" : "")
 			});
 		}
 		return result;
 	}
 
 	function onUpdateTrophyProperties(_item, _properties) {
-		local m = _item.m;
-		if ("XPGain" in m) _properties.XPGainMult *= 1.0 + m.XPGain * 0.01;
-		if ("Vision" in m) _properties.Vision += m.Vision;
-		if ("HeadHitChance" in m) _properties.HitChance[::Const.BodyPart.Head] += m.HeadHitChance;
-		if ("HeadDamage" in m) _properties.DamageAgainstMult[::Const.BodyPart.Head] += m.HeadDamage * 0.01;
-		if ("Resolve" in m) _properties.Bravery += m.Resolve;
-		if ("Threat" in m) _properties.Threat += m.Threat;
+		local get = @(_key) ::Legends.Items.NamedBeast.getField(_item, _key);
+		if (get("XPGain") != null) _properties.XPGainMult *= 1.0 + get("XPGain") * 0.01;
+		if (get("Vision") != null) _properties.Vision += get("Vision");
+		if (get("HeadHitChance") != null) _properties.HitChance[::Const.BodyPart.Head] += get("HeadHitChance");
+		if (get("HeadDamage") != null) _properties.DamageAgainstMult[::Const.BodyPart.Head] += get("HeadDamage") * 0.01;
+		if (get("Resolve") != null) _properties.Bravery += get("Resolve");
+		if (get("Threat") != null) _properties.Threat += get("Threat");
 	}
 
 	function onSerializeTrophy(_item, _out) {
