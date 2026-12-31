@@ -454,7 +454,7 @@
 			[1, "chain/legend_armor_short_mail"], // 60 -8 500
 		],
 		Plate = [
-			[1, "named/legend_lindwurm_scale_armor"],
+			[1, "named/legend_named_lindwurm_scale_armor"],
 		],
 		Cloak = [
 			[10, ""],
@@ -566,7 +566,7 @@
 
 		],
 		Plate = [
-			[1, "named/legend_armor_mountain_named"]
+			[1, "named/legend_named_mountain_armor"]
 		],
 		Cloak = [
 		],
@@ -591,7 +591,7 @@
 
 		],
 		Plate = [
-			[1, "named/legend_skin_armor"]
+			[1, "named/legend_named_skin_armor"]
 		],
 		Cloak = [
 		],

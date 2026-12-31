@@ -1,4 +1,4 @@
-this.legend_armor_mountain_named <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.legend_named_mountain_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		Potential = {
 			Condition = { min = 265, max = 300 },

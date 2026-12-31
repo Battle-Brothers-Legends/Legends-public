@@ -1,4 +1,4 @@
-this.legend_lindwurm_scale_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.legend_named_lindwurm_scale_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		Potential = {
 			Condition = { min = 143, max = 162 },

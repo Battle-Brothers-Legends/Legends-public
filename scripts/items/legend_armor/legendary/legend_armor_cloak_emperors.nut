@@ -1,15 +1,8 @@
-this.legend_armor_cloak_emperors <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
-	m = {
-		BraveryMult = 1.05,
-		Potential = {
-			Condition = { min = 30, max = 40 },
-			StaminaModifier = { min = 3, max = 3 },
-			BraveryMult = { min = 105, max = 110 }
-		}
-	},
+this.legend_armor_cloak_emperors <- this.inherit("scripts/items/legend_armor/legend_armor_upgrade", {
+	m = {},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
+		this.legend_armor_upgrade.create();
 		this.m.ID = "legend_armor.body.cloak_emperor";
 		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
 		this.m.Name = "The Emperor\'s Cloak";
@@ -21,7 +14,11 @@ this.legend_armor_cloak_emperors <- this.inherit("scripts/items/legend_armor/leg
 		this.m.Variant = 1;
 		this.updateVariant();
 		this.m.Value = 15000;
-		this.randomizeValues();
+		this.m.Condition = 40;
+		this.m.ConditionMax = 40;
+		this.m.StaminaModifier = -1;
+		this.m.BraveryMult = 1.1;
+		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Legendary;
 	}
 
 	function updateVariant()
@@ -34,18 +31,6 @@ this.legend_armor_cloak_emperors <- this.inherit("scripts/items/legend_armor/leg
 		this.m.IconLarge = "legend_armor/inventory_cloak_emperors_named_" + variant + ".png";
 		this.m.OverlayIcon = "legend_armor/icon_cloak_emperors_named_" + variant + ".png";
 		this.m.OverlayIconLarge = "legend_armor/inventory_cloak_emperors_named_" + variant + ".png";
-	}
-
-	function onSerialize( _out )
-	{
-		_out.writeF32(this.m.BraveryMult);
-		this.legend_named_armor_upgrade.onSerialize(_out);
-	}
-
-	function onDeserialize( _in )
-	{
-		this.m.BraveryMult = _in.readF32();
-		this.legend_named_armor_upgrade.onDeserialize(_in);
 	}
 
 });

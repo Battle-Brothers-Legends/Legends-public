@@ -1,4 +1,4 @@
-this.legend_armor_cloak_rich <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.legend_named_cloak_rich <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		BraveryMult = 1.02,
 		Potential = {

@@ -108,7 +108,7 @@
 			_list.push({
 				R = 99,
 				P = 2.0,
-				S = "legend_armor/named/legend_armor_cloak_rich"
+				S = "legend_armor/named/legend_named_cloak_rich"
 			});
 			_list.push({
 				R = 45,
@@ -123,7 +123,7 @@
 			_list.push({
 				R = 99,
 				P = 2.0,
-				S = "legend_armor/named/legend_armor_named_tabard"
+				S = "legend_armor/named/legend_named_tabard"
 			});
 			_list.push({
 				R = 95,

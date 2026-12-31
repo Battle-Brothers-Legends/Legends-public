@@ -44,7 +44,7 @@ add("ghouls", "Nachzehrer", [
 ]);
 add("ghouls_skin", "Skin Ghoul", [
 	rule("armor.head.legend_helmet_nach_helm", "legend_helmets/named/legend_named_nach_helm", "armor.head.legend_named_nach_helm"),
-	rule("legend_armor.body.legend_armor_skin", "legend_armor/named/legend_skin_armor", "legend_armor.body.legend_skin_armor")
+	rule("legend_armor.body.legend_armor_skin", "legend_armor/named/legend_named_skin_armor", "legend_armor.body.legend_skin_armor")
 ]);
 add("hyenas", "Hyena", [hyenaFur, hyenaHelm]);
 add("hyenas_raging", "Raging Hyena", [hyenaFur, hyenaHelm]);
@@ -56,7 +56,7 @@ add("kraken", "Kraken", [
 ]);
 add("lindwurms", "Lindwurm", [
 	rule("legend_armor.body.lindwurm_scales", "legend_armor/named/legend_named_lindwurm_scales_cloak", "legend_armor.body.legend_named_lindwurm_scales_cloak"),
-	rule("legend_armor.body.legend_armor_lindwurm_scale", "legend_armor/named/legend_lindwurm_scale_armor", "legend_armor.body.legend_lindwurm_scale_armor"),
+	rule("legend_armor.body.legend_armor_lindwurm_scale", "legend_armor/named/legend_named_lindwurm_scale_armor", "legend_armor.body.legend_lindwurm_scale_armor"),
 	rule("armor.head.legend_helmet_lindwurm_helmet", "legend_helmets/named/legend_named_lindwurm_helmet", "armor.head.legend_named_lindwurm_helmet"),
 	lindwurmShield
 ]);
@@ -85,7 +85,7 @@ add("spiders_redback", "Redback Webknecht", [
 add("unholds", "Unhold", [unholdFur, bonePlatings]);
 add("unholds_rock", "Rock Unhold", [
 	rule("armor.head.legend_helmet_mountain_helmet", "legend_helmets/named/legend_named_mountain_helmet", "armor.head.legend_named_mountain_helmet"),
-	rule("legend_armor.body.legend_armor_mountain", "legend_armor/named/legend_armor_mountain_named", "legend_armor.body.legend_mountain_armor_named"),
+	rule("legend_armor.body.legend_armor_mountain", "legend_armor/named/legend_named_mountain_armor", "legend_armor.body.legend_mountain_armor_named"),
 	unholdFur,
 	bonePlatings
 ]);

@@ -41,7 +41,7 @@
 			[1, "legendary/legend_emperors_armor"],
 		],
 		Cloak = [
-			[1, "named/legend_armor_cloak_emperors"]
+			[1, "legendary/legend_armor_cloak_emperors"]
 		],
 		Tabard = [
 		],

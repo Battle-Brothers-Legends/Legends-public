@@ -281,16 +281,16 @@ this.legends_debug_scenario <- this.inherit("scripts/scenarios/world/starting_sc
 
 
 			//"legendary/legend_armor_mountain",
-			"named/legend_skin_armor",
+			"named/legend_named_skin_armor",
 			"legendary/legend_emperors_armor",
 			"legendary/legend_emperors_armor_fake",
 			"legendary/legend_ijirok_armor",
 			"legendary/legend_armor_named_warlock_cloak",
 
 /*			"named/legend_black_leather_armor",
-			"named/legend_armor_named_tabard",
-			"named/legend_armor_cloak_rich",
-			"named/legend_armor_cloak_emperors",
+			"named/legend_named_tabard",
+			"named/legend_named_cloak_rich",
+			"legendary/legend_armor_cloak_emperors",
 			"named/legend_blue_studded_mail_armor",
 			"named/legend_brown_coat_of_plates_armor",
 			"named/legend_golden_scale_armor",

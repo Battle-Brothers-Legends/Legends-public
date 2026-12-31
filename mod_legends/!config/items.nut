@@ -25,12 +25,12 @@
 ];
 
 ::Const.Items.LegendNamedTabardLayers <- [
-	"legend_armor/named/legend_armor_named_tabard",
+	"legend_armor/named/legend_named_tabard",
 ];
 
 ::Const.Items.LegendNamedCloakLayers <- [
-	"legend_armor/named/legend_armor_cloak_rich",
-	// "legend_armor/named/legend_armor_cloak_emperors"
+	"legend_armor/named/legend_named_cloak_rich",
+	// "legend_armor/legendary/legend_armor_cloak_emperors"
 ];
 
 ::Const.Items.LegendNamedSouthernArmorLayers <- [

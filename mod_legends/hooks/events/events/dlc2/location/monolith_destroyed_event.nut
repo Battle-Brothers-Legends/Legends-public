@@ -15,7 +15,7 @@
 					icon = "ui/items/" + item.getIcon(),
 					text = "You gain " + item.getName()
 				});
-				item = this.new("scripts/items/legend_armor/named/legend_armor_cloak_emperors");
+				item = this.new("scripts/items/legend_armor/legendary/legend_armor_cloak_emperors");
 				::World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,

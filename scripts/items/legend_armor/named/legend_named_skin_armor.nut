@@ -1,4 +1,4 @@
-this.legend_skin_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.legend_named_skin_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
 	m = {
 		Potential = {
 			Condition = { min = 140, max = 160 },
