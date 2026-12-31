@@ -49,7 +49,7 @@ this.legend_basilisk_poison_effect <- this.inherit("scripts/skills/skill", {
 				id = 13,
 				type = "text",
 				icon = "ui/icons/block.png",
-				text = "[color=%negative%]-%_20malus%[/color]% Initiative",
+				text = "[color=%negative%]-%_20malus%[/color]% Block",
 				param = param
 			}
 		]);
@@ -86,6 +86,6 @@ this.legend_basilisk_poison_effect <- this.inherit("scripts/skills/skill", {
 	}
 
 	function getActorHoverTooltip(_activeEntity, _stacks = 1) {
-		return "[color=%negative%]-" + (this.m.Stacks * 20) + "[/color] " + ::Legends.Text.inlineIcons("bravery") + ", " + "[color=%negative%]-" + (this.m.Stacks * 20) + "%[/color] " + ::Legends.Text.inlineIcons(["fatigue", "initiative"]) + ", [color=%negative%]-" + (this.m.Stacks * 3) + "[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_down");
+		return "[color=%negative%]-" + (this.m.Stacks * 20) + "[/color] " + ::Legends.Text.inlineIcons("bravery") + ", " + "[color=%negative%]-" + (this.m.Stacks * 20) + "%[/color] " + ::Legends.Text.inlineIcons(["fatigue", "initiative", "block"]) + ", [color=%negative%]-" + (this.m.Stacks * 3) + "[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_down");
 	}
 });
