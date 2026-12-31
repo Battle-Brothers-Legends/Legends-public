@@ -6,6 +6,9 @@
 - new origin replacing Master Necromancer
 - play as a necromancer and hide your powers until you grow strong enough to raise a self-sufficient army that has no need of civilization
 
+## Contracts
+- New noble contract `Purge Infection` - purge an attached location overrun by the undead with the help of two paladins, and do not let the necromancer behind it escape the battle
+
 ## Enemies
 ### Beasts
 - Wurms are now immune to Insect Swarm
