@@ -342,6 +342,33 @@
 	Script = "scripts/entity/tactical/enemies/legend_redback_spider"
 };
 
+::Const.World.Spawn.Troops.LegendSpiderLeaper <- {
+	ID = ::Const.EntityType.LegendSpiderLeaper,
+	Variant = 0,
+	Strength = 25,
+	Cost = 25,
+	Row = -1,
+	Script = "scripts/entity/tactical/enemies/legend_spider_leaper"
+};
+
+::Const.World.Spawn.Troops.LegendSpiderQueen <- {
+	ID = ::Const.EntityType.LegendSpiderQueen,
+	Variant = 0,
+	Strength = 120,
+	Cost = 120,
+	Row = 2,
+	Script = "scripts/entity/tactical/enemies/legend_spider_queen"
+};
+
+::Const.World.Spawn.Troops.LegendSpiderWeaver <- {
+	ID = ::Const.EntityType.LegendSpiderWeaver,
+	Variant = 0,
+	Strength = 25,
+	Cost = 25,
+	Row = 1,
+	Script = "scripts/entity/tactical/enemies/legend_spider_weaver"
+};
+
 ::Const.World.Spawn.Troops.LegendRedbackSpiderBodyguard <- {
 	ID = ::Const.EntityType.LegendRedbackSpider,
 	Variant = 0,

@@ -92,6 +92,63 @@
 		0
 	]
 };
+::Const.Tactical.Actor.LegendSpiderLeaper <- {
+	XP = 200,
+	ActionPoints = 14,
+	Hitpoints = 90,
+	Bravery = 60,
+	Stamina = 150,
+	MeleeSkill = 65,
+	RangedSkill = 0,
+	MeleeDefense = 15,
+	RangedDefense = 25,
+	Initiative = 170,
+	FatigueEffectMult = 1.0,
+	MoraleEffectMult = 1.0,
+	FatigueRecoveryRate = 20,
+	Armor = [
+		140,
+		140
+	]
+};
+::Const.Tactical.Actor.LegendSpiderQueen <- {
+	XP = 1000,
+	ActionPoints = 14,
+	Hitpoints = 550,
+	Bravery = 160,
+	Stamina = 250,
+	MeleeSkill = 75,
+	RangedSkill = 0,
+	MeleeDefense = 20,
+	RangedDefense = 15,
+	Initiative = 110,
+	FatigueEffectMult = 1.0,
+	MoraleEffectMult = 1.0,
+	FatigueRecoveryRate = 35,
+	Armor = [
+		450,
+		450
+	]
+};
+::Const.Tactical.Actor.LegendSpiderWeaver <- {
+	XP = 200,
+	ActionPoints = 10,
+	Hitpoints = 50,
+	Bravery = 55,
+	Stamina = 140,
+	MeleeSkill = 50,
+	RangedSkill = 50,
+	MeleeDefense = 5,
+	RangedDefense = 30,
+	Initiative = 170,
+	FatigueEffectMult = 1.0,
+	MoraleEffectMult = 1.0,
+	FatigueRecoveryRate = 20,
+	Armor = [
+		20,
+		20
+	]
+};
 ::Const.Tactical.Actor.LegendRockUnhold <- {
 	XP = 1100,
 	ActionPoints = 12,
