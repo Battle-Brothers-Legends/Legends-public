@@ -76,7 +76,6 @@ this.legend_grapple_skill <- this.inherit("scripts/skills/skill", {
 				icon = "ui/icons/hitchance.png",
 				text = "Has [color=%positive%]+10%[/color] chance to hit due to unarmed mastery"
 			});
-
 		} else {
 			ret.push({
 				id = 6,
@@ -104,9 +103,9 @@ this.legend_grapple_skill <- this.inherit("scripts/skills/skill", {
 		}
 		if (_targetTile.IsOccupiedByActor) {
 			// Now always grapples
-			::Legends.Effects.grant(target, ::Legends.Effect.LegendGrappled);
+			local effect = ::Legends.Effects.grant(target, ::Legends.Effect.LegendGrappled);
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer) {
-				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has grappled " + ::Const.UI.getColorizedEntityName(target) + " for two turns");
+				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has grappled " + ::Const.UI.getColorizedEntityName(target) + " for " + effect.m.TurnsLeft + " " + ::Legends.Text.pluralize(effect.m.TurnsLeft, "turn"));
 			}
 			if ((::Math.rand(1, 100) > this.m.DisarmChance || _user.getCurrentProperties().IsSpecializedInFists) && !target.getCurrentProperties().IsImmuneToDisarm) {
 				::Legends.Effects.grant(target, ::Legends.Effect.Disarmed);
@@ -134,5 +133,4 @@ this.legend_grapple_skill <- this.inherit("scripts/skills/skill", {
 			_properties.MeleeSkill += this.addHitChanceBonus(bonus);
 		}
 	}
-
 });

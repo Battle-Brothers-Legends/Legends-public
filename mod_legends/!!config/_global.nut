@@ -145,7 +145,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.LegendSkinGhoul <-
 	::Const.EntityType.addNew("skin_ghoul_orientation", "Skin Ghoul", "Skin Ghouls", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendStollwurm <-
-	::Const.EntityType.addNew("stollwurm_orientation", "Stollwurm", "Stollwurmer", ::Const.FactionType.Beasts);
+	::Const.EntityType.addNew("stollwurm_orientation", "Stollwurm", "Stollwurms", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendRockUnhold <-
 	::Const.EntityType.addNew("rock_unhold_orientation", "Rock Unhold", "Rock Unholds", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendRedbackSpider <-
