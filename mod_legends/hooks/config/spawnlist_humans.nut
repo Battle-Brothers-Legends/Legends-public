@@ -45,37 +45,9 @@
 			Types =
 			[
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantButcher,
+					Type = ::Const.World.Spawn.Troops.LegendMinstrel,
 					Cost = 15,
 				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWoodsman,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMiner,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantFarmhand,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
-					Cost = 20,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantBlacksmith,
-					Cost = 20,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantSquire,
-					Cost = 25,
-				}
 			]
 		},
 		{
@@ -83,7 +55,7 @@
 			Types =
 			[
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					Cost = 20
 				}
 			]
@@ -114,35 +86,8 @@
 			Weight = 5,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantButcher,
-					Cost = 16
-				}
-			]
-		},
-		{
-			Weight = 15,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantFarmhand,
-					Cost = 15
-				}
-			]
-		},
-		{
-			Weight = 5,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					Cost = 20
-				}
-			]
-		},
-		{
-			Weight = 5,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantBlacksmith,
-					Cost = 25
 				}
 			]
 		},
@@ -150,56 +95,11 @@
 			Weight = 10,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
+					Type = ::Const.World.Spawn.Troops.LegendMinstrel,
 					Cost = 12
 				}
 			]
 		},
-		{
-			Weight = 10,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantPoacher,
-					Cost = 18
-				}
-			]
-		},
-		{
-			Weight = 5,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWoodsman,
-					Cost = 15
-				}
-			]
-		},
-		{
-			Weight = 5,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMiner,
-					Cost = 20
-				}
-			]
-		},
-		{
-			Weight = 5,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantSquire,
-					Cost = 35
-				}
-			]
-		},
-		{
-			Weight = 5,
-			Types = [
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
-					Cost = 35
-				}
-			]
-		}
 	]
 }
 
@@ -356,29 +256,13 @@
 			Types =
 			[
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantButcher,
+					Type = ::Const.World.Spawn.Troops.LegendMinstrel,
 					Cost = 15,
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					Cost = 15,
 				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWoodsman,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMiner,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantFarmhand,
-					Cost = 15,
-				}
 			]
 		}
 	]
@@ -451,7 +335,7 @@
 					Cost = 60
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
+					Type = ::Const.World.Spawn.Troops.LegendWitchHunter,
 					Cost = 25
 				}
 			]
@@ -475,7 +359,7 @@
 			Types = [
 				{
 					MaxR = 400,
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
+					Type = ::Const.World.Spawn.Troops.LegendWitchHunter,
 					Cost = 20
 				}
 			]

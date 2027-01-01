@@ -1,16 +1,15 @@
-this.legend_peasant_witchhunter <- this.inherit("scripts/entity/tactical/human", {
+this.legend_witchhunter <- this.inherit("scripts/entity/tactical/human", {
 	m = {},
 	function create()
 	{
-		this.m.Type = ::Const.EntityType.LegendPeasantWitchHunter;
+		this.m.Type = ::Const.EntityType.LegendWitchHunter;
 		this.m.BloodType = ::Const.BloodType.Red;
-		this.m.XP = ::Const.Tactical.Actor.LegendPeasantWitchHunter.XP;
+		this.m.XP = ::Const.Tactical.Actor.LegendWitchHunter.XP;
 		this.human.create();
 		this.m.Faces = ::Const.Faces.AllMale;
 		this.m.Hairs = ::Const.Hair.AllMale;
 		this.m.HairColors = ::Const.HairColors.All;
 		this.m.Beards = ::Const.Beards.All;
-		this.getFlags().add("peasant");
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/military_ranged_agent");
 		this.m.AIAgent.setActor(this);
 		this.setGender(this.m.Gender, false);
@@ -20,7 +19,7 @@ this.legend_peasant_witchhunter <- this.inherit("scripts/entity/tactical/human",
 	{
 		this.human.onInit();
 		local b = this.m.BaseProperties;
-		b.setValues(::Const.Tactical.Actor.LegendPeasantWitchHunter);
+		b.setValues(::Const.Tactical.Actor.LegendWitchHunter);
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;

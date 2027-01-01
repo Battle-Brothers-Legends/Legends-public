@@ -80,23 +80,7 @@ if (!("Spawn" in ::Const.World))
 					Cost = 15
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantButcher,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWoodsman,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMiner,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantFarmhand,
+					Type = ::Const.World.Spawn.Troops.LegendMinstrel,
 					Cost = 15,
 				},
 				{
@@ -116,16 +100,12 @@ if (!("Spawn" in ::Const.World))
 					Cost = 20
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					Cost = 20
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BarbarianMarauder,
 					Cost = 22
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantBlacksmith,
-					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.OrcBerserker,
@@ -150,10 +130,6 @@ if (!("Spawn" in ::Const.World))
 				{
 					Type = ::Const.World.Spawn.Troops.BanditMarauder,
 					Cost = 30
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantSquire,
-					Cost = 35
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.BarbarianChampion,
@@ -206,10 +182,6 @@ if (!("Spawn" in ::Const.World))
 					Cost = 15
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantPoacher,
-					Cost = 18
-				},
-				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
 					Cost = 18
 				},
@@ -226,7 +198,7 @@ if (!("Spawn" in ::Const.World))
 					Cost = 20
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
+					Type = ::Const.World.Spawn.Troops.LegendWitchHunter,
 					Cost = 25
 				},
 				{
@@ -409,23 +381,7 @@ if (!("Spawn" in ::Const.World))
 					Cost = 15
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantButcher,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWoodsman,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMiner,
-					Cost = 15,
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantFarmhand,
+					Type = ::Const.World.Spawn.Troops.LegendMinstrel,
 					Cost = 15,
 				},
 				{
@@ -473,7 +429,7 @@ if (!("Spawn" in ::Const.World))
 					Cost = 20
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					Cost = 20
 				},
 				{
@@ -483,10 +439,6 @@ if (!("Spawn" in ::Const.World))
 				{
 					Type = ::Const.World.Spawn.Troops.BarbarianMarauder,
 					Cost = 22
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantBlacksmith,
-					Cost = 25
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.Serpent,
@@ -530,10 +482,6 @@ if (!("Spawn" in ::Const.World))
 				},
 				{
 					Type = ::Const.World.Spawn.Troops.LegendMummyHeavy,
-					Cost = 35
-				},
-				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantSquire,
 					Cost = 35
 				},
 				{
@@ -726,10 +674,6 @@ if (!("Spawn" in ::Const.World))
 					Cost = 15
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantPoacher,
-					Cost = 18
-				},
-				{
 					Type = ::Const.World.Spawn.Troops.BanditMarksman,
 					Cost = 18
 				},
@@ -742,7 +686,7 @@ if (!("Spawn" in ::Const.World))
 					Cost = 20
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantWitchHunter,
+					Type = ::Const.World.Spawn.Troops.LegendWitchHunter,
 					Cost = 25
 				},
 				{

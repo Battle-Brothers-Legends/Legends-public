@@ -23,6 +23,10 @@
 - Ghosts, Skeletons and Zombies are now Immune to Insect Swarm
 - Ancient Gladiators now have their own orientation icon
 
+### Civilians
+- Removed the Peasant Butcher, Blacksmith, Farmhand, Miner, Poacher, Squire, and Woodcutter enemies
+- Witch Hunters no longer travel with peasant parties
+
 ## Perks
 - `Bard Tree` moved from magic to class
 - `Faith Tree` moved from class to magic
@@ -101,3 +105,9 @@ Scripts in `scripts/items/legend_armor/named` now all follow the `legend_named_*
 - rock unhold sprites renamed from `bust_<biome>_rockhold_*` to `bust_unhold_rock_<biome>_*` (grass, swamp, winter), the unused `bust_unhold_rock_body_02`, `bust_unhold_rock_head_02` and `bust_unhold_rock_02_injured` set is removed
 - trophies that mitigate night penalties use `m.NightMitigation` (in percent) instead of `m.NightMult`
 - `firearms_resistance_skill` now applies to any ranged skill of a weapon with the `Firearm` weapon type, and its strength is set with `m.Mult`
+
+- peasant enemies removed: `LegendPeasantButcher`, `LegendPeasantBlacksmith`, `LegendPeasantFarmhand`, `LegendPeasantMiner`, `LegendPeasantPoacher`, `LegendPeasantSquire` and `LegendPeasantWoodsman`
+- `LegendPeasantMonk` renamed to `LegendMonk`. Its scripts are now `humans/legend_monk`
+- `LegendPeasantMinstrel` renamed to `LegendMinstrel`. Its scripts are now `humans/legend_minstrel`
+- `LegendPeasantWitchHunter` renamed to `LegendWitchHunter`. Its scripts are now `humans/legend_witchhunter`
+- the Ancient Gladiator uses `ancient_gladiator_orientation` and the Escaped Gladiator `escaped_gladiator_orientation`, the old Embalmed orientation icons were removed

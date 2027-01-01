@@ -170,25 +170,11 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 	::Const.EntityType.addNew("vampire_lord_orientation", "Necrosavant Lord", "Necrosavant Lords", ::Const.FactionType.Undead);
 ::Const.EntityType.LegendRobberBaron <-
 	::Const.EntityType.addNew("banditwarlord_orientation", "Robber Baron", "Robber Barons", ::Const.FactionType.Bandits);
-::Const.EntityType.LegendPeasantButcher <-
-	::Const.EntityType.addNew("butcher_orientation", "Butcher", "Butchers", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantBlacksmith <-
-	::Const.EntityType.addNew("blacksmith_orientation", "Blacksmith", "Blacksmiths", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantMonk <-
+::Const.EntityType.LegendMonk <-
 	::Const.EntityType.addNew("monk_orientation", "Monk", "Monks", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantFarmhand <-
-	::Const.EntityType.addNew("farmhand_orientation", "Farmhand", "Farmhands", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantMinstrel <-
+::Const.EntityType.LegendMinstrel <-
 	::Const.EntityType.addNew("minstrel_orientation", "Minstrel", "Minstrels", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantPoacher <-
-	::Const.EntityType.addNew("poacher_orientation", "Poacher", "Poachers", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantWoodsman <-
-	::Const.EntityType.addNew("woodcutter_orientation", "Woodcutter", "Woodsfolk", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantMiner <-
-	::Const.EntityType.addNew("miner_orientation", "Miner", "Miners", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantSquire <-
-	::Const.EntityType.addNew("squire_orientation", "Squire", "Squires", ::Const.FactionType.Settlement);
-::Const.EntityType.LegendPeasantWitchHunter <-
+::Const.EntityType.LegendWitchHunter <-
 	::Const.EntityType.addNew("witchhunter_orientation", "Witch Hunter", "Witch Hunters", ::Const.FactionType.Settlement);
 ::Const.EntityType.LegendHalberdier <-
 	::Const.EntityType.addNew("halberdier_orientation", "Halberdier", "Halberdiers", ::Const.FactionType.NobleHouse);

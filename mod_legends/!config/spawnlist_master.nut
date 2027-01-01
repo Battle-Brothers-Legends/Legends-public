@@ -400,97 +400,31 @@
 	Script = "scripts/entity/tactical/enemies/legend_vampire_lord"
 };
 
-::Const.World.Spawn.Troops.LegendPeasantButcher <- {
-	ID = ::Const.EntityType.LegendPeasantButcher,
-	Variant = 1,
-	DieRoll = 300,
-	Strength = 5,
-	Cost = 10,
-	Row = -1,
-	NameList = ::Const.Strings.PeasantButcherNames,
-	TitleList = ::Const.Strings.PeasantButcherTitles,
-	Script = "scripts/entity/tactical/humans/legend_peasant_butcher"
-};
-
-::Const.World.Spawn.Troops.LegendPeasantBlacksmith <- {
-	ID = ::Const.EntityType.LegendPeasantBlacksmith,
-	Variant = 0,
-	Strength = 10,
-	Cost = 20,
-	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_blacksmith"
-};
-
-::Const.World.Spawn.Troops.LegendPeasantMonk <- {
-	ID = ::Const.EntityType.LegendPeasantMonk,
+::Const.World.Spawn.Troops.LegendMonk <- {
+	ID = ::Const.EntityType.LegendMonk,
 	Variant = 0,
 	Strength = 10,
 	Cost = 15,
 	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_monk"
+	Script = "scripts/entity/tactical/humans/legend_monk"
 };
 
-::Const.World.Spawn.Troops.LegendPeasantFarmhand <- {
-	ID = ::Const.EntityType.LegendPeasantFarmhand,
+::Const.World.Spawn.Troops.LegendMinstrel <- {
+	ID = ::Const.EntityType.LegendMinstrel,
 	Variant = 0,
 	Strength = 5,
 	Cost = 10,
 	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_farmhand"
+	Script = "scripts/entity/tactical/humans/legend_minstrel"
 };
 
-::Const.World.Spawn.Troops.LegendPeasantMinstrel <- {
-	ID = ::Const.EntityType.LegendPeasantMinstrel,
-	Variant = 0,
-	Strength = 5,
-	Cost = 10,
-	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_minstrel"
-};
-
-::Const.World.Spawn.Troops.LegendPeasantPoacher <- {
-	ID = ::Const.EntityType.LegendPeasantPoacher,
-	Variant = 0,
-	Strength = 5,
-	Cost = 10,
-	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_poacher"
-};
-
-::Const.World.Spawn.Troops.LegendPeasantWoodsman <- {
-	ID = ::Const.EntityType.LegendPeasantWoodsman,
-	Variant = 0,
-	Strength = 5,
-	Cost = 10,
-	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_woodsman"
-};
-
-::Const.World.Spawn.Troops.LegendPeasantMiner <- {
-	ID = ::Const.EntityType.LegendPeasantMiner,
-	Variant = 0,
-	Strength = 5,
-	Cost = 10,
-	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_miner"
-};
-
-::Const.World.Spawn.Troops.LegendPeasantSquire <- {
-	ID = ::Const.EntityType.LegendPeasantSquire,
-	Variant = 0,
-	Strength = 10,
-	Cost = 20,
-	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_squire"
-};
-
-::Const.World.Spawn.Troops.LegendPeasantWitchHunter <- {
-	ID = ::Const.EntityType.LegendPeasantWitchHunter,
+::Const.World.Spawn.Troops.LegendWitchHunter <- {
+	ID = ::Const.EntityType.LegendWitchHunter,
 	Variant = 0,
 	Strength = 15,
 	Cost = 25,
 	Row = -1,
-	Script = "scripts/entity/tactical/humans/legend_peasant_witchhunter"
+	Script = "scripts/entity/tactical/humans/legend_witchhunter"
 };
 
 ::Const.World.Spawn.Troops.LegendHalberdier <- {

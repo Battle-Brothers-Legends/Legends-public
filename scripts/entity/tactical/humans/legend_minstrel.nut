@@ -1,10 +1,10 @@
-this.legend_peasant_minstrel <- this.inherit("scripts/entity/tactical/human", {
+this.legend_minstrel <- this.inherit("scripts/entity/tactical/human", {
 	m = {},
 	function create()
 	{
-		this.m.Type = ::Const.EntityType.LegendPeasantMinstrel;
+		this.m.Type = ::Const.EntityType.LegendMinstrel;
 		this.m.BloodType = ::Const.BloodType.Red;
-		this.m.XP = ::Const.Tactical.Actor.LegendPeasantMinstrel.XP;
+		this.m.XP = ::Const.Tactical.Actor.LegendMinstrel.XP;
 		this.human.create();
 		this.m.Bodies = ::Const.Bodies.AllMale;
 		this.m.Faces = ::Const.Faces.AllMale;
@@ -21,7 +21,7 @@ this.legend_peasant_minstrel <- this.inherit("scripts/entity/tactical/human", {
 	{
 		this.human.onInit();
 		local b = this.m.BaseProperties;
-		b.setValues(::Const.Tactical.Actor.LegendPeasantMinstrel);
+		b.setValues(::Const.Tactical.Actor.LegendMinstrel);
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;

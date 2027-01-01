@@ -7,9 +7,9 @@ this.legend_poacher_guest <- this.inherit("scripts/entity/tactical/player", {
 
 	function create()
 	{
-		this.m.Type = ::Const.EntityType.LegendPeasantPoacher;
+		this.m.Type = ::Const.EntityType.BanditPoacher;
 		this.m.BloodType = ::Const.BloodType.Red;
-		this.m.XP = ::Const.Tactical.Actor.LegendPeasantPoacher.XP;
+		this.m.XP = ::Const.Tactical.Actor.BanditPoacher.XP;
 		this.m.IsGuest = true;
 		this.player.create();
 		this.m.Bodies = ::Const.Bodies.AllMale;
@@ -29,7 +29,7 @@ this.legend_poacher_guest <- this.inherit("scripts/entity/tactical/player", {
 	{
 		this.player.onInit();
 		local b = this.m.BaseProperties;
-		b.setValues(::Const.Tactical.Actor.LegendPeasantPoacher);
+		b.setValues(::Const.Tactical.Actor.BanditPoacher);
 		b.TargetAttractionMult = 1.1;
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;

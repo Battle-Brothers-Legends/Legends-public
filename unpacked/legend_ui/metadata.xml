@@ -315,6 +315,7 @@
 	<sprite id="werebear_orientation"  ic="FF22200A" img="orientation\werebear_orientation.png" />
 	<sprite id="white_direwolf_orientation"  ic="FF22200A" img="orientation\white_direwolf_orientation.png" />
 	<sprite id="wicht_orientation" ic="FF22200A" img="orientation\wicht_orientation.png" />
+	<sprite id="witchhunter_orientation" ic="FF22200A" img="orientation\witchhunter_orientation.png" />
 	<sprite id="catapult_orientation" ic="FF22200A" img="orientation\catapult_orientation.png" />
 	<sprite id="horse_orientation"  ic="FF22200A" img="orientation\horse_orientation.png" />	
 

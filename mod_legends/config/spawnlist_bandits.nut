@@ -24,7 +24,7 @@
 			Roll = true
 		},
 		{
-			Type = ::Const.World.Spawn.Troops.LegendPeasantMonk, //stops morale shenanigans
+			Type = ::Const.World.Spawn.Troops.LegendMonk, //stops morale shenanigans
 			Weight = 75,
 			Cost = 2,
 			MinCount = 1,
@@ -144,12 +144,12 @@
 			Types =
 			[
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMinstrel,
+					Type = ::Const.World.Spawn.Troops.LegendMinstrel,
 					MaxCount = 3,
 					Cost = 20
 				},
 				{
-					Type = ::Const.World.Spawn.Troops.LegendPeasantMonk,
+					Type = ::Const.World.Spawn.Troops.LegendMonk,
 					MaxCount = 3,
 					Cost = 20
 				}
