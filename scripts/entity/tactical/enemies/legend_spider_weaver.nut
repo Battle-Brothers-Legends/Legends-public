@@ -8,7 +8,7 @@ this.legend_spider_weaver <- this.inherit("scripts/entity/tactical/legend_spider
 		this.m.CorpseName = "A Webknecht Weaver";
 		this.m.SizeRange = [85, 100];
 		this.legend_spider_abstract.create();
-		this.m.AIAgent = ::new("scripts/ai/tactical/agents/spider_agent");
+		this.m.AIAgent = ::new("scripts/ai/tactical/agents/legend_spider_weaver_agent");
 		this.m.AIAgent.setActor(this);
 
 		local rolls = ::Legends.Items.extraLootChance(1);
@@ -17,6 +17,14 @@ this.legend_spider_weaver <- this.inherit("scripts/entity/tactical/legend_spider
 				[100, "scripts/items/misc/spider_silk_item"]
 			]);
 		}
+	}
+
+	function getIdealRange() {
+		return 2;
+	}
+
+	function isArmedWithMeleeWeapon() {
+		return true;
 	}
 
 	function onInit() {
@@ -33,6 +41,7 @@ this.legend_spider_weaver <- this.inherit("scripts/entity/tactical/legend_spider
 
 		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Effects.grant(this, ::Legends.Effect.Dodge);
+			::Legends.Effects.grant(this, ::Legends.Perk.LegendTumble); // :evilgrin:
 			::Legends.Traits.grant(this, ::Legends.Trait.Fearless);
 		}
 	}
