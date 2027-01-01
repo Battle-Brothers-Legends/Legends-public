@@ -21,6 +21,7 @@
 
 ### Undead
 - Ghosts, Skeletons and Zombies are now Immune to Insect Swarm
+- Ancient Gladiators now have their own orientation icon
 
 ## Perks
 - `Bard Tree` moved from magic to class

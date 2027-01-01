@@ -205,7 +205,7 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.LegendHorse <-
 	::Const.EntityType.addNew("horse_orientation", "Horse", "Horses");
 ::Const.EntityType.SkeletonGladiator <-
-	::Const.EntityType.addNew("gladiator_orientation", "Ancient Gladiator", "Ancient Gladiators", ::Const.FactionType.Undead);
+	::Const.EntityType.addNew("ancient_gladiator_orientation", "Ancient Gladiator", "Ancient Gladiators", ::Const.FactionType.Undead);
 ::Const.EntityType.BanditRabblePoacher <-
 	::Const.EntityType.addNew("rabble_poacher_orientation", "Bandit Rabble Poacher", "Bandit Rabble Poachers", ::Const.FactionType.Bandits);
 ::Const.EntityType.BanditVermes <-
@@ -309,4 +309,4 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 ::Const.EntityType.LegendExecutionerHigh <-
 	::Const.EntityType.addNew("nomad_05_orientation", "Executioner", "Executioners", ::Const.FactionType.OrientalBandits);
 ::Const.EntityType.LegendEscapedGladiator <-
-	::Const.EntityType.addNew("gladiator_orientation", "Escaped Gladiator", "Escaped Gladiators", ::Const.FactionType.OrientalBandits);
+	::Const.EntityType.addNew("escaped_gladiator_orientation", "Escaped Gladiator", "Escaped Gladiators", ::Const.FactionType.OrientalBandits);

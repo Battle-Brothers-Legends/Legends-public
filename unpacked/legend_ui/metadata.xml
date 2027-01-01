@@ -259,6 +259,7 @@
 	<sprite id="perk_spec_xbow_mini" offsetY="35" ic="FF374B50" img="skills/mini/perk_spec_xbow_mini.png" />
 		
 	<!-- Orientation below -->
+	<sprite id="ancient_gladiator_orientation" ic="FF22200A" img="orientation\ancient_gladiator_orientation.png" />
 	<sprite id="bandit_executioner_orientation" ic="FF22200A" img="orientation\bandit_executioner_orientation.png" />
 	<sprite id="banditoutrider_orientation" ic="FF22200A" img="orientation\banditoutrider_orientation.png" />
 	<sprite id="banditwarlord_orientation" ic="FF22200A" img="orientation\banditwarlord_orientation.png" />
@@ -269,13 +270,11 @@
 	<sprite id="basilisk_drone_orientation" ic="FF22200A" img="orientation\basilisk_drone_orientation.png" />
 	<sprite id="basilisk_sentry_orientation" ic="FF22200A" img="orientation\basilisk_sentry_orientation.png" />
 	<sprite id="bear_orientation"  ic="FF22200A" img="orientation\bear_orientation.png" />
-	<sprite id="blacksmith_orientation"  ic="FF22200A" img="orientation\blacksmith_orientation.png" />
-	<sprite id="butcher_orientation"  ic="FF22200A" img="orientation\butcher_orientation.png" />
 	<sprite id="cat_orientation"  ic="FF22200A" img="orientation\cat_orientation.png" />
 	<sprite id="dawg_orientation" ic="FF22200A" img="orientation\dawg_orientation.png" />
 	<sprite id="demonalp_orientation"  ic="FF22200A" img="orientation\demonalp_orientation.png" />
 	<sprite id="enraged_hyena_orientation" ic="FF22200A" img="orientation\enraged_hyena_orientation.png" />
-	<sprite id="farmhand_orientation"  ic="FF22200A" img="orientation\farmhand_orientation.png" />
+	<sprite id="escaped_gladiator_orientation" ic="FF22200A" img="orientation\escaped_gladiator_orientation.png" />
 	<sprite id="fencer_orientation" ic="FF22200A" img="orientation\fencer_orientation.png" />
 	<sprite id="goblin_direwolf_rider_orientation" ic="FF22200A" img="orientation\goblin_direwolf_rider_orientation.png" />
 	<sprite id="goblin_fiend_orientation" ic="FF22200A" img="orientation\goblin_fiend_orientation.png" />
@@ -289,17 +288,16 @@
 	<sprite id="halberdier_orientation"  ic="FF22200A" img="orientation\halberdier_orientation.png" />
 	<sprite id="hexen_leader_orientation"  ic="FF22200A" img="orientation\hexen_leader_orientation.png" />
 	<sprite id="hollenhound_orientation"  ic="FF22200A" img="orientation\hollenhound_orientation.png" />
-	<sprite id="miner_orientation"  ic="FF22200A" img="orientation\miner_orientation.png" />
+	<sprite id="lamia_orientation" ic="FF22200A" img="orientation\lamia_orientation.png" />
 	<sprite id="minstrel_orientation"  ic="FF22200A" img="orientation\minstrel_orientation.png" />
 	<sprite id="monk_orientation"  ic="FF22200A" img="orientation\monk_orientation.png" />
-	<sprite id="mummy_heavy_orientation" ic="FF22200A" img="orientation\mummy_heavy_orientation.png" />
-	<sprite id="mummy_light_orientation"  ic="FF22200A" img="orientation\mummy_light_orientation.png" />
-	<sprite id="mummy_medium_orientation"  ic="FF22200A" img="orientation\mummy_medium_orientation.png" />
-	<sprite id="mummy_priest_orientation"  ic="FF22200A" img="orientation\mummy_priest_orientation.png" />
-	<sprite id="mummy_queen_orientation"  ic="FF22200A" img="orientation\mummy_queen_orientation.png" />
+	<sprite id="mummy_bird_orientation" ic="FF22200A" img="orientation\mummy_bird_orientation.png" />
+	<sprite id="mummy_croc_orientation" ic="FF22200A" img="orientation\mummy_croc_orientation.png" />
+	<sprite id="mummy_dog_orientation" ic="FF22200A" img="orientation\mummy_dog_orientation.png" />
+	<sprite id="mummy_hippo_orientation" ic="FF22200A" img="orientation\mummy_hippo_orientation.png" />
+	<sprite id="mummy_slave_orientation" ic="FF22200A" img="orientation\mummy_slave_orientation.png" />
 	<sprite id="orc_behemoth_orientation" ic="FF22200A" img="orientation\orc_behemoth_orientation.png" />
 	<sprite id="orc_elite_orientation"  ic="FF22200A" img="orientation\orc_elite_orientation.png" />
-	<sprite id="poacher_orientation"  ic="FF22200A" img="orientation\poacher_orientation.png" />
 	<sprite id="rabble_orientation"  ic="FF22200A" img="orientation\rabble_orientation.png" />
 	<sprite id="rabble_poacher_orientation"  ic="FF22200A" img="orientation\rabble_poacher_orientation.png" />
 	<sprite id="redback_spider_orientation"  ic="FF22200A" img="orientation\redback_spider_orientation.png" />
@@ -307,16 +305,16 @@
 	<sprite id="rock_unhold_frost_orientation"  ic="FF22200A" img="orientation\rock_unhold_frost_orientation.png" />
 	<sprite id="rock_unhold_orientation"  ic="FF22200A" img="orientation\rock_unhold_orientation.png" />
 	<sprite id="slinger_orientation"  ic="FF22200A" img="orientation\slinger_orientation.png" />
+	<sprite id="spider_leaper_orientation" ic="FF22200A" img="orientation\spider_leaper_orientation.png" />
+	<sprite id="spider_queen_orientation" ic="FF22200A" img="orientation\spider_queen_orientation.png" />
+	<sprite id="spider_weaver_orientation" ic="FF22200A" img="orientation\spider_weaver_orientation.png" />
 	<sprite id="skin_ghoul_orientation"  ic="FF22200A" img="orientation\skin_ghoul_orientation.png" />
 	<sprite id="spider_cluster_orientation"  ic="FF22200A" img="orientation\spider_cluster_orientation.png" />
-	<sprite id="squire_orientation" ic="FF22200A" img="orientation\squire_orientation.png" />
 	<sprite id="stollwurm_orientation"  ic="FF22200A" img="orientation\stollwurm_orientation.png" />
 	<sprite id="vampire_lord_orientation"  ic="FF22200A" img="orientation\vampire_lord_orientation.png" />
 	<sprite id="werebear_orientation"  ic="FF22200A" img="orientation\werebear_orientation.png" />
 	<sprite id="white_direwolf_orientation"  ic="FF22200A" img="orientation\white_direwolf_orientation.png" />
 	<sprite id="wicht_orientation" ic="FF22200A" img="orientation\wicht_orientation.png" />
-	<sprite id="witchhunter_orientation"  ic="FF22200A" img="orientation\witchhunter_orientation.png" />
-	<sprite id="woodcutter_orientation"  ic="FF22200A" img="orientation\woodcutter_orientation.png" />
 	<sprite id="catapult_orientation" ic="FF22200A" img="orientation\catapult_orientation.png" />
 	<sprite id="horse_orientation"  ic="FF22200A" img="orientation\horse_orientation.png" />	
 
