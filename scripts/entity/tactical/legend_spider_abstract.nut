@@ -3,8 +3,12 @@ this.legend_spider_abstract <- this.inherit("scripts/entity/tactical/actor", {
 		Size = 1.0,
 		SizeRange = [70, 90],
 		Brush = "",
+		BodyBrush = null,
+		BodyScale = 1.0,
+		HeadScale = 1.0,
 		Bodies = 1,
 		Heads = 1,
+		Injuries = 1,
 		Variant = 1,
 		Stats = null,
 		CorpseName = "A Webknecht",
@@ -19,6 +23,10 @@ this.legend_spider_abstract <- this.inherit("scripts/entity/tactical/actor", {
 	},
 
 	function create() {
+		if (this.m.BodyBrush == null) {
+			this.m.BodyBrush = this.m.Brush;
+		}
+
 		this.m.BloodType = ::Const.BloodType.Green;
 		this.m.XP = this.m.Stats.XP;
 		this.m.BloodSplatterOffset = this.createVec(0, 0);
@@ -93,34 +101,36 @@ this.legend_spider_abstract <- this.inherit("scripts/entity/tactical/actor", {
 			local body = this.getSprite("body");
 			local head = this.getSprite("head");
 			local headBrush = this.m.Brush + "_head_0" + ::Math.min(this.m.Variant, this.m.Heads) + "_dead";
-			local decal = _tile.spawnDetail(this.m.Brush + "_body_01_dead", ::Const.Tactical.DetailFlag.Corpse, flip);
+			local bodyScale = 0.9 * this.m.Size * this.m.BodyScale;
+			local headScale = 0.9 * this.m.Size * this.m.HeadScale;
+			local decal = _tile.spawnDetail(this.m.BodyBrush + "_body_01_dead", ::Const.Tactical.DetailFlag.Corpse, flip);
 			decal.Color = body.Color;
 			decal.Saturation = body.Saturation;
-			decal.Scale = 0.9 * this.m.Size;
+			decal.Scale = bodyScale;
 
 			if (_fatalityType != ::Const.FatalityType.Decapitated) {
 				decal = _tile.spawnDetail(headBrush, ::Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Color = head.Color;
 				decal.Saturation = head.Saturation;
-				decal.Scale = 0.9 * this.m.Size;
+				decal.Scale = headScale;
 			} else {
 				local decap = ::Tactical.spawnHeadEffect(this.getTile(), [headBrush], this.createVec(-50, -10), 0.0, "bust_spider_head_01_dead_bloodpool");
 				decap[0].Color = head.Color;
 				decap[0].Saturation = head.Saturation;
-				decap[0].Scale = 0.9 * this.m.Size;
+				decap[0].Scale = headScale;
 			}
 
 			if (_skill && _skill.getProjectileType() == ::Const.ProjectileType.Arrow) {
 				decal = _tile.spawnDetail("bust_spider_body_01_dead_arrows", ::Const.Tactical.DetailFlag.Corpse, flip);
-				decal.Scale = 0.9 * this.m.Size;
+				decal.Scale = bodyScale;
 			}
 
 			if (_fatalityType == ::Const.FatalityType.Disemboweled) {
 				decal = _tile.spawnDetail("bust_spider_gut", ::Const.Tactical.DetailFlag.Corpse, flip);
-				decal.Scale = 0.9 * this.m.Size;
+				decal.Scale = bodyScale;
 			} else if (_fatalityType == ::Const.FatalityType.Smashed) {
 				decal = _tile.spawnDetail("bust_spider_skull", ::Const.Tactical.DetailFlag.Corpse, flip);
-				decal.Scale = 0.9 * this.m.Size;
+				decal.Scale = bodyScale;
 			}
 
 			this.spawnTerrainDropdownEffect(_tile);
@@ -171,7 +181,7 @@ this.legend_spider_abstract <- this.inherit("scripts/entity/tactical/actor", {
 		local legs_back = this.addSprite("legs_back");
 		legs_back.setBrush(this.m.Brush + "_legs_back");
 		local body = this.addSprite("body");
-		body.setBrush(this.m.Brush + "_body_0" + this.m.Variant);
+		body.setBrush(this.m.BodyBrush + "_body_0" + this.m.Variant);
 
 		if (::Math.rand(0, 100) < 90) {
 			body.varySaturation(0.3);
@@ -198,7 +208,7 @@ this.legend_spider_abstract <- this.inherit("scripts/entity/tactical/actor", {
 		head.Saturation = body.Saturation;
 		local injury = this.addSprite("injury");
 		injury.Visible = false;
-		injury.setBrush(this.m.Brush + "_0" + this.m.Variant + "_injured");
+		injury.setBrush(this.m.BodyBrush + "_0" + ::Math.min(this.m.Variant, this.m.Injuries) + "_injured");
 		this.addDefaultStatusSprites();
 		this.getSprite("status_rooted").Scale = 0.65;
 		this.setSpriteOffset("status_rooted", this.createVec(7, 10));
@@ -211,17 +221,19 @@ this.legend_spider_abstract <- this.inherit("scripts/entity/tactical/actor", {
 	function setSize(_s) {
 		this.m.Size = _s;
 		this.m.DecapitateBloodAmount = _s * 0.75;
-		local offset = this.createVec(0, -10.0 * (1.0 - _s));
+		local bodyScale = _s * this.m.BodyScale;
+		local offset = this.createVec(0, -10.0 * (1.0 - bodyScale));
 
 		foreach (sprite in ["body", "body_detail", "head", "injury", "legs_back", "legs_front"]) {
-			this.getSprite(sprite).Scale = _s;
+			this.getSprite(sprite).Scale = bodyScale;
 			this.setSpriteOffset(sprite, offset);
 		}
 
-		this.getSprite("status_rooted").Scale = _s * 0.65;
-		this.getSprite("status_rooted_back").Scale = _s * 0.65;
-		this.setSpriteOffset("status_rooted", this.createVec(7, 10 - 10.0 * (1.0 - _s)));
-		this.setSpriteOffset("status_rooted_back", this.createVec(7, 10 - 10.0 * (1.0 - _s)));
+		this.getSprite("head").Scale = _s * this.m.HeadScale;
+		this.getSprite("status_rooted").Scale = bodyScale * 0.65;
+		this.getSprite("status_rooted_back").Scale = bodyScale * 0.65;
+		this.setSpriteOffset("status_rooted", this.createVec(7, 10 - 10.0 * (1.0 - bodyScale)));
+		this.setSpriteOffset("status_rooted_back", this.createVec(7, 10 - 10.0 * (1.0 - bodyScale)));
 	}
 
 });

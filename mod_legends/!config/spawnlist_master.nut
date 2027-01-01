@@ -342,6 +342,15 @@
 	Script = "scripts/entity/tactical/enemies/legend_redback_spider"
 };
 
+::Const.World.Spawn.Troops.LegendSpiderSoldier <- {
+	ID = ::Const.EntityType.LegendSpiderSoldier,
+	Variant = 0,
+	Strength = 20,
+	Cost = 18,
+	Row = -1,
+	Script = "scripts/entity/tactical/enemies/legend_spider_soldier"
+};
+
 ::Const.World.Spawn.Troops.LegendSpiderLeaper <- {
 	ID = ::Const.EntityType.LegendSpiderLeaper,
 	Variant = 0,

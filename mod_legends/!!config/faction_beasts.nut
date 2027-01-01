@@ -92,6 +92,25 @@
 		0
 	]
 };
+::Const.Tactical.Actor.LegendSpiderSoldier <- {
+	XP = 175,
+	ActionPoints = 12,
+	Hitpoints = 90,
+	Bravery = 60,
+	Stamina = 195,
+	MeleeSkill = 75,
+	RangedSkill = 0,
+	MeleeDefense = 10,
+	RangedDefense = 20,
+	Initiative = 165,
+	FatigueEffectMult = 1.0,
+	MoraleEffectMult = 1.0,
+	FatigueRecoveryRate = 25,
+	Armor = [
+		100,
+		100
+	]
+};
 ::Const.Tactical.Actor.LegendSpiderLeaper <- {
 	XP = 200,
 	ActionPoints = 14,

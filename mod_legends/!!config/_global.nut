@@ -152,6 +152,8 @@ for (local i = -1; i < ::Const.EntityIcon.len(); i++) {
 	::Const.EntityType.addNew("redback_spider_orientation", "Redback Spider", "Redback Spiders", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendSpiderCluster <-
 	::Const.EntityType.addNew("spider_cluster_orientation", "Webknecht Cluster", "Webknecht Clusters", ::Const.FactionType.Beasts);
+::Const.EntityType.LegendSpiderSoldier <-
+	::Const.EntityType.addNew("spider_soldier_orientation", "Webkampfer", "Webkampfers", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendSpiderLeaper <-
 	::Const.EntityType.addNew("spider_leaper_orientation", "Webspringer", "Webspringers", ::Const.FactionType.Beasts);
 ::Const.EntityType.LegendSpiderQueen <-

@@ -307,6 +307,7 @@
 	<sprite id="slinger_orientation"  ic="FF22200A" img="orientation\slinger_orientation.png" />
 	<sprite id="spider_leaper_orientation" ic="FF22200A" img="orientation\spider_leaper_orientation.png" />
 	<sprite id="spider_queen_orientation" ic="FF22200A" img="orientation\spider_queen_orientation.png" />
+	<sprite id="spider_soldier_orientation" ic="FF22200A" img="orientation\spider_soldier_orientation.png" />
 	<sprite id="spider_weaver_orientation" ic="FF22200A" img="orientation\spider_weaver_orientation.png" />
 	<sprite id="skin_ghoul_orientation"  ic="FF22200A" img="orientation\skin_ghoul_orientation.png" />
 	<sprite id="spider_cluster_orientation"  ic="FF22200A" img="orientation\spider_cluster_orientation.png" />

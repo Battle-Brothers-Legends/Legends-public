@@ -12,7 +12,7 @@
 ## Enemies
 ### Beasts
 - Wurms are now immune to Insect Swarm
-- New Webknecht variants: the Webspringer leaps onto its prey to batter and knock it over, the Webjager webs from the back line and drags webbed prey out of formation, and the Webherrin spawns Webknecht Clusters around herself
+- New Webknecht variants: the Webkampfer is a larger and stronger Webknecht, the Webspringer leaps onto its prey to batter and knock it over, the Webjager webs from the back line and drags webbed prey out of formation, and the Webherrin spawns Webknecht Clusters around herself
 - Beasts and Hexen can now spawn as champions
 - Each champion beast rolls a champion effect and is named after it
 - Champion beasts drop an Essence of their kind. Used on gear crafted from that beast it turns regular gear into its named version, or rerolls the stats of gear that is already named

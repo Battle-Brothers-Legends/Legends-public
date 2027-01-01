@@ -280,6 +280,7 @@ gt.tnf_debug.actors <- {
     "LegendHexeLeader",
     "LegendDemonAlp",
     "LegendRedbackSpider",
+    "LegendSpiderSoldier",
     "LegendSpiderLeaper",
     "LegendSpiderQueen",
     "LegendSpiderWeaver",
