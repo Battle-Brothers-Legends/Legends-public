@@ -70,7 +70,7 @@ this.legend_orc_elite_potion_item <- this.inherit("scripts/items/misc/anatomist/
 	}
 
 	function onUse(_actor, _item = null) {
-		::Legends.Effects.grant(_actor, ::Legends.Effect.LegendOrcBehemothPotion);
+		::Legends.Effects.grant(_actor, ::Legends.Effect.LegendOrcElitePotion);
 		return this.anatomist_potion_item.onUse(_actor, _item);
 	}
 });
