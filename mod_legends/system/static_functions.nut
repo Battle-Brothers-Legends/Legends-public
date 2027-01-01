@@ -19,7 +19,7 @@
 	return ::Legends.S.isEntityActionDisabled(_entity) || properties.IsRooted;
 };
 
-::Legends.S.isEntityActionDisabled <- @(_entity) _entity.getCurrentProperties().IsStunned || ::Legends.Effect.has(_entity, ::Legend.Effect.Horrified);
+::Legends.S.isEntityActionDisabled <- @(_entity) _entity.getCurrentProperties().IsStunned || ::Legends.Effects.has(_entity, ::Legend.Effect.Horrified);
 
 
 ::Legends.S.isEntityNullOrDead <- function (_entity, _otherEntity = 0) {
