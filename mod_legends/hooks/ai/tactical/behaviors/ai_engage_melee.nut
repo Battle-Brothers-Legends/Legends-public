@@ -1,5 +1,7 @@
 ::mods_hookExactClass("ai/tactical/behaviors/ai_engage_melee", function(o)
 {
+	o.m.PossibleSkills.push(::Legends.Actives.getID(::Legends.Active.LegendSpiderLeaperJump));
+
 	// todo, renamed because it doesn't work properly, hangs battle... - chopeks
 	o.onEvaluate <- function ( _entity )
 	{

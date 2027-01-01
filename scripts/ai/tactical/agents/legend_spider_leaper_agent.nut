@@ -3,7 +3,7 @@ this.legend_spider_leaper_agent <- this.inherit("scripts/ai/tactical/agents/spid
 
 	function onAddBehaviors() {
 		this.spider_agent.onAddBehaviors();
-		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_darkflight"));
+		this.addBehavior(::new("scripts/ai/tactical/behaviors/ai_charge"));
 	}
 
 });

@@ -26,6 +26,7 @@ local count = ::Const.AI.Behavior.ID.COUNT;
 ::Const.AI.Behavior.ID.SlingstaffMoveIntoRange <- count++;
 ::Const.AI.Behavior.ID.LegendHaftstrike <- count++;
 ::Const.AI.Behavior.ID.LegendSpiderSpawn <- count++;
+::Const.AI.Behavior.ID.LegendSpiderDragWeb <- count++;
 ::Const.AI.Behavior.ID.COUNT = count;
 
 ::Const.AI.Behavior.Name.extend([
@@ -34,7 +35,8 @@ local count = ::Const.AI.Behavior.ID.COUNT;
 	"Corruption",
 	"SlingstaffMoveIntoRange",
 	"Haftstrike",
-	"SpiderSpawn"
+	"SpiderSpawn",
+	"SpiderDragWeb"
 ]);
 
 ::Const.AI.Behavior.Order.Corruption <- 39;
@@ -43,12 +45,14 @@ local count = ::Const.AI.Behavior.ID.COUNT;
 ::Const.AI.Behavior.Order.SlingstaffMoveIntoRange <- 60;
 ::Const.AI.Behavior.Order.LegendHaftstrike <- 20;
 ::Const.AI.Behavior.Order.LegendSpiderSpawn <- 39;
+::Const.AI.Behavior.Order.LegendSpiderDragWeb <- 39;
 
 ::Const.AI.Behavior.Score.Howl <- 60;
 ::Const.AI.Behavior.Score.Corruption <- 480;
 ::Const.AI.Behavior.Score.SpawnShadow <- 2000;
 ::Const.AI.Behavior.Score.SlingstaffMoveIntoRange <- 60;
 ::Const.AI.Behavior.Score.LegendSpiderSpawn <- 600;
+::Const.AI.Behavior.Score.LegendSpiderDragWeb <- 300;
 
 ::Const.AI.Behavior.HowlMaxMoraleRatio <- 2.5;
 ::Const.AI.Behavior.HowlMinAlliesInRange <- 1;

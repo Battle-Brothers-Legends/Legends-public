@@ -7,7 +7,7 @@ this.legend_spider_queen <- this.inherit("scripts/entity/tactical/legend_spider_
 		this.m.Brush = "bust_spider_queen";
 		this.m.Bodies = 2;
 		this.m.Heads = 2;
-		this.m.CorpseName = "A Webknecht Queen";
+		this.m.CorpseName = "A Webherrin";
 		this.m.SizeRange = [95, 105];
 		this.legend_spider_abstract.create();
 		this.m.AIAgent = ::new("scripts/ai/tactical/agents/legend_spider_queen_agent");

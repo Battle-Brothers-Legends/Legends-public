@@ -3,6 +3,7 @@
 	o.m.PossibleSkills.extend([
 		::Legends.Actives.getID(::Legends.Active.Charge),
 		::Legends.Actives.getID(::Legends.Active.UnstoppableCharge),
-		::Legends.Actives.getID(::Legends.Active.LegendHorseCharge)
+		::Legends.Actives.getID(::Legends.Active.LegendHorseCharge),
+		::Legends.Actives.getID(::Legends.Active.LegendSpiderLeaperJump)
 	]);
 });

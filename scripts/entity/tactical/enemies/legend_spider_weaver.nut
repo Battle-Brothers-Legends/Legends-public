@@ -5,7 +5,7 @@ this.legend_spider_weaver <- this.inherit("scripts/entity/tactical/legend_spider
 		this.m.Type = ::Const.EntityType.LegendSpiderWeaver;
 		this.m.Stats = ::Const.Tactical.Actor.LegendSpiderWeaver;
 		this.m.Brush = "bust_spider_weaver";
-		this.m.CorpseName = "A Webknecht Weaver";
+		this.m.CorpseName = "A Webmeister";
 		this.m.SizeRange = [85, 100];
 		this.legend_spider_abstract.create();
 		this.m.AIAgent = ::new("scripts/ai/tactical/agents/legend_spider_weaver_agent");
@@ -19,11 +19,7 @@ this.legend_spider_weaver <- this.inherit("scripts/entity/tactical/legend_spider
 		}
 	}
 
-	function getIdealRange() {
-		return 2;
-	}
-
-	function isArmedWithMeleeWeapon() {
+	function hasRangedWeapon(_trueRangedOnly = false) {
 		return true;
 	}
 
@@ -33,6 +29,7 @@ this.legend_spider_weaver <- this.inherit("scripts/entity/tactical/legend_spider
 		web.setBrush("bust_spider_weaver_body_01_web");
 		web.Visible = true;
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSpiderWeaverShootWeb);
+		::Legends.Actives.grant(this, ::Legends.Active.LegendSpiderWeaverDragWeb);
 		::Legends.Actives.grant(this, ::Legends.Active.LegendSpiderWeaverStab);
 		::Legends.Perks.grant(this, ::Legends.Perk.Footwork);
 		::Legends.Perks.grant(this, ::Legends.Perk.Pathfinder);

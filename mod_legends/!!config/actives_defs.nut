@@ -1463,6 +1463,12 @@ if (!("Actives" in ::Legends)) {
 	LegendSpiderQueenSpitWeb = {
 		Name = "Spit Web"
 	},
+	LegendSpiderWeaverDragWeb = {
+		Name = "Drag Web",
+		Icon = "skills/legend_spider_weaver_shoot_web.png",
+		IconDisabled = "skills/legend_spider_weaver_shoot_web_bw.png",
+		Overlay = "legend_spider_weaver_shoot_web"
+	},
 	LegendSpiderWeaverShootWeb = {
 		Name = "Shoot Web"
 	},

@@ -33,6 +33,15 @@ this.legend_spider_weaver_shoot_web_skill <- this.inherit("scripts/skills/active
 			text = "Can only be used once each turn"
 		});
 
+		if (this.getContainer().getActor().isEngagedInMelee()) {
+			tooltip.push({
+				id = 11,
+				type = "text",
+				icon = "ui/tooltips/warning.png",
+				text = "[color=%negative%]Can not be used because this character is engaged in melee[/color]"
+			});
+		}
+
 		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInNetCasting) {
 			tooltip.push({
 				id = 10,
@@ -42,6 +51,10 @@ this.legend_spider_weaver_shoot_web_skill <- this.inherit("scripts/skills/active
 			});
 		}
 		return tooltip;
+	}
+
+	function isUsable() {
+		return this.web_skill.isUsable() && !this.getContainer().getActor().isEngagedInMelee();
 	}
 
 	function onUse(_user, _targetTile) {
