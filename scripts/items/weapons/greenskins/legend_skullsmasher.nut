@@ -8,7 +8,7 @@ this.legend_skullsmasher <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.Description = "A massive crude hammer with a head fashioned from a chunk of solid iron. Not well suited for human hands.";
 		this.m.IconLarge = "weapons/melee/legend_skullsmasher_01.png";
 		this.m.Icon = "weapons/melee/legend_skullsmasher_01_70x70.png";
-		this.m.WeaponType = ::Const.Items.WeaponType.Hammer;
+		this.m.WeaponType = ::Const.Items.WeaponType.Hammer | ::Const.Items.WeaponType.Axe;
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.MeleeWeapon | ::Const.Items.ItemType.OneHanded;
 		this.m.IsDoubleGrippable = true;
@@ -35,5 +35,6 @@ this.legend_skullsmasher <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.Hammer);
 		::Legends.Actives.grant(this, ::Legends.Active.CrushArmor);
+		::Legends.Actives.grant(this, ::Legends.Active.SplitShield);
 	}
 });
