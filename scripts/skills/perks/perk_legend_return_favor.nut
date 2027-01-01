@@ -75,7 +75,7 @@ this.perk_legend_return_favor <- this.inherit("scripts/skills/skill", {
 
 	function onShieldHitSkills (_skill, _attacker, _shield) {
 		local actor = this.getContainer().getActor();
-		if (!::Legends.S.isEntityNullOrDead(_attacker, actor) && !_attacker.isAlliedWith(actor) && _attacker.getTile().getDistanceTo(actor.getTile()) == 1 && ::Tactical.TurnSequenceBar.getActiveEntity() != null && ::Tactical.TurnSequenceBar.getActiveEntity().getID() == _attacker.getID() && _skill != null && !_skill.isIgnoringRiposte()) {
+		if (!::Legends.S.isEntityNullOrDead(_attacker, actor) && !_attacker.isAlliedWith(actor) && _attacker.getTile().getDistanceTo(actor.getTile()) == 1 && !::Legends.S.isEntityActionDisabled(actor) && ::Tactical.TurnSequenceBar.getActiveEntity() != null && ::Tactical.TurnSequenceBar.getActiveEntity().getID() == _attacker.getID() && _skill != null && !_skill.isIgnoringRiposte()) {
 			local skill = null;
 			foreach (s in this.m.ShieldSkills) {
 				if (::Legends.Actives.has(this, s)) {

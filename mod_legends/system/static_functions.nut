@@ -16,8 +16,11 @@
 
 ::Legends.S.isEntityMovementDisabled <- function (_entity) {
 	local properties = _entity.getCurrentProperties();
-	return properties.IsStunned || properties.IsRooted;
+	return ::Legends.S.isEntityActionDisabled(_entity) || properties.IsRooted;
 };
+
+::Legends.S.isEntityActionDisabled <- @(_entity) _entity.getCurrentProperties().IsStunned || ::Legends.Effect.has(_entity, ::Legend.Effect.Horrified);
+
 
 ::Legends.S.isEntityNullOrDead <- function (_entity, _otherEntity = 0) {
 	if (::Legends.S.isNull(_entity) || !_entity.isAlive() || _entity.isDying()) {
