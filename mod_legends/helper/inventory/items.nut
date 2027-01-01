@@ -2,11 +2,11 @@ if (!("Items" in ::Legends)) {
 	::Legends.Items <- {};
 }
 
-::Legends.Items.hasItemFlag <- @(_item, _flag)(_item != null ? _item.getFlags().has(_flag) : false);
+::Legends.Items.hasItemFlag <- @(_item, _flag) (_item != null ? _item.getFlags().has(_flag) : false);
 
-::Legends.Items.isWarhoundAllowedIntoBags <- @(_item, _entity)((_item.getID().find("wardog") == null && _item.getID().find("warhound") == null) || ::Legends.Perks.has(_entity, ::Legends.Perk.LegendPackLeader));
+::Legends.Items.isWarhoundAllowedIntoBags <- @(_item, _entity) ((_item.getID().find("wardog") == null && _item.getID().find("warhound") == null) || ::Legends.Perks.has(_entity, ::Legends.Perk.LegendPackLeader));
 
-::Legends.Items.extraLootChance <- @(_baseLootAmount = 0)(_baseLootAmount + ("State" in ::Tactical && ::Tactical.State != null && !::Tactical.State.isScenarioMode() && ::Math.rand(1, 100) <= (::World.Assets.getExtraLootChance() + ::World.Assets.m.ProfessionEffect.LegendSkinning) ? 1 : 0));
+::Legends.Items.extraLootChance <- @(_baseLootAmount = 0) (_baseLootAmount + ("State" in ::Tactical && ::Tactical.State != null && !::Tactical.State.isScenarioMode() && ::Math.rand(1, 100) <= (::World.Assets.getExtraLootChance() + ::World.Assets.m.ProfessionEffect.LegendSkinning) ? 1 : 0));
 
 ::Legends.Items.getDroppableRunes <- function (_droppableRunes = []) {
 	local selected = ::Legends.Array.rand(_droppableRunes);
@@ -15,7 +15,103 @@ if (!("Items" in ::Legends)) {
 	rune.setRuneBonus(true);
 	rune.updateRuneSigilToken();
 	return rune;
-}
+};
+
+::Legends.Items.applyShieldDamageToARegrowingShield <- function (_shield, _damage, _playHitSound = true) {
+	local container = _shield.getContainer();
+	local actor = container.getActor();
+	if (::Legends.Effects.has(actor, ::Legends.Effect.Shieldwall)) {
+		_damage = ::Math.max(1, ::Math.ceil(_damage * 0.5));
+	}
+
+	if ((::Legends.Effects.has(actor, ::Legends.Effect.LegendRssDurability) && ::Math.rand(0, 100) > _shield.getRuneBonus2()) || !::Legends.Effects.has(actor, ::Legends.Effect.LegendRssDurability)) {
+		if (_shield.m.Condition == 0) {
+			return;
+		}
+
+		if (actor.getCurrentProperties().IsSpecializedInShields) {
+			_damage = ::Math.max(1, ::Math.ceil(_damage * 0.5));
+		}
+
+		local Condition = ::Math.maxf(0.0, _shield.m.Condition - _damage);
+		if (Condition == 0) {
+			if (_shield.m.SoundOnDestroyed.len() != 0) {
+				::Sound.play(::Legends.Array.rand(_shield.m.SoundOnDestroyed), ::Const.Sound.Volume.Skill, actor.getPos());
+			}
+
+			if (_shield.m.Stacks == 0) {
+				if (_shield.m.ShieldDecal.len() > 0) {
+					local myTile = actor.getTile();
+					local candidates = [];
+
+					for (local i = 0; i < ::Const.Direction.COUNT; i++) {
+						if (myTile.hasNextTile(i)) {
+							local tile = myTile.getNextTile(i);
+
+							if (tile.IsEmpty && !tile.Properties.has("IsItemSpawned") && !tile.IsCorpseSpawned && tile.Level <= myTile.Level + 1) {
+								candidates.push(tile);
+							}
+						}
+					}
+
+					if (candidates.len() != 0) {
+						local tileToSpawnAt = ::Legends.Array.rand(candidates);
+						tileToSpawnAt.spawnDetail(_shield.m.ShieldDecal);
+						tileToSpawnAt.Properties.add("IsItemSpawned");
+						tileToSpawnAt.Properties.add("IsShieldItemSpawned");
+					} else if (!myTile.Properties.has("IsItemSpawned") && !myTile.IsCorpseSpawned) {
+						myTile.spawnDetail(_shield.m.ShieldDecal);
+						myTile.Properties.add("IsItemSpawned");
+						myTile.Properties.add("IsShieldItemSpawned");
+					}
+				}
+
+				local isPlayer = _shield.m.LastEquippedByFaction == ::Const.Faction.Player || actor != null && !actor.isNull() && ::MSU.isKindOf(actor, "player");
+				local isBlacksmithed = isPlayer && !::Tactical.State.isScenarioMode() && (::World.Assets.m.ProfessionEffect.LegendMaterialist > 0) || _shield.isNamed();
+				container.unequip(_shield);
+				_shield.m.Condition = Condition;
+
+				if (isBlacksmithed) {
+					_shield.drop(actor.getTile());
+				}
+			} else {
+				if (_shield.m.SoundOnDestroyed.len() != 0) {
+					::Sound.play(::Legends.Array.rand(_shield.m.SoundOnDestroyed), ::Const.Sound.Volume.Skill, actor.getPos());
+				}
+				_shield.m.Stacks--;
+				_shield.setCondition(_shield.getConditionMax());
+				actor.setDirty(true);
+
+				if (!actor.isHiddenToPlayer()) {
+					::Legends.Skills.spawnIcon("status_effect_79", actor.getTile());
+					::Sound.play("sounds/enemies/unhold_regenerate_01.wav", ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
+					::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + "\'s shield regrows to full durability");
+				}
+			}
+		} else {
+			_shield.m.Condition = Condition;
+
+			if (_playHitSound && _shield.m.SoundOnHit.len() != 0) {
+				::Sound.play(::Legends.Array.rand(_shield.m.SoundOnHit), ::Const.Sound.Volume.Skill, actor.getPos());
+				::Sound.play(::Legends.Array.rand(_shield.m.SoundOnDestroyed), ::Const.Sound.Volume.Skill * 0.33, actor.getPos());
+			}
+
+			if (_shield.m.ShowOnCharacter) {
+				local app = container.getAppearance();
+
+				if (_shield.m.Condition == 0) {
+					app.Shield = "";
+				} else if (_shield.m.Condition / (_shield.m.ConditionMax * 1.0) <= ::Const.Combat.ShowDamagedShieldThreshold) {
+					app.Shield = _shield.m.SpriteDamaged;
+				} else {
+					app.Shield = _shield.m.Sprite;
+				}
+
+				container.updateAppearance();
+			}
+		}
+	}
+};
 
 local ItemImagePaths = [];
 local items_directory = "gfx/";
@@ -41,7 +137,7 @@ foreach (_, directory in ::IO.enumerateFiles(items_directory + "ui/items/")) {
 	} else {
 		return toAdd + _item.getIcon();
 	}
-}
+};
 
 ::Legends.Items.getItemIconPaths <- function (_item) {
 	local paths = [];
@@ -59,7 +155,7 @@ foreach (_, directory in ::IO.enumerateFiles(items_directory + "ui/items/")) {
 		}
 	}
 	return paths;
-}
+};
 
 ::Legends.Items.logArmor <- function (_armor) {
 	if (!_armor.isEquipped()) {
@@ -84,7 +180,7 @@ foreach (_, directory in ::IO.enumerateFiles(items_directory + "ui/items/")) {
 	local toPrint = "{" + "\n\tID = \"CHANGEME\"," + "\n\tScript = \"\"," + "\n\tSets = [{" + "\n\t\tCloth = [[1, " + clothText + "]]," + "\n\t\tChain = [[1, " + upgText[0] + "]]," + "\n\t\tPlate = [[1, " + upgText[1] + "]]," + "\n\t\tCloak = [[1, " + upgText[2] + "]]," + "\n\t\tTabard = [[1, " + upgText[3] + "]]," + "\n\t\tAttachments = [[1, " + upgText[4] + "]]," + "\n\t}]" + "\n},";
 
 	::logWarning(toPrint);
-}
+};
 
 ::Legends.Items.logHelmet <- function (_helmet) {
 	if (!_helmet.isEquipped()) {
@@ -107,4 +203,4 @@ foreach (_, directory in ::IO.enumerateFiles(items_directory + "ui/items/")) {
 	local toPrint = "{" + "\n\tID = \"CHANGEME\"," + "\n\tScript = \"\"," + "\n\tSets = [{" + "\n\t\tHoods = [[1, " + hoodText + "]]," + "\n\t\tHelms = [[1, " + upgText[0] + "]]," + "\n\t\tTops = [[1, " + upgText[1] + "]]," + "\n\t\tVanity = [[1, " + upgText[2] + "]]," + "\n\t}]" + "\n},";
 
 	::logWarning(toPrint);
-}
+};

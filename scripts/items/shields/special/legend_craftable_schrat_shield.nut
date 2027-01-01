@@ -1,9 +1,8 @@
 this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named/named_shield", {
 	m = {
-		Stack = 1
+		Stacks = 1
 	},
-	function create()
-	{
+	function create() {
 		this.named_shield.create();
 		this.m.ID = "shield.legend_craftable_schrat";
 		this.m.Name = "Living Tree Shield";
@@ -26,8 +25,7 @@ this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named
 		this.randomizeValues();
 	}
 
-	function updateVariant()
-	{
+	function updateVariant() {
 		this.m.Sprite = "shield_named_0" + this.m.Variant;
 		this.m.SpriteDamaged = "shield_named_0" + this.m.Variant + "_damaged";
 		this.m.ShieldDecal = "shield_named_0" + this.m.Variant + "_destroyed";
@@ -35,8 +33,7 @@ this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named
 		this.m.Icon = "shields/icon_named_shield_0" + this.m.Variant + ".png";
 	}
 
-	function getTooltip()
-	{
+	function getTooltip() {
 		local result = this.named_shield.getTooltip();
 		result.push({
 			id = 6,
@@ -44,7 +41,7 @@ this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named
 			icon = "ui/icons/special.png",
 			text = "Regenerates itself by up to [color=%positive%]" + ::Math.floor(this.getConditionMax() * 0.2) + "[/color] of maximum durability each turn"
 		});
-		if (this.m.Stack > 0) {
+		if (this.m.Stacks > 0) {
 			result.push({
 				id = 7,
 				type = "text",
@@ -55,20 +52,18 @@ this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named
 		return result;
 	}
 
-	function onEquip()
-	{
+	function onEquip() {
 		this.shield.onEquip();
 		::Legends.Actives.grant(this, ::Legends.Active.Shieldwall);
 		::Legends.Actives.grant(this, ::Legends.Active.KnockBack);
 	}
 
-	function onCombatFinished()
-	{
+	function onCombatFinished() {
 		this.setCondition(this.shield.getConditionMax());	// To discourage the player stalling battles to fully repair this shield
 	}
 
-	function onCombatStarted () {
-		this.m.Stack = 1;
+	function onCombatStarted() {
+		this.m.Stacks = 1;
 	}
 
 	function onTurnStart() {
@@ -84,11 +79,13 @@ this.legend_craftable_schrat_shield <- this.inherit("scripts/items/shields/named
 		actor.setDirty(true);
 
 		if (!actor.isHiddenToPlayer()) {
-			::Tactical.spawnIconEffect("status_effect_79", actor.getTile(), ::Const.Tactical.Settings.SkillIconOffsetX, ::Const.Tactical.Settings.SkillIconOffsetY, ::Const.Tactical.Settings.SkillIconScale, ::Const.Tactical.Settings.SkillIconFadeInDuration, ::Const.Tactical.Settings.SkillIconStayDuration, ::Const.Tactical.Settings.SkillIconFadeOutDuration, ::Const.Tactical.Settings.SkillIconMovement);
+			::Legends.Skills.spawnIcon("status_effect_79", actor.getTile());
 			::Sound.play("sounds/enemies/unhold_regenerate_01.wav", ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
 			::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + "\'s shield restores " + shieldAdded + " durability");
 		}
 	}
 
+	function applyShieldDamage(_damage, _playHitSound = true) {
+		::Legends.Items.applyShieldDamageToARegrowingShield(this, _damage, _playHitSound);
+	}
 });
-

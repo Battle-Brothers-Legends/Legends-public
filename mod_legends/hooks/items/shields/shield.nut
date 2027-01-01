@@ -118,11 +118,7 @@
 			_damage = ::Math.max(1, ::Math.ceil(_damage * 0.5));
 		}
 
-		if (::Legends.Effects.has(actor, ::Legends.Effect.LegendRssDurability)) {
-			if (::Math.rand(0, 100) > this.getRuneBonus2()) {
-				applyShieldDamage(_damage, _playHitSound);
-			}
-		} else {
+		if ((::Legends.Effects.has(actor, ::Legends.Effect.LegendRssDurability) && ::Math.rand(0, 100) > this.getRuneBonus2()) || !::Legends.Effects.has(actor, ::Legends.Effect.LegendRssDurability)) {
 			applyShieldDamage(_damage, _playHitSound);
 		}
 
@@ -130,26 +126,7 @@
 			local isPlayer = this.m.LastEquippedByFaction == ::Const.Faction.Player || actor != null && !actor.isNull() && ::isKindOf(actor.get(), "player");
 			local isBlacksmithed = isPlayer && !::Tactical.State.isScenarioMode() && ::World.Assets.m.ProfessionEffect.LegendMaterialist > 0;
 
-			if (this.getID().find("schrat") != null) {
-				if (this.Stacks > 0) {
-					if (this.m.SoundOnDestroyed.len() != 0) {
-						::Sound.play(this.m.SoundOnDestroyed[::Math.rand(0, this.m.SoundOnDestroyed.len() - 1)], ::Const.Sound.Volume.Skill, this.getContainer().getActor().getPos());
-					}
-					this.setCondition(this.getConditionMax());
-
-					actor.setDirty(true);
-
-					if (!actor.isHiddenToPlayer()) {
-						::Tactical.spawnIconEffect("status_effect_79", actor.getTile(), ::Const.Tactical.Settings.SkillIconOffsetX, ::Const.Tactical.Settings.SkillIconOffsetY, ::Const.Tactical.Settings.SkillIconScale, ::Const.Tactical.Settings.SkillIconFadeInDuration, ::Const.Tactical.Settings.SkillIconStayDuration, ::Const.Tactical.Settings.SkillIconFadeOutDuration, ::Const.Tactical.Settings.SkillIconMovement);
-						::Sound.play("sounds/enemies/unhold_regenerate_01.wav", ::Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
-						::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + "\'s shield regrows to full durability");
-					}
-				}
-				if (!this.isEquipped()) {
-					this.getContainer().equip();
-				}
-			}
-			else if (!isBlacksmithed && this.isNamed()) {
+			if (!isBlacksmithed && this.isNamed()) {
 				this.drop(actor.getTile());
 			}
 		}
