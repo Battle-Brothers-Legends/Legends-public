@@ -17,6 +17,8 @@ this.legend_enraged_hyena <- this.inherit("scripts/entity/tactical/enemies/hyena
 
 	function create() {
 		this.hyena.create();
+		this.m.Type = ::Const.EntityType.LegendEnragedHyena;
+		this.m.XP = ::Const.Tactical.Actor.LegendEnragedHyena.XP;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/legend_enraged_hyena_agent");
 		this.m.AIAgent.setActor(this);
 	}
