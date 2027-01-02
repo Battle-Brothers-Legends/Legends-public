@@ -18,7 +18,7 @@
 		}
 		local self = this;
 		this.m.OnDeathLootTable.extend([
-			[1, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[1, @() ::Legends.Items.generateRune(self.m.DroppableRunes)],
 			[0.5, "scripts/items/misc/legend_ancient_scroll_item"],
 			[30, "scripts/items/loot/jade_broche_item"],
 			[20, "scripts/items/supplies/black_marsh_stew_item"]

@@ -29,7 +29,7 @@ this.legend_hexe_leader <- this.inherit("scripts/entity/tactical/actor", {
 
 		local self = this;
 		this.m.OnDeathLootTable.extend([
-			[20, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[20, @() ::Legends.Items.generateRune(self.m.DroppableRunes)],
 			[3, "scripts/items/misc/legend_ancient_scroll_item"]
 		]);
 		local rolls = ::Legends.Items.extraLootChance(2);

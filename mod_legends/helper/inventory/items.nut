@@ -8,11 +8,11 @@ if (!("Items" in ::Legends)) {
 
 ::Legends.Items.extraLootChance <- @(_baseLootAmount = 0) (_baseLootAmount + ("State" in ::Tactical && ::Tactical.State != null && !::Tactical.State.isScenarioMode() && ::Math.rand(1, 100) <= (::World.Assets.getExtraLootChance() + ::World.Assets.m.ProfessionEffect.LegendSkinning) ? 1 : 0));
 
-::Legends.Items.getDroppableRunes <- function (_droppableRunes = []) {
-	local selected = ::Legends.Array.rand(_droppableRunes);
+::Legends.Items.generateRune <- function (_runeArray = [], _bonus = true) {
+	local selected = ::Legends.Array.rand(_runeArray);
 	local rune = ::new(::Legends.Runes.get(selected).Script);
 	rune.setRuneVariant(selected);
-	rune.setRuneBonus(true);
+	rune.setRuneBonus(_bonus);
 	rune.updateRuneSigilToken();
 	return rune;
 };

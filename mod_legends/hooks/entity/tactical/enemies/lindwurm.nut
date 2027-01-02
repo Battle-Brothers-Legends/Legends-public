@@ -28,7 +28,7 @@
 
 		local self = this;
 		this.m.OnDeathLootTable.extend([
-			[1, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
+			[1, @() ::Legends.Items.generateRune(self.m.DroppableRunes)],
 			[33, "scripts/items/loot/lindwurm_hoard_item"]
 		]);
 		foreach (def in this.m.EffectsSharedWithTail) {

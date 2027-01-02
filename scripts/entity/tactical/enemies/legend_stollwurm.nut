@@ -73,8 +73,8 @@ this.legend_stollwurm <- this.inherit("scripts/entity/tactical/actor", {
 		local self = this;
 		this.m.OnDeathLootTable.extend([
 			[90, "scripts/items/loot/lindwurm_hoard_item"],
-			[50, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)],
-			[50, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)]
+			[50, @() ::Legends.Items.generateRune(self.m.DroppableRunes)],
+			[50, @() ::Legends.Items.generateRune(self.m.DroppableRunes)]
 		]);
 		local rolls = ::Legends.Items.extraLootChance(2);
 		for (local i = 0; i < rolls; i++) {

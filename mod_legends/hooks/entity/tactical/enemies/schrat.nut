@@ -17,7 +17,7 @@
 			]);
 		}
 		local self = this;
-		this.m.OnDeathLootTable.push([1, @() ::Legends.Items.getDroppableRunes(self.m.DroppableRunes)]);
+		this.m.OnDeathLootTable.push([1, @() ::Legends.Items.generateRune(self.m.DroppableRunes)]);
 	}
 
 	o.getLootForTile = function (_killer, _loot) {
