@@ -23,12 +23,28 @@ this.legend_mummy_bandage <- this.inherit("scripts/items/legend_helmets/legend_h
 		this.m.Vision = 0;
 	}
 
+	function onEquip() {
+		local actor = this.getContainer().getActor();
+
+		// the newer mummy heads each have a bandage made to fit them
+		if (actor.hasSprite("head") && actor.getSprite("head").HasBrush) {
+			local brush = actor.getSprite("head").getBrush().Name;
+
+			if (brush.find("bust_mummy_head_0") == 0 && brush.slice(-1).tointeger() > 4) {
+				this.m.Variant = brush.slice(-1).tointeger();
+				this.updateVariant();
+			}
+		}
+
+		this.legend_helmet.onEquip();
+	}
+
 	function updateVariant() {
 		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
-		this.m.Sprite = "mummy_bandage_" + variant;
-		this.m.SpriteDamaged = "mummy_bandage_" + variant + "_damaged";
-		this.m.SpriteCorpse = "mummy_bandage_" + variant + "_dead";
-		this.m.Icon = "legend_helmets/inventory_mummy_bandage_" + variant + ".png";
+		this.m.Sprite = "bust_mummy_head_bandage_" + variant;
+		this.m.SpriteDamaged = "bust_mummy_head_bandage_" + variant + "_damaged";
+		this.m.SpriteCorpse = "bust_mummy_head_bandage_" + variant + "_dead";
+		this.m.Icon = "legend_helmets/inventory_mummy_bandage_0" + ::Math.min(this.m.Variant, 4) + ".png";
 		this.m.IconLarge = this.m.Icon;
 	}
 });

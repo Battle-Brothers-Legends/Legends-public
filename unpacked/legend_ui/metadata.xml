@@ -294,7 +294,12 @@
 	<sprite id="mummy_bird_orientation" ic="FF22200A" img="orientation\mummy_bird_orientation.png" />
 	<sprite id="mummy_croc_orientation" ic="FF22200A" img="orientation\mummy_croc_orientation.png" />
 	<sprite id="mummy_dog_orientation" ic="FF22200A" img="orientation\mummy_dog_orientation.png" />
+	<sprite id="mummy_heavy_orientation" ic="FF22200A" img="orientation\mummy_heavy_orientation.png" />
 	<sprite id="mummy_hippo_orientation" ic="FF22200A" img="orientation\mummy_hippo_orientation.png" />
+	<sprite id="mummy_light_orientation" ic="FF22200A" img="orientation\mummy_light_orientation.png" />
+	<sprite id="mummy_medium_orientation" ic="FF22200A" img="orientation\mummy_medium_orientation.png" />
+	<sprite id="mummy_priest_orientation" ic="FF22200A" img="orientation\mummy_priest_orientation.png" />
+	<sprite id="mummy_queen_orientation" ic="FF22200A" img="orientation\mummy_queen_orientation.png" />
 	<sprite id="mummy_slave_orientation" ic="FF22200A" img="orientation\mummy_slave_orientation.png" />
 	<sprite id="orc_behemoth_orientation" ic="FF22200A" img="orientation\orc_behemoth_orientation.png" />
 	<sprite id="orc_elite_orientation"  ic="FF22200A" img="orientation\orc_elite_orientation.png" />

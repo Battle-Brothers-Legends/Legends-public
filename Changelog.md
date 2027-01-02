@@ -23,6 +23,7 @@
 ### Undead
 - Ghosts, Skeletons and Zombies are now Immune to Insect Swarm
 - Ancient Gladiators now have their own orientation icon
+- Embalmed units have more variety, with a second body, three more heads and new bandage wraps
 
 ### Civilians
 - Removed the Peasant Butcher, Blacksmith, Farmhand, Miner, Poacher, Squire, and Woodcutter enemies
@@ -112,3 +113,6 @@ Scripts in `scripts/items/legend_armor/named` now all follow the `legend_named_*
 - `LegendPeasantMinstrel` renamed to `LegendMinstrel`. Its scripts are now `humans/legend_minstrel`
 - `LegendPeasantWitchHunter` renamed to `LegendWitchHunter`. Its scripts are now `humans/legend_witchhunter`
 - the Ancient Gladiator uses `ancient_gladiator_orientation` and the Escaped Gladiator `escaped_gladiator_orientation`, the old Embalmed orientation icons were removed
+- mummy sprites renamed to the `bust_mummy_*` convention: `mummy_body_01` is `bust_mummy_body_01`, `mummy_dead` is `bust_mummy_body_01_dead`, `mummy_head_0N(_dead)` is `bust_mummy_head_0N(_dead)` and `mummy_bandage_0N(_damaged/_dead)` is `bust_mummy_head_bandage_0N(_damaged/_dead)`
+- new mummy sprites: `bust_mummy_body_02` (with `_injured` and `_dead`), `bust_mummy_head_05` to `07` (with `_dead`, and a shared `bust_mummy_head_injured`), `bust_mummy_head_bandage_05` to `07` which fit the head of the same number, and `bust_mummy_body_bandage_01` to `03`
+- `legend_mummy` rolls its corpse from the body sprite name plus `_dead`, and has an `injury_body` sprite

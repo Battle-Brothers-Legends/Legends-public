@@ -43,7 +43,7 @@ this.legend_mummy <- this.inherit("scripts/entity/tactical/actor", {
 			local sprite_body = this.getSprite("body");
 			local sprite_head = this.getSprite("head");
 			//local sprite_face = this.getSprite("face");
-			local decal = _tile.spawnDetail("mummy_dead", ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
+			local decal = _tile.spawnDetail(sprite_body.getBrush().Name + "_dead", ::Const.Tactical.DetailFlag.Corpse, flip, false, ::Const.Combat.HumanCorpseOffset);
 			decal.Color = sprite_body.Color;
 			decal.Saturation = sprite_body.Saturation;
 			decal.Scale = targetScale;
@@ -273,6 +273,7 @@ this.legend_mummy <- this.inherit("scripts/entity/tactical/actor", {
 		this.actor.onFactionChanged();
 		local flip = !this.isAlliedWithPlayer();
 		this.getSprite("body").setHorizontalFlipping(flip);
+		this.getSprite("injury_body").setHorizontalFlipping(flip);
 		this.getSprite("armor").setHorizontalFlipping(flip);
 		this.getSprite("armor_layer_chain").setHorizontalFlipping(flip);
 		this.getSprite("armor_layer_plate").setHorizontalFlipping(flip);
@@ -297,7 +298,7 @@ this.legend_mummy <- this.inherit("scripts/entity/tactical/actor", {
 		this.actor.onInit();
 		this.addSprite("socket").setBrush("bust_base_undead");
 		local body = this.addSprite("body");
-		body.setBrush("mummy_body_01");
+		body.setBrush("bust_mummy_body_0" + ::Math.rand(1, 2));
 		body.setHorizontalFlipping(true);
 		// body.Saturation = 0.8;
 
@@ -313,7 +314,14 @@ this.legend_mummy <- this.inherit("scripts/entity/tactical/actor", {
 
 		this.m.BloodColor = body.Color;
 		this.m.BloodSaturation = body.Saturation;
-		//this.addSprite("body_injury").setBrush("bust_skeleton_body_injured");
+		local injury_body = this.addSprite("injury_body");
+		injury_body.Visible = false;
+
+		if (this.doesBrushExist(body.getBrush().Name + "_injured")) {
+			injury_body.setBrush(body.getBrush().Name + "_injured");
+			injury_body.setHorizontalFlipping(true);
+		}
+
 		this.addSprite("armor");
 		this.addSprite("armor_layer_chain");
 		this.addSprite("armor_layer_plate");
@@ -323,11 +331,12 @@ this.legend_mummy <- this.inherit("scripts/entity/tactical/actor", {
 
 		local head = this.addSprite("head");
 		//head.setBrush("bust_skeleton_head_03");
-		head.setBrush("mummy_head_0" + ::Math.rand(1, 4));
+		local headVariant = ::Math.rand(1, 7);
+		head.setBrush("bust_mummy_head_0" + headVariant);
 		head.Color = body.Color;
 		head.Saturation = body.Saturation;
 		local injury = this.addSprite("injury");
-		injury.setBrush("bust_skeleton_head_injured");
+		injury.setBrush(headVariant > 4 ? "bust_mummy_head_injured" : "bust_skeleton_head_injured");
 
 		//local face = this.addSprite("face");
 		//face.setBrush("mummy_head_0" + ::Math.rand(1, 4));
