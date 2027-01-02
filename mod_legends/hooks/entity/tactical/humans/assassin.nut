@@ -35,7 +35,7 @@
 				[1, ::Legends.Armor.Southern.assassin_robe]
 		]));
 		this.m.Items.equip(::Legends.Items.pickHelmet([
-				[1, ::Legends.Helmet.Southern.assassin_head_wrap],
+				[3, ::Legends.Helmet.Southern.assassin_head_wrap],
 				[1, ::Legends.Helmet.Southern.assassin_face_mask]
 		]));
 	}

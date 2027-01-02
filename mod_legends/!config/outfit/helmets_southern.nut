@@ -1,7 +1,7 @@
 ::Legends.Helmet.Southern <- {};
 
 ::Legends.Helmet.Southern.assassin_face_mask <- {
-	ID = "oriental/assassin_face_mask", // 50 -1 -0 320
+	ID = "oriental/assassin_face_mask", // 90 -3 -1 820
 	Script = "",
 	Sets = [{
 		Hoods = [
@@ -10,6 +10,7 @@
 		Helms = [
 		],
 		Tops = [
+			[1, "top/legend_helmet_southern_faceplate"] // 40 -2 -1 500
 		],
 		Vanity = [
 			[5, "vanity/legend_helmet_southern_turban_open"], // 5 -0 -0 20
