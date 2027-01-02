@@ -8,11 +8,17 @@
 
 ## Contracts
 - New noble contract `Purge Infection` - purge an attached location overrun by the undead with the help of two paladins, and do not let the necromancer behind it escape the battle
+- New noble contract `Eradicate Nest` - burn out a Webknecht nest ruled by a Webherrin and guarded by her strongest brood
+- `Horror In The Woods` (spider abductions) reworked:
+  - pays a small flat reward plus a larger bonus for every townsfolk brought back alive
+  - both the 'Rush in' and 'Come back later' options and resulting fight have been reworked
+  - if you bring every captive home then one of them offers to join the company
 
 ## Enemies
 ### Beasts
 - Wurms are now immune to Insect Swarm
 - New Webknecht variants: the Webkampfer is a larger and stronger Webknecht, the Webspringer leaps onto its prey to batter and knock it over, the Webjager webs from the back line and drags webbed prey out of formation, and the Webherrin spawns Webknecht Clusters around herself
+- Roaming Webknecht packs no longer place a random number of eggs on the battlefield
 - Beasts and Hexen can now spawn as champions
 - Each champion beast rolls a champion effect and is named after it
 - Champion beasts drop an Essence of their kind. Used on gear crafted from that beast it turns regular gear into its named version, or rerolls the stats of gear that is already named
@@ -66,6 +72,9 @@
 ## Bug Fixes
 - zombie betrayers, knights and boss are now properly immune to taunt
 - legendary contracts once again have 1% to spawn randomly without professions
+- the sellsword rescued in `Scuttling Horrors` no longer has an unresolved `%their%` in their mood list
+- `Hunting Redback Webknechts` now shares its survivor, old armor and reward text with `Scuttling Horrors`, so they follow the gender of the people in them
+- fixed text errors in the offers of `Horror In The Woods` and `Hunting Redback Webknechts`
 
 ## For modders
 
@@ -121,3 +130,6 @@ Scripts in `scripts/items/legend_armor/named` now all follow the `legend_named_*
 - mummy sprites renamed to the `bust_mummy_*` convention: `mummy_body_01` is `bust_mummy_body_01`, `mummy_dead` is `bust_mummy_body_01_dead`, `mummy_head_0N(_dead)` is `bust_mummy_head_0N(_dead)` and `mummy_bandage_0N(_damaged/_dead)` is `bust_mummy_head_bandage_0N(_damaged/_dead)`
 - new mummy sprites: `bust_mummy_body_02` (with `_injured` and `_dead`), `bust_mummy_head_05` to `07` (with `_dead`, and a shared `bust_mummy_head_injured`), `bust_mummy_head_bandage_05` to `07` which fit the head of the same number, and `bust_mummy_body_bandage_01` to `03`
 - `legend_mummy` rolls its corpse from the body sprite name plus `_dead`, and has an `injury_body` sprite
+- Webknecht eggs are only placed in fights whose combat properties set `LegendSpiderEggs = true` (default `false` in `::Const.Tactical.CombatInfo`)
+- new spawn lists `::Const.World.Spawn.LegendSpiderNest` (every Webknecht but the Webherrin) and `::Const.World.Spawn.LegendSpiderBrood` (her guard, without regular Webknechts)
+- new effect `LegendCocooned`

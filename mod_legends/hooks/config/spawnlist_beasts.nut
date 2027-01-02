@@ -285,11 +285,151 @@
 			]
 		},
 		{
-			Weight = 80,
+			Weight = 50,
 			Types = [
 				{
 					Type = ::Const.World.Spawn.Troops.Spider,
 					Cost = 15
+				}
+			]
+		},
+		{
+			Weight = 20,
+			MinR = 100,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderSoldier,
+					Cost = 25
+				}
+			]
+		},
+		{
+			Weight = 12,
+			MinR = 150,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderLeaper,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 12,
+			MinR = 150,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderWeaver,
+					Cost = 30
+				}
+			]
+		}
+	]
+}
+
+::Const.World.Spawn.LegendSpiderNest <-
+{
+	Name = "SpiderNest",
+	IsDynamic = true,
+	MovementSpeedMult = 1.0,
+	VisibilityMult = 1.0,
+	VisionMult = 1.0,
+	Body = "figure_spider_01",
+	MaxR = 384,
+	Troops = [
+		{
+			Weight = 10,
+			MinR = 500,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendRedbackSpider,
+					Cost = 250,
+					Roll = true,
+					MaxCount = 5
+				}
+			]
+		},
+		{
+			Weight = 20,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.Spider,
+					Cost = 15
+				}
+			]
+		},
+		{
+			Weight = 20,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderSoldier,
+					Cost = 25
+				}
+			]
+		},
+		{
+			Weight = 20,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderLeaper,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 40,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderWeaver,
+					Cost = 30
+				}
+			]
+		}
+	]
+}
+
+::Const.World.Spawn.LegendSpiderBrood <-
+{
+	Name = "SpiderBrood",
+	IsDynamic = true,
+	MovementSpeedMult = 1.0,
+	VisibilityMult = 1.0,
+	VisionMult = 1.0,
+	Body = "figure_spider_01",
+	MaxR = 384,
+	Troops = [
+		{
+			Weight = 30,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderSoldier,
+					Cost = 25
+				}
+			]
+		},
+		{
+			Weight = 25,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderLeaper,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 25,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendSpiderWeaver,
+					Cost = 30
+				}
+			]
+		},
+		{
+			Weight = 20,
+			Types = [
+				{
+					Type = ::Const.World.Spawn.Troops.LegendRedbackSpider,
+					Cost = 100
 				}
 			]
 		}

@@ -87,7 +87,8 @@
 	legend_hunting_rock_unholds_contract = ::Const.Contracts.Categories.Legendary,
 	legend_hunting_skin_ghouls_contract = ::Const.Contracts.Categories.Legendary,
 	legend_hunting_stollwurms_contract = ::Const.Contracts.Categories.Legendary,
-	legend_hunting_white_direwolf_contract = ::Const.Contracts.Categories.Legendary
+	legend_hunting_white_direwolf_contract = ::Const.Contracts.Categories.Legendary,
+	legend_eradicate_nest_contract = ::Const.Contracts.Categories.Battle
 
 	// Noble Contracts (future development?)
 

@@ -993,7 +993,8 @@ this.legend_preemptive_beasts_contract <- this.inherit("scripts/contracts/contra
 		} else if (this.m.Flags.get("IsGhouls")) {
 			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.Ghouls, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(), this.getMinibossModifier());
 		} else if (this.m.Flags.get("IsSpiders")) {
-			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.Spiders, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(), this.getMinibossModifier());
+			p.LegendSpiderEggs = true;
+			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.LegendSpiderNest, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(), this.getMinibossModifier());
 		} else {
 			::Const.World.Common.addUnitsToCombat(p.Entities, ::Const.World.Spawn.Direwolves, 110 * this.getDifficultyMult() * this.getScaledDifficultyMult(), ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID(), this.getMinibossModifier());
 		}

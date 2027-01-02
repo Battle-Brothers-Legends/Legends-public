@@ -790,6 +790,12 @@ if (!("Effects" in ::Legends)) {
 		Overlay = ""
 	},
 	LegendForcefulSwings = {},
+	LegendCocooned = {
+		Name = "Cocooned",
+		Icon = "skills/status_effect_80.png",
+		IconMini = "status_effect_80_mini",
+		Overlay = "status_effect_80"
+	},
 	LegendGrappled = {},
 	LegendGravedigging = {
 		IconMini = "", //"shovel_01_mini.png";

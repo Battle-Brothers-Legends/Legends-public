@@ -5,7 +5,7 @@
 		this.m.Name = "Scuttling Horrors";
 		this.m.DescriptionTemplates = [
 			"Townsfolk are reporting a swarm of skittering monstrosities is nearby, taking children and dogs and the like.",
-			"Spiders. Fark, you hate Spiders.",
+			"Spiders. Fark, you hate spiders.",
 			"The forest is alive with danger, as horrifyingly large spiders weave deadly traps among the trees.",
 			"Venturing into the forest means facing the silent menace of web spiders, whose intricate webs ensnare the unwary.",
 			"Life in the village is currently overshadowed by the spider threat, as the arachnids weave their deadly webs among the houses and fields.",
@@ -54,7 +54,7 @@
 
 				this.Contract.m.Dude.getBackground().m.RawDescription = "You found %name% dangling from a tree, the sellsword the last survivor of a mercenary band sent to kill webknechts. %They% joined the company after you rescued %them%.";
 				this.Contract.m.Dude.getBackground().buildDescription(true);
-				this.Contract.m.Dude.worsenMood(0.5, "Lost %their% previous company to webknechts");
+				this.Contract.m.Dude.worsenMood(0.5, "Lost " + ::Const.LegendMod.getPronoun(this.Contract.m.Dude.getGender(), "their") + " previous company to webknechts");
 				this.Contract.m.Dude.worsenMood(0.5, "Almost consumed alive by webknechts");
 
 				if (this.Contract.m.Dude.getItems().getItemAtSlot(::Const.ItemSlot.Mainhand) != null) {

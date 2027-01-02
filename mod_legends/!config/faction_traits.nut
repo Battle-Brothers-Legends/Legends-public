@@ -64,7 +64,8 @@ while(::Const.FactionTrait.Actions.len() <= lastTrait)
 	"scripts/factions/contracts/legend_hunting_skin_ghouls_action",
 	"scripts/factions/contracts/legend_bandit_army_action",
 	"scripts/factions/contracts/legend_barbarian_prisoner_action",
-	"scripts/factions/contracts/legend_purge_infection_action"
+	"scripts/factions/contracts/legend_purge_infection_action",
+	"scripts/factions/contracts/legend_eradicate_nest_action"
 ]);
 
 ::Const.FactionTrait.Actions[::Const.FactionTrait.Settlement].extend([

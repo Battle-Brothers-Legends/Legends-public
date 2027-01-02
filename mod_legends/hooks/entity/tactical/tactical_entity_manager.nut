@@ -726,4 +726,77 @@
 		}
 		return count;
 	};
+
+	o.updateTileEffects = function () {
+		local garbage = [];
+
+		foreach (i, tile in this.m.TileEffects) {
+			if (tile.Effect.Timeout <= ::Time.getRound()) {
+				garbage.push(i);
+			}
+		}
+
+		garbage.reverse();
+
+		foreach (trash in garbage) {
+			this.m.TileEffects[trash].Tile.Properties.Effect = null;
+			this.m.TileEffects[trash].Tile.clear(::Const.Tactical.DetailFlag.Effect);
+
+			foreach (p in this.m.TileEffects[trash].Particles) {
+				p.die();
+			}
+
+			this.m.TileEffects.remove(trash);
+		}
+
+		local properties = ::Tactical.State.getStrategicProperties();
+
+		if (::Tactical.State.isScenarioMode() || ::Time.getRound() != 1 || properties == null || !("LegendSpiderEggs" in properties) || !properties.LegendSpiderEggs) {
+			return;
+		}
+
+		local types = [
+			::Const.EntityType.Spider,
+			::Const.EntityType.LegendSpiderSoldier,
+			::Const.EntityType.LegendSpiderLeaper,
+			::Const.EntityType.LegendSpiderWeaver
+		];
+		local spiders = 0;
+
+		foreach (e in ::Tactical.TurnSequenceBar.getAllEntities()) {
+			if (types.find(e.getType()) != null && !::isKindOf(e, "spider_bodyguard")) {
+				spiders++;
+			}
+		}
+
+		if (spiders <= 5) {
+			return;
+		}
+
+		local mapSize = ::Tactical.getMapSize();
+
+		for (local x = 0; x < mapSize.X; x++) {
+			for (local y = 0; y < mapSize.Y; y++) {
+				local tile = ::Tactical.getTileSquare(x, y);
+
+				if (!tile.IsEmpty && ::Math.rand(1, 100) <= 30 && tile.getEntity().hasSprite("web")) {
+					tile.getEntity().getSprite("web").Visible = true;
+				}
+			}
+		}
+
+		local eggs = spiders / 5;
+		local faction = ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts).getID();
+
+		for (local attempts = 0; attempts < 750 && eggs > 0; attempts++) {
+			local tile = ::Tactical.getTileSquare(::Math.rand(5, mapSize.X - 8), ::Math.rand(7, mapSize.Y - 7));
+
+			if (!tile.IsEmpty || tile.IsVisibleForPlayer || tile.IsHidingEntity || this.isTileIsolated(tile)) {
+				continue;
+			}
+
+			::Tactical.spawnEntity("scripts/entity/tactical/enemies/spider_eggs", tile.Coords).setFaction(faction);
+			eggs--;
+		}
+	}
 });

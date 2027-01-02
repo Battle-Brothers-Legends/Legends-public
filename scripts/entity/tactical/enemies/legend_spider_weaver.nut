@@ -5,7 +5,7 @@ this.legend_spider_weaver <- this.inherit("scripts/entity/tactical/legend_spider
 		this.m.Type = ::Const.EntityType.LegendSpiderWeaver;
 		this.m.Stats = ::Const.Tactical.Actor.LegendSpiderWeaver;
 		this.m.Brush = "bust_spider_weaver";
-		this.m.CorpseName = "A Webmeister";
+		this.m.CorpseName = "A Webjager";
 		this.m.SizeRange = [85, 100];
 		this.legend_spider_abstract.create();
 		this.m.AIAgent = ::new("scripts/ai/tactical/agents/legend_spider_weaver_agent");

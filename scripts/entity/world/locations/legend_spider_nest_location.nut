@@ -2,7 +2,7 @@ this.legend_spider_nest_location <- this.inherit("scripts/entity/world/location"
 	m = {},
 	function getDescription()
 	{
-		return "Webknechts have made a nest here. Their eggs and webs make for a treacherous place for both unsuspecting travellers and the hapless townsfolk abducted from nearby settlements.";
+		return "Webknechts have made a nest here. Their eggs and webs make for a treacherous place for both unsuspecting travelers and the hapless townsfolk abducted from nearby settlements.";
 	}
 
 	function create()
