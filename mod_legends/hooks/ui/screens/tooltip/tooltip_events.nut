@@ -910,7 +910,7 @@
 				local dailyMoney = 0;
 				local haggleMult = 0.0;
 				local brolist = [];
-				haggleMult += ::World.Assets.m.ProfessionEffect.LegendConvincingProposals;
+				haggleMult += ::World.Assets.m.ProfessionEffect.LegendConvincingProposals * 100;
 				foreach (bro in ::World.getPlayerRoster().getAll()) {
 					local L = [];
 					dailyMoney = dailyMoney + bro.getDailyCost();
