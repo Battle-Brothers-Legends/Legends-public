@@ -169,67 +169,54 @@
 			});
 
 
+		local scouted = false;
 		if (::World.Assets.m.ProfessionEffect.LegendOnTheGrapevine > 0) {
 			local towns = ::World.EntityManager.getSettlements();
 			local playerTile = ::World.State.getPlayer().getTile();
 			towns.sort(@(a, b) playerTile.getDistanceTo(a.getTile()) <=> playerTile.getDistanceTo(b.getTile()));
 
-			local scouted = false;
 			for (local i = 0; i < ::Math.min(::World.Assets.m.ProfessionEffect.LegendOnTheGrapevine, towns.len()); i++) {
         		if (towns[i].getID() == this.getID()) {
             		scouted = true;
             		break;
         		}
 			}
+		}
 
-			if (scouted) {
-				local contracts = this.getContracts();
-				local situations = this.getSituations();
-				local addedSituations = {};
-
-				foreach(i, c in contracts) {
-					if (!c.isActive()) {
-						ret.push({
-							id = 10 + i,
-							type = "text",
-							icon = "ui/icons/contract_scroll.png",
-							text = c.getName()
-						});
-					}
+		local contracts = this.getContracts();
+		if (scouted || ::Legends.Mod.ModSettings.getSetting("ShowSettlementContracts").getValue()) {
+			foreach(i, c in contracts) {
+				if (!c.isActive()) {
+					ret.push({
+						id = 10 + i,
+						type = "text",
+						icon = "ui/icons/contract_scroll.png",
+						text = c.getName()
+					});
 				}
-
-				foreach(i, s in situations) {
-					if (s.isValid() && !(s.getValidUntil() == 0 && !::World.Contracts.hasContractWithSituation(s.getInstanceID()))) {
-						local id = s.getID();
-
-						if (!(id in addedSituations)) {
-							ret.push({
-								id = 10 + contracts.len() + i,
-								type = "text",
-								icon = s.getIcon(),
-								text = s.getName()
-							});
-							addedSituations[id] <- true;
-						}
-					}
-				}
-
-				ret.push({
-					id = 100,
-					type = "text",
-					icon = "ui/icons/bag.png",
-					text = "Buy Price: [color=%positive%]" + ::Math.ceil(this.getBuyPriceMult() * ::Const.World.Assets.BaseBuyPrice * ::Const.Difficulty.BuyPriceMult[::World.Assets.getEconomicDifficulty()] * 100) + "%[/color]"
-				});
-
-				ret.push({
-					id = 101,
-					type = "text",
-					icon = "ui/icons/automation_sell_item.png",
-					text = "Sell Price: [color=%negative%]" + ::Math.floor(this.getSellPriceMult() * ::Const.World.Assets.BaseSellPrice * ::Const.Difficulty.SellPriceMult[::World.Assets.getEconomicDifficulty()] * 100) + "%[/color]"
-				});
 			}
 		}
-		else if (::World.State.getDistantVisionBonus()) {
+
+		if (scouted || ::Legends.Mod.ModSettings.getSetting("ShowSettlementSituations").getValue()) {
+			local situations = this.getSituations();
+			local addedSituations = {};
+			foreach(i, s in situations) {
+				if (s.isValid() && !(s.getValidUntil() == 0 && !::World.Contracts.hasContractWithSituation(s.getInstanceID()))) {
+					local id = s.getID();
+
+					if (!(id in addedSituations)) {
+						ret.push({
+							id = 10 + contracts.len() + i,
+							type = "text",
+							icon = s.getIcon(),
+							text = s.getName()
+						});
+						addedSituations[id] <- true;
+					}
+				}
+			}
+		}
+		else if (::World.Assets.m.ProfessionEffect.LegendOnTheGrapevine <= 0 && ::World.State.getDistantVisionBonus()) {
 			foreach( s in this.m.Situations )
 			{
 				ret.push({
@@ -238,6 +225,22 @@
 					text = "Has current event: " + s.getName()
 				});
 			}
+		}
+
+		if (scouted || ::Legends.Mod.ModSettings.getSetting("ShowSettlementPrices").getValue()) {
+			ret.push({
+				id = 100,
+				type = "text",
+				icon = "ui/icons/bag.png",
+				text = "Buy Price: [color=%positive%]" + ::Math.ceil(this.getBuyPriceMult() * ::Const.World.Assets.BaseBuyPrice * ::Const.Difficulty.BuyPriceMult[::World.Assets.getEconomicDifficulty()] * 100) + "%[/color]"
+			});
+
+			ret.push({
+				id = 101,
+				type = "text",
+				icon = "ui/icons/automation_sell_item.png",
+				text = "Sell Price: [color=%negative%]" + ::Math.floor(this.getSellPriceMult() * ::Const.World.Assets.BaseSellPrice * ::Const.Difficulty.SellPriceMult[::World.Assets.getEconomicDifficulty()] * 100) + "%[/color]"
+			});
 		}
 
 		if (::Const.LegendMod.DebugMode)

@@ -190,7 +190,7 @@
 				ret.push({
 					id = s.getID(),
 					icon = s.getIconColored(),
-					exact = this.m.IsTryoutDone || (def != null && "VisibleOnRecruitment" in def && def.VisibleOnRecruitment) || (::World.Assets.m.ProfessionEffect.LegendSpotTheTells * 100) >= this.m.Hiring.Traits[s.getID()]
+					exact = this.m.IsTryoutDone || ::Legends.Mod.ModSettings.getSetting("ShowRecruitTraits").getValue() || (def != null && "VisibleOnRecruitment" in def && def.VisibleOnRecruitment) || (::World.Assets.m.ProfessionEffect.LegendSpotTheTells * 100) >= this.m.Hiring.Traits[s.getID()]
 				});
 			}
 		}
@@ -204,7 +204,7 @@
 		local starsRevealed = 0;
 		local talents = this.getTalents();
 		local attributes = ["Hitpoints", "Bravery", "Stamina", "Initiative", "MeleeSkill", "RangedSkill", "MeleeDefense", "RangedDefense"];
-		local allowedStars = this.m.IsTryoutDone ? 9 : ::Math.max(0, ::World.Assets.m.ProfessionEffect.LegendEyeForTalent); // can add stars visible by default here instead of 0
+		local allowedStars = this.m.IsTryoutDone || ::Legends.Mod.ModSettings.getSetting("ShowRecruitStars").getValue() ? 9 : ::Math.max(0, ::World.Assets.m.ProfessionEffect.LegendEyeForTalent); // can add stars visible by default here instead of 0
 
 		foreach (attrIndex in this.m.Hiring.Talents) {
 			local stars = talents[attrIndex];
@@ -227,7 +227,7 @@
 
 		foreach (key, _ in ::Legends.Backgrounds.BaseAttr.Default) {
 			local val = this.getBaseProperties()[key];
-			if (this.m.IsTryoutDone || ::World.Assets.m.ProfessionEffect.LegendSizeThemUp >= 1.0) {
+			if (this.m.IsTryoutDone || ::Legends.Mod.ModSettings.getSetting("ShowRecruitStats").getValue() || ::World.Assets.m.ProfessionEffect.LegendSizeThemUp >= 1.0) {
 				ret[key] <- {
 					value = val,
 					min = val,
