@@ -66,13 +66,6 @@ general.addElement(::MSU.Class.BooleanSetting("ClickPresetToSwitch", false, "Fas
 general.addElement(::MSU.Class.BooleanSetting("SellDialogNamed", true, "Sell Famed Dialog", "Should confirmation dialog appear when selling famed items?"));
 general.addElement(::MSU.Class.BooleanSetting("PlannerContrastMode", false, "Planner Contrast Mode", "Display perk and profession planners in high contrast colors."));
 general.addElement(::MSU.Class.BooleanSetting("SkillVisuals", false, "Skill Visuals", "Show an extra visual on characters in battle while certain skills are active."));
-general.addTitle("Cheats", "Cheats");
-general.addElement(::MSU.Class.BooleanSetting("ShowSettlementPrices", false, "Show Settlement Prices", "Always show the buy and sell prices of settlements on the world map. Overrides the On the Grapevine profession."));
-general.addElement(::MSU.Class.BooleanSetting("ShowSettlementContracts", false, "Show Settlement Contracts", "Always show the contracts of settlements on the world map. Overrides the On the Grapevine profession."));
-general.addElement(::MSU.Class.BooleanSetting("ShowSettlementSituations", false, "Show Settlement Situations", "Always show the situations of settlements on the world map. Overrides the On the Grapevine profession."));
-general.addElement(::MSU.Class.BooleanSetting("ShowRecruitStars", false, "Show Recruit Stars", "Show all talent stars of a recruit without a tryout. Overrides the Eye for Talent profession."));
-general.addElement(::MSU.Class.BooleanSetting("ShowRecruitStats", false, "Show Recruit Stats", "Show the exact attributes of a recruit without a tryout. Overrides the Size Them Up profession."));
-general.addElement(::MSU.Class.BooleanSetting("ShowRecruitTraits", false, "Show Recruit Traits", "Show all traits of a recruit without a tryout. Overrides the Spot the Tells profession."));
 general.addTitle("Saves", "Saves");
 general.addElement(::MSU.Class.RangeSetting("AutosaveSlots", 5, 1, 9, 1, "Autosave Slots", "Number of autosave slots the game cycles through."));
 general.addElement(::MSU.Class.RangeSetting("QuicksaveSlots", 5, 1, 9, 1, "Quicksave Slots", "Number of quicksave slots the game cycles through."));
