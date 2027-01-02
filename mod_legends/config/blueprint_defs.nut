@@ -1705,7 +1705,7 @@ if (!("Blueprints" in ::Legends)) {
         ProfessionRequired = true
     },
     LegendMountainArmor = {
-        ItemScript = "scripts/items/legend_armor/plate/legend_armor_mountain",
+        ItemScript = "scripts/items/legend_armor/cloak/legend_mountain_cloak",
         Cost = 2500,
         Ingredients = [
             {

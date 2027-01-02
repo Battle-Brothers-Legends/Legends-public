@@ -7,7 +7,6 @@ class Defs:
         {"name" :"armor_davkul_named", "min" : 1, "max" : 1, "layer" : "plate"}, # custom sounds
         {"name" :"armor_emperors_named", "min" : 1, "max" : 5, "layer" : "plate", "impactSound" : "plate", "invSound" : "plate"},
         #{"name": "armor_ijirok_named", "min" : 1, "max" : 1, "layer": "plate", "impactSound" : "plate", "invSound" : "plate"},
-        {"name": "mountain_armor", "min" : 1, "max" : 2, "layer": "plate", "impactSound" : "plate", "invSound" : "plate"},
         {"name": "skin_armor", "min" : 1, "max" : 2, "layer": "plate", "impactSound" : "leather", "invSound" : "leather"},
         {"name": "wild_scale", "min" : 1, "max" : 1, "layer" : "chain", "impactSound" : "chain", "invSound" : "chain"},
         {"name" :"wurm_hauberk", "min" : 1, "max" : 1, "layer" : "chain", "impactSound" : "chain", "invSound" : "chain"},
@@ -21,6 +20,7 @@ class Defs:
         {"name": "cloak_fur_unhold", "min" : 1, "max" : 1, "layer": "cloak", "impactSound" : "leather", "invSound" : "cloth", "front_back": { "front" : [-64,-2,-59,11], "front_dead" : [-2,60,-55,11], "back": [-43,57,-32,28], "back_dead": [-59,35,-61,9] }},
         {"name": "cloak_hexe", "min" : 1, "max" : 5, "layer": "cloak", "impactSound" : "leather", "invSound" : "cloth"},
         {"name": "cloak_lindwurm", "min" : 1, "max" : 1, "layer": "cloak", "impactSound" : "leather", "invSound" : "cloth"},
+        {"name": "cloak_mountain", "min" : 1, "max" : 1, "layer": "cloak", "impactSound" : "leather", "invSound" : "cloth", "front_back": { "front" : [-65,40,-74,13], "front_dead" : [-33,62,-68,49], "back": [-45,59,-33,29], "back_dead": [-48,23,-77,24] }},
         {"name": "cloak_pelt_wolf_dire", "min" : 1, "max" : 1, "layer": "cloak", "impactSound" : "leather", "invSound" : "cloth", "front_back": { "front" : [-70,0,-56,18], "front_dead" : [-14,60,-76,2], "back": [-61,55,-49,43], "back_dead": [-56,50,-71,23] }},
         {"name": "cloak_pelt_wolf_white", "min" : 1, "max" : 1, "layer": "cloak", "impactSound" : "leather", "invSound" : "cloth", "front_back": { "front" : [-70,0,-56,18], "front_dead" : [-14,60,-76,2], "back": [-61,55,-49,43], "back_dead": [-56,50,-71,23] }},
         {"name": "cloak_redback", "min" : 1, "max" : 4, "layer": "cloak", "impactSound" : "leather", "invSound" : "cloth"},

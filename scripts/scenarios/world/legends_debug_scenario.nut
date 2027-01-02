@@ -280,7 +280,6 @@ this.legends_debug_scenario <- this.inherit("scripts/scenarios/world/starting_sc
 			"runes/legend_rune_safety",
 
 
-			//"legendary/legend_armor_mountain",
 			"named/legend_named_skin_armor",
 			"legendary/legend_emperors_armor",
 			"legendary/legend_emperors_armor_fake",

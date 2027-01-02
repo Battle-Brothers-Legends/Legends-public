@@ -566,9 +566,9 @@
 
 		],
 		Plate = [
-			[1, "named/legend_named_mountain_armor"]
 		],
 		Cloak = [
+			[1, "named/legend_named_mountain_cloak"]
 		],
 		Tabard = [
 		],

@@ -85,7 +85,7 @@ add("spiders_redback", "Redback Webknecht", [
 add("unholds", "Unhold", [unholdFur, bonePlatings]);
 add("unholds_rock", "Rock Unhold", [
 	rule("armor.head.legend_helmet_mountain_helmet", "legend_helmets/named/legend_named_mountain_helmet", "armor.head.legend_named_mountain_helmet"),
-	rule("legend_armor.body.legend_armor_mountain", "legend_armor/named/legend_named_mountain_armor", "legend_armor.body.legend_mountain_armor_named"),
+	rule("legend_armor.body.legend_mountain_cloak", "legend_armor/named/legend_named_mountain_cloak", "legend_armor.body.legend_named_mountain_cloak"),
 	unholdFur,
 	bonePlatings
 ]);

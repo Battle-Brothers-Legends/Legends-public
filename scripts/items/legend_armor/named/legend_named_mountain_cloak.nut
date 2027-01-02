@@ -1,0 +1,31 @@
+this.legend_named_mountain_cloak <- this.inherit("scripts/items/legend_armor/cloak/legend_mountain_cloak", {
+	m = {
+		BaseName = "",
+		Potential = {
+			Condition = { min = 88, max = 104 },
+			StaminaModifier = { min = 8, max = 6 }
+		}
+	},
+	function create() {
+		this.legend_mountain_cloak.create();
+		::Legends.Items.NamedBeast.onCreate(this, "legend_armor.body.legend_named_mountain_cloak", 7500);
+	}
+
+	function setName(_prefix = "") {
+		::Legends.Items.NamedBeast.setName(this, _prefix);
+	}
+
+	function getTooltip() {
+		return ::Legends.Items.NamedBeast.getLayerTooltip(this, this.legend_mountain_cloak.getTooltip());
+	}
+
+	function onSerialize(_out) {
+		::Legends.Items.NamedBeast.onSerializeLayer(this, _out);
+		this.legend_mountain_cloak.onSerialize(_out);
+	}
+
+	function onDeserialize(_in) {
+		::Legends.Items.NamedBeast.onDeserializeLayer(this, _in);
+		this.legend_mountain_cloak.onDeserialize(_in);
+	}
+});

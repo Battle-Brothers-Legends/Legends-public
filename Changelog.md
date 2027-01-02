@@ -57,6 +57,9 @@
 ### Helmets
 - New `Hyena Helm` vanity layer, crafted from 1 Hyena Fur, grants +5 Initiative
 
+### Armor
+- `Mountain Armor` removed and replaced by the `Mountain Cloak`
+
 ## Mod Settings
 - New `Skill Visuals` mod setting, off by default
 
@@ -96,6 +99,8 @@ Scripts in `scripts/items/legend_armor/named` now all follow the `legend_named_*
 - `legend_armor/named/legend_armor_named_tabard` renamed to `legend_armor/named/legend_named_tabard`
 - `legend_armor/named/legend_armor_cloak_emperors` moved to `legend_armor/legendary/legend_armor_cloak_emperors`, it is now a legendary layer with fixed stats and inherits `legend_armor_upgrade`
 - `legend_armor_mountain` and its named version are no longer flagged as `Legendary`
+- `legend_armor/plate/legend_armor_mountain` and `legend_armor/named/legend_named_mountain_armor` removed, replaced by `legend_armor/cloak/legend_mountain_cloak` (`legend_armor.body.legend_mountain_cloak`) and `legend_armor/named/legend_named_mountain_cloak` (`legend_armor.body.legend_named_mountain_cloak`), the `mountain_armor_*` sprites and icons are replaced by `cloak_mountain_*`
+- `::Legends.Armor.Named.legend_mountain_armor` keeps its ID but now gives the named cloak instead of a plate
 
 - `::Legends.Armor.Legendary.legend_mountain_armor` moved to `::Legends.Armor.Named.legend_mountain_armor`, ID `legendary/legend_mountain_armor` is now `named/legend_mountain_armor`
 - `::Legends.Armor.Legendary.legend_skin_armor` moved to `::Legends.Armor.Named.legend_skin_armor`, ID `legendary/legend_skin_armor` is now `named/legend_skin_armor`

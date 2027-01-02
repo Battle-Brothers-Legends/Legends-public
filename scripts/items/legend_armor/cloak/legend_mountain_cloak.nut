@@ -1,38 +1,37 @@
-this.legend_named_mountain_armor <- this.inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
-	m = {
-		Potential = {
-			Condition = { min = 265, max = 300 },
-			StaminaModifier = { min = 32, max = 28 },
-		}
-	},
+this.legend_mountain_cloak <- this.inherit("scripts/items/legend_armor/legend_armor_cloak", {
+	m = {},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
-		this.m.ID = "legend_armor.body.legend_mountain_armor_named";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Plate;
-		this.m.Name = "";
-		this.m.Description = "An armor crafted from the skin and bones of a mighty rock unhold. It continues to mend itself even after the beast's death.";
-		this.m.ArmorDescription = "Includes a mighty rock unhold plate.";
-		this.m.Variants = [1, 2];
+		this.legend_armor_cloak.create();
+		this.m.ID = "legend_armor.body.legend_mountain_cloak";
+		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
+		this.m.Name = "Mountain Cloak";
+		this.m.Description = "A cloak crafted from the hide and bones of a mighty rock unhold. It continues to mend the armor beneath it even after the beast's death.";
+		this.m.ArmorDescription = "Includes a cloak of rock unhold hide and bone.";
+		this.m.Variants = [1];
 		this.m.Variant = 1;
 		this.updateVariant();
-		this.m.ImpactSound = ::Const.Sound.ArmorHalfplateImpact;
-		this.m.InventorySound = ::Const.Sound.ArmorHalfplateImpact;
-		this.m.Value = 7500;
-		this.randomizeValues();
-		this.m.NameList = ["Titan Coat","Mountain Hide","Giant\'s Coat","Earthquake Harness","Landslide Coat","Boulder Plates","Coat of the Mountain"];
+		this.m.ImpactSound = ::Const.Sound.ArmorLeatherImpact;
+		this.m.InventorySound = ::Const.Sound.ClothEquip;
+		this.m.Value = 6000;
+		this.m.Condition = 80;
+		this.m.ConditionMax = 80;
+		this.m.StaminaModifier = -8;
 	}
 
 	function updateVariant()
 	{
 		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
-		this.m.SpriteBack = "mountain_armor_" + variant + "";
-		this.m.SpriteDamagedBack = "mountain_armor_" + variant + "_damaged";
-		this.m.SpriteCorpseBack = "mountain_armor_" + variant + "_dead";
-		this.m.Icon = "legend_armor/icon_mountain_armor_" + variant + ".png";
-		this.m.IconLarge = "legend_armor/inventory_mountain_armor_"  + variant + ".png";
-		this.m.OverlayIcon = "legend_armor/icon_mountain_armor_" + variant + ".png";
-		this.m.OverlayIconLarge = "legend_armor/inventory_mountain_armor_"  + variant + ".png";
+		this.m.SpriteBack = "cloak_mountain_" + variant + "_back";
+		this.m.SpriteDamagedBack = "cloak_mountain_" + variant + "_back_damaged";
+		this.m.SpriteCorpseBack = "cloak_mountain_" + variant + "_back_dead";
+		this.m.SpriteFront = "cloak_mountain_" + variant + "_front";
+		this.m.SpriteDamagedFront = "cloak_mountain_" + variant + "_front_damaged";
+		this.m.SpriteCorpseFront = "cloak_mountain_" + variant + "_front_dead";
+		this.m.Icon = "legend_armor/icon_cloak_mountain_" + variant + ".png";
+		this.m.IconLarge = "legend_armor/inventory_cloak_mountain_"  + variant + ".png";
+		this.m.OverlayIcon = "legend_armor/icon_cloak_mountain_" + variant + ".png";
+		this.m.OverlayIconLarge = "legend_armor/inventory_cloak_mountain_"  + variant + ".png";
 	}
 
 	function onArmorTooltip( _result )
@@ -47,7 +46,7 @@ this.legend_named_mountain_armor <- this.inherit("scripts/items/legend_armor/leg
 
 	function getTooltip()
 	{
-		local result = this.legend_named_armor_upgrade.getTooltip();
+		local result = this.legend_armor_cloak.getTooltip();
 		result.push({
 			id = 6,
 			type = "text",
@@ -70,7 +69,6 @@ this.legend_named_mountain_armor <- this.inherit("scripts/items/legend_armor/leg
 		local bodyMissing = body.getArmorMax() - body.getArmor();
 		local bodyAdded = ::Math.min(bodyMissing, ::Math.floor(body.getArmorMax() * 0.1));
 
-
 		if (bodyAdded <= 0)
 		{
 			return;
@@ -87,4 +85,3 @@ this.legend_named_mountain_armor <- this.inherit("scripts/items/legend_armor/leg
 		}
 	}
 });
-
