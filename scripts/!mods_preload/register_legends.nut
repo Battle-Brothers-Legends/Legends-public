@@ -7,7 +7,8 @@
 };
 
 ::mods_registerMod(::Legends.ID, ::Legends.Version, ::Legends.Name);
-::mods_queue(::Legends.ID, [
+::include("mod_legends/compat_defs.nut");
+local queue = [
 	"mod_legends_assets(>=20.0.11)",
 	"mod_msu(>=1.9.0)",
 	"vanilla(>=1.5.2-3)",
@@ -21,7 +22,10 @@
 	">blazing_deserts_plus(>=0.12)",
 	">of_flesh_and_faith_plus(>=4.0.6)",
 	"!mod_tooltip_extension(<=1.01)"
-].reduce(@(p, n) ::format("%s, %s", p, n)), function () {
+];
+foreach (mod in ::Legends.Compat.HardIncompat.List)
+	queue.push("!" + mod.ID + (mod.Version == null ? "" : "(<=" + mod.Version + ")"));
+::mods_queue(::Legends.ID, queue.reduce(@(p, n) ::format("%s, %s", p, n)), function () {
 	::Legends.Mod <- ::MSU.Class.Mod(::Legends.ID, ::Legends.Version, ::Legends.Name);
 	::Legends.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/Battle-Brothers-Legends/Legends-public");
 	::Legends.Mod.Registry.setUpdateSource(::MSU.System.Registry.ModSourceDomain.GitHub);
@@ -56,7 +60,6 @@
 ].reduce(@(p, n) ::format("%s, %s", p, n)), function () {});
 
 // compat mod
-::include("mod_legends/compat_defs.nut");
 ::mods_registerMod(::Legends.ID + "_compat_check", ::Legends.Version, ::Legends.Name + " - Compat");
 ::mods_queue(::Legends.ID + "_compat_check", ">mod_legends, >mod_stronghold", function () {
 	::include("mod_legends/compat.nut");
