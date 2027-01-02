@@ -1,8 +1,6 @@
-::mods_hookExactClass("entity/tactical/humans/barbarian_chosen", function(o)
-{
+::mods_hookExactClass("entity/tactical/humans/barbarian_chosen", function (o) {
 	local onInit = o.onInit;
-	o.onInit = function ()
-	{
+	o.onInit = function () {
 		onInit();
 		local b = this.m.BaseProperties;
 		::Legends.Perks.grant(this, ::Legends.Perk.Adrenaline);
@@ -22,8 +20,7 @@
 		::Legends.Perks.grant(this, ::Legends.Perk.BattleForged);
 		::Legends.Actives.grant(this, ::Legends.Active.BarbarianFury);
 		::Legends.Perks.grant(this, ::Legends.Perk.Relentless);
-		if (::Legends.isLegendaryDifficulty())
-		{
+		if (::Legends.isLegendaryDifficulty()) {
 			::Legends.Perks.grant(this, ::Legends.Perk.Overwhelm);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendOnslaught);
 			::Legends.Perks.grant(this, ::Legends.Perk.LegendAlert);
@@ -34,68 +31,48 @@
 		}
 		this.m.Hitpoints = b.Hitpoints * 1.25;
 		::Legends.S.scaleBaseProperties(b);
-	}
+	};
 
-	o.assignRandomEquipment = function ()
-	{
+	o.assignRandomEquipment = function () {
 		local weapons = ::Const.Items.NamedBarbarianWeaponsHigh;
 		local armor = ::Const.Items.NamedBarbarianArmors;
 		local helmets = ::Const.Items.NamedBarbarianHelmets;
-		local runeSelection = [];
-		this.m.Items.equip(this.new("scripts/items/" + weapons[::Math.rand(0, weapons.len() - 1)]));
-		runeSelection = [
+
+		this.m.Items.equip(::new("scripts/items/" + ::Legends.Array.rand(weapons)));
+		local runeSelection = [
 			::Legends.Rune.LegendRswBleeding,
 			::Legends.Rune.LegendRswPoison,
 			::Legends.Rune.LegendRswAccuracy,
 			::Legends.Rune.LegendRswPower
 		];
-
-		local selected = runeSelection[::Math.rand(0, runeSelection.len() - 1)];
-		local rune = ::new(::Legends.Runes.get(selected).Script);
-		rune.setRuneVariant(selected);
-		rune.setRuneBonus(this.m.IsMiniboss);
-		rune.updateRuneSigilToken();
+		local rune = ::Legends.Items.generateRune(runeSelection, this.m.IsMiniboss);
 		rune.onUse(this, null, false);
 
-		local weightName = ::Legends.Items.convNameToList(armor);
-		this.m.Items.equip(::Legends.Items.pickArmor(weightName));
+		this.m.Items.equip(::Legends.Items.pickArmor(::Legends.Items.convNameToList(armor)));
 		runeSelection = [
 			::Legends.Rune.LegendRshBravery,
 			::Legends.Rune.LegendRsaEndurance,
 			::Legends.Rune.LegendRsaSafety
 		];
-
-		selected = runeSelection[::Math.rand(0, runeSelection.len() - 1)];
-		rune = ::new(::Legends.Runes.get(selected).Script);
-		rune.setRuneVariant(selected);
-		rune.setRuneBonus(this.m.IsMiniboss);
-		rune.updateRuneSigilToken();
+		rune = ::Legends.Items.generateRune(runeSelection, this.m.IsMiniboss);
 		rune.onUse(this, null, false);
 
-		weightName = ::Legends.Items.convNameToList(helmets);
-		this.m.Items.equip(::Legends.Items.pickHelmet(weightName));
+		this.m.Items.equip(::Legends.Items.pickHelmet(::Legends.Items.convNameToList(helmets)));
 		runeSelection = [
 			::Legends.Rune.LegendRshClarity,
 			::Legends.Rune.LegendRshBravery,
 			::Legends.Rune.LegendRshLuck
 		];
-
-		local selected = runeSelection[::Math.rand(0, runeSelection.len() - 1)];
-		local rune = ::new(::Legends.Runes.get(selected).Script);
-		rune.setRuneVariant(selected);
-		rune.setRuneBonus(this.m.IsMiniboss);
-		rune.updateRuneSigilToken();
+		rune = ::Legends.Items.generateRune(runeSelection, this.m.IsMiniboss);
 		rune.onUse(this, null, false);
-	}
+	};
 
-	o.makeMiniboss = function ()
-	{
-		if (!this.actor.makeMiniboss())
-		{
+	o.makeMiniboss = function () {
+		if (!this.actor.makeMiniboss()) {
 			return false;
 		}
 
 		this.getSprite("miniboss").setBrush("bust_miniboss");
 		return true;
-	}
+	};
 });
